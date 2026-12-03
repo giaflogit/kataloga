@@ -1117,11 +1117,23 @@ abstract class AppLocalizations {
   /// **'Questo ISBN non è nei cataloghi online: compila tu i campi.'**
   String get isbnNotFound;
 
+  /// No description provided for @isbnNotFoundSomeOffline.
+  ///
+  /// In it, this message translates to:
+  /// **'Non l\'ho trovato negli altri cataloghi. {count, plural, =1{Non ha risposto} other{Non hanno risposto}}: {catalogs}. Puoi riprovare o compilare tu i campi.'**
+  String isbnNotFoundSomeOffline(int count, String catalogs);
+
   /// No description provided for @catalogSbn.
   ///
   /// In it, this message translates to:
   /// **'catalogo SBN delle biblioteche italiane'**
   String get catalogSbn;
+
+  /// No description provided for @sbnOnlyInApp.
+  ///
+  /// In it, this message translates to:
+  /// **'Dal sito non posso consultare il catalogo SBN delle biblioteche italiane: l\'app Android cerca anche lì.'**
+  String get sbnOnlyInApp;
 
   /// No description provided for @scanHintBook.
   ///

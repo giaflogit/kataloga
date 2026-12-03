@@ -30,6 +30,14 @@ import 'languages.dart';
 
 /// I cataloghi online in cui si cerca un ISBN. Sono tutti gratuiti e
 /// consultabili senza registrazione: ricevono solo il codice ISBN.
+/// Il "ponte" per il catalogo SBN dal sito. I browser non lasciano leggere
+/// opac.sbn.it da una pagina che sta a un altro indirizzo (il catalogo non dà
+/// il permesso, detto CORS), quindi dal sito le ricerche SBN passano da un
+/// piccolo servizio che le inoltra e basta (il suo codice è in
+/// tools/sbn-bridge/). Vuoto finché il ponte non c'è: allora dal sito SBN non
+/// si interroga. L'app Android va sempre diretta al catalogo.
+const sbnWebBridge = '';
+
 enum CatalogSource {
   sbn,
   google,
@@ -84,7 +92,13 @@ class BookRecord {
 
 /// Il risultato di una ricerca per ISBN.
 class LookupResult {
-  LookupResult({required this.isbn, this.book, this.cover, this.unreachable = const []});
+  LookupResult({
+    required this.isbn,
+    this.book,
+    this.cover,
+    this.unreachable = const [],
+    this.searched = CatalogSource.values,
+  });
 
   final String isbn;
 
@@ -95,18 +109,34 @@ class LookupResult {
   /// I cataloghi che non hanno risposto (rete assente, troppe richieste...).
   final List<CatalogSource> unreachable;
 
+  /// I cataloghi interrogati (dal sito, senza ponte, SBN no).
+  final List<CatalogSource> searched;
+
   bool get found => book != null;
 
   /// Vero se non ha risposto nessun catalogo: probabilmente manca la rete.
-  bool get offline => !found && unreachable.length == CatalogSource.values.length;
+  bool get offline => !found && searched.every(unreachable.contains);
 }
 
 /// Cerca un libro per ISBN nei cataloghi online e mette insieme i dati.
 class BookLookup {
-  BookLookup({http.Client? client, this.timeout = const Duration(seconds: 12)}) : _client = client ?? http.Client();
+  /// [web] dice se l'app gira nel browser (nelle prove si può simulare).
+  BookLookup({http.Client? client, this.timeout = const Duration(seconds: 12), Uri? sbn, bool web = kIsWeb})
+      : _client = client ?? http.Client(),
+        sbn = sbn ?? defaultSbnBase(web: web);
 
   final http.Client _client;
   final Duration timeout;
+
+  /// Dove si interroga il catalogo SBN: il catalogo stesso, oppure dal sito
+  /// il ponte. Null se dal sito il ponte non c'è: allora SBN si salta.
+  final Uri? sbn;
+
+  @visibleForTesting
+  static Uri? defaultSbnBase({bool web = kIsWeb, String bridge = sbnWebBridge}) {
+    if (!web) return Uri.https('opac.sbn.it');
+    return bridge.isEmpty ? null : Uri.parse(bridge);
+  }
   final _cache = <String, LookupResult>{};
 
   /// Sul telefono l'app si presenta ai cataloghi, come chiede Open Library.
@@ -131,8 +161,10 @@ class BookLookup {
       }
     }
 
+    final sbn = this.sbn;
+    final searched = [if (sbn != null) CatalogSource.sbn, CatalogSource.google, CatalogSource.openLibrary];
     final found = await Future.wait([
-      attempt(CatalogSource.sbn, () => _sbn(isbn13)),
+      if (sbn != null) attempt(CatalogSource.sbn, () => _sbn(sbn, isbn13)),
       attempt(CatalogSource.google, () => _google(isbn13)),
       attempt(CatalogSource.openLibrary, () => _openLibrary(isbn13)),
     ]);
@@ -146,7 +178,7 @@ class BookLookup {
       cover = await _downloadCover(url);
       if (cover != null) break;
     }
-    final result = LookupResult(isbn: isbn13, book: book, cover: cover, unreachable: unreachable);
+    final result = LookupResult(isbn: isbn13, book: book, cover: cover, unreachable: unreachable, searched: searched);
     if (unreachable.isEmpty) _cache[isbn13] = result;
     return result;
   }
@@ -182,35 +214,29 @@ class BookLookup {
 
   /// OPAC SBN, il catalogo unico delle biblioteche italiane: dati curati dai
   /// bibliotecari, ottimo per i libri italiani. Prima la scheda breve, poi
-  /// quella completa (pagine, lingua, collana).
-  Future<BookRecord?> _sbn(String isbn13) async {
-    final base = Uri.https('opac.sbn.it', '/opacmobilegw/search.json');
-    var json = await _getJson(base.replace(queryParameters: {'isbn': isbn13}));
-    var brief = _firstBrief(json);
+  /// quella completa (pagine, lingua, collana). [base] è il catalogo o il
+  /// ponte, che risponde agli stessi indirizzi.
+  Future<BookRecord?> _sbn(Uri base, String isbn13) async {
+    Uri at(String path, Map<String, String> query) => base.replace(path: path, queryParameters: query);
+    var json = await _getJson(at('/opacmobilegw/search.json', {'isbn': isbn13}));
+    var brief = matchingSbnRecord(json, isbn13);
     // I libri più vecchi a volte sono catalogati solo con l'ISBN a 10 cifre.
     final isbn10 = toIsbn10(isbn13);
     if (brief == null && isbn10 != null) {
-      json = await _getJson(base.replace(queryParameters: {'isbn': isbn10}));
-      brief = _firstBrief(json);
+      json = await _getJson(at('/opacmobilegw/search.json', {'isbn': isbn10}));
+      brief = matchingSbnRecord(json, isbn13);
     }
     if (brief == null) return null;
     Object? full;
     final bid = brief['codiceIdentificativo'];
     if (bid is String && bid.isNotEmpty) {
       try {
-        full = await _getJson(Uri.https('opac.sbn.it', '/opacmobilegw/full.json', {'bid': bid}));
+        full = await _getJson(at('/opacmobilegw/full.json', {'bid': bid}));
       } catch (e) {
         debugPrint('Scheda completa SBN non disponibile: $e');
       }
     }
     return parseSbn(brief, full);
-  }
-
-  static Map<String, Object?>? _firstBrief(Object? json) {
-    if (json is! Map) return null;
-    final list = json['briefRecords'];
-    if (list is! List || list.isEmpty || list.first is! Map) return null;
-    return (list.first as Map).cast<String, Object?>();
   }
 
   // ------------------------------------------------------------ Google Books
@@ -228,8 +254,10 @@ class BookLookup {
   // ------------------------------------------------------------ Open Library
 
   Future<BookRecord?> _openLibrary(String isbn13) async {
+    final isbn10 = toIsbn10(isbn13);
     final json = await _getJson(Uri.https('openlibrary.org', '/api/books', {
-      'bibkeys': 'ISBN:$isbn13',
+      // Anche l'ISBN a 10 cifre: alcune edizioni sono registrate solo così.
+      'bibkeys': ['ISBN:$isbn13', if (isbn10 != null) 'ISBN:$isbn10'].join(','),
       'jscmd': 'data',
       'format': 'json',
     }));
@@ -378,7 +406,8 @@ BookRecord? parseGoogle(Object? json, String isbn13) {
 @visibleForTesting
 BookRecord? parseOpenLibrary(Object? json, String isbn13) {
   if (json is! Map) return null;
-  final data = json['ISBN:$isbn13'];
+  final isbn10 = toIsbn10(isbn13);
+  final data = json['ISBN:$isbn13'] ?? (isbn10 == null ? null : json['ISBN:$isbn10']);
   if (data is! Map) return null;
   List<String> names(Object? list) => [
         for (final e in list is List ? list : const [])
@@ -397,6 +426,33 @@ BookRecord? parseOpenLibrary(Object? json, String isbn13) {
     description: _plainText(data['description'] is Map ? (data['description'] as Map)['value'] : data['description']),
     coverUrls: [?_str(cover['large']), ?_str(cover['medium'])],
   );
+}
+
+/// Tra le schede brevi restituite da SBN, quella con questo ISBN. La ricerca
+/// di SBN è approssimata: per un ISBN che non ha può restituire il libro con
+/// l'ISBN più simile (un altro titolo dello stesso editore), quindi una
+/// scheda senza lo stesso ISBN non si prende.
+@visibleForTesting
+Map<String, Object?>? matchingSbnRecord(Object? json, String isbn13) {
+  if (json is! Map || json['briefRecords'] is! List) return null;
+  for (final record in json['briefRecords'] as List) {
+    if (record is! Map) continue;
+    final isbns = _isbnsIn(record['isbn']);
+    if (isbns.any((i) => sameIsbn(i, isbn13))) return record.cast<String, Object?>();
+  }
+  return null;
+}
+
+/// Gli ISBN scritti in un campo, che può contenerne più d'uno, con trattini
+/// e note (es. "978-88-0000-001-1 (broch.) ; 88-0000-001-0").
+Iterable<String> _isbnsIn(Object? value) sync* {
+  if (value is List) {
+    for (final v in value) {
+      yield* _isbnsIn(v);
+    }
+  } else if (value is String) {
+    yield* value.split(RegExp(r'[^0-9Xx\-]+')).where((s) => s.isNotEmpty);
+  }
 }
 
 /// Catalogo SBN: la scheda breve ([brief]) e, se c'è, quella completa ([full]).

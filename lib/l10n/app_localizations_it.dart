@@ -672,7 +672,22 @@ class AppLocalizationsIt extends AppLocalizations {
       'Questo ISBN non è nei cataloghi online: compila tu i campi.';
 
   @override
+  String isbnNotFoundSomeOffline(int count, String catalogs) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Non hanno risposto',
+      one: 'Non ha risposto',
+    );
+    return 'Non l\'ho trovato negli altri cataloghi. $_temp0: $catalogs. Puoi riprovare o compilare tu i campi.';
+  }
+
+  @override
   String get catalogSbn => 'catalogo SBN delle biblioteche italiane';
+
+  @override
+  String get sbnOnlyInApp =>
+      'Dal sito non posso consultare il catalogo SBN delle biblioteche italiane: l\'app Android cerca anche lì.';
 
   @override
   String get scanHintBook => 'Inquadra il codice a barre del libro';
