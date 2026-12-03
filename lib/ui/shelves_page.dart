@@ -1,0 +1,399 @@
+// Copyright (C) 2026 Gianmarco Florio
+// SPDX-License-Identifier: GPL-3.0-or-later
+//
+// This file is part of Katáloga.
+//
+// Katáloga is free software: you can redistribute it and/or modify it under
+// the terms of the GNU General Public License as published by the Free Software
+// Foundation, either version 3 of the License, or (at your option) any later
+// version.
+//
+// Katáloga is distributed in the hope that it will be useful, but WITHOUT ANY
+// WARRANTY; without even the implied warranty of MERCHANTABILITY or FITNESS FOR
+// A PARTICULAR PURPOSE. See the GNU General Public License for more details.
+//
+// You should have received a copy of the GNU General Public License along with
+// Katáloga. If not, see <https://www.gnu.org/licenses/>.
+
+import 'package:material_ui/material_ui.dart';
+
+import '../data/library.dart';
+import '../l10n/l10n.dart';
+import '../models/item.dart';
+import '../models/location.dart';
+import 'bookcase_editor.dart';
+import 'bookcase_view.dart';
+import 'drag.dart';
+import 'item_cover.dart';
+import 'item_detail.dart';
+import 'place_dialog.dart';
+import 'shelf_strip.dart';
+
+/// Gli scaffali: si scende di livello in livello (stanza › mobile › ripiano)
+/// e in ogni luogo si vedono i luoghi che contiene e i volumi in ordine.
+class ShelvesPage extends StatefulWidget {
+  const ShelvesPage({super.key, required this.library});
+
+  final Library library;
+
+  @override
+  State<ShelvesPage> createState() => _ShelvesPageState();
+}
+
+class _ShelvesPageState extends State<ShelvesPage> {
+  int? _currentId;
+
+  Library get library => widget.library;
+
+  Future<String?> _askName({required String title, String initial = '', required String hint}) {
+    final controller = TextEditingController(text: initial);
+    return showDialog<String>(
+      context: context,
+      builder: (context) => AlertDialog(
+        title: Text(title),
+        content: TextField(
+          controller: controller,
+          autofocus: true,
+          decoration: InputDecoration(labelText: context.l10n.name, hintText: hint),
+          onSubmitted: (v) => Navigator.pop(context, v),
+        ),
+        actions: [
+          TextButton(onPressed: () => Navigator.pop(context), child: Text(context.l10n.cancel)),
+          FilledButton(onPressed: () => Navigator.pop(context, controller.text), child: Text(context.l10n.save)),
+        ],
+      ),
+    ).whenComplete(controller.dispose);
+  }
+
+  Future<void> _add(int depth) async {
+    final saved = await addPlace(context, library, parentId: _currentId, depth: depth);
+    if (saved != null && saved.isBookcase) setState(() => _currentId = saved.id);
+  }
+
+  Future<void> _measures(Location bookcase) => editBookcase(context, library, bookcase);
+
+  Future<void> _rename(Location loc) async {
+    // Un ripiano col nome automatico si vede tradotto: se il nome resta
+    // quello, non si cambia (resta automatico).
+    final name = (await _askName(title: context.l10n.rename, initial: loc.label, hint: ''))?.trim();
+    if (name == null || name.isEmpty || name == loc.label) return;
+    await library.saveLocation(loc..name = name);
+  }
+
+  Future<void> _delete(Location loc) async {
+    final count = library.countIn(loc.id!);
+    final parent = library.location(loc.parentId);
+    final t = context.l10n;
+    final ok = await showDialog<bool>(
+      context: context,
+      builder: (context) => AlertDialog(
+        title: Text(t.deletePlaceTitle(loc.label)),
+        content: Text(
+          [
+            t.deletePlaceChildren,
+            if (count > 0)
+              parent == null ? t.deletePlaceItemsNoPlace(count) : t.deletePlaceItemsMove(count, parent.label),
+          ].join('\n\n'),
+        ),
+        actions: [
+          TextButton(onPressed: () => Navigator.pop(context, false), child: Text(t.cancel)),
+          FilledButton(onPressed: () => Navigator.pop(context, true), child: Text(t.delete)),
+        ],
+      ),
+    );
+    if (ok != true) return;
+    if (_currentId != null && library.subtreeIds(loc.id!).contains(_currentId)) {
+      setState(() => _currentId = loc.parentId);
+    }
+    await library.deleteLocation(loc);
+  }
+
+  /// Un libro trascinato al posto [index] (da 0) del ripiano che si sta
+  /// guardando. Il nuovo ordine vale subito: si ridisegna senza aspettare il
+  /// salvataggio, così il libro non torna indietro per un attimo.
+  void _move(Item item, int index) {
+    library.moveOnShelf(item, index);
+    setState(() {});
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    return ListenableBuilder(
+      listenable: library,
+      builder: (context, _) {
+        if (_currentId != null && library.location(_currentId) == null) _currentId = null;
+        final path = library.pathOf(_currentId);
+        final current = path.isEmpty ? null : path.last;
+        final children = library.childrenOf(_currentId);
+        final items = current == null ? const <Item>[] : library.itemsAt(current.id!);
+        final text = Theme.of(context).textTheme;
+        final scheme = Theme.of(context).colorScheme;
+        final t = context.l10n;
+        final parent = current == null ? null : library.location(current.parentId);
+        final bookcase = current != null && current.isBookcaseShelf && parent != null && parent.isBookcase
+            ? parent
+            : null;
+
+        return PopScope(
+          canPop: current == null,
+          onPopInvokedWithResult: (didPop, _) {
+            if (!didPop) setState(() => _currentId = current?.parentId);
+          },
+          child: Scaffold(
+            floatingActionButton: current?.isBookcase == true
+                ? null
+                : FloatingActionButton.extended(
+                    // Anche la Biblioteca ha il suo pulsante: senza animazione condivisa
+                    // tra i due, aprire una scheda non crea confusione.
+                    heroTag: null,
+                    onPressed: () => _add(path.length),
+                    icon: const Icon(Icons.add),
+                    label: Text(t.addPlaceLevel(placeLevel(path.length))),
+                  ),
+            body: SafeArea(
+              child: CustomScrollView(
+                slivers: [
+                  SliverPadding(
+                    padding: const EdgeInsets.fromLTRB(20, 16, 20, 0),
+                    sliver: SliverList.list(
+                      children: [
+                        Row(
+                          children: [
+                            if (current != null)
+                              IconButton(
+                                tooltip: t.back,
+                                icon: const Icon(Icons.arrow_back),
+                                onPressed: () => setState(() => _currentId = current.parentId),
+                              ),
+                            Expanded(child: Text(current?.label ?? t.shelvesTab, style: text.headlineMedium)),
+                            if (current != null)
+                              PopupMenuButton<String>(
+                                tooltip: t.more,
+                                onSelected: (v) => switch (v) {
+                                  'rename' => _rename(current),
+                                  'measures' => _measures(bookcase ?? current),
+                                  _ => _delete(current),
+                                },
+                                itemBuilder: (_) => [
+                                  PopupMenuItem(value: 'rename', child: Text(t.rename)),
+                                  if (path.length >= 2 && !current.isBookcaseShelf)
+                                    PopupMenuItem(
+                                      value: 'measures',
+                                      child: Text(current.isBookcase ? t.bookcaseMeasures : t.drawAsBookcase),
+                                    )
+                                  else if (bookcase != null)
+                                    PopupMenuItem(value: 'measures', child: Text(t.bookcaseMeasures)),
+                                  PopupMenuItem(value: 'delete', child: Text(t.delete)),
+                                ],
+                              ),
+                          ],
+                        ),
+                        const SizedBox(height: 4),
+                        _Breadcrumbs(path: path, onTap: (id) => setState(() => _currentId = id)),
+                        const SizedBox(height: 12),
+                        if (current == null && children.isEmpty)
+                          Padding(
+                            padding: const EdgeInsets.symmetric(vertical: 32),
+                            child: Column(
+                              children: [
+                                const Icon(Icons.shelves, size: 56),
+                                const SizedBox(height: 12),
+                                Text(t.describeHomeTitle, style: text.titleLarge),
+                                const SizedBox(height: 8),
+                                Text(t.describeHomeText, textAlign: TextAlign.center),
+                              ],
+                            ),
+                          ),
+                        if (current != null && current.isBookcase) ...[
+                          BookcaseView(
+                            library: library,
+                            bookcase: current,
+                            onShelfTap: (shelf) => setState(() => _currentId = shelf.id),
+                            onItemTap: (item) => openItem(context, library, item),
+                          ),
+                          const SizedBox(height: 8),
+                          Text(t.tapShelfCloseUp, textAlign: TextAlign.center, style: text.bodySmall),
+                          const SizedBox(height: 4),
+                          Center(
+                            child: TextButton.icon(
+                              onPressed: () => _measures(current),
+                              icon: const Icon(Icons.straighten),
+                              label: Text(t.shelfMeasuresButton),
+                            ),
+                          ),
+                          const SizedBox(height: 16),
+                        ],
+                        if (bookcase != null) ...[
+                          BookcaseView(
+                            library: library,
+                            bookcase: bookcase,
+                            highlightShelfId: current!.id,
+                            maxHeight: 240,
+                            onShelfTap: (shelf) => setState(() => _currentId = shelf.id),
+                          ),
+                          const SizedBox(height: 16),
+                        ],
+                        if (current != null &&
+                            (items.isNotEmpty || (children.isEmpty && path.length >= 2 && !current.isBookcase))) ...[
+                          ShelfStrip(
+                            items: items,
+                            height: 150,
+                            onTap: (item) => openItem(context, library, item),
+                            onReorder: _move,
+                          ),
+                          if (items.length > 1) ...[
+                            const SizedBox(height: 6),
+                            Text(t.reorderHelp, textAlign: TextAlign.center, style: text.bodySmall),
+                          ],
+                          const SizedBox(height: 16),
+                        ],
+                        for (final loc in children.where(
+                          (l) => !(current?.isBookcase ?? false) || library.countIn(l.id!) > 0,
+                        ))
+                          Card(
+                            margin: const EdgeInsets.only(bottom: 8),
+                            child: ListTile(
+                              leading: Icon(
+                                path.isEmpty ? Icons.meeting_room_outlined : Icons.shelves,
+                                color: scheme.primary,
+                              ),
+                              title: Text(loc.label),
+                              subtitle: Text(_summary(t, loc)),
+                              trailing: const Icon(Icons.chevron_right),
+                              onTap: () => setState(() => _currentId = loc.id),
+                            ),
+                          ),
+                        if (items.isNotEmpty) ...[
+                          const SizedBox(height: 8),
+                          Text(t.leftToRight, style: text.titleSmall),
+                          if (items.length > 1) Text(t.reorderHandleHelp, style: text.bodySmall),
+                          const SizedBox(height: 4),
+                        ],
+                      ],
+                    ),
+                  ),
+                  if (items.isNotEmpty)
+                    SliverPadding(
+                      padding: const EdgeInsets.symmetric(horizontal: 20),
+                      sliver: SliverReorderableList(
+                        itemCount: items.length,
+                        itemBuilder: (context, i) => _ShelfRow(
+                          key: ValueKey(items[i].id),
+                          library: library,
+                          item: items[i],
+                          index: i,
+                          draggable: items.length > 1,
+                        ),
+                        proxyDecorator: (child, i, animation) => AnimatedBuilder(
+                          animation: animation,
+                          builder: (context, child) => Material(
+                            elevation: 6 * Curves.easeOut.transform(animation.value),
+                            color: Theme.of(context).colorScheme.surfaceContainerLow,
+                            borderRadius: BorderRadius.circular(8),
+                            child: child,
+                          ),
+                          child: child,
+                        ),
+                        onReorderItem: (from, to) => _move(items[from], to),
+                      ),
+                    ),
+                  const SliverToBoxAdapter(child: SizedBox(height: 96)),
+                ],
+              ),
+            ),
+          ),
+        );
+      },
+    );
+  }
+
+  String _summary(AppLocalizations t, Location loc) {
+    final subs = library.childrenOf(loc.id).length;
+    final count = library.countIn(loc.id!);
+    return [if (subs > 0) t.placesInside(subs), t.volumes(count)].join(' · ');
+  }
+}
+
+/// Una riga dell'elenco "Da sinistra a destra". Si trascina dai puntini a destra
+/// (subito, col dito o col mouse) o da qualunque punto della riga (col
+/// mouse subito, col dito dopo averla tenuta premuta un attimo).
+class _ShelfRow extends StatelessWidget {
+  const _ShelfRow({super.key, required this.library, required this.item, required this.index, required this.draggable});
+
+  final Library library;
+  final Item item;
+  final int index;
+  final bool draggable;
+
+  @override
+  Widget build(BuildContext context) {
+    final t = context.l10n;
+    final byline = item.isMagazine ? null : item.authorsLabel;
+    return ReorderGrip(
+      index: index,
+      enabled: draggable,
+      child: ListTile(
+        contentPadding: EdgeInsets.zero,
+        leading: ItemCover(library: library, item: item, width: 32),
+        title: Text(item.displayTitle, maxLines: 1, overflow: TextOverflow.ellipsis),
+        subtitle: Text(
+          [
+            item.shelfPosition != null ? t.fromLeft(t.ordinal(item.shelfPosition!)) : t.positionNotSet,
+            if (byline != null && byline.isNotEmpty) byline,
+          ].join(' · '),
+          maxLines: 1,
+          overflow: TextOverflow.ellipsis,
+        ),
+        trailing: draggable
+            ? ReorderGrip(
+                index: index,
+                handle: true,
+                child: MouseRegion(
+                  cursor: SystemMouseCursors.grab,
+                  child: Tooltip(
+                    message: t.dragToMove,
+                    triggerMode: TooltipTriggerMode.manual,
+                    child: const Padding(padding: EdgeInsets.all(8), child: Icon(Icons.drag_indicator)),
+                  ),
+                ),
+              )
+            : null,
+        onTap: () => openItem(context, library, item),
+      ),
+    );
+  }
+}
+
+class _Breadcrumbs extends StatelessWidget {
+  const _Breadcrumbs({required this.path, required this.onTap});
+
+  final List<Location> path;
+  final ValueChanged<int?> onTap;
+
+  @override
+  Widget build(BuildContext context) {
+    if (path.isEmpty) {
+      return Text(
+        context.l10n.shelvesSubtitle,
+        style: Theme.of(context).textTheme.bodyMedium?.copyWith(color: Theme.of(context).colorScheme.onSurfaceVariant),
+      );
+    }
+    final link = Theme.of(context).textTheme.bodyMedium?.copyWith(color: Theme.of(context).colorScheme.primary);
+    return Wrap(
+      crossAxisAlignment: WrapCrossAlignment.center,
+      children: [
+        InkWell(
+          onTap: () => onTap(null),
+          child: Text(context.l10n.shelvesTab, style: link),
+        ),
+        for (final loc in path.take(path.length - 1)) ...[
+          const Text(' › '),
+          InkWell(
+            onTap: () => onTap(loc.id),
+            child: Text(loc.label, style: link),
+          ),
+        ],
+      ],
+    );
+  }
+}

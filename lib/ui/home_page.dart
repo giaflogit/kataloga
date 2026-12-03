@@ -1,0 +1,560 @@
+// Copyright (C) 2026 Gianmarco Florio
+// SPDX-License-Identifier: GPL-3.0-or-later
+//
+// This file is part of Katáloga.
+//
+// Katáloga is free software: you can redistribute it and/or modify it under
+// the terms of the GNU General Public License as published by the Free Software
+// Foundation, either version 3 of the License, or (at your option) any later
+// version.
+//
+// Katáloga is distributed in the hope that it will be useful, but WITHOUT ANY
+// WARRANTY; without even the implied warranty of MERCHANTABILITY or FITNESS FOR
+// A PARTICULAR PURPOSE. See the GNU General Public License for more details.
+//
+// You should have received a copy of the GNU General Public License along with
+// Katáloga. If not, see <https://www.gnu.org/licenses/>.
+
+import 'package:flutter/services.dart';
+import 'package:material_ui/material_ui.dart';
+
+import '../data/library.dart';
+import '../l10n/l10n.dart';
+import '../models/item.dart';
+import '../sync/sync_controller.dart';
+import '../version.dart';
+import 'add_item.dart';
+import 'backup_actions.dart';
+import 'brand.dart';
+import 'import_action.dart';
+import 'item_cover.dart';
+import 'item_detail.dart';
+import 'language.dart';
+import 'legal.dart';
+import 'privacy.dart';
+import 'shelves_page.dart';
+import 'sync_page.dart';
+import 'theme.dart';
+
+enum ItemFilter {
+  all,
+  books,
+  magazines,
+  toRead,
+  loaned,
+  wishlist;
+
+  String label(AppLocalizations t) => switch (this) {
+    all => t.filterAll,
+    books => t.filterBooks,
+    magazines => t.filterMagazines,
+    toRead => t.toRead,
+    loaned => t.filterLoaned,
+    wishlist => t.filterWishlist,
+  };
+
+  bool matches(Item b) => switch (this) {
+    all => !b.wishlist,
+    books => !b.wishlist && b.kind == ItemKind.book,
+    magazines => !b.wishlist && b.kind == ItemKind.magazine,
+    toRead => !b.read && !b.wishlist,
+    loaned => b.isLoaned,
+    wishlist => b.wishlist,
+  };
+}
+
+/// Oltre questa larghezza (tablet, Chromebook) elenco e scheda stanno affiancati
+/// e la navigazione passa sul lato.
+const wideLayout = 840.0;
+
+class HomePage extends StatefulWidget {
+  const HomePage({super.key, required this.library, this.sync});
+
+  final Library library;
+  final SyncController? sync;
+
+  @override
+  State<HomePage> createState() => _HomePageState();
+}
+
+class _HomePageState extends State<HomePage> {
+  int _tab = 0;
+
+  @override
+  void initState() {
+    super.initState();
+    // Al primo avvio, appena l'app è sullo schermo: le note legali da accettare.
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      if (mounted) askToAcceptLegalNotes(context, widget.library);
+    });
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final wide = MediaQuery.sizeOf(context).width >= wideLayout;
+    final pages = [LibraryTab(library: widget.library, sync: widget.sync), ShelvesPage(library: widget.library)];
+    final destinations = [
+      (Icons.menu_book_outlined, Icons.menu_book, context.l10n.libraryTab),
+      (Icons.shelves, Icons.shelves, context.l10n.shelvesTab),
+    ];
+    final body = IndexedStack(index: _tab, children: pages);
+    if (wide) {
+      return Scaffold(
+        body: Row(
+          children: [
+            NavigationRail(
+              selectedIndex: _tab,
+              onDestinationSelected: (i) => setState(() => _tab = i),
+              labelType: NavigationRailLabelType.all,
+              destinations: [
+                for (final (icon, selected, label) in destinations)
+                  NavigationRailDestination(icon: Icon(icon), selectedIcon: Icon(selected), label: Text(label)),
+              ],
+            ),
+            const VerticalDivider(width: 1),
+            Expanded(child: body),
+          ],
+        ),
+      );
+    }
+    return Scaffold(
+      body: body,
+      bottomNavigationBar: NavigationBar(
+        selectedIndex: _tab,
+        onDestinationSelected: (i) => setState(() => _tab = i),
+        destinations: [
+          for (final (icon, selected, label) in destinations)
+            NavigationDestination(icon: Icon(icon), selectedIcon: Icon(selected), label: label),
+        ],
+      ),
+    );
+  }
+}
+
+/// La biblioteca: ricerca, filtri, elenco e (su schermi larghi) la scheda accanto.
+class LibraryTab extends StatefulWidget {
+  const LibraryTab({super.key, required this.library, this.sync});
+
+  final Library library;
+  final SyncController? sync;
+
+  @override
+  State<LibraryTab> createState() => _LibraryTabState();
+}
+
+class _LibraryTabState extends State<LibraryTab> {
+  final _search = TextEditingController();
+  final _searchFocus = FocusNode();
+  ItemFilter _filter = ItemFilter.all;
+  String? _tag;
+  int? _selectedId;
+
+  Library get library => widget.library;
+
+  @override
+  void dispose() {
+    _search.dispose();
+    _searchFocus.dispose();
+    super.dispose();
+  }
+
+  List<Item> _visible() {
+    final terms = _search.text.toLowerCase().split(RegExp(r'\s+')).where((t) => t.isNotEmpty).toList();
+    return library.items
+        .where(_filter.matches)
+        .where((b) => _tag == null || b.tags.contains(_tag))
+        .where((b) => terms.every(b.searchText.contains))
+        .toList();
+  }
+
+  Future<void> _add() async {
+    ScaffoldMessenger.of(context).hideCurrentSnackBar();
+    final mode = await pickAddMode(context);
+    if (mode != null && mounted) await _addWith(mode);
+  }
+
+  Future<void> _addWith(AddMode mode) async {
+    ScaffoldMessenger.of(context).hideCurrentSnackBar();
+    final item = await addItem(context, library, mode);
+    if (item == null || !mounted) return;
+    setState(() => _selectedId = item.id);
+    // Per catalogare una pila di libri: subito il prossimo codice.
+    if (mode == AddMode.scan) {
+      ScaffoldMessenger.of(context)
+        ..hideCurrentSnackBar()
+        ..showSnackBar(
+          SnackBar(
+            content: Text(context.l10n.addedToLibrary(item.displayTitle)),
+            persist: false,
+            duration: const Duration(seconds: 8),
+            action: SnackBarAction(label: context.l10n.scanAnother, onPressed: () => _addWith(AddMode.scan)),
+          ),
+        );
+    }
+  }
+
+  Future<void> _pickTag() async {
+    final tags = library.tags;
+    final picked = await showModalBottomSheet<String>(
+      context: context,
+      showDragHandle: true,
+      builder: (context) => SafeArea(
+        child: ListView(
+          shrinkWrap: true,
+          children: [
+            Padding(
+              padding: const EdgeInsets.fromLTRB(24, 0, 24, 8),
+              child: Text(context.l10n.tagFilterTitle, style: Theme.of(context).textTheme.titleMedium),
+            ),
+            for (final MapEntry(key: tag, value: n) in tags.entries)
+              ListTile(
+                leading: const Icon(Icons.sell_outlined),
+                title: Text(tag),
+                trailing: Text('$n'),
+                selected: tag == _tag,
+                onTap: () => Navigator.pop(context, tag),
+              ),
+          ],
+        ),
+      ),
+    );
+    if (picked != null) setState(() => _tag = picked);
+  }
+
+  void _open(Item item, bool wide) {
+    if (wide) {
+      setState(() => _selectedId = item.id);
+    } else {
+      openItem(context, library, item);
+    }
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    return CallbackShortcuts(
+      bindings: {
+        const SingleActivator(LogicalKeyboardKey.keyF, control: true): () => _searchFocus.requestFocus(),
+        const SingleActivator(LogicalKeyboardKey.keyN, control: true): _add,
+      },
+      child: Focus(
+        autofocus: true,
+        child: ListenableBuilder(
+          listenable: library,
+          builder: (context, _) => LayoutBuilder(
+            builder: (context, constraints) {
+              final wide = constraints.maxWidth >= wideLayout - 80;
+              final items = _visible();
+              final list = _buildList(items, wide);
+              return Scaffold(
+                floatingActionButton: FloatingActionButton.extended(
+                  onPressed: _add,
+                  tooltip: context.l10n.addTooltip,
+                  icon: const Icon(Icons.add),
+                  label: Text(context.l10n.add),
+                ),
+                body: SafeArea(
+                  child: wide
+                      ? Row(
+                          children: [
+                            SizedBox(width: 420, child: list),
+                            const VerticalDivider(width: 1),
+                            Expanded(
+                              child: _selectedId != null && library.byId(_selectedId!) != null
+                                  ? ItemDetail(key: ValueKey(_selectedId), library: library, itemId: _selectedId!)
+                                  : Center(child: Text(context.l10n.selectItem)),
+                            ),
+                          ],
+                        )
+                      : list,
+                ),
+              );
+            },
+          ),
+        ),
+      ),
+    );
+  }
+
+  Widget _buildList(List<Item> items, bool wide) {
+    final t = context.l10n;
+    final text = Theme.of(context).textTheme;
+    final scheme = Theme.of(context).colorScheme;
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      children: [
+        Padding(
+          padding: const EdgeInsets.fromLTRB(20, 16, 12, 0),
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              Row(
+                children: [
+                  const KatalogaLogo(),
+                  const Spacer(),
+                  LanguageFlags(library: library),
+                  if (widget.sync != null) SyncStatusButton(sync: widget.sync!),
+                  PopupMenuButton<String>(
+                    tooltip: t.more,
+                    onSelected: (v) => switch (v) {
+                      'sync' => openSyncPage(context, widget.sync!),
+                      'backup' => saveBackup(context, library),
+                      'restore' => restoreBackup(context, library),
+                      'language' => chooseLanguage(context, library),
+                      'about' => showAboutDialog(
+                        context: context,
+                        applicationName: 'Katáloga',
+                        applicationIcon: Image.asset('assets/logo/marchio.png', height: 48),
+                        applicationVersion: t.aboutVersion(appVersionLabelIn(t)),
+                        applicationLegalese: t.aboutLegalese,
+                      ),
+                      'privacy' => showPrivacy(context),
+                      'legal' => showLegalNotes(context),
+                      _ => importBackup(context, library),
+                    },
+                    itemBuilder: (_) => [
+                      if (widget.sync != null) ...[
+                        PopupMenuItem(
+                          value: 'sync',
+                          child: ListTile(leading: const Icon(Icons.cloud_outlined), title: Text(t.syncTitle)),
+                        ),
+                        const PopupMenuDivider(),
+                      ],
+                      PopupMenuItem(
+                        value: 'backup',
+                        child: ListTile(leading: const Icon(Icons.save_outlined), title: Text(t.saveBackup)),
+                      ),
+                      PopupMenuItem(
+                        value: 'restore',
+                        child: ListTile(leading: const Icon(Icons.restore), title: Text(t.restoreBackup)),
+                      ),
+                      const PopupMenuDivider(),
+                      PopupMenuItem(
+                        value: 'import',
+                        child: ListTile(leading: const Icon(Icons.upload_file), title: Text(t.importFromOtherApp)),
+                      ),
+                      const PopupMenuDivider(),
+                      PopupMenuItem(
+                        value: 'language',
+                        child: ListTile(leading: const Icon(Icons.translate), title: Text(t.languageMenu)),
+                      ),
+                      const PopupMenuDivider(),
+                      PopupMenuItem(
+                        value: 'about',
+                        child: ListTile(leading: const Icon(Icons.info_outline), title: Text(t.aboutMenu)),
+                      ),
+                      PopupMenuItem(
+                        value: 'privacy',
+                        child: ListTile(leading: const Icon(Icons.privacy_tip_outlined), title: Text(t.privacy)),
+                      ),
+                      PopupMenuItem(
+                        value: 'legal',
+                        child: ListTile(leading: const Icon(Icons.gavel_outlined), title: Text(t.legalNotes)),
+                      ),
+                    ],
+                  ),
+                ],
+              ),
+              Text(t.myLibrary, style: text.headlineMedium),
+            ],
+          ),
+        ),
+        Padding(
+          padding: const EdgeInsets.fromLTRB(20, 0, 20, 8),
+          child: Text(
+            t.itemsAndVersion(library.items.where((i) => !i.wishlist).length, appVersionLabelIn(t)),
+            style: text.bodyMedium?.copyWith(color: scheme.onSurfaceVariant),
+          ),
+        ),
+        BackupReminder(library: library),
+        Padding(
+          padding: const EdgeInsets.symmetric(horizontal: 20),
+          child: TextField(
+            controller: _search,
+            focusNode: _searchFocus,
+            onChanged: (_) => setState(() {}),
+            decoration: InputDecoration(
+              hintText: t.searchHint,
+              prefixIcon: const Icon(Icons.search),
+              suffixIcon: _search.text.isEmpty
+                  ? null
+                  : IconButton(
+                      tooltip: t.clear,
+                      icon: const Icon(Icons.close),
+                      onPressed: () => setState(_search.clear),
+                    ),
+            ),
+          ),
+        ),
+        // A capo invece che scorrevoli: con il mouse i filtri a destra
+        // restavano tagliati e non si potevano raggiungere.
+        Padding(
+          padding: const EdgeInsets.fromLTRB(20, 10, 20, 6),
+          child: Wrap(
+            spacing: 0,
+            runSpacing: 8,
+            children: [
+              if (_tag != null && library.tags.containsKey(_tag))
+                Padding(
+                  padding: const EdgeInsets.only(right: 8),
+                  child: InputChip(
+                    avatar: const Icon(Icons.sell, size: 16, color: Palette.paperLight),
+                    labelStyle: const TextStyle(color: Palette.paperLight),
+                    deleteIconColor: Palette.paperLight,
+                    label: Text(_tag!),
+                    selected: true,
+                    showCheckmark: false,
+                    onPressed: _pickTag,
+                    onDeleted: () => setState(() => _tag = null),
+                    deleteButtonTooltipMessage: t.removeFilter,
+                  ),
+                )
+              else if (library.tags.isNotEmpty)
+                Padding(
+                  padding: const EdgeInsets.only(right: 8),
+                  child: ActionChip(
+                    avatar: const Icon(Icons.sell_outlined, size: 16),
+                    label: Text(t.tags),
+                    onPressed: _pickTag,
+                  ),
+                ),
+              for (final f in ItemFilter.values)
+                Padding(
+                  padding: const EdgeInsets.only(right: 8),
+                  child: ChoiceChip(
+                    label: Text(f.label(t)),
+                    selected: _filter == f,
+                    showCheckmark: false,
+                    onSelected: (_) => setState(() => _filter = f),
+                  ),
+                ),
+            ],
+          ),
+        ),
+        Expanded(
+          child: library.items.isEmpty
+              ? _EmptyLibrary(onImport: () => importBackup(context, library), onAdd: _add)
+              : items.isEmpty
+              ? Center(child: Text(t.noResults))
+              : ListView.separated(
+                  padding: const EdgeInsets.fromLTRB(20, 0, 20, 96),
+                  itemCount: items.length,
+                  separatorBuilder: (_, _) => const Divider(),
+                  itemBuilder: (context, i) => _ItemRow(
+                    library: library,
+                    item: items[i],
+                    selected: wide && items[i].id == _selectedId,
+                    onTap: () => _open(items[i], wide),
+                  ),
+                ),
+        ),
+      ],
+    );
+  }
+}
+
+class _ItemRow extends StatelessWidget {
+  const _ItemRow({required this.library, required this.item, required this.selected, required this.onTap});
+
+  final Library library;
+  final Item item;
+  final bool selected;
+  final VoidCallback onTap;
+
+  @override
+  Widget build(BuildContext context) {
+    final t = context.l10n;
+    final text = Theme.of(context).textTheme;
+    final scheme = Theme.of(context).colorScheme;
+    final where = item.isLoaned
+        ? t.lentTo(item.loanedTo!)
+        : library.pathLabel(item.locationId).isEmpty
+        ? t.noLocation
+        : library.pathLabel(item.locationId);
+    final subtitle = item.isMagazine ? (item.published ?? t.magazine) : item.authorsLabel;
+    final tag = item.isMagazine ? t.magazine : (item.read ? t.read : '');
+    return Material(
+      color: selected ? scheme.secondaryContainer : Colors.transparent,
+      borderRadius: BorderRadius.circular(8),
+      child: InkWell(
+        borderRadius: BorderRadius.circular(8),
+        onTap: onTap,
+        child: Padding(
+          padding: const EdgeInsets.symmetric(vertical: 10, horizontal: 4),
+          child: Row(
+            children: [
+              ItemCover(library: library, item: item),
+              const SizedBox(width: 14),
+              Expanded(
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Text(item.displayTitle, maxLines: 1, overflow: TextOverflow.ellipsis, style: text.titleMedium),
+                    if (subtitle.isNotEmpty)
+                      Text(
+                        subtitle,
+                        maxLines: 1,
+                        overflow: TextOverflow.ellipsis,
+                        style: text.bodyMedium?.copyWith(color: scheme.onSurfaceVariant),
+                      ),
+                    const SizedBox(height: 2),
+                    Row(
+                      children: [
+                        Icon(item.isLoaned ? Icons.swap_horiz : Icons.shelves, size: 14, color: scheme.primary),
+                        const SizedBox(width: 4),
+                        Expanded(
+                          child: Text(
+                            where,
+                            maxLines: 1,
+                            overflow: TextOverflow.ellipsis,
+                            style: text.bodySmall?.copyWith(color: scheme.primary),
+                          ),
+                        ),
+                      ],
+                    ),
+                  ],
+                ),
+              ),
+              if (tag.isNotEmpty) Text(tag, style: text.labelSmall?.copyWith(color: scheme.onSurfaceVariant)),
+            ],
+          ),
+        ),
+      ),
+    );
+  }
+}
+
+class _EmptyLibrary extends StatelessWidget {
+  const _EmptyLibrary({required this.onImport, required this.onAdd});
+
+  final VoidCallback onImport;
+  final VoidCallback onAdd;
+
+  @override
+  Widget build(BuildContext context) {
+    final t = context.l10n;
+    // Scorre se lo schermo è basso (telefono girato, tastiera aperta).
+    return Center(
+      child: SingleChildScrollView(
+        padding: const EdgeInsets.all(24),
+        child: Column(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            const Icon(Icons.auto_stories_outlined, size: 64),
+            const SizedBox(height: 16),
+            Text(t.emptyLibraryTitle, style: Theme.of(context).textTheme.titleLarge),
+            const SizedBox(height: 8),
+            Text(t.emptyLibraryText, textAlign: TextAlign.center),
+            const SizedBox(height: 24),
+            FilledButton.icon(
+              onPressed: onImport,
+              icon: const Icon(Icons.upload_file),
+              label: Text(t.importFromOtherApp),
+            ),
+            const SizedBox(height: 8),
+            TextButton(onPressed: onAdd, child: Text(t.addBookOrMagazine)),
+          ],
+        ),
+      ),
+    );
+  }
+}

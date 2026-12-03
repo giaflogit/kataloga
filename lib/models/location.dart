@@ -1,0 +1,231 @@
+// Copyright (C) 2026 Gianmarco Florio
+// SPDX-License-Identifier: GPL-3.0-or-later
+//
+// This file is part of Katáloga.
+//
+// Katáloga is free software: you can redistribute it and/or modify it under
+// the terms of the GNU General Public License as published by the Free Software
+// Foundation, either version 3 of the License, or (at your option) any later
+// version.
+//
+// Katáloga is distributed in the hope that it will be useful, but WITHOUT ANY
+// WARRANTY; without even the implied warranty of MERCHANTABILITY or FITNESS FOR
+// A PARTICULAR PURPOSE. See the GNU General Public License for more details.
+//
+// You should have received a copy of the GNU General Public License along with
+// Katáloga. If not, see <https://www.gnu.org/licenses/>.
+
+/// Spessore in cm dei fianchi e del cappello di una libreria disegnata.
+const bookcaseFrameCm = 2.0;
+
+/// Spessore in cm di un ripiano o di una mensola.
+const bookcasePlankCm = 1.8;
+
+/// Un ripiano o una mensola, con posizione e misure libere dentro il suo lato.
+class ShelfSpec {
+  ShelfSpec({
+    required this.key,
+    required this.xCm,
+    required this.yCm,
+    required this.widthCm,
+    required this.heightCm,
+    this.autoHeight = false,
+  });
+
+  /// Identificativo stabile dentro la libreria: lega il ripiano disegnato
+  /// al luogo che contiene i volumi, anche se le misure cambiano.
+  final int key;
+
+  /// Distanza da sinistra e da terra del piano su cui poggiano i volumi.
+  double xCm, yCm;
+
+  /// Larghezza utile e altezza libera sopra il piano.
+  double widthCm, heightCm;
+
+  /// true: l'altezza libera non è stata indicata e si calcola da sola
+  /// (fino al ripiano sopra o al cappello): vedi [BookcaseSide.resolveHeights].
+  bool autoHeight;
+
+  ShelfSpec copy() =>
+      ShelfSpec(key: key, xCm: xCm, yCm: yCm, widthCm: widthCm, heightCm: heightCm, autoHeight: autoHeight);
+
+  Map<String, Object?> toMap() =>
+      {'k': key, 'x': xCm, 'y': yCm, 'w': widthCm, 'h': heightCm, if (autoHeight) 'ah': true};
+
+  factory ShelfSpec.fromMap(Map<String, Object?> m) => ShelfSpec(
+        key: (m['k'] as num).toInt(),
+        xCm: (m['x'] as num?)?.toDouble() ?? 0,
+        yCm: (m['y'] as num?)?.toDouble() ?? 0,
+        widthCm: (m['w'] as num?)?.toDouble() ?? 80,
+        heightCm: (m['h'] as num?)?.toDouble() ?? 30,
+        autoHeight: m['ah'] as bool? ?? false,
+      );
+}
+
+/// Altezza libera predefinita di una mensola a parete senza nulla sopra.
+const wallShelfDefaultHeightCm = 35.0;
+
+/// Un lato di una libreria: una parete con le sue misure e i suoi ripiani.
+/// Una libreria ad angolo ha due (o più) lati, disegnati uno accanto
+/// all'altro come se la si aprisse.
+class BookcaseSide {
+  BookcaseSide({required this.widthCm, required this.heightCm, this.framed = true, List<ShelfSpec>? shelves})
+      : shelves = shelves ?? [];
+
+  double widthCm, heightCm;
+
+  /// true: mobile con fianchi, cappello e fondo; false: mensole su una parete.
+  bool framed;
+  final List<ShelfSpec> shelves;
+
+  /// Ripiani in ordine di lettura: dall'alto in basso, poi da sinistra.
+  List<ShelfSpec> get ordered =>
+      [...shelves]..sort((a, b) => (b.yCm - a.yCm).abs() > 1 ? b.yCm.compareTo(a.yCm) : a.xCm.compareTo(b.xCm));
+
+  /// Calcola l'altezza libera dei ripiani che non ce l'hanno indicata:
+  /// arriva fino al ripiano più vicino sopra (che si sovrappone in larghezza)
+  /// o al cappello del mobile. Una mensola a parete senza nulla sopra
+  /// riceve [wallShelfDefaultHeightCm].
+  void resolveHeights() {
+    for (final s in shelves) {
+      if (!s.autoHeight) continue;
+      double? limit;
+      for (final o in shelves) {
+        if (identical(o, s) || o.yCm <= s.yCm + 0.5) continue;
+        if (o.xCm >= s.xCm + s.widthCm || o.xCm + o.widthCm <= s.xCm) continue;
+        final l = o.yCm - bookcasePlankCm;
+        if (limit == null || l < limit) limit = l;
+      }
+      limit ??= framed ? heightCm - bookcaseFrameCm : s.yCm + wallShelfDefaultHeightCm;
+      s.heightCm = (limit - s.yCm).clamp(5, 300).toDouble();
+    }
+  }
+
+  BookcaseSide copy() =>
+      BookcaseSide(widthCm: widthCm, heightCm: heightCm, framed: framed, shelves: [for (final s in shelves) s.copy()]);
+
+  Map<String, Object?> toMap() =>
+      {'w': widthCm, 'h': heightCm, 'framed': framed, 'shelves': [for (final s in shelves) s.toMap()]};
+
+  factory BookcaseSide.fromMap(Map<String, Object?> m) => BookcaseSide(
+        widthCm: (m['w'] as num?)?.toDouble() ?? 100,
+        heightCm: (m['h'] as num?)?.toDouble() ?? 200,
+        framed: m['framed'] as bool? ?? true,
+        shelves: [for (final s in (m['shelves'] as List? ?? const [])) ShelfSpec.fromMap((s as Map).cast<String, Object?>())],
+      );
+}
+
+/// Un luogo della casa: stanza, mobile, ripiano, scatola... I livelli
+/// sono liberi: ogni luogo può contenerne altri.
+///
+/// Un luogo può essere una **libreria disegnata** (o un gruppo di mensole):
+/// uno o più lati, ciascuno con ripiani di posizione e misure libere. I
+/// ripiani diventano luoghi figli e vengono disegnati in proporzione.
+class Location {
+  Location({this.id, this.uid, required this.name, this.parentId, this.order = 0, this.sides, this.shelfKey});
+
+  int? id;
+
+  /// Identificativo uguale su tutti i dispositivi (vedi [Item.uid]).
+  String? uid;
+  String name;
+
+  /// Luogo che lo contiene; null per i luoghi di primo livello.
+  int? parentId;
+
+  /// Ordine tra i luoghi con lo stesso genitore.
+  int order;
+
+  /// Solo per una libreria disegnata: i suoi lati, da sinistra.
+  List<BookcaseSide>? sides;
+
+  /// Solo per un ripiano di una libreria disegnata: il suo [ShelfSpec.key].
+  int? shelfKey;
+
+  bool get isBookcase => sides != null && sides!.isNotEmpty;
+  bool get isBookcaseShelf => shelfKey != null;
+
+  /// Tutti i ripiani della libreria, lato per lato.
+  Iterable<ShelfSpec> get allShelves => sides?.expand((s) => s.shelves) ?? const [];
+
+  int get nextShelfKey => allShelves.fold(0, (m, s) => s.key > m ? s.key : m) + 1;
+
+  /// Libreria con fianchi e ripiani tutti uguali, ricavati dalle misure esterne.
+  static List<BookcaseSide> uniformLayout({
+    required int columns,
+    required int rows,
+    required double widthCm,
+    required double heightCm,
+  }) {
+    final w = _half((widthCm - 2 * bookcaseFrameCm - (columns - 1) * bookcasePlankCm) / columns);
+    final h = _half((heightCm - 2 * bookcaseFrameCm - (rows - 1) * bookcasePlankCm) / rows);
+    var key = 0;
+    return [
+      BookcaseSide(widthCm: widthCm, heightCm: heightCm, shelves: [
+        for (var r = 0; r < rows; r++)
+          for (var c = 0; c < columns; c++)
+            ShelfSpec(
+              key: ++key,
+              xCm: bookcaseFrameCm + c * (w + bookcasePlankCm),
+              yCm: bookcaseFrameCm + (rows - 1 - r) * (h + bookcasePlankCm),
+              widthCm: w,
+              heightCm: h,
+              autoHeight: true,
+            ),
+      ]),
+    ];
+  }
+
+  /// Mensole a parete una sopra l'altra, distanziate di [gapCm].
+  static List<BookcaseSide> wallShelves({required int count, required double widthCm, double gapCm = 35}) {
+    final height = 40 + count * gapCm;
+    return [
+      BookcaseSide(widthCm: widthCm + 20, heightCm: height, framed: false, shelves: [
+        for (var i = 0; i < count; i++)
+          ShelfSpec(key: i + 1, xCm: 10, yCm: 40 + (count - 1 - i) * gapCm, widthCm: widthCm,
+              heightCm: gapCm - bookcasePlankCm,
+              autoHeight: true),
+      ]),
+    ];
+  }
+
+  static double _half(double v) => (v * 2).roundToDouble() / 2;
+
+  Map<String, Object?> toMap() => {
+        'uid': uid,
+        'name': name,
+        'parentId': parentId,
+        'order': order,
+        'sides': sides?.map((s) => s.toMap()).toList(),
+        'shelfKey': shelfKey,
+      }..removeWhere((_, v) => v == null);
+
+  factory Location.fromMap(Map<String, Object?> m, {int? id}) {
+    List<BookcaseSide>? sides;
+    if (m['sides'] is List) {
+      sides = [for (final s in m['sides'] as List) BookcaseSide.fromMap((s as Map).cast<String, Object?>())];
+    } else if (m['columns'] is num && m['rows'] is num) {
+      // Formato delle prime anteprime: colonne e ripiani tutti uguali.
+      sides = uniformLayout(
+        columns: (m['columns'] as num).toInt(),
+        rows: (m['rows'] as num).toInt(),
+        widthCm: (m['widthCm'] as num?)?.toDouble() ?? 160,
+        heightCm: (m['heightCm'] as num?)?.toDouble() ?? 200,
+      );
+    }
+    return Location(
+      id: id,
+      uid: m['uid'] as String?,
+      name: m['name'] as String? ?? '',
+      parentId: (m['parentId'] as num?)?.toInt(),
+      order: (m['order'] as num?)?.toInt() ?? 0,
+      sides: sides,
+      shelfKey: (m['shelfKey'] as num?)?.toInt() ??
+          // Ripiano delle prime anteprime: non corrisponde a nessun ripiano nuovo
+          // e viene tolto alla prima sistemazione (i volumi restano nella libreria).
+          (m['row'] is num ? -1 : null),
+    );
+  }
+
+  Location copy() => Location.fromMap(toMap(), id: id);
+}

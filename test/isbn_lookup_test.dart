@@ -1,0 +1,378 @@
+// Copyright (C) 2026 Gianmarco Florio
+// SPDX-License-Identifier: GPL-3.0-or-later
+//
+// This file is part of Katáloga.
+//
+// Katáloga is free software: you can redistribute it and/or modify it under
+// the terms of the GNU General Public License as published by the Free Software
+// Foundation, either version 3 of the License, or (at your option) any later
+// version.
+//
+// Katáloga is distributed in the hope that it will be useful, but WITHOUT ANY
+// WARRANTY; without even the implied warranty of MERCHANTABILITY or FITNESS FOR
+// A PARTICULAR PURPOSE. See the GNU General Public License for more details.
+//
+// You should have received a copy of the GNU General Public License along with
+// Katáloga. If not, see <https://www.gnu.org/licenses/>.
+
+import 'dart:convert';
+import 'dart:io';
+
+import 'package:flutter/foundation.dart';
+import 'package:flutter_test/flutter_test.dart';
+import 'package:http/http.dart' as http;
+import 'package:http/testing.dart';
+import 'package:image/image.dart' as img;
+import 'package:kataloga/lookup/book_lookup.dart';
+import 'package:kataloga/lookup/cover_image.dart';
+import 'package:kataloga/lookup/isbn.dart';
+import 'package:kataloga/lookup/languages.dart';
+import 'package:kataloga/models/item.dart';
+import 'package:kataloga/ui/add_item.dart';
+import 'package:kataloga/ui/item_form.dart';
+import 'package:material_ui/material_ui.dart';
+
+import 'library_test.dart' show newLibrary;
+
+// Tutti i libri di queste prove sono inventati.
+
+/// Un ISBN italiano valido (prefisso 978-88) con la sua cifra di controllo.
+final italianIsbn = () {
+  const first12 = '978880000001';
+  return first12 + ean13CheckDigit(first12);
+}();
+
+/// Un ISBN inglese valido (prefisso 978-0).
+final englishIsbn = () {
+  const first12 = '978000000002';
+  return first12 + ean13CheckDigit(first12);
+}();
+
+Uint8List pngCover(int width, int height) =>
+    img.encodePng(img.Image(width: width, height: height)..clear(img.ColorRgb8(120, 80, 40)));
+
+Map<String, Object?> sbnBrief(String isbn) => {
+      'codiceIdentificativo': r'IT\ICCU\XXX\0000001',
+      'isbn': isbn,
+      'autorePrincipale': 'Verdi, Anna <1970-    >',
+      'titolo': '\u0088Il \u0089giardino delle prove : romanzo breve / Anna Verdi ; con una nota di Luca Neri',
+      'pubblicazione': 'Milano : Edizioni Esempio, 2019 (stampa 2020)',
+    };
+
+const sbnFull = {
+  'descrizioneFisica': 'XII, 245 p. ; 21 cm',
+  'linguaPubblicazione': 'ITALIANO',
+  'collezione': 'Narratori di prova ; 42',
+};
+
+void main() {
+  group('ISBN e ISSN', () {
+    test('ISBN-10 e ISBN-13 si convertono e si controllano', () {
+      expect(toIsbn13('0-306-40615-2'), '9780306406157');
+      expect(toIsbn13('978-0-306-40615-7'), '9780306406157');
+      expect(toIsbn13('080442957x'), '9780804429573');
+      expect(toIsbn10('9780804429573'), '080442957X');
+      expect(toIsbn13('9780306406158'), isNull, reason: 'cifra di controllo sbagliata');
+      expect(toIsbn13('9770317847001'), isNull, reason: 'è una rivista');
+      expect(sameIsbn('0-306-40615-2', '9780306406157'), isTrue);
+      expect(isItalianIsbn(italianIsbn), isTrue);
+      expect(isItalianIsbn(englishIsbn), isFalse);
+    });
+
+    test('il codice a barre di una rivista dà l\'ISSN', () {
+      const first12 = '977031784700';
+      final ean = first12 + ean13CheckDigit(first12);
+      expect(issnFromEan(ean), '0317-8471');
+      expect(BookCode.parse(ean), isA<IssnCode>());
+      expect(BookCode.parse(italianIsbn), isA<IsbnCode>());
+      expect(BookCode.parse('4006381333931'), isNull, reason: 'un prodotto qualsiasi');
+    });
+
+    test('i codici delle lingue diventano nomi italiani', () {
+      expect(languageName('it'), 'Italiano');
+      expect(languageName('/languages/eng'), 'Inglese');
+      expect(languageName('ITALIANO'), 'Italiano');
+      expect(languageName('und'), isNull);
+      expect(languageName('xyz'), 'XYZ');
+    });
+  });
+
+  group('lettura dei cataloghi', () {
+    test('SBN: titolo, autore, editore, anno, pagine, lingua e collana', () {
+      final book = parseSbn(sbnBrief(italianIsbn), sbnFull)!;
+      expect(book.title, 'Il giardino delle prove');
+      expect(book.subtitle, 'Romanzo breve');
+      expect(book.authors, ['Anna Verdi']);
+      expect(book.publisher, 'Edizioni Esempio');
+      expect(book.year, '2019');
+      expect(book.pages, 245);
+      expect(book.language, 'Italiano');
+      expect(book.series, 'Narratori di prova, 42');
+    });
+
+    test('SBN: campi nella forma etichetta e valore, editore sconosciuto', () {
+      final book = parseSbn({
+        'titolo': 'Quaderno [di appunti] / a cura di Piero Blu',
+        'pubblicazione': '[S.l.] : s.n., c2001',
+      }, [
+        {'label': 'Descrizione fisica', 'value': '2 v. (1200 p. complessive)'},
+      ])!;
+      expect(book.title, 'Quaderno');
+      expect(book.subtitle, isNull);
+      expect(book.authors, isEmpty);
+      expect(book.publisher, isNull);
+      expect(book.year, '2001');
+      expect(book.pages, 1200);
+    });
+
+    test('Google Books: sceglie la voce con lo stesso ISBN e pulisce la descrizione', () {
+      final book = parseGoogle({
+        'items': [
+          {
+            'volumeInfo': {
+              'title': 'Un altro libro',
+              'industryIdentifiers': [
+                {'type': 'ISBN_13', 'identifier': englishIsbn},
+              ],
+            },
+          },
+          {
+            'volumeInfo': {
+              'title': 'Il giardino delle prove',
+              'authors': ['Anna Verdi', 'Luca Neri'],
+              'publisher': 'Esempio',
+              'publishedDate': '2019-03-01',
+              'pageCount': 240,
+              'language': 'it',
+              'description': '<p>Una storia <b>inventata</b>.</p><p>Per le prove &amp; basta.</p>',
+              'imageLinks': {
+                'thumbnail': 'http://books.google.com/books/content?id=x&printsec=frontcover&img=1&zoom=1&edge=curl',
+              },
+              'industryIdentifiers': [
+                {'type': 'ISBN_10', 'identifier': toIsbn10(italianIsbn)},
+              ],
+            },
+          },
+        ],
+      }, italianIsbn)!;
+      expect(book.title, 'Il giardino delle prove');
+      expect(book.authors, ['Anna Verdi', 'Luca Neri']);
+      expect(book.year, '2019');
+      expect(book.pages, 240);
+      expect(book.language, 'Italiano');
+      expect(book.description, 'Una storia inventata.\nPer le prove & basta.');
+      expect(book.coverUrls.single, 'https://books.google.com/books/content?id=x&printsec=frontcover&img=1&zoom=1');
+    });
+
+    test('Google Books: una voce con un ISBN diverso non vale', () {
+      expect(
+        parseGoogle({
+          'items': [
+            {
+              'volumeInfo': {
+                'title': 'Un altro libro',
+                'industryIdentifiers': [
+                  {'type': 'ISBN_13', 'identifier': englishIsbn},
+                ],
+              },
+            },
+          ],
+        }, italianIsbn),
+        isNull,
+      );
+    });
+
+    test('Open Library: autori, editore, anno e copertina grande', () {
+      final book = parseOpenLibrary({
+        'ISBN:$englishIsbn': {
+          'title': 'The Garden of Trials',
+          'authors': [
+            {'name': 'Ann Green', 'url': 'https://openlibrary.org/authors/OL1A'},
+          ],
+          'publishers': [
+            {'name': 'Example Press'},
+          ],
+          'publish_date': 'March 2001',
+          'number_of_pages': 310,
+          'cover': {'large': 'https://covers.openlibrary.org/b/id/1-L.jpg'},
+        },
+      }, englishIsbn)!;
+      expect(book.title, 'The Garden of Trials');
+      expect(book.authors, ['Ann Green']);
+      expect(book.publisher, 'Example Press');
+      expect(book.year, '2001');
+      expect(book.pages, 310);
+      expect(book.coverUrls, ['https://covers.openlibrary.org/b/id/1-L.jpg']);
+    });
+
+    test('unione: per i libri italiani vince SBN, gli autori dalla lista più lunga', () {
+      final sbn = parseSbn(sbnBrief(italianIsbn), sbnFull)!;
+      final google = BookRecord(
+        sources: const [CatalogSource.google],
+        title: 'Il giardino delle prove. Romanzo breve',
+        authors: const ['Anna Verdi', 'Luca Neri'],
+        publisher: 'Esempio',
+        description: 'Una storia inventata.',
+        coverUrls: const ['https://example.org/g.jpg'],
+      );
+      final merged = mergeRecords({CatalogSource.sbn: sbn, CatalogSource.google: google}, italian: true)!;
+      expect(merged.title, 'Il giardino delle prove');
+      expect(merged.subtitle, 'Romanzo breve');
+      expect(merged.authors, ['Anna Verdi', 'Luca Neri']);
+      expect(merged.publisher, 'Edizioni Esempio');
+      expect(merged.description, 'Una storia inventata.');
+      expect(merged.sources, [CatalogSource.sbn, CatalogSource.google]);
+
+      final foreign = mergeRecords({CatalogSource.sbn: sbn, CatalogSource.google: google}, italian: false)!;
+      expect(foreign.title, 'Il giardino delle prove. Romanzo breve');
+      expect(foreign.subtitle, isNull);
+      expect(foreign.publisher, 'Esempio');
+    });
+  });
+
+  group('ricerca', () {
+    test('mette insieme i cataloghi che rispondono e scarica la copertina', () async {
+      final requested = <String>[];
+      final lookup = BookLookup(client: MockClient((request) async {
+        requested.add(request.url.host + request.url.path);
+        return switch (request.url.path) {
+          '/opacmobilegw/search.json' => http.Response(
+              jsonEncode({
+                'numFound': 1,
+                'briefRecords': [sbnBrief(italianIsbn)],
+              }),
+              200),
+          '/opacmobilegw/full.json' => http.Response(jsonEncode(sbnFull), 200),
+          '/books/v1/volumes' => http.Response('{"error": {"code": 429}}', 429),
+          '/api/books' => http.Response(
+              jsonEncode({
+                'ISBN:$italianIsbn': {
+                  'title': 'Il giardino delle prove',
+                  'cover': {'large': 'https://covers.openlibrary.org/b/id/1-L.jpg'},
+                },
+              }),
+              200),
+          '/b/id/1-L.jpg' => http.Response.bytes(pngCover(400, 1200), 200),
+          _ => http.Response('', 404),
+        };
+      }));
+      final result = await lookup.lookup(italianIsbn);
+      expect(result.found, isTrue);
+      expect(result.book!.title, 'Il giardino delle prove');
+      expect(result.book!.pages, 245);
+      expect(result.book!.sources, [CatalogSource.sbn, CatalogSource.openLibrary]);
+      expect(result.unreachable, [CatalogSource.google]);
+      final cover = img.decodeJpg(result.cover!)!;
+      expect(cover.height, coverMaxHeight);
+      expect(cover.width, 200);
+      expect(requested, contains('opac.sbn.it/opacmobilegw/full.json'));
+    });
+
+    test('senza rete lo dice, senza un catalogo che conosce il libro no', () async {
+      final offline = BookLookup(client: MockClient((_) async => throw http.ClientException('nessuna rete')));
+      final r1 = await offline.lookup(englishIsbn);
+      expect(r1.found, isFalse);
+      expect(r1.offline, isTrue);
+
+      final unknown = BookLookup(client: MockClient((request) async {
+        if (request.url.host == 'opac.sbn.it') return http.Response('{"numFound": 0, "briefRecords": []}', 200);
+        if (request.url.host == 'openlibrary.org') return http.Response('{}', 200);
+        return http.Response('{}', 200);
+      }));
+      final r2 = await unknown.lookup(englishIsbn);
+      expect(r2.found, isFalse);
+      expect(r2.offline, isFalse);
+    });
+
+    test('l\'intestazione con il nome dell\'app passa davvero dalla rete del telefono', () async {
+      // Con "Katáloga" (accento) dart:io rifiutava la richiesta prima di
+      // spedirla: sull'app Android nessun catalogo rispondeva.
+      final seen = <String?>[];
+      final lookup = BookLookup(client: MockClient((request) async {
+        seen.add(request.headers['User-Agent']);
+        return http.Response('{}', 200);
+      }));
+      await lookup.lookup(englishIsbn);
+      expect(seen, everyElement(catalogUserAgent));
+
+      final server = await HttpServer.bind(InternetAddress.loopbackIPv4, 0);
+      addTearDown(() => server.close(force: true));
+      server.listen((request) {
+        request.response
+          ..write(request.headers.value('user-agent'))
+          ..close();
+      });
+      // Il vero HttpClient di dart:io, non quello finto delle prove di Flutter.
+      final response = await HttpOverrides.runWithHttpOverrides(() async {
+        final client = http.Client();
+        try {
+          return await client.get(Uri.http('127.0.0.1:${server.port}', '/'), headers: {'User-Agent': catalogUserAgent});
+        } finally {
+          client.close();
+        }
+      }, _RealHttp());
+      expect(response.body, catalogUserAgent);
+    });
+
+    test('le immagini piccole restano come sono, i segnaposto si scartano', () async {
+      expect(await prepareCover(pngCover(1, 1)), isNull);
+      expect(await prepareCover(Uint8List.fromList(utf8.encode('non è un\'immagine'))), isNull);
+      final small = img.decodeJpg((await prepareCover(pngCover(120, 180)))!)!;
+      expect(small.height, 180);
+    });
+  });
+
+  group('modulo', () {
+    testWidgets('scrivendo un ISBN in un libro nuovo i campi si compilano da soli', (tester) async {
+      final library = await tester.runAsync(() => newLibrary('isbn-form'));
+      await tester.runAsync(() => library!.save(Item(title: 'Il giardino delle prove', isbn: italianIsbn)));
+      final lookup = BookLookup(client: MockClient((request) async {
+        if (request.url.host == 'opac.sbn.it' && request.url.path.endsWith('search.json')) {
+          return http.Response(jsonEncode({'briefRecords': [sbnBrief(italianIsbn)]}), 200);
+        }
+        if (request.url.host == 'opac.sbn.it') return http.Response(jsonEncode(sbnFull), 200);
+        return http.Response('{}', 200);
+      }));
+      // Abbastanza alto da mostrare tutti i campi del modulo.
+      tester.view.physicalSize = const Size(900, 3000);
+      tester.view.devicePixelRatio = 1;
+      addTearDown(tester.view.reset);
+      await tester.pumpWidget(MaterialApp(home: ItemForm(library: library!, lookup: lookup)));
+      await tester.enterText(find.widgetWithText(TextFormField, 'ISBN'), italianIsbn);
+      await tester.runAsync(() => Future<void>.delayed(const Duration(milliseconds: 200)));
+      await tester.pump();
+      expect(find.text('Il giardino delle prove'), findsOneWidget);
+      expect(find.text('Anna Verdi'), findsOneWidget);
+      expect(find.text('Edizioni Esempio'), findsOneWidget);
+      expect(find.text('245'), findsOneWidget);
+      expect(find.text('Narratori di prova, 42'), findsOneWidget);
+      expect(find.textContaining('Dati trovati su catalogo SBN'), findsOneWidget);
+      expect(find.textContaining('Hai già questo libro'), findsOneWidget);
+    });
+
+    testWidgets('un ISBN con una cifra sbagliata viene segnalato e non cercato', (tester) async {
+      final library = await tester.runAsync(() => newLibrary('isbn-errato'));
+      var requests = 0;
+      final lookup = BookLookup(client: MockClient((_) async {
+        requests++;
+        return http.Response('{}', 200);
+      }));
+      await tester.pumpWidget(MaterialApp(home: ItemForm(library: library!, lookup: lookup)));
+      await tester.enterText(find.widgetWithText(TextFormField, 'ISBN'), '978-88-00-00001-8');
+      await tester.pump();
+      expect(find.text('Codice non valido: controlla le cifre'), findsOneWidget);
+      expect(requests, 0);
+    });
+
+    test('il codice di una rivista riprende la testata da un numero già in biblioteca', () async {
+      final library = await newLibrary('rivista');
+      await library.save(Item(kind: ItemKind.magazine, title: 'Rivista di prova', issn: '0317-8471', publisher: 'Esempio'));
+      final draft = draftFromCode(library, const IssnCode('0317-8471'));
+      expect(draft.kind, ItemKind.magazine);
+      expect(draft.title, 'Rivista di prova');
+      expect(draft.publisher, 'Esempio');
+    });
+  });
+}
+
+class _RealHttp extends HttpOverrides {}

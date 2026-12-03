@@ -1,0 +1,210 @@
+// Copyright (C) 2026 Gianmarco Florio
+// SPDX-License-Identifier: GPL-3.0-or-later
+//
+// This file is part of Katáloga.
+//
+// Katáloga is free software: you can redistribute it and/or modify it under
+// the terms of the GNU General Public License as published by the Free Software
+// Foundation, either version 3 of the License, or (at your option) any later
+// version.
+//
+// Katáloga is distributed in the hope that it will be useful, but WITHOUT ANY
+// WARRANTY; without even the implied warranty of MERCHANTABILITY or FITNESS FOR
+// A PARTICULAR PURPOSE. See the GNU General Public License for more details.
+//
+// You should have received a copy of the GNU General Public License along with
+// Katáloga. If not, see <https://www.gnu.org/licenses/>.
+
+import '../l10n/l10n.dart';
+
+/// Tipi di oggetto gestiti. Altri tipi potranno aggiungersi senza
+/// cambiare il formato dei dati: un valore sconosciuto torna a [book].
+enum ItemKind {
+  book,
+  magazine;
+
+  /// Il nome da mostrare, nella lingua dell'app.
+  String get label => switch (this) {
+        book => tr.book,
+        magazine => tr.magazine,
+      };
+
+  static ItemKind fromName(Object? name) =>
+      ItemKind.values.where((k) => k.name == name).firstOrNull ?? ItemKind.book;
+}
+
+/// Un libro o una rivista della biblioteca di casa.
+class Item {
+  Item({
+    this.id,
+    this.uid,
+    this.kind = ItemKind.book,
+    required this.title,
+    this.subtitle,
+    this.authors = const [],
+    this.publisher,
+    this.isbn,
+    this.published,
+    this.pages,
+    this.language,
+    this.format,
+    this.issueNumber,
+    this.issn,
+    this.read = false,
+    this.wishlist = false,
+    this.rating,
+    this.series,
+    this.genre,
+    this.tags = const [],
+    this.locationId,
+    this.shelfPosition,
+    this.notes,
+    this.loanedTo,
+    this.loanDue,
+    this.readDate,
+    DateTime? addedOn,
+    this.description,
+    this.hasCover = false,
+    this.legacyId,
+    this.legacyPlacement,
+  }) : addedOn = addedOn ?? DateTime.now();
+
+  /// Chiave nel database locale; null finché l'oggetto non è salvato.
+  int? id;
+
+  /// Identificativo uguale su tutti i dispositivi, usato dalla
+  /// sincronizzazione nel cloud. Lo assegna la biblioteca al primo salvataggio.
+  String? uid;
+  ItemKind kind;
+
+  /// Per una rivista: la testata.
+  String title;
+  String? subtitle;
+  List<String> authors;
+  String? publisher;
+  String? isbn;
+
+  /// Data di pubblicazione così come è nota (es. "2011", "1987-01" o,
+  /// per una rivista, la data di uscita del numero).
+  String? published;
+  int? pages;
+  String? language;
+  String? format;
+
+  /// Solo riviste: numero del fascicolo e codice ISSN della testata.
+  String? issueNumber;
+  String? issn;
+
+  bool read;
+  bool wishlist;
+
+  /// Valutazione da 1 a 5, null se non valutato.
+  int? rating;
+  String? series;
+  String? genre;
+
+  /// Etichette libere scelte dall'utente, per una catalogazione fai da te.
+  List<String> tags;
+
+  /// Posizione: il luogo più preciso noto (di solito un ripiano) e il
+  /// posto sul ripiano contando da sinistra, a partire da 1.
+  int? locationId;
+  int? shelfPosition;
+
+  String? notes;
+  String? loanedTo;
+  DateTime? loanDue;
+  DateTime? readDate;
+  DateTime addedOn;
+  String? description;
+  bool hasCover;
+
+  /// Id nell'archivio di un'altra app, se importato da lì.
+  int? legacyId;
+
+  /// Posizione testuale arrivata da un import; diventa un luogo al salvataggio.
+  String? legacyPlacement;
+
+  bool get isMagazine => kind == ItemKind.magazine;
+  String get authorsLabel => authors.join(', ');
+  bool get isLoaned => loanedTo != null && loanedTo!.isNotEmpty;
+
+  /// Titolo da mostrare: per una rivista include il numero ("n. 42", "no. 42").
+  String get displayTitle =>
+      isMagazine && issueNumber != null && issueNumber!.isNotEmpty ? tr.issueTitle(title, issueNumber!) : title;
+
+  /// Testo in minuscolo usato dalla ricerca.
+  String get searchText => [title, subtitle, issueNumber, ...authors, publisher, isbn, issn, series, genre, ...tags, notes]
+      .whereType<String>()
+      .join(' ')
+      .toLowerCase();
+
+  Map<String, Object?> toMap() => {
+        'uid': uid,
+        'kind': kind.name,
+        'title': title,
+        'subtitle': subtitle,
+        'authors': authors,
+        'publisher': publisher,
+        'isbn': isbn,
+        'published': published,
+        'pages': pages,
+        'language': language,
+        'format': format,
+        'issueNumber': issueNumber,
+        'issn': issn,
+        'read': read,
+        'wishlist': wishlist,
+        'rating': rating,
+        'series': series,
+        'genre': genre,
+        'tags': tags.isEmpty ? null : tags,
+        'locationId': locationId,
+        'shelfPosition': shelfPosition,
+        'notes': notes,
+        'loanedTo': loanedTo,
+        'loanDue': loanDue?.toIso8601String(),
+        'readDate': readDate?.toIso8601String(),
+        'addedOn': addedOn.toIso8601String(),
+        'description': description,
+        'hasCover': hasCover,
+        'legacyId': legacyId,
+      }..removeWhere((_, v) => v == null);
+
+  factory Item.fromMap(Map<String, Object?> m, {int? id}) => Item(
+        id: id,
+        uid: m['uid'] as String?,
+        kind: ItemKind.fromName(m['kind']),
+        title: m['title'] as String? ?? '',
+        subtitle: m['subtitle'] as String?,
+        authors: (m['authors'] as List?)?.cast<String>().toList() ?? [],
+        publisher: m['publisher'] as String?,
+        isbn: m['isbn'] as String?,
+        published: m['published'] as String?,
+        pages: (m['pages'] as num?)?.toInt(),
+        language: m['language'] as String?,
+        format: m['format'] as String?,
+        issueNumber: m['issueNumber'] as String?,
+        issn: m['issn'] as String?,
+        read: m['read'] as bool? ?? false,
+        wishlist: m['wishlist'] as bool? ?? false,
+        rating: (m['rating'] as num?)?.toInt(),
+        series: m['series'] as String?,
+        genre: m['genre'] as String?,
+        tags: (m['tags'] as List?)?.cast<String>().toList() ?? [],
+        locationId: (m['locationId'] as num?)?.toInt(),
+        shelfPosition: (m['shelfPosition'] as num?)?.toInt(),
+        notes: m['notes'] as String?,
+        loanedTo: m['loanedTo'] as String?,
+        loanDue: _date(m['loanDue']),
+        readDate: _date(m['readDate']),
+        addedOn: _date(m['addedOn']),
+        description: m['description'] as String?,
+        hasCover: m['hasCover'] as bool? ?? false,
+        legacyId: (m['legacyId'] as num?)?.toInt(),
+      );
+
+  Item copy() => Item.fromMap(toMap(), id: id);
+
+  static DateTime? _date(Object? v) => v is String ? DateTime.tryParse(v) : null;
+}

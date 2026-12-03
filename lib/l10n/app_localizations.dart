@@ -1,0 +1,2149 @@
+// Copyright (C) 2026 Gianmarco Florio
+// SPDX-License-Identifier: GPL-3.0-or-later
+//
+// This file is part of Katáloga.
+//
+// Katáloga is free software: you can redistribute it and/or modify it under
+// the terms of the GNU General Public License as published by the Free Software
+// Foundation, either version 3 of the License, or (at your option) any later
+// version.
+//
+// Katáloga is distributed in the hope that it will be useful, but WITHOUT ANY
+// WARRANTY; without even the implied warranty of MERCHANTABILITY or FITNESS FOR
+// A PARTICULAR PURPOSE. See the GNU General Public License for more details.
+//
+// You should have received a copy of the GNU General Public License along with
+// Katáloga. If not, see <https://www.gnu.org/licenses/>.
+
+import 'dart:async';
+
+import 'package:flutter/foundation.dart';
+import 'package:flutter/widgets.dart';
+import 'package:flutter_localizations/flutter_localizations.dart';
+import 'package:intl/intl.dart' as intl;
+
+import 'app_localizations_en.dart';
+import 'app_localizations_it.dart';
+
+// ignore_for_file: type=lint
+
+/// Callers can lookup localized strings with an instance of AppLocalizations
+/// returned by `AppLocalizations.of(context)`.
+///
+/// Applications need to include `AppLocalizations.delegate()` in their app's
+/// `localizationDelegates` list, and the locales they support in the app's
+/// `supportedLocales` list. For example:
+///
+/// ```dart
+/// import 'l10n/app_localizations.dart';
+///
+/// return MaterialApp(
+///   localizationsDelegates: AppLocalizations.localizationsDelegates,
+///   supportedLocales: AppLocalizations.supportedLocales,
+///   home: MyApplicationHome(),
+/// );
+/// ```
+///
+/// ## Update pubspec.yaml
+///
+/// Please make sure to update your pubspec.yaml to include the following
+/// packages:
+///
+/// ```yaml
+/// dependencies:
+///   # Internationalization support.
+///   flutter_localizations:
+///     sdk: flutter
+///   intl: any # Use the pinned version from flutter_localizations
+///
+///   # Rest of dependencies
+/// ```
+///
+/// ## iOS Applications
+///
+/// iOS applications define key application metadata, including supported
+/// locales, in an Info.plist file that is built into the application bundle.
+/// To configure the locales supported by your app, you’ll need to edit this
+/// file.
+///
+/// First, open your project’s ios/Runner.xcworkspace Xcode workspace file.
+/// Then, in the Project Navigator, open the Info.plist file under the Runner
+/// project’s Runner folder.
+///
+/// Next, select the Information Property List item, select Add Item from the
+/// Editor menu, then select Localizations from the pop-up menu.
+///
+/// Select and expand the newly-created Localizations item then, for each
+/// locale your application supports, add a new item and select the locale
+/// you wish to add from the pop-up menu in the Value field. This list should
+/// be consistent with the languages listed in the AppLocalizations.supportedLocales
+/// property.
+abstract class AppLocalizations {
+  AppLocalizations(String locale)
+    : localeName = intl.Intl.canonicalizedLocale(locale.toString());
+
+  final String localeName;
+
+  static AppLocalizations? of(BuildContext context) {
+    return Localizations.of<AppLocalizations>(context, AppLocalizations);
+  }
+
+  static const LocalizationsDelegate<AppLocalizations> delegate =
+      _AppLocalizationsDelegate();
+
+  /// A list of this localizations delegate along with the default localizations
+  /// delegates.
+  ///
+  /// Returns a list of localizations delegates containing this delegate along with
+  /// GlobalMaterialLocalizations.delegate, GlobalCupertinoLocalizations.delegate,
+  /// and GlobalWidgetsLocalizations.delegate.
+  ///
+  /// Additional delegates can be added by appending to this list in
+  /// MaterialApp. This list does not have to be used at all if a custom list
+  /// of delegates is preferred or required.
+  static const List<LocalizationsDelegate<dynamic>> localizationsDelegates =
+      <LocalizationsDelegate<dynamic>>[
+        delegate,
+        GlobalMaterialLocalizations.delegate,
+        GlobalCupertinoLocalizations.delegate,
+        GlobalWidgetsLocalizations.delegate,
+      ];
+
+  /// A list of this localizations delegate's supported locales.
+  static const List<Locale> supportedLocales = <Locale>[
+    Locale('en'),
+    Locale('it'),
+  ];
+
+  /// No description provided for @cancel.
+  ///
+  /// In it, this message translates to:
+  /// **'Annulla'**
+  String get cancel;
+
+  /// No description provided for @save.
+  ///
+  /// In it, this message translates to:
+  /// **'Salva'**
+  String get save;
+
+  /// No description provided for @close.
+  ///
+  /// In it, this message translates to:
+  /// **'Chiudi'**
+  String get close;
+
+  /// No description provided for @delete.
+  ///
+  /// In it, this message translates to:
+  /// **'Elimina'**
+  String get delete;
+
+  /// No description provided for @edit.
+  ///
+  /// In it, this message translates to:
+  /// **'Modifica'**
+  String get edit;
+
+  /// No description provided for @rename.
+  ///
+  /// In it, this message translates to:
+  /// **'Rinomina'**
+  String get rename;
+
+  /// Suggerimento del pulsante ⋮
+  ///
+  /// In it, this message translates to:
+  /// **'Altro'**
+  String get more;
+
+  /// No description provided for @back.
+  ///
+  /// In it, this message translates to:
+  /// **'Indietro'**
+  String get back;
+
+  /// No description provided for @tryAgain.
+  ///
+  /// In it, this message translates to:
+  /// **'Riprova'**
+  String get tryAgain;
+
+  /// No description provided for @next.
+  ///
+  /// In it, this message translates to:
+  /// **'Avanti'**
+  String get next;
+
+  /// No description provided for @add.
+  ///
+  /// In it, this message translates to:
+  /// **'Aggiungi'**
+  String get add;
+
+  /// No description provided for @choose.
+  ///
+  /// In it, this message translates to:
+  /// **'Scegli'**
+  String get choose;
+
+  /// No description provided for @change.
+  ///
+  /// In it, this message translates to:
+  /// **'Cambia'**
+  String get change;
+
+  /// No description provided for @name.
+  ///
+  /// In it, this message translates to:
+  /// **'Nome'**
+  String get name;
+
+  /// No description provided for @book.
+  ///
+  /// In it, this message translates to:
+  /// **'Libro'**
+  String get book;
+
+  /// No description provided for @magazine.
+  ///
+  /// In it, this message translates to:
+  /// **'Rivista'**
+  String get magazine;
+
+  /// Un libro già letto
+  ///
+  /// In it, this message translates to:
+  /// **'Letto'**
+  String get read;
+
+  /// No description provided for @toRead.
+  ///
+  /// In it, this message translates to:
+  /// **'Da leggere'**
+  String get toRead;
+
+  /// No description provided for @wishlist.
+  ///
+  /// In it, this message translates to:
+  /// **'Lista desideri'**
+  String get wishlist;
+
+  /// Libri e riviste insieme
+  ///
+  /// In it, this message translates to:
+  /// **'{count, plural, =1{1 volume} other{{count} volumi}}'**
+  String volumes(int count);
+
+  /// No description provided for @places.
+  ///
+  /// In it, this message translates to:
+  /// **'{count, plural, =1{1 luogo} other{{count} luoghi}}'**
+  String places(int count);
+
+  /// No description provided for @lentTo.
+  ///
+  /// In it, this message translates to:
+  /// **'In prestito a {name}'**
+  String lentTo(String name);
+
+  /// Posto su un ripiano; position è già un ordinale (3°, 3rd)
+  ///
+  /// In it, this message translates to:
+  /// **'{position} da sinistra'**
+  String fromLeft(String position);
+
+  /// No description provided for @positionTitle.
+  ///
+  /// In it, this message translates to:
+  /// **'{position} da sinistra: {title}'**
+  String positionTitle(String position, String title);
+
+  /// No description provided for @listAnd.
+  ///
+  /// In it, this message translates to:
+  /// **'{first} e {last}'**
+  String listAnd(String first, String last);
+
+  /// No description provided for @requiredField.
+  ///
+  /// In it, this message translates to:
+  /// **'Campo obbligatorio'**
+  String get requiredField;
+
+  /// No description provided for @rangeError.
+  ///
+  /// In it, this message translates to:
+  /// **'Da {min} a {max}'**
+  String rangeError(String min, String max);
+
+  /// No description provided for @whereItIs.
+  ///
+  /// In it, this message translates to:
+  /// **'Dove si trova'**
+  String get whereItIs;
+
+  /// No description provided for @scanBarcode.
+  ///
+  /// In it, this message translates to:
+  /// **'Leggi il codice a barre'**
+  String get scanBarcode;
+
+  /// No description provided for @addBookOrMagazine.
+  ///
+  /// In it, this message translates to:
+  /// **'Aggiungi un libro o una rivista'**
+  String get addBookOrMagazine;
+
+  /// No description provided for @importFromOtherApp.
+  ///
+  /// In it, this message translates to:
+  /// **'Importa da un\'altra app'**
+  String get importFromOtherApp;
+
+  /// No description provided for @privacy.
+  ///
+  /// In it, this message translates to:
+  /// **'Privacy'**
+  String get privacy;
+
+  /// No description provided for @syncTitle.
+  ///
+  /// In it, this message translates to:
+  /// **'Sincronizzazione nel cloud'**
+  String get syncTitle;
+
+  /// No description provided for @saveBackup.
+  ///
+  /// In it, this message translates to:
+  /// **'Salva un backup'**
+  String get saveBackup;
+
+  /// No description provided for @restoreBackup.
+  ///
+  /// In it, this message translates to:
+  /// **'Ripristina da un backup'**
+  String get restoreBackup;
+
+  /// No description provided for @libraryTab.
+  ///
+  /// In it, this message translates to:
+  /// **'Biblioteca'**
+  String get libraryTab;
+
+  /// No description provided for @shelvesTab.
+  ///
+  /// In it, this message translates to:
+  /// **'Scaffali'**
+  String get shelvesTab;
+
+  /// Titolo di una rivista con il numero del fascicolo
+  ///
+  /// In it, this message translates to:
+  /// **'{title} n. {number}'**
+  String issueTitle(String title, String number);
+
+  /// Nome automatico di un ripiano (salvato sempre in italiano, mostrato tradotto)
+  ///
+  /// In it, this message translates to:
+  /// **'Ripiano {index}'**
+  String shelfName(String index);
+
+  /// No description provided for @sideShelfName.
+  ///
+  /// In it, this message translates to:
+  /// **'Lato {side}, ripiano {index}'**
+  String sideShelfName(String side, String index);
+
+  /// No description provided for @untitled.
+  ///
+  /// In it, this message translates to:
+  /// **'(senza titolo)'**
+  String get untitled;
+
+  /// No description provided for @filterAll.
+  ///
+  /// In it, this message translates to:
+  /// **'Tutti'**
+  String get filterAll;
+
+  /// No description provided for @filterBooks.
+  ///
+  /// In it, this message translates to:
+  /// **'Libri'**
+  String get filterBooks;
+
+  /// No description provided for @filterMagazines.
+  ///
+  /// In it, this message translates to:
+  /// **'Riviste'**
+  String get filterMagazines;
+
+  /// No description provided for @filterLoaned.
+  ///
+  /// In it, this message translates to:
+  /// **'In prestito'**
+  String get filterLoaned;
+
+  /// No description provided for @filterWishlist.
+  ///
+  /// In it, this message translates to:
+  /// **'Desideri'**
+  String get filterWishlist;
+
+  /// No description provided for @addedToLibrary.
+  ///
+  /// In it, this message translates to:
+  /// **'«{title}» è in biblioteca'**
+  String addedToLibrary(String title);
+
+  /// No description provided for @scanAnother.
+  ///
+  /// In it, this message translates to:
+  /// **'Leggi un altro'**
+  String get scanAnother;
+
+  /// No description provided for @tagFilterTitle.
+  ///
+  /// In it, this message translates to:
+  /// **'Mostra solo i volumi con il tag'**
+  String get tagFilterTitle;
+
+  /// No description provided for @addTooltip.
+  ///
+  /// In it, this message translates to:
+  /// **'Aggiungi (Ctrl+N)'**
+  String get addTooltip;
+
+  /// No description provided for @selectItem.
+  ///
+  /// In it, this message translates to:
+  /// **'Seleziona un libro o una rivista'**
+  String get selectItem;
+
+  /// No description provided for @myLibrary.
+  ///
+  /// In it, this message translates to:
+  /// **'La mia biblioteca'**
+  String get myLibrary;
+
+  /// No description provided for @aboutVersion.
+  ///
+  /// In it, this message translates to:
+  /// **'Versione {version}'**
+  String aboutVersion(String version);
+
+  /// Al posto del numero di versione, nelle build di prova locali
+  ///
+  /// In it, this message translates to:
+  /// **'sviluppo'**
+  String get versionDevelopment;
+
+  /// Dopo il numero delle versioni di prova: 0.1.40 (prova)
+  ///
+  /// In it, this message translates to:
+  /// **'prova'**
+  String get versionTestChannel;
+
+  /// No description provided for @aboutLegalese.
+  ///
+  /// In it, this message translates to:
+  /// **'Un progetto di Gianmarco Florio.\nSuggerimenti e segnalazioni: giaflogit@gmail.com\n\nCopyright © 2026 Gianmarco Florio.\nSoftware libero, licenza GNU GPL versione 3, fornito senza alcuna garanzia: vedi ⋮ › Note legali.\nCodice sorgente: github.com/giaflogit/kataloga'**
+  String get aboutLegalese;
+
+  /// No description provided for @aboutMenu.
+  ///
+  /// In it, this message translates to:
+  /// **'Informazioni e versione'**
+  String get aboutMenu;
+
+  /// No description provided for @languageMenu.
+  ///
+  /// In it, this message translates to:
+  /// **'Lingua'**
+  String get languageMenu;
+
+  /// No description provided for @itemsAndVersion.
+  ///
+  /// In it, this message translates to:
+  /// **'{count, plural, =1{1 volume} other{{count} volumi}} · versione {version}'**
+  String itemsAndVersion(int count, String version);
+
+  /// No description provided for @searchHint.
+  ///
+  /// In it, this message translates to:
+  /// **'Cerca titolo, autore, ISBN (Ctrl+F)'**
+  String get searchHint;
+
+  /// No description provided for @clear.
+  ///
+  /// In it, this message translates to:
+  /// **'Cancella'**
+  String get clear;
+
+  /// No description provided for @removeFilter.
+  ///
+  /// In it, this message translates to:
+  /// **'Togli il filtro'**
+  String get removeFilter;
+
+  /// No description provided for @tags.
+  ///
+  /// In it, this message translates to:
+  /// **'Tag'**
+  String get tags;
+
+  /// No description provided for @noResults.
+  ///
+  /// In it, this message translates to:
+  /// **'Nessun risultato'**
+  String get noResults;
+
+  /// No description provided for @noLocation.
+  ///
+  /// In it, this message translates to:
+  /// **'Posizione non indicata'**
+  String get noLocation;
+
+  /// No description provided for @emptyLibraryTitle.
+  ///
+  /// In it, this message translates to:
+  /// **'La tua biblioteca è vuota'**
+  String get emptyLibraryTitle;
+
+  /// No description provided for @emptyLibraryText.
+  ///
+  /// In it, this message translates to:
+  /// **'Aggiungi un libro o una rivista, oppure importa i dati da un\'altra app.'**
+  String get emptyLibraryText;
+
+  /// No description provided for @languageTitle.
+  ///
+  /// In it, this message translates to:
+  /// **'Lingua dell\'app'**
+  String get languageTitle;
+
+  /// No description provided for @languageDevice.
+  ///
+  /// In it, this message translates to:
+  /// **'Come il dispositivo'**
+  String get languageDevice;
+
+  /// No description provided for @languageDeviceNow.
+  ///
+  /// In it, this message translates to:
+  /// **'Ora: {language}'**
+  String languageDeviceNow(String language);
+
+  /// No description provided for @scanBarcodeSubtitle.
+  ///
+  /// In it, this message translates to:
+  /// **'Con la fotocamera: i dati li cerco io nei cataloghi online'**
+  String get scanBarcodeSubtitle;
+
+  /// No description provided for @typeIsbn.
+  ///
+  /// In it, this message translates to:
+  /// **'Scrivi il codice ISBN'**
+  String get typeIsbn;
+
+  /// No description provided for @typeIsbnSubtitle.
+  ///
+  /// In it, this message translates to:
+  /// **'Le cifre sotto il codice a barre, o nelle prime pagine'**
+  String get typeIsbnSubtitle;
+
+  /// No description provided for @fillByHand.
+  ///
+  /// In it, this message translates to:
+  /// **'Compila a mano'**
+  String get fillByHand;
+
+  /// No description provided for @addPrivacyNote.
+  ///
+  /// In it, this message translates to:
+  /// **'Per la ricerca invio solo il codice ISBN al catalogo SBN, a Google Books e a Open Library.'**
+  String get addPrivacyNote;
+
+  /// No description provided for @backupWhere.
+  ///
+  /// In it, this message translates to:
+  /// **'Dove salvare il backup'**
+  String get backupWhere;
+
+  /// No description provided for @backupSaved.
+  ///
+  /// In it, this message translates to:
+  /// **'Backup salvato: {count, plural, =1{1 volume} other{{count} volumi}}. Tienine una copia anche fuori da questo dispositivo.'**
+  String backupSaved(int count);
+
+  /// No description provided for @backupFailed.
+  ///
+  /// In it, this message translates to:
+  /// **'Backup non riuscito: {error}'**
+  String backupFailed(String error);
+
+  /// No description provided for @restoreChoose.
+  ///
+  /// In it, this message translates to:
+  /// **'Scegli il backup di Katáloga'**
+  String get restoreChoose;
+
+  /// No description provided for @restoreTitle.
+  ///
+  /// In it, this message translates to:
+  /// **'Ripristinare questo backup?'**
+  String get restoreTitle;
+
+  /// items e places sono già con il numero, es. «12 volumi»
+  ///
+  /// In it, this message translates to:
+  /// **'Il backup contiene {items} e {places}.'**
+  String restoreContains(String items, String places);
+
+  /// No description provided for @restoreContainsDated.
+  ///
+  /// In it, this message translates to:
+  /// **'Il backup del {date} contiene {items} e {places}.'**
+  String restoreContainsDated(String date, String items, String places);
+
+  /// No description provided for @restoreReplaces.
+  ///
+  /// In it, this message translates to:
+  /// **'Quello che c\'è ora in Katáloga ({items}) verrà sostituito.'**
+  String restoreReplaces(String items);
+
+  /// No description provided for @restore.
+  ///
+  /// In it, this message translates to:
+  /// **'Ripristina'**
+  String get restore;
+
+  /// No description provided for @restored.
+  ///
+  /// In it, this message translates to:
+  /// **'{count, plural, =1{Ripristinato 1 volume.} other{Ripristinati {count} volumi.}}'**
+  String restored(int count);
+
+  /// No description provided for @restoreFailed.
+  ///
+  /// In it, this message translates to:
+  /// **'Ripristino non riuscito: {error}'**
+  String restoreFailed(String error);
+
+  /// No description provided for @backupNever.
+  ///
+  /// In it, this message translates to:
+  /// **'Non hai ancora salvato un backup.'**
+  String get backupNever;
+
+  /// No description provided for @backupLast.
+  ///
+  /// In it, this message translates to:
+  /// **'Ultimo backup il {date}: ci sono modifiche nuove.'**
+  String backupLast(String date);
+
+  /// No description provided for @saveBackupShort.
+  ///
+  /// In it, this message translates to:
+  /// **'Salva backup'**
+  String get saveBackupShort;
+
+  /// No description provided for @backupNotKataloga.
+  ///
+  /// In it, this message translates to:
+  /// **'Questo file non è un backup di Katáloga.'**
+  String get backupNotKataloga;
+
+  /// No description provided for @backupDamaged.
+  ///
+  /// In it, this message translates to:
+  /// **'Il backup è danneggiato e non si può leggere.'**
+  String get backupDamaged;
+
+  /// No description provided for @backupTooNew.
+  ///
+  /// In it, this message translates to:
+  /// **'Questo backup viene da una versione più nuova di Katáloga: aggiorna l\'app e riprova.'**
+  String get backupTooNew;
+
+  /// No description provided for @importChoose.
+  ///
+  /// In it, this message translates to:
+  /// **'Scegli il file da importare'**
+  String get importChoose;
+
+  /// No description provided for @importRunning.
+  ///
+  /// In it, this message translates to:
+  /// **'Importazione in corso…'**
+  String get importRunning;
+
+  /// No description provided for @importIsBackup.
+  ///
+  /// In it, this message translates to:
+  /// **'Questo è un backup di Katáloga: usa \"Ripristina da un backup\".'**
+  String get importIsBackup;
+
+  /// No description provided for @importDone.
+  ///
+  /// In it, this message translates to:
+  /// **'{count, plural, =1{Importato 1 volume.} other{Importati {count} volumi.}}'**
+  String importDone(int count);
+
+  /// No description provided for @importDoneSkipped.
+  ///
+  /// In it, this message translates to:
+  /// **'{count, plural, =1{Importato 1 volume} other{Importati {count} volumi}} ({skipped, plural, =1{1 era già presente} other{{skipped} erano già presenti}}).'**
+  String importDoneSkipped(int count, int skipped);
+
+  /// No description provided for @importFailed.
+  ///
+  /// In it, this message translates to:
+  /// **'Importazione non riuscita: {error}'**
+  String importFailed(String error);
+
+  /// No description provided for @importNoDatabase.
+  ///
+  /// In it, this message translates to:
+  /// **'Nel file .zip non c\'è un database da importare.'**
+  String get importNoDatabase;
+
+  /// No description provided for @importUnknownDatabase.
+  ///
+  /// In it, this message translates to:
+  /// **'Questo database non è un backup che Katáloga sa leggere.'**
+  String get importUnknownDatabase;
+
+  /// No description provided for @importWebUnsupported.
+  ///
+  /// In it, this message translates to:
+  /// **'Questo backup è in un formato che la versione web non sa leggere. Importalo dall\'app Android, oppure usa il file biblioteca_recuperata.zip.'**
+  String get importWebUnsupported;
+
+  /// No description provided for @importDatabaseError.
+  ///
+  /// In it, this message translates to:
+  /// **'Impossibile leggere il database: {error}'**
+  String importDatabaseError(String error);
+
+  /// No description provided for @importJsonInvalid.
+  ///
+  /// In it, this message translates to:
+  /// **'Il file JSON non è valido.'**
+  String get importJsonInvalid;
+
+  /// No description provided for @importJsonEmpty.
+  ///
+  /// In it, this message translates to:
+  /// **'Nel file JSON non ci sono libri.'**
+  String get importJsonEmpty;
+
+  /// No description provided for @privacyIntro.
+  ///
+  /// In it, this message translates to:
+  /// **'Katáloga non ha un server suo e non raccoglie dati: la tua biblioteca resta su questo dispositivo, nei file di backup che salvi tu e, se lo colleghi, nel tuo Google Drive.'**
+  String get privacyIntro;
+
+  /// No description provided for @privacyDrive.
+  ///
+  /// In it, this message translates to:
+  /// **'Se colleghi Google Drive, la biblioteca viene copiata nel tuo Drive, in una cartella «Katáloga». Katáloga può vedere solo i file che crea lei, non gli altri tuoi file, e nessun altro vede i tuoi libri. Puoi scollegare il Drive quando vuoi.'**
+  String get privacyDrive;
+
+  /// No description provided for @privacyIsbnTitle.
+  ///
+  /// In it, this message translates to:
+  /// **'Ricerca per ISBN'**
+  String get privacyIsbnTitle;
+
+  /// No description provided for @privacyIsbn.
+  ///
+  /// In it, this message translates to:
+  /// **'Quando cerchi un libro, Katáloga invia soltanto il codice ISBN a questi cataloghi pubblici, per avere titolo, autori, editore e copertina:\n• catalogo SBN delle biblioteche italiane (ICCU, opac.sbn.it)\n• Google Books (Google)\n• Open Library (Internet Archive)\nLe copertine si scaricano da Open Library e da Google Books. Come per ogni sito, questi servizi vedono l\'indirizzo internet della connessione; nessun altro dato tuo viene inviato.'**
+  String get privacyIsbn;
+
+  /// No description provided for @privacyCameraTitle.
+  ///
+  /// In it, this message translates to:
+  /// **'Fotocamera'**
+  String get privacyCameraTitle;
+
+  /// No description provided for @privacyCamera.
+  ///
+  /// In it, this message translates to:
+  /// **'Serve solo a leggere il codice a barre, direttamente sul dispositivo. Le immagini non vengono salvate né inviate a nessuno.'**
+  String get privacyCamera;
+
+  /// No description provided for @notFound.
+  ///
+  /// In it, this message translates to:
+  /// **'Non trovato'**
+  String get notFound;
+
+  /// No description provided for @fieldIssue.
+  ///
+  /// In it, this message translates to:
+  /// **'Numero'**
+  String get fieldIssue;
+
+  /// No description provided for @fieldPublisher.
+  ///
+  /// In it, this message translates to:
+  /// **'Editore'**
+  String get fieldPublisher;
+
+  /// No description provided for @fieldIssueDateShort.
+  ///
+  /// In it, this message translates to:
+  /// **'Uscita'**
+  String get fieldIssueDateShort;
+
+  /// No description provided for @fieldPublishedShort.
+  ///
+  /// In it, this message translates to:
+  /// **'Pubblicazione'**
+  String get fieldPublishedShort;
+
+  /// No description provided for @fieldPages.
+  ///
+  /// In it, this message translates to:
+  /// **'Pagine'**
+  String get fieldPages;
+
+  /// No description provided for @fieldLanguage.
+  ///
+  /// In it, this message translates to:
+  /// **'Lingua'**
+  String get fieldLanguage;
+
+  /// No description provided for @fieldFormat.
+  ///
+  /// In it, this message translates to:
+  /// **'Formato'**
+  String get fieldFormat;
+
+  /// No description provided for @fieldSeries.
+  ///
+  /// In it, this message translates to:
+  /// **'Collana o serie'**
+  String get fieldSeries;
+
+  /// No description provided for @fieldGenre.
+  ///
+  /// In it, this message translates to:
+  /// **'Genere'**
+  String get fieldGenre;
+
+  /// No description provided for @fieldReadOn.
+  ///
+  /// In it, this message translates to:
+  /// **'Letto il'**
+  String get fieldReadOn;
+
+  /// No description provided for @fieldAddedOn.
+  ///
+  /// In it, this message translates to:
+  /// **'Aggiunto il'**
+  String get fieldAddedOn;
+
+  /// No description provided for @fieldDescription.
+  ///
+  /// In it, this message translates to:
+  /// **'Descrizione'**
+  String get fieldDescription;
+
+  /// No description provided for @fieldNotes.
+  ///
+  /// In it, this message translates to:
+  /// **'Note'**
+  String get fieldNotes;
+
+  /// No description provided for @deleteItemTitle.
+  ///
+  /// In it, this message translates to:
+  /// **'Eliminare?'**
+  String get deleteItemTitle;
+
+  /// No description provided for @deleteItemText.
+  ///
+  /// In it, this message translates to:
+  /// **'\"{title}\" verrà tolto dalla biblioteca.'**
+  String deleteItemText(String title);
+
+  /// No description provided for @placeSet.
+  ///
+  /// In it, this message translates to:
+  /// **'Indica'**
+  String get placeSet;
+
+  /// No description provided for @placeMove.
+  ///
+  /// In it, this message translates to:
+  /// **'Sposta'**
+  String get placeMove;
+
+  /// No description provided for @noLocationYet.
+  ///
+  /// In it, this message translates to:
+  /// **'Posizione non ancora indicata.'**
+  String get noLocationYet;
+
+  /// No description provided for @ratingOf.
+  ///
+  /// In it, this message translates to:
+  /// **'{n} su 5'**
+  String ratingOf(int n);
+
+  /// No description provided for @removeTag.
+  ///
+  /// In it, this message translates to:
+  /// **'Togli \"{tag}\"'**
+  String removeTag(String tag);
+
+  /// No description provided for @addTag.
+  ///
+  /// In it, this message translates to:
+  /// **'Aggiungi un tag'**
+  String get addTag;
+
+  /// No description provided for @addTagHelper.
+  ///
+  /// In it, this message translates to:
+  /// **'Es. \"da regalare\", \"cucina\", \"autografato\". Invio per confermare'**
+  String get addTagHelper;
+
+  /// No description provided for @newMagazine.
+  ///
+  /// In it, this message translates to:
+  /// **'Nuova rivista'**
+  String get newMagazine;
+
+  /// No description provided for @newBook.
+  ///
+  /// In it, this message translates to:
+  /// **'Nuovo libro'**
+  String get newBook;
+
+  /// No description provided for @editMagazine.
+  ///
+  /// In it, this message translates to:
+  /// **'Modifica rivista'**
+  String get editMagazine;
+
+  /// No description provided for @editBook.
+  ///
+  /// In it, this message translates to:
+  /// **'Modifica libro'**
+  String get editBook;
+
+  /// No description provided for @fieldMagazineTitle.
+  ///
+  /// In it, this message translates to:
+  /// **'Testata'**
+  String get fieldMagazineTitle;
+
+  /// No description provided for @fieldIssueNumber.
+  ///
+  /// In it, this message translates to:
+  /// **'Numero'**
+  String get fieldIssueNumber;
+
+  /// No description provided for @fieldIssueDate.
+  ///
+  /// In it, this message translates to:
+  /// **'Data di uscita'**
+  String get fieldIssueDate;
+
+  /// No description provided for @fieldCoverTitle.
+  ///
+  /// In it, this message translates to:
+  /// **'Titolo di copertina o tema'**
+  String get fieldCoverTitle;
+
+  /// No description provided for @isbnHelper.
+  ///
+  /// In it, this message translates to:
+  /// **'Scrivilo o leggi il codice a barre: i dati li cerco io nei cataloghi online'**
+  String get isbnHelper;
+
+  /// No description provided for @searchCatalogsTooltip.
+  ///
+  /// In it, this message translates to:
+  /// **'Cerca nei cataloghi online e compila i campi vuoti'**
+  String get searchCatalogsTooltip;
+
+  /// No description provided for @fieldTitle.
+  ///
+  /// In it, this message translates to:
+  /// **'Titolo'**
+  String get fieldTitle;
+
+  /// No description provided for @fieldSubtitle.
+  ///
+  /// In it, this message translates to:
+  /// **'Sottotitolo'**
+  String get fieldSubtitle;
+
+  /// No description provided for @fieldAuthors.
+  ///
+  /// In it, this message translates to:
+  /// **'Autori'**
+  String get fieldAuthors;
+
+  /// No description provided for @authorsHelper.
+  ///
+  /// In it, this message translates to:
+  /// **'Più autori separati da virgola'**
+  String get authorsHelper;
+
+  /// No description provided for @fieldYear.
+  ///
+  /// In it, this message translates to:
+  /// **'Anno di pubblicazione'**
+  String get fieldYear;
+
+  /// No description provided for @placeNotSet.
+  ///
+  /// In it, this message translates to:
+  /// **'Non indicato'**
+  String get placeNotSet;
+
+  /// No description provided for @placeNotSetHint.
+  ///
+  /// In it, this message translates to:
+  /// **'Scegli la stanza, il mobile e il ripiano, o creali qui'**
+  String get placeNotSetHint;
+
+  /// No description provided for @fieldPosition.
+  ///
+  /// In it, this message translates to:
+  /// **'Posto sul ripiano'**
+  String get fieldPosition;
+
+  /// No description provided for @positionHelper.
+  ///
+  /// In it, this message translates to:
+  /// **'Contando da sinistra; se lo lasci vuoto va in fondo'**
+  String get positionHelper;
+
+  /// No description provided for @fieldLentTo.
+  ///
+  /// In it, this message translates to:
+  /// **'Prestato a'**
+  String get fieldLentTo;
+
+  /// No description provided for @changeCover.
+  ///
+  /// In it, this message translates to:
+  /// **'Cambia copertina'**
+  String get changeCover;
+
+  /// No description provided for @addCover.
+  ///
+  /// In it, this message translates to:
+  /// **'Aggiungi copertina'**
+  String get addCover;
+
+  /// No description provided for @isbnIsMagazine.
+  ///
+  /// In it, this message translates to:
+  /// **'È il codice di una rivista: scegli «Rivista» qui sopra'**
+  String get isbnIsMagazine;
+
+  /// No description provided for @isbnInvalidDigits.
+  ///
+  /// In it, this message translates to:
+  /// **'Codice non valido: controlla le cifre'**
+  String get isbnInvalidDigits;
+
+  /// No description provided for @isbnInvalid.
+  ///
+  /// In it, this message translates to:
+  /// **'Il codice ISBN non è valido: controlla le cifre (sono 13, o 10 nei libri più vecchi).'**
+  String get isbnInvalid;
+
+  /// No description provided for @catalogsNothingToAdd.
+  ///
+  /// In it, this message translates to:
+  /// **'Nei cataloghi non c\'è niente da aggiungere'**
+  String get catalogsNothingToAdd;
+
+  /// No description provided for @filledFields.
+  ///
+  /// In it, this message translates to:
+  /// **'{count, plural, =1{Compilato 1 campo vuoto} other{Compilati {count} campi vuoti}}: controlla e salva'**
+  String filledFields(int count);
+
+  /// No description provided for @notAnImage.
+  ///
+  /// In it, this message translates to:
+  /// **'Questo file non sembra un\'immagine'**
+  String get notAnImage;
+
+  /// No description provided for @alreadyHaveBook.
+  ///
+  /// In it, this message translates to:
+  /// **'Hai già questo libro: «{title}».'**
+  String alreadyHaveBook(String title);
+
+  /// No description provided for @alreadyHaveCopies.
+  ///
+  /// In it, this message translates to:
+  /// **'Hai già {count} copie di questo libro.'**
+  String alreadyHaveCopies(int count);
+
+  /// No description provided for @searchingCatalogs.
+  ///
+  /// In it, this message translates to:
+  /// **'Cerco nei cataloghi online…'**
+  String get searchingCatalogs;
+
+  /// No description provided for @dataFoundIn.
+  ///
+  /// In it, this message translates to:
+  /// **'Dati trovati su {sources}. Controllali e premi Salva.'**
+  String dataFoundIn(String sources);
+
+  /// No description provided for @catalogsOffline.
+  ///
+  /// In it, this message translates to:
+  /// **'Non riesco a raggiungere i cataloghi online: sei senza connessione? Puoi riprovare o compilare a mano.'**
+  String get catalogsOffline;
+
+  /// No description provided for @isbnNotFound.
+  ///
+  /// In it, this message translates to:
+  /// **'Questo ISBN non è nei cataloghi online: compila tu i campi.'**
+  String get isbnNotFound;
+
+  /// No description provided for @catalogSbn.
+  ///
+  /// In it, this message translates to:
+  /// **'catalogo SBN delle biblioteche italiane'**
+  String get catalogSbn;
+
+  /// No description provided for @scanHintBook.
+  ///
+  /// In it, this message translates to:
+  /// **'Inquadra il codice a barre del libro'**
+  String get scanHintBook;
+
+  /// No description provided for @scanHintMagazine.
+  ///
+  /// In it, this message translates to:
+  /// **'Inquadra il codice a barre della rivista'**
+  String get scanHintMagazine;
+
+  /// No description provided for @scanMagazineCodeTitle.
+  ///
+  /// In it, this message translates to:
+  /// **'È il codice di una rivista'**
+  String get scanMagazineCodeTitle;
+
+  /// No description provided for @scanMagazineCodeText.
+  ///
+  /// In it, this message translates to:
+  /// **'Per un libro serve il codice ISBN, che comincia con 978 o 979.'**
+  String get scanMagazineCodeText;
+
+  /// No description provided for @scanBookCodeTitle.
+  ///
+  /// In it, this message translates to:
+  /// **'È il codice di un libro'**
+  String get scanBookCodeTitle;
+
+  /// No description provided for @scanBookCodeText.
+  ///
+  /// In it, this message translates to:
+  /// **'Per una rivista serve il codice che comincia con 977.'**
+  String get scanBookCodeText;
+
+  /// No description provided for @scanNotIsbnTitle.
+  ///
+  /// In it, this message translates to:
+  /// **'Non è un codice ISBN'**
+  String get scanNotIsbnTitle;
+
+  /// No description provided for @scanNotIsbnText.
+  ///
+  /// In it, this message translates to:
+  /// **'Cerca il codice a barre con scritto ISBN sopra, di solito sul retro.'**
+  String get scanNotIsbnText;
+
+  /// Il primo livello dei luoghi, sopra le stanze
+  ///
+  /// In it, this message translates to:
+  /// **'Casa'**
+  String get home;
+
+  /// No description provided for @tapShelfWhere.
+  ///
+  /// In it, this message translates to:
+  /// **'Tocca il ripiano dove si trova.'**
+  String get tapShelfWhere;
+
+  /// No description provided for @putIn.
+  ///
+  /// In it, this message translates to:
+  /// **'Metti in \"{name}\"'**
+  String putIn(String name);
+
+  /// level: room, furniture, shelf o other
+  ///
+  /// In it, this message translates to:
+  /// **'{level, select, room{Nuova stanza} furniture{Nuovo mobile} shelf{Nuovo ripiano} other{Nuovo luogo}}'**
+  String newPlaceLevel(String level);
+
+  /// No description provided for @addPlaceLevel.
+  ///
+  /// In it, this message translates to:
+  /// **'{level, select, room{Aggiungi stanza} furniture{Aggiungi mobile} shelf{Aggiungi ripiano} other{Aggiungi luogo}}'**
+  String addPlaceLevel(String level);
+
+  /// No description provided for @placeNameHint.
+  ///
+  /// In it, this message translates to:
+  /// **'{level, select, room{Es. Soggiorno} furniture{Es. Libreria grande} shelf{Es. Ripiano 3} other{Es. Scatola blu}}'**
+  String placeNameHint(String level);
+
+  /// No description provided for @newFurnitureHint.
+  ///
+  /// In it, this message translates to:
+  /// **'Per esempio una libreria, con le sue misure'**
+  String get newFurnitureHint;
+
+  /// No description provided for @noPosition.
+  ///
+  /// In it, this message translates to:
+  /// **'Nessuna posizione'**
+  String get noPosition;
+
+  /// No description provided for @enterName.
+  ///
+  /// In it, this message translates to:
+  /// **'Scrivi un nome'**
+  String get enterName;
+
+  /// No description provided for @kindBookcase.
+  ///
+  /// In it, this message translates to:
+  /// **'Libreria'**
+  String get kindBookcase;
+
+  /// No description provided for @kindWall.
+  ///
+  /// In it, this message translates to:
+  /// **'Mensole'**
+  String get kindWall;
+
+  /// No description provided for @kindOther.
+  ///
+  /// In it, this message translates to:
+  /// **'Altro'**
+  String get kindOther;
+
+  /// No description provided for @columns.
+  ///
+  /// In it, this message translates to:
+  /// **'Colonne'**
+  String get columns;
+
+  /// No description provided for @shelvesCountField.
+  ///
+  /// In it, this message translates to:
+  /// **'Ripiani'**
+  String get shelvesCountField;
+
+  /// No description provided for @wallShelvesCountField.
+  ///
+  /// In it, this message translates to:
+  /// **'Mensole'**
+  String get wallShelvesCountField;
+
+  /// No description provided for @width.
+  ///
+  /// In it, this message translates to:
+  /// **'Larghezza'**
+  String get width;
+
+  /// No description provided for @height.
+  ///
+  /// In it, this message translates to:
+  /// **'Altezza'**
+  String get height;
+
+  /// No description provided for @bookcaseRoughHelp.
+  ///
+  /// In it, this message translates to:
+  /// **'Misure di massima del mobile. Subito dopo potrai dare a ogni ripiano la sua larghezza, altezza e posizione, e aggiungere un lato ad angolo.'**
+  String get bookcaseRoughHelp;
+
+  /// No description provided for @wallRoughHelp.
+  ///
+  /// In it, this message translates to:
+  /// **'Mensole appese a una parete, senza un mobile intorno. Subito dopo potrai dare a ognuna la sua larghezza e la sua posizione.'**
+  String get wallRoughHelp;
+
+  /// No description provided for @plainPlaceHelp.
+  ///
+  /// In it, this message translates to:
+  /// **'Un mobile, una scatola o un altro luogo, senza disegno.'**
+  String get plainPlaceHelp;
+
+  /// No description provided for @deletePlaceTitle.
+  ///
+  /// In it, this message translates to:
+  /// **'Eliminare \"{name}\"?'**
+  String deletePlaceTitle(String name);
+
+  /// No description provided for @deletePlaceChildren.
+  ///
+  /// In it, this message translates to:
+  /// **'Verranno eliminati anche i luoghi che contiene.'**
+  String get deletePlaceChildren;
+
+  /// No description provided for @deletePlaceItemsNoPlace.
+  ///
+  /// In it, this message translates to:
+  /// **'{count, plural, =1{Il volume che si trova qui resterà senza posizione.} other{I {count} volumi che si trovano qui resteranno senza posizione.}}'**
+  String deletePlaceItemsNoPlace(int count);
+
+  /// No description provided for @deletePlaceItemsMove.
+  ///
+  /// In it, this message translates to:
+  /// **'{count, plural, =1{Il volume che si trova qui passerà in \"{parent}\".} other{I {count} volumi che si trovano qui passeranno in \"{parent}\".}}'**
+  String deletePlaceItemsMove(int count, String parent);
+
+  /// No description provided for @bookcaseMeasures.
+  ///
+  /// In it, this message translates to:
+  /// **'Misure della libreria'**
+  String get bookcaseMeasures;
+
+  /// No description provided for @drawAsBookcase.
+  ///
+  /// In it, this message translates to:
+  /// **'Disegna come libreria'**
+  String get drawAsBookcase;
+
+  /// No description provided for @describeHomeTitle.
+  ///
+  /// In it, this message translates to:
+  /// **'Descrivi la tua casa'**
+  String get describeHomeTitle;
+
+  /// No description provided for @describeHomeText.
+  ///
+  /// In it, this message translates to:
+  /// **'Aggiungi le stanze, poi in ogni stanza i mobili e in ogni mobile i ripiani. Così di ogni libro saprai esattamente dove si trova.'**
+  String get describeHomeText;
+
+  /// No description provided for @tapShelfCloseUp.
+  ///
+  /// In it, this message translates to:
+  /// **'Tocca un ripiano per vederlo da vicino.'**
+  String get tapShelfCloseUp;
+
+  /// No description provided for @shelfMeasuresButton.
+  ///
+  /// In it, this message translates to:
+  /// **'Misure e posizione dei ripiani'**
+  String get shelfMeasuresButton;
+
+  /// No description provided for @leftToRight.
+  ///
+  /// In it, this message translates to:
+  /// **'Da sinistra a destra'**
+  String get leftToRight;
+
+  /// No description provided for @reorderHelp.
+  ///
+  /// In it, this message translates to:
+  /// **'Per cambiare l\'ordine trascina un libro dove vuoi: col dito tienilo premuto un attimo, col mouse prendilo e spostalo.'**
+  String get reorderHelp;
+
+  /// No description provided for @reorderHandleHelp.
+  ///
+  /// In it, this message translates to:
+  /// **'Trascina un libro dai puntini a destra per cambiargli posto'**
+  String get reorderHandleHelp;
+
+  /// No description provided for @dragToMove.
+  ///
+  /// In it, this message translates to:
+  /// **'Trascina per cambiare posto'**
+  String get dragToMove;
+
+  /// Per chi usa la lettura dello schermo, sul dorso di un libro
+  ///
+  /// In it, this message translates to:
+  /// **'Tieni premuto e trascina per spostarlo'**
+  String get dragSpineHint;
+
+  /// No description provided for @positionNotSet.
+  ///
+  /// In it, this message translates to:
+  /// **'Posto non indicato'**
+  String get positionNotSet;
+
+  /// No description provided for @placesInside.
+  ///
+  /// In it, this message translates to:
+  /// **'{count, plural, =1{1 luogo dentro} other{{count} luoghi dentro}}'**
+  String placesInside(int count);
+
+  /// No description provided for @shelvesSubtitle.
+  ///
+  /// In it, this message translates to:
+  /// **'Stanze, mobili e ripiani della tua casa'**
+  String get shelvesSubtitle;
+
+  /// No description provided for @emptyShelf.
+  ///
+  /// In it, this message translates to:
+  /// **'Ripiano vuoto'**
+  String get emptyShelf;
+
+  /// No description provided for @shelvesCount.
+  ///
+  /// In it, this message translates to:
+  /// **'{count, plural, =1{1 ripiano} other{{count} ripiani}}'**
+  String shelvesCount(int count);
+
+  /// No description provided for @cornerSides.
+  ///
+  /// In it, this message translates to:
+  /// **'{count} lati ad angolo'**
+  String cornerSides(int count);
+
+  /// No description provided for @sidesOpenNote.
+  ///
+  /// In it, this message translates to:
+  /// **'lati affiancati come se l\'angolo fosse aperto'**
+  String get sidesOpenNote;
+
+  /// No description provided for @viewSidesOpen.
+  ///
+  /// In it, this message translates to:
+  /// **'Vedi i lati aperti, uno accanto all\'altro'**
+  String get viewSidesOpen;
+
+  /// No description provided for @viewCorner.
+  ///
+  /// In it, this message translates to:
+  /// **'Vedi l\'angolo com\'è'**
+  String get viewCorner;
+
+  /// No description provided for @shelfFull.
+  ///
+  /// In it, this message translates to:
+  /// **'pieno al {percent} per cento'**
+  String shelfFull(int percent);
+
+  /// No description provided for @removeShelvesTitle.
+  ///
+  /// In it, this message translates to:
+  /// **'Togliere dei ripiani?'**
+  String get removeShelvesTitle;
+
+  /// No description provided for @removeShelvesText.
+  ///
+  /// In it, this message translates to:
+  /// **'Sui ripiani che hai tolto ci sono {items}: resteranno nella libreria, ma senza un ripiano preciso.'**
+  String removeShelvesText(String items);
+
+  /// No description provided for @continueAction.
+  ///
+  /// In it, this message translates to:
+  /// **'Continua'**
+  String get continueAction;
+
+  /// No description provided for @freeHeight.
+  ///
+  /// In it, this message translates to:
+  /// **'Altezza libera'**
+  String get freeHeight;
+
+  /// No description provided for @freeHeightAuto.
+  ///
+  /// In it, this message translates to:
+  /// **'Facoltativa · ora {value}'**
+  String freeHeightAuto(String value);
+
+  /// No description provided for @freeHeightHelp.
+  ///
+  /// In it, this message translates to:
+  /// **'Spazio sopra i libri'**
+  String get freeHeightHelp;
+
+  /// No description provided for @freeHeightError.
+  ///
+  /// In it, this message translates to:
+  /// **'Da 5 a 300, o vuota'**
+  String get freeHeightError;
+
+  /// No description provided for @wallShelfName.
+  ///
+  /// In it, this message translates to:
+  /// **'Mensola {index}'**
+  String wallShelfName(String index);
+
+  /// No description provided for @removeShelf.
+  ///
+  /// In it, this message translates to:
+  /// **'Togli il ripiano {index}'**
+  String removeShelf(String index);
+
+  /// No description provided for @removeWallShelf.
+  ///
+  /// In it, this message translates to:
+  /// **'Togli la mensola {index}'**
+  String removeWallShelf(String index);
+
+  /// No description provided for @fromLeftField.
+  ///
+  /// In it, this message translates to:
+  /// **'Da sinistra'**
+  String get fromLeftField;
+
+  /// No description provided for @fromRightField.
+  ///
+  /// In it, this message translates to:
+  /// **'Da destra'**
+  String get fromRightField;
+
+  /// No description provided for @fromFloorField.
+  ///
+  /// In it, this message translates to:
+  /// **'Da terra'**
+  String get fromFloorField;
+
+  /// No description provided for @sideName.
+  ///
+  /// In it, this message translates to:
+  /// **'Lato {index}'**
+  String sideName(String index);
+
+  /// No description provided for @overallMeasures.
+  ///
+  /// In it, this message translates to:
+  /// **'Misure generali'**
+  String get overallMeasures;
+
+  /// No description provided for @removeSide.
+  ///
+  /// In it, this message translates to:
+  /// **'Togli il lato {index}'**
+  String removeSide(String index);
+
+  /// No description provided for @kindWallLong.
+  ///
+  /// In it, this message translates to:
+  /// **'Mensole a parete'**
+  String get kindWallLong;
+
+  /// No description provided for @bookcaseWidth.
+  ///
+  /// In it, this message translates to:
+  /// **'Larghezza mobile'**
+  String get bookcaseWidth;
+
+  /// No description provided for @wallWidth.
+  ///
+  /// In it, this message translates to:
+  /// **'Larghezza parete'**
+  String get wallWidth;
+
+  /// No description provided for @bookcaseHeight.
+  ///
+  /// In it, this message translates to:
+  /// **'Altezza mobile'**
+  String get bookcaseHeight;
+
+  /// No description provided for @wallHeight.
+  ///
+  /// In it, this message translates to:
+  /// **'Altezza parete'**
+  String get wallHeight;
+
+  /// No description provided for @addShelf.
+  ///
+  /// In it, this message translates to:
+  /// **'Aggiungi un ripiano'**
+  String get addShelf;
+
+  /// No description provided for @addWallShelf.
+  ///
+  /// In it, this message translates to:
+  /// **'Aggiungi una mensola'**
+  String get addWallShelf;
+
+  /// No description provided for @measuresOf.
+  ///
+  /// In it, this message translates to:
+  /// **'Misure di \"{name}\"'**
+  String measuresOf(String name);
+
+  /// No description provided for @bookcaseEditorHelp.
+  ///
+  /// In it, this message translates to:
+  /// **'Ogni ripiano ha le sue misure, in centimetri: la larghezza, l\'altezza libera sopra il piano e la posizione (da sinistra o da destra, e da terra). Il ripiano su cui stai scrivendo è evidenziato nel disegno.'**
+  String get bookcaseEditorHelp;
+
+  /// No description provided for @addCornerSide.
+  ///
+  /// In it, this message translates to:
+  /// **'Aggiungi un lato ad angolo'**
+  String get addCornerSide;
+
+  /// No description provided for @cornerHelp.
+  ///
+  /// In it, this message translates to:
+  /// **'Per una libreria o delle mensole ad angolo: ogni lato ha le sue misure e i suoi ripiani, e nel disegno i lati compaiono uno accanto all\'altro.'**
+  String get cornerHelp;
+
+  /// No description provided for @todayAt.
+  ///
+  /// In it, this message translates to:
+  /// **'oggi alle {time}'**
+  String todayAt(String time);
+
+  /// No description provided for @yesterdayAt.
+  ///
+  /// In it, this message translates to:
+  /// **'ieri alle {time}'**
+  String yesterdayAt(String time);
+
+  /// No description provided for @dateAt.
+  ///
+  /// In it, this message translates to:
+  /// **'il {date} alle {time}'**
+  String dateAt(String date, String time);
+
+  /// No description provided for @syncing.
+  ///
+  /// In it, this message translates to:
+  /// **'Sincronizzazione in corso…'**
+  String get syncing;
+
+  /// No description provided for @syncTapToSync.
+  ///
+  /// In it, this message translates to:
+  /// **'Tocca per sincronizzare con Google Drive'**
+  String get syncTapToSync;
+
+  /// No description provided for @syncOfflineStatus.
+  ///
+  /// In it, this message translates to:
+  /// **'Senza connessione: sincronizzo appena torna'**
+  String get syncOfflineStatus;
+
+  /// No description provided for @syncFailed.
+  ///
+  /// In it, this message translates to:
+  /// **'Sincronizzazione non riuscita'**
+  String get syncFailed;
+
+  /// No description provided for @syncPending.
+  ///
+  /// In it, this message translates to:
+  /// **'Modifiche da sincronizzare'**
+  String get syncPending;
+
+  /// No description provided for @syncDone.
+  ///
+  /// In it, this message translates to:
+  /// **'Sincronizzata con Google Drive'**
+  String get syncDone;
+
+  /// No description provided for @firstSyncTitle.
+  ///
+  /// In it, this message translates to:
+  /// **'Nel tuo Drive c\'è già una biblioteca'**
+  String get firstSyncTitle;
+
+  /// No description provided for @firstSyncCounts.
+  ///
+  /// In it, this message translates to:
+  /// **'{remote, plural, =1{Nel Drive c\'è 1 volume} other{Nel Drive ci sono {remote} volumi}}, su questo dispositivo {local}. Cosa vuoi fare?'**
+  String firstSyncCounts(int remote, int local);
+
+  /// No description provided for @firstSyncMerge.
+  ///
+  /// In it, this message translates to:
+  /// **'Unisci le due (consigliato)'**
+  String get firstSyncMerge;
+
+  /// No description provided for @firstSyncMergeText.
+  ///
+  /// In it, this message translates to:
+  /// **'Lo stesso libro presente in tutte e due resta uno solo. Se ci sono differenze, vale il Drive.'**
+  String get firstSyncMergeText;
+
+  /// No description provided for @firstSyncUseRemote.
+  ///
+  /// In it, this message translates to:
+  /// **'Usa quella del Drive'**
+  String get firstSyncUseRemote;
+
+  /// No description provided for @firstSyncUseRemoteText.
+  ///
+  /// In it, this message translates to:
+  /// **'{count, plural, =1{Il volume di questo dispositivo viene sostituito da quelli del Drive.} other{I {count} volumi di questo dispositivo vengono sostituiti da quelli del Drive.}}'**
+  String firstSyncUseRemoteText(int count);
+
+  /// No description provided for @firstSyncUseLocal.
+  ///
+  /// In it, this message translates to:
+  /// **'Usa quella di questo dispositivo'**
+  String get firstSyncUseLocal;
+
+  /// No description provided for @firstSyncUseLocalText.
+  ///
+  /// In it, this message translates to:
+  /// **'{count, plural, =1{Il volume del Drive viene sostituito da quelli di qui.} other{I {count} volumi del Drive vengono sostituiti da quelli di qui.}}'**
+  String firstSyncUseLocalText(int count);
+
+  /// No description provided for @driveConnected.
+  ///
+  /// In it, this message translates to:
+  /// **'Google Drive collegato: la biblioteca ora si sincronizza da sola.'**
+  String get driveConnected;
+
+  /// No description provided for @disconnectTitle.
+  ///
+  /// In it, this message translates to:
+  /// **'Scollegare Google Drive?'**
+  String get disconnectTitle;
+
+  /// No description provided for @disconnectText.
+  ///
+  /// In it, this message translates to:
+  /// **'La biblioteca smette di sincronizzarsi. I libri restano su questo dispositivo e anche nel tuo Drive, nella cartella «Katáloga».'**
+  String get disconnectText;
+
+  /// No description provided for @disconnect.
+  ///
+  /// In it, this message translates to:
+  /// **'Scollega'**
+  String get disconnect;
+
+  /// No description provided for @syncIntro.
+  ///
+  /// In it, this message translates to:
+  /// **'Tieni la stessa biblioteca su telefono, tablet e computer, al sicuro nel tuo Google Drive. I dati vanno solo nel tuo Drive, in una cartella «Katáloga»: Katáloga non vede gli altri tuoi file e nessun altro vede i tuoi libri.'**
+  String get syncIntro;
+
+  /// No description provided for @syncNotAvailable.
+  ///
+  /// In it, this message translates to:
+  /// **'In questa versione la sincronizzazione con Google Drive non è ancora attiva. Arriverà con un aggiornamento.'**
+  String get syncNotAvailable;
+
+  /// No description provided for @connectDrive.
+  ///
+  /// In it, this message translates to:
+  /// **'Collega Google Drive'**
+  String get connectDrive;
+
+  /// No description provided for @connectHelp.
+  ///
+  /// In it, this message translates to:
+  /// **'Si apre una finestra di Google: scegli il tuo account e consenti l\'accesso ai file creati da Katáloga.'**
+  String get connectHelp;
+
+  /// No description provided for @connectedAccount.
+  ///
+  /// In it, this message translates to:
+  /// **'Account collegato'**
+  String get connectedAccount;
+
+  /// No description provided for @lastSync.
+  ///
+  /// In it, this message translates to:
+  /// **'Ultima sincronizzazione {when}'**
+  String lastSync(String when);
+
+  /// No description provided for @notSyncedYet.
+  ///
+  /// In it, this message translates to:
+  /// **'Non ancora sincronizzata'**
+  String get notSyncedYet;
+
+  /// No description provided for @syncKeepOpen.
+  ///
+  /// In it, this message translates to:
+  /// **'Lascia aperta Katáloga finché non ha finito.'**
+  String get syncKeepOpen;
+
+  /// No description provided for @syncNow.
+  ///
+  /// In it, this message translates to:
+  /// **'Sincronizza ora'**
+  String get syncNow;
+
+  /// No description provided for @syncAutoHelp.
+  ///
+  /// In it, this message translates to:
+  /// **'Si sincronizza da sola: all\'apertura, pochi secondi dopo ogni modifica e quando torni nell\'app. Se cambi lo stesso libro su due dispositivi, le modifiche si uniscono.'**
+  String get syncAutoHelp;
+
+  /// No description provided for @syncBrowserHelp.
+  ///
+  /// In it, this message translates to:
+  /// **'Nel browser Google chiede conferma una volta ogni ora: quando serve, in alto compare l\'icona della nuvola da toccare.'**
+  String get syncBrowserHelp;
+
+  /// No description provided for @massDeleteTitle.
+  ///
+  /// In it, this message translates to:
+  /// **'{count, plural, =1{Nel Drive manca 1 volume che su questo dispositivo c\'è.} other{Nel Drive mancano {count} volumi che su questo dispositivo ci sono.}}'**
+  String massDeleteTitle(int count);
+
+  /// No description provided for @massDeleteText.
+  ///
+  /// In it, this message translates to:
+  /// **'Forse sono stati eliminati da un altro dispositivo, oppure qualcuno ha cancellato la cartella nel Drive. Prima di toglierli anche da qui, scegli tu.'**
+  String get massDeleteText;
+
+  /// No description provided for @massDeleteKeep.
+  ///
+  /// In it, this message translates to:
+  /// **'Tienili e rimettili nel Drive'**
+  String get massDeleteKeep;
+
+  /// No description provided for @massDeleteDelete.
+  ///
+  /// In it, this message translates to:
+  /// **'Eliminali anche qui'**
+  String get massDeleteDelete;
+
+  /// No description provided for @syncMassDelete.
+  ///
+  /// In it, this message translates to:
+  /// **'Il cloud eliminerebbe {count} volumi da questo dispositivo: serve una tua conferma.'**
+  String syncMassDelete(int count);
+
+  /// No description provided for @syncCancelled.
+  ///
+  /// In it, this message translates to:
+  /// **'Sincronizzazione annullata.'**
+  String get syncCancelled;
+
+  /// No description provided for @syncNewCount.
+  ///
+  /// In it, this message translates to:
+  /// **'{count, plural, =1{1 nuovo} other{{count} nuovi}}'**
+  String syncNewCount(int count);
+
+  /// No description provided for @syncUpdatedCount.
+  ///
+  /// In it, this message translates to:
+  /// **'{count, plural, =1{1 aggiornato} other{{count} aggiornati}}'**
+  String syncUpdatedCount(int count);
+
+  /// No description provided for @syncRemovedCount.
+  ///
+  /// In it, this message translates to:
+  /// **'{count, plural, =1{1 tolto} other{{count} tolti}}'**
+  String syncRemovedCount(int count);
+
+  /// No description provided for @syncUploaded.
+  ///
+  /// In it, this message translates to:
+  /// **'Modifiche salvate nel cloud.'**
+  String get syncUploaded;
+
+  /// No description provided for @syncUpToDate.
+  ///
+  /// In it, this message translates to:
+  /// **'Tutto già aggiornato.'**
+  String get syncUpToDate;
+
+  /// No description provided for @syncFromCloud.
+  ///
+  /// In it, this message translates to:
+  /// **'Dal cloud: {changes}.'**
+  String syncFromCloud(String changes);
+
+  /// No description provided for @progressPreparing.
+  ///
+  /// In it, this message translates to:
+  /// **'Preparo i dati di questo dispositivo…'**
+  String get progressPreparing;
+
+  /// No description provided for @progressReading.
+  ///
+  /// In it, this message translates to:
+  /// **'Leggo la biblioteca nel {service}…'**
+  String progressReading(String service);
+
+  /// No description provided for @progressDownloadingCovers.
+  ///
+  /// In it, this message translates to:
+  /// **'Scarico le copertine: {done} di {total}'**
+  String progressDownloadingCovers(int done, int total);
+
+  /// No description provided for @progressUpdatingLocal.
+  ///
+  /// In it, this message translates to:
+  /// **'Aggiorno la biblioteca su questo dispositivo…'**
+  String get progressUpdatingLocal;
+
+  /// No description provided for @progressUploadingCovers.
+  ///
+  /// In it, this message translates to:
+  /// **'Carico le copertine nel {service}: {done} di {total}'**
+  String progressUploadingCovers(String service, int done, int total);
+
+  /// No description provided for @progressSaving.
+  ///
+  /// In it, this message translates to:
+  /// **'Salvo la biblioteca nel {service}…'**
+  String progressSaving(String service);
+
+  /// No description provided for @syncChooseFirst.
+  ///
+  /// In it, this message translates to:
+  /// **'Nel cloud c\'è già una biblioteca: apri la sincronizzazione per scegliere cosa fare.'**
+  String get syncChooseFirst;
+
+  /// No description provided for @syncConnectFailed.
+  ///
+  /// In it, this message translates to:
+  /// **'Collegamento non riuscito: {error}'**
+  String syncConnectFailed(String error);
+
+  /// No description provided for @syncFailedError.
+  ///
+  /// In it, this message translates to:
+  /// **'Sincronizzazione non riuscita: {error}'**
+  String syncFailedError(String error);
+
+  /// No description provided for @authNotActive.
+  ///
+  /// In it, this message translates to:
+  /// **'La sincronizzazione con Google Drive non è attiva in questa versione.'**
+  String get authNotActive;
+
+  /// No description provided for @authCancelled.
+  ///
+  /// In it, this message translates to:
+  /// **'Accesso a Google annullato.'**
+  String get authCancelled;
+
+  /// No description provided for @authFailed.
+  ///
+  /// In it, this message translates to:
+  /// **'Accesso a Google non riuscito: {error}'**
+  String authFailed(String error);
+
+  /// No description provided for @authTapToSync.
+  ///
+  /// In it, this message translates to:
+  /// **'Tocca per sincronizzare con Google Drive.'**
+  String get authTapToSync;
+
+  /// No description provided for @driveOffline.
+  ///
+  /// In it, this message translates to:
+  /// **'Nessuna connessione a Internet: sincronizzo appena torna.'**
+  String get driveOffline;
+
+  /// No description provided for @driveAuthAgain.
+  ///
+  /// In it, this message translates to:
+  /// **'Google chiede di nuovo il permesso per il tuo Drive.'**
+  String get driveAuthAgain;
+
+  /// No description provided for @driveFull.
+  ///
+  /// In it, this message translates to:
+  /// **'Il tuo Google Drive è pieno: libera spazio e riprova.'**
+  String get driveFull;
+
+  /// No description provided for @driveNotEnabled.
+  ///
+  /// In it, this message translates to:
+  /// **'Google Drive non è ancora attivato per Katáloga nel progetto Google Cloud.'**
+  String get driveNotEnabled;
+
+  /// No description provided for @driveError.
+  ///
+  /// In it, this message translates to:
+  /// **'Google Drive ha risposto con un errore ({code}). Riprova più tardi.'**
+  String driveError(int code);
+
+  /// No description provided for @driveFileMissing.
+  ///
+  /// In it, this message translates to:
+  /// **'Un file di Katáloga nel Drive non si trova più: riprova.'**
+  String get driveFileMissing;
+
+  /// Nome della cartella delle copertine nel Drive
+  ///
+  /// In it, this message translates to:
+  /// **'copertine'**
+  String get driveCoversFolder;
+
+  /// No description provided for @cloudDamaged.
+  ///
+  /// In it, this message translates to:
+  /// **'Il file della biblioteca nel cloud è danneggiato.'**
+  String get cloudDamaged;
+
+  /// No description provided for @cloudNotKataloga.
+  ///
+  /// In it, this message translates to:
+  /// **'Il file nel cloud non è una biblioteca di Katáloga.'**
+  String get cloudNotKataloga;
+
+  /// No description provided for @cloudTooNew.
+  ///
+  /// In it, this message translates to:
+  /// **'La biblioteca nel cloud viene da una versione più nuova di Katáloga: aggiorna l\'app e riprova.'**
+  String get cloudTooNew;
+
+  /// Titolo della finestra e voce del menu ⋮
+  ///
+  /// In it, this message translates to:
+  /// **'Note legali'**
+  String get legalNotes;
+
+  /// Titolo delle note legali al primo avvio
+  ///
+  /// In it, this message translates to:
+  /// **'Prima di iniziare'**
+  String get legalFirstTitle;
+
+  /// No description provided for @legalAccept.
+  ///
+  /// In it, this message translates to:
+  /// **'Ho letto e accetto'**
+  String get legalAccept;
+
+  /// No description provided for @legalIntro.
+  ///
+  /// In it, this message translates to:
+  /// **'Katáloga è software libero, distribuito gratuitamente con licenza GNU GPL versione 3.'**
+  String get legalIntro;
+
+  /// No description provided for @legalNoWarrantyTitle.
+  ///
+  /// In it, this message translates to:
+  /// **'Nessuna garanzia'**
+  String get legalNoWarrantyTitle;
+
+  /// No description provided for @legalNoWarranty.
+  ///
+  /// In it, this message translates to:
+  /// **'L\'app è fornita «così com\'è», senza garanzie di alcun tipo, espresse o implicite: non si garantisce che funzioni senza errori o interruzioni, né che sia adatta a uno scopo particolare. Può contenere errori e malfunzionamenti.'**
+  String get legalNoWarranty;
+
+  /// No description provided for @legalDataTitle.
+  ///
+  /// In it, this message translates to:
+  /// **'I tuoi dati'**
+  String get legalDataTitle;
+
+  /// No description provided for @legalData.
+  ///
+  /// In it, this message translates to:
+  /// **'I dati restano sul tuo dispositivo e la loro custodia è affidata a te. Possono andare persi o rovinarsi, ad esempio per un errore dell\'app, un aggiornamento, la cancellazione dei dati del browser, la disinstallazione, un guasto o lo smarrimento del dispositivo, o un problema della sincronizzazione. Salva spesso un backup (⋮ › Salva un backup) e tienine una copia fuori dal dispositivo.'**
+  String get legalData;
+
+  /// No description provided for @legalDriveTitle.
+  ///
+  /// In it, this message translates to:
+  /// **'Google Drive'**
+  String get legalDriveTitle;
+
+  /// No description provided for @legalDrive.
+  ///
+  /// In it, this message translates to:
+  /// **'Se attivi la sincronizzazione, Katáloga legge e scrive nel tuo Google Drive solo la sua cartella «Katáloga», con il file della biblioteca e le copertine, e non può vedere gli altri tuoi file. I dati passano direttamente dal tuo dispositivo al tuo Drive: l\'autore non li riceve, non li raccoglie e non li gestisce, perché Katáloga non ha server propri. Per Google Drive valgono le condizioni e l\'informativa privacy di Google. Altri dettagli in ⋮ › Privacy.'**
+  String get legalDrive;
+
+  /// No description provided for @legalOthersTitle.
+  ///
+  /// In it, this message translates to:
+  /// **'Servizi di altri'**
+  String get legalOthersTitle;
+
+  /// No description provided for @legalOthers.
+  ///
+  /// In it, this message translates to:
+  /// **'I dati trovati con la ricerca per ISBN vengono da cataloghi pubblici di terzi e possono essere incompleti o sbagliati: controllali prima di salvare. Questi cataloghi e Google Drive non dipendono da Katáloga e possono cambiare, interrompersi o smettere di funzionare in qualsiasi momento.'**
+  String get legalOthers;
+
+  /// No description provided for @legalLiabilityTitle.
+  ///
+  /// In it, this message translates to:
+  /// **'Limitazione di responsabilità'**
+  String get legalLiabilityTitle;
+
+  /// No description provided for @legalLiability.
+  ///
+  /// In it, this message translates to:
+  /// **'Nei limiti massimi consentiti dalla legge, l\'autore e chi contribuisce a Katáloga non rispondono di alcun danno, diretto o indiretto, derivante dall\'uso dell\'app o dall\'impossibilità di usarla, compresi la perdita o il danneggiamento di dati, i dati inesatti e i malfunzionamenti. Restano salvi i casi in cui la legge non consente di escludere la responsabilità.'**
+  String get legalLiability;
+
+  /// No description provided for @legalLicenseTitle.
+  ///
+  /// In it, this message translates to:
+  /// **'Licenza'**
+  String get legalLicenseTitle;
+
+  /// No description provided for @legalLicense.
+  ///
+  /// In it, this message translates to:
+  /// **'Valgono anche l\'esclusione di garanzia (sezione 15) e la limitazione di responsabilità (sezione 16) della licenza GPLv3, interpretate secondo la sezione 17. Il testo completo della licenza è nell\'app, in ⋮ › Informazioni e versione, nell\'elenco delle licenze alla voce «Katáloga». Il codice sorgente, con la storia di tutte le modifiche, e queste note, anche in inglese, sono su github.com/giaflogit/kataloga.'**
+  String get legalLicense;
+
+  /// No description provided for @legalContactTitle.
+  ///
+  /// In it, this message translates to:
+  /// **'Autore e contatti'**
+  String get legalContactTitle;
+
+  /// No description provided for @legalContact.
+  ///
+  /// In it, this message translates to:
+  /// **'Katáloga è un progetto di Gianmarco Florio. Per suggerimenti e segnalazioni scrivi a giaflogit@gmail.com.'**
+  String get legalContact;
+}
+
+class _AppLocalizationsDelegate
+    extends LocalizationsDelegate<AppLocalizations> {
+  const _AppLocalizationsDelegate();
+
+  @override
+  Future<AppLocalizations> load(Locale locale) {
+    return SynchronousFuture<AppLocalizations>(lookupAppLocalizations(locale));
+  }
+
+  @override
+  bool isSupported(Locale locale) =>
+      <String>['en', 'it'].contains(locale.languageCode);
+
+  @override
+  bool shouldReload(_AppLocalizationsDelegate old) => false;
+}
+
+AppLocalizations lookupAppLocalizations(Locale locale) {
+  // Lookup logic when only language code is specified.
+  switch (locale.languageCode) {
+    case 'en':
+      return AppLocalizationsEn();
+    case 'it':
+      return AppLocalizationsIt();
+  }
+
+  throw FlutterError(
+    'AppLocalizations.delegate failed to load unsupported locale "$locale". This is likely '
+    'an issue with the localizations generation tool. Please file an issue '
+    'on GitHub with a reproducible sample app and the gen-l10n configuration '
+    'that was used.',
+  );
+}

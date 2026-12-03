@@ -1,0 +1,543 @@
+// Copyright (C) 2026 Gianmarco Florio
+// SPDX-License-Identifier: GPL-3.0-or-later
+//
+// This file is part of Katáloga.
+//
+// Katáloga is free software: you can redistribute it and/or modify it under
+// the terms of the GNU General Public License as published by the Free Software
+// Foundation, either version 3 of the License, or (at your option) any later
+// version.
+//
+// Katáloga is distributed in the hope that it will be useful, but WITHOUT ANY
+// WARRANTY; without even the implied warranty of MERCHANTABILITY or FITNESS FOR
+// A PARTICULAR PURPOSE. See the GNU General Public License for more details.
+//
+// You should have received a copy of the GNU General Public License along with
+// Katáloga. If not, see <https://www.gnu.org/licenses/>.
+
+import 'dart:convert';
+
+import 'package:flutter/foundation.dart';
+import 'package:sembast/sembast.dart';
+
+import '../l10n/l10n.dart';
+import '../models/item.dart';
+import '../models/location.dart';
+import 'uid.dart';
+
+/// Biblioteca locale: tiene libri, riviste e luoghi in memoria e li salva
+/// su sembast (un file su Android, IndexedDB sul web).
+class Library extends ChangeNotifier {
+  Library(this._db);
+
+  final Database _db;
+
+  @visibleForTesting
+  Database get dbForTests => _db;
+  final _itemsStore = intMapStoreFactory.store('items');
+  final _covers = StoreRef<int, String>('covers');
+  final _locationsStore = intMapStoreFactory.store('locations');
+  final _meta = StoreRef<String, String>('meta');
+
+  DateTime? _lastBackup, _lastChange;
+  int _legalNotesAccepted = 0;
+
+  /// La versione delle note legali che l'utente ha accettato su questo
+  /// dispositivo (0 se non le ha ancora accettate).
+  int get legalNotesAccepted => _legalNotesAccepted;
+
+  /// Quando è stato salvato l'ultimo backup e quando è cambiato qualcosa.
+  DateTime? get lastBackup => _lastBackup;
+  DateTime? get lastChange => _lastChange;
+
+  /// Vero se ci sono modifiche non ancora salvate in un backup da più di
+  /// qualche giorno (o mai salvate).
+  bool get backupDue {
+    if (_items.isEmpty || _lastChange == null) return false;
+    final last = _lastBackup;
+    if (last == null) return true;
+    return _lastChange!.isAfter(last) && DateTime.now().difference(last).inDays >= 7;
+  }
+
+  List<Item> _items = [];
+  List<Location> _locations = [];
+
+  List<Item> get items => List.unmodifiable(_items);
+  List<Location> get locations => List.unmodifiable(_locations);
+
+  Future<void> load() async {
+    _lastBackup = DateTime.tryParse(await _meta.record('lastBackup').get(_db) ?? '');
+    _lastChange = DateTime.tryParse(await _meta.record('lastChange').get(_db) ?? '');
+    _legalNotesAccepted = int.tryParse(await _meta.record('legalNotesAccepted').get(_db) ?? '') ?? 0;
+    final records = await _itemsStore.find(_db);
+    _items = [for (final r in records) Item.fromMap(r.value, id: r.key)];
+    final locs = await _locationsStore.find(_db);
+    _locations = [for (final r in locs) Location.fromMap(r.value, id: r.key)];
+    await _assignMissingUids();
+    language.value = await _meta.record('language').get(_db);
+    _sort();
+    // Librerie salvate in un formato precedente: si allineano i loro ripiani.
+    for (final b in _locations.where((l) => l.isBookcase).toList()) {
+      final children = childrenOf(b.id);
+      if (b.allShelves.any((s) => !children.any((c) => c.shelfKey == s.key)) ||
+          children.any((c) => c.shelfKey == -1)) {
+        await saveBookcase(b);
+      }
+    }
+    notifyListeners();
+  }
+
+  /// Segna che i dati sono cambiati (per il promemoria del backup) e avvisa le schermate.
+  void _changed() {
+    _lastChange = DateTime.now();
+    _meta.record('lastChange').put(_db, _lastChange!.toIso8601String());
+    notifyListeners();
+  }
+
+  /// Da chiamare dopo aver salvato un backup.
+  Future<void> markBackedUp() async {
+    _lastBackup = DateTime.now();
+    await _meta.record('lastBackup').put(_db, _lastBackup!.toIso8601String());
+    notifyListeners();
+  }
+
+  /// Segna che l'utente ha accettato le note legali nella [version] indicata.
+  Future<void> acceptLegalNotes(int version) async {
+    _legalNotesAccepted = version;
+    await _meta.record('legalNotesAccepted').put(_db, '$version');
+    await _meta.record('legalNotesAcceptedAt').put(_db, DateTime.now().toIso8601String());
+    notifyListeners();
+  }
+
+  // ------------------------------------------------------------------ backup
+
+  /// Tutti i dati, pronti per un file di backup: oggetti e luoghi con i loro
+  /// identificativi, più le copertine.
+  Future<({List<Map<String, Object?>> items, List<Map<String, Object?>> locations, Map<int, Uint8List> covers})>
+      exportData() async {
+    final covers = <int, Uint8List>{};
+    for (final r in await _covers.find(_db)) {
+      covers[r.key] = base64Decode(r.value);
+    }
+    return (
+      items: [for (final i in _items) {'id': i.id, ...i.toMap()}],
+      locations: [for (final l in _locations) {'id': l.id, ...l.toMap()}],
+      covers: covers,
+    );
+  }
+
+  /// Sostituisce tutta la biblioteca con quella di un backup.
+  Future<void> replaceAll({
+    required List<Map<String, Object?>> items,
+    required List<Map<String, Object?>> locations,
+    required Map<int, Uint8List> covers,
+  }) async {
+    await _db.transaction((txn) async {
+      await _itemsStore.delete(txn);
+      await _covers.delete(txn);
+      await _locationsStore.delete(txn);
+      for (final m in locations) {
+        await _locationsStore.record((m['id'] as num).toInt()).put(txn, {...m}..remove('id'));
+      }
+      for (final m in items) {
+        await _itemsStore.record((m['id'] as num).toInt()).put(txn, {...m}..remove('id'));
+      }
+      for (final e in covers.entries) {
+        await _covers.record(e.key).put(txn, base64Encode(e.value));
+      }
+    });
+    await load();
+    _changed();
+  }
+
+  void _sort() => _items.sort((a, b) => a.displayTitle.toLowerCase().compareTo(b.displayTitle.toLowerCase()));
+
+  /// Tutti i tag usati, in ordine alfabetico, con quanti volumi li hanno.
+  Map<String, int> get tags {
+    final counts = <String, int>{};
+    for (final i in _items) {
+      for (final t in i.tags) {
+        counts[t] = (counts[t] ?? 0) + 1;
+      }
+    }
+    final keys = counts.keys.toList()..sort((a, b) => a.toLowerCase().compareTo(b.toLowerCase()));
+    return {for (final k in keys) k: counts[k]!};
+  }
+
+  Item? byId(int id) => _items.where((b) => b.id == id).firstOrNull;
+
+  // ---------------------------------------------------------------- oggetti
+
+  Future<Item> save(Item item, {Uint8List? cover}) async {
+    await _db.transaction((txn) => _put(txn, item, cover));
+    _items.removeWhere((b) => b.id == item.id);
+    _items.add(item);
+    _sort();
+    _changed();
+    return item;
+  }
+
+  Future<void> _put(Transaction txn, Item item, Uint8List? cover) async {
+    item.uid ??= newUid();
+    if (cover != null) item.hasCover = true;
+    if (item.id == null) {
+      item.id = await _itemsStore.add(txn, item.toMap());
+    } else {
+      await _itemsStore.record(item.id!).put(txn, item.toMap());
+    }
+    if (cover != null) await _covers.record(item.id!).put(txn, base64Encode(cover));
+  }
+
+  Future<void> delete(Item item) async {
+    if (item.id == null) return;
+    await _db.transaction((txn) async {
+      await _itemsStore.record(item.id!).delete(txn);
+      await _covers.record(item.id!).delete(txn);
+    });
+    _items.removeWhere((b) => b.id == item.id);
+    _changed();
+  }
+
+  Future<Uint8List?> cover(int id) async {
+    final s = await _covers.record(id).get(_db);
+    return s == null ? null : base64Decode(s);
+  }
+
+  /// Aggiunge in blocco gli oggetti importati, saltando quelli già presenti
+  /// (stesso id del vecchio archivio, oppure stesso ISBN o titolo e autori).
+  /// Più copie dello stesso libro nello stesso file vengono tenute.
+  /// Una posizione testuale importata diventa un luogo di primo livello.
+  /// Restituisce quanti oggetti sono stati aggiunti.
+  Future<int> addAll(List<(Item, Uint8List?)> incoming) async {
+    final legacy = {
+      for (final b in _items)
+        if (b.legacyId != null) b.legacyId,
+    };
+    final keys = {for (final b in _items) _dedupKey(b)};
+    bool exists(Item b) => b.legacyId != null ? legacy.contains(b.legacyId) : keys.contains(_dedupKey(b));
+    final added = <Item>[];
+    await _db.transaction((txn) async {
+      for (final (item, cover) in incoming) {
+        if (exists(item)) continue;
+        item.id = null;
+        final placement = item.legacyPlacement?.trim();
+        if (placement != null && placement.isNotEmpty && item.locationId == null) {
+          item.locationId = (await _findOrCreateLocation(txn, placement)).id;
+        }
+        await _put(txn, item, cover);
+        added.add(item);
+      }
+    });
+    _items.addAll(added);
+    _sort();
+    _changed();
+    return added.length;
+  }
+
+  static String _dedupKey(Item b) {
+    final isbn = b.isbn?.replaceAll(RegExp(r'[^0-9Xx]'), '');
+    if (isbn != null && isbn.isNotEmpty) return 'isbn:$isbn';
+    final issue = b.isMagazine ? b.issueNumber ?? '' : '';
+    return 'title:${b.title.toLowerCase().trim()}|$issue|${b.authors.map((a) => a.toLowerCase()).join(',')}';
+  }
+
+  // ------------------------------------------------------------------ luoghi
+
+  Location? location(int? id) => id == null ? null : _locations.where((l) => l.id == id).firstOrNull;
+
+  /// Luoghi contenuti direttamente in [parentId] (null = primo livello), in ordine.
+  List<Location> childrenOf(int? parentId) =>
+      _locations.where((l) => l.parentId == parentId).toList()..sort((a, b) => a.order.compareTo(b.order));
+
+  /// Catena dal primo livello fino al luogo indicato.
+  List<Location> pathOf(int? id) {
+    final path = <Location>[];
+    var current = location(id);
+    while (current != null && path.length < 32) {
+      path.insert(0, current);
+      current = location(current.parentId);
+    }
+    return path;
+  }
+
+  String pathLabel(int? id) => pathOf(id).map((l) => l.label).join(' › ');
+
+  /// Il luogo e tutti quelli che contiene, a ogni livello.
+  Set<int> subtreeIds(int id) {
+    final ids = <int>{id};
+    var frontier = [id];
+    while (frontier.isNotEmpty) {
+      final next = [
+        for (final l in _locations)
+          if (frontier.contains(l.parentId) && ids.add(l.id!)) l.id!,
+      ];
+      frontier = next;
+    }
+    return ids;
+  }
+
+  /// Oggetti in questo luogo (non nei sotto-luoghi), in ordine sul ripiano.
+  List<Item> itemsAt(int locationId) {
+    final list = _items.where((i) => i.locationId == locationId).toList();
+    list.sort((a, b) {
+      final pa = a.shelfPosition ?? 1 << 30, pb = b.shelfPosition ?? 1 << 30;
+      return pa != pb ? pa.compareTo(pb) : a.displayTitle.compareTo(b.displayTitle);
+    });
+    return list;
+  }
+
+  int countIn(int locationId) {
+    final ids = subtreeIds(locationId);
+    return _items.where((i) => ids.contains(i.locationId)).length;
+  }
+
+  Future<Location> saveLocation(Location loc) async {
+    await _db.transaction((txn) => _putLocation(txn, loc));
+    _locations.removeWhere((l) => l.id == loc.id);
+    _locations.add(loc);
+    _changed();
+    return loc;
+  }
+
+  /// Salva una libreria disegnata e ne allinea i ripiani: crea quelli nuovi,
+  /// toglie quelli eliminati (i loro volumi passano alla libreria) e aggiorna
+  /// i nomi automatici. I nomi scelti dall'utente restano.
+  Future<Location> saveBookcase(Location bookcase) async {
+    await saveLocation(bookcase);
+    final sides = bookcase.sides!;
+    final keys = {for (final s in bookcase.allShelves) s.key};
+    for (final extra in childrenOf(bookcase.id).where((l) => l.isBookcaseShelf && !keys.contains(l.shelfKey)).toList()) {
+      await deleteLocation(extra);
+    }
+    var order = 0;
+    await _db.transaction((txn) async {
+      for (final (si, side) in sides.indexed) {
+        for (final (ri, spec) in side.ordered.indexed) {
+          final name = shelfName(sides.length, si + 1, ri + 1);
+          var loc = shelfByKey(bookcase.id!, spec.key);
+          if (loc == null) {
+            loc = Location(name: name, parentId: bookcase.id, shelfKey: spec.key, order: order);
+            await _putLocation(txn, loc);
+            loc.order = order;
+            await _putLocation(txn, loc);
+            _locations.add(loc);
+          } else {
+            final newName = isAutoShelfName(loc.name) ? name : loc.name;
+            if (loc.order != order || loc.name != newName) {
+              loc
+                ..order = order
+                ..name = newName;
+              await _putLocation(txn, loc);
+            }
+          }
+          order++;
+        }
+      }
+    });
+    _changed();
+    return bookcase;
+  }
+
+  /// Nome automatico di un ripiano. Si salva sempre in italiano, così è
+  /// uguale su tutti i dispositivi sincronizzati qualunque sia la loro
+  /// lingua; sullo schermo si mostra tradotto (vedi [LocationLabel.label]).
+  static String shelfName(int sides, int side, int index) =>
+      sides == 1 ? 'Ripiano $index' : 'Lato $side, ripiano $index';
+
+  static final _autoName = RegExp(r'^(?:(?:Lato|Colonna) (\d+), ripiano|Ripiano) (\d+)$');
+  static bool isAutoShelfName(String name) => _autoName.hasMatch(name);
+
+  /// Il ripiano di una libreria con la chiave [key], se esiste.
+  Location? shelfByKey(int bookcaseId, int key) =>
+      _locations.where((l) => l.parentId == bookcaseId && l.shelfKey == key).firstOrNull;
+
+  /// Quanti volumi stanno sui ripiani che sparirebbero dando a [bookcase] i lati [sides].
+  int volumesOnRemovedShelves(Location bookcase, List<BookcaseSide> sides) {
+    final keys = {for (final s in sides.expand((s) => s.shelves)) s.key};
+    return childrenOf(bookcase.id)
+        .where((l) => l.isBookcaseShelf && !keys.contains(l.shelfKey))
+        .fold(0, (n, l) => n + countIn(l.id!));
+  }
+
+  Future<void> _putLocation(DatabaseClient txn, Location loc) async {
+    loc.uid ??= newUid();
+    if (loc.id == null) {
+      loc.order = childrenOf(loc.parentId).length;
+      loc.id = await _locationsStore.add(txn, loc.toMap());
+    } else {
+      await _locationsStore.record(loc.id!).put(txn, loc.toMap());
+    }
+  }
+
+  Future<Location> _findOrCreateLocation(Transaction txn, String name) async {
+    final found = _locations.where((l) => l.parentId == null && l.name.toLowerCase() == name.toLowerCase()).firstOrNull;
+    if (found != null) return found;
+    final loc = Location(name: name);
+    await _putLocation(txn, loc);
+    _locations.add(loc);
+    return loc;
+  }
+
+  /// Elimina un luogo con tutto ciò che contiene. Gli oggetti che si
+  /// trovavano lì risalgono al luogo superiore (o restano senza posizione).
+  Future<void> deleteLocation(Location loc) async {
+    final ids = subtreeIds(loc.id!);
+    final moved = <Item>[];
+    await _db.transaction((txn) async {
+      for (final item in _items.where((i) => ids.contains(i.locationId))) {
+        item
+          ..locationId = loc.parentId
+          ..shelfPosition = null;
+        await _itemsStore.record(item.id!).put(txn, item.toMap());
+        moved.add(item);
+      }
+      for (final id in ids) {
+        await _locationsStore.record(id).delete(txn);
+      }
+    });
+    _locations.removeWhere((l) => ids.contains(l.id));
+    _changed();
+  }
+
+  /// Sposta [item] al posto [index] (da 0, contando da sinistra) del ripiano
+  /// dove già si trova, come quando lo si trascina tra altri due volumi: gli
+  /// altri scorrono per fargli spazio e vengono rinumerati.
+  ///
+  /// I nuovi posti valgono subito, prima ancora che il salvataggio finisca:
+  /// chi ridisegna il ripiano appena dopo la chiamata lo vede già in ordine.
+  Future<void> moveOnShelf(Item item, int index) async {
+    final shelf = item.locationId;
+    if (shelf == null) return;
+    final row = itemsAt(shelf);
+    final from = row.indexWhere((i) => i.id == item.id);
+    if (from < 0) return;
+    final to = index.clamp(0, row.length - 1);
+    // Già al suo posto, e con i posti tutti indicati: non c'è niente da salvare.
+    if (to == from && row.every((i) => i.shelfPosition != null)) return;
+    await placeItem(row[from], shelf, to + 1);
+  }
+
+  /// Mette [item] in [locationId] al posto [position] (da 1, contando da
+  /// sinistra) e rinumera gli altri oggetti dello stesso ripiano.
+  Future<void> placeItem(Item item, int? locationId, int? position) async {
+    item.locationId = locationId;
+    final changed = <Item>{item};
+    if (locationId == null || position == null) {
+      item.shelfPosition = null;
+    } else {
+      final row = itemsAt(locationId)
+          .where((i) => !identical(i, item) && (item.id == null || i.id != item.id))
+          .toList();
+      row.insert(position.clamp(1, row.length + 1) - 1, item);
+      for (var n = 0; n < row.length; n++) {
+        if (row[n].shelfPosition != n + 1) {
+          row[n].shelfPosition = n + 1;
+          changed.add(row[n]);
+        }
+      }
+    }
+    await _db.transaction((txn) async {
+      for (final i in changed) {
+        await _put(txn, i, null);
+      }
+    });
+    _items.removeWhere((b) => b.id == item.id && !identical(b, item));
+    if (!_items.contains(item)) _items.add(item);
+    _sort();
+    _changed();
+  }
+
+  // -------------------------------------------------------- sincronizzazione
+
+  /// Dà un identificativo stabile ai volumi e ai luoghi salvati prima che
+  /// esistesse la sincronizzazione (o arrivati da un backup vecchio).
+  Future<void> _assignMissingUids() async {
+    final items = _items.where((i) => i.uid == null).toList();
+    final locs = _locations.where((l) => l.uid == null).toList();
+    if (items.isEmpty && locs.isEmpty) return;
+    await _db.transaction((txn) async {
+      for (final i in items) {
+        i.uid = newUid();
+        await _itemsStore.record(i.id!).put(txn, i.toMap());
+      }
+      for (final l in locs) {
+        l.uid = newUid();
+        await _locationsStore.record(l.id!).put(txn, l.toMap());
+      }
+    });
+  }
+
+  /// Le copertine così come sono salvate (base64), per oggetto.
+  Future<Map<int, String>> rawCovers() async => {for (final r in await _covers.find(_db)) r.key: r.value};
+
+  /// Scrive in un colpo solo le modifiche arrivate dalla sincronizzazione e
+  /// ricarica la biblioteca. Non conta come modifica fatta qui: non fa
+  /// ripartire la sincronizzazione e non chiede un nuovo backup.
+  Future<void> applySync(Future<void> Function(SyncWriter writer) body) async {
+    await _db.transaction((txn) => body(SyncWriter._(txn, this)));
+    await load();
+  }
+
+  /// Valori interni della sincronizzazione (stato dell'ultimo allineamento,
+  /// impostazioni), salvati accanto ai dati.
+  Future<String?> syncValue(String key) => _syncStore.record(key).get(_db);
+  Future<void> setSyncValue(String key, String? value) async {
+    if (value == null) {
+      await _syncStore.record(key).delete(_db);
+    } else {
+      await _syncStore.record(key).put(_db, value);
+    }
+  }
+
+  static final _syncStore = StoreRef<String, String>('sync');
+
+  // ------------------------------------------------------------------ lingua
+
+  /// La lingua scelta per l'app su questo dispositivo ('it', 'en'); null
+  /// segue quella del dispositivo. Non si sincronizza.
+  final language = ValueNotifier<String?>(null);
+
+  Future<void> setLanguage(String? code) async {
+    if (code == null) {
+      await _meta.record('language').delete(_db);
+    } else {
+      await _meta.record('language').put(_db, code);
+    }
+    language.value = code;
+  }
+}
+
+/// Il nome di un luogo come si mostra sullo schermo.
+extension LocationLabel on Location {
+  /// I nomi automatici dei ripiani ("Ripiano 2", "Lato 1, ripiano 3") sono
+  /// salvati in italiano e si mostrano nella lingua dell'app; gli altri nomi
+  /// li sceglie l'utente e restano come sono.
+  String get label {
+    final m = Library._autoName.firstMatch(name);
+    if (m == null) return name;
+    final side = m.group(1), index = m.group(2)!;
+    return side == null ? tr.shelfName(index) : tr.sideShelfName(side, index);
+  }
+}
+
+/// Scritture grezze usate dalla sincronizzazione dentro una sola transazione.
+class SyncWriter {
+  SyncWriter._(this._txn, this._library);
+
+  final Transaction _txn;
+  final Library _library;
+
+  Future<int> addLocation(Map<String, Object?> map) => _library._locationsStore.add(_txn, map);
+  Future<void> putLocation(int id, Map<String, Object?> map) => _library._locationsStore.record(id).put(_txn, map);
+  Future<void> deleteLocation(int id) => _library._locationsStore.record(id).delete(_txn);
+
+  Future<int> addItem(Map<String, Object?> map) => _library._itemsStore.add(_txn, map);
+  Future<void> putItem(int id, Map<String, Object?> map) => _library._itemsStore.record(id).put(_txn, map);
+  Future<void> deleteItem(int id) async {
+    await _library._itemsStore.record(id).delete(_txn);
+    await _library._covers.record(id).delete(_txn);
+  }
+
+  Future<void> putCover(int itemId, Uint8List bytes) => _library._covers.record(itemId).put(_txn, base64Encode(bytes));
+  Future<void> deleteCover(int itemId) => _library._covers.record(itemId).delete(_txn);
+}

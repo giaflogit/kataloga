@@ -1,0 +1,548 @@
+// Copyright (C) 2026 Gianmarco Florio
+// SPDX-License-Identifier: GPL-3.0-or-later
+//
+// This file is part of Katáloga.
+//
+// Katáloga is free software: you can redistribute it and/or modify it under
+// the terms of the GNU General Public License as published by the Free Software
+// Foundation, either version 3 of the License, or (at your option) any later
+// version.
+//
+// Katáloga is distributed in the hope that it will be useful, but WITHOUT ANY
+// WARRANTY; without even the implied warranty of MERCHANTABILITY or FITNESS FOR
+// A PARTICULAR PURPOSE. See the GNU General Public License for more details.
+//
+// You should have received a copy of the GNU General Public License along with
+// Katáloga. If not, see <https://www.gnu.org/licenses/>.
+
+import 'dart:typed_data';
+
+import 'package:file_picker/file_picker.dart';
+import 'package:material_ui/material_ui.dart';
+
+import '../data/library.dart';
+import '../l10n/l10n.dart';
+import '../lookup/book_lookup.dart';
+import '../lookup/cover_image.dart';
+import '../lookup/isbn.dart';
+import '../models/item.dart';
+import 'bookcase_view.dart';
+import 'item_cover.dart';
+import 'place_picker.dart';
+import 'scan_code.dart';
+import 'tag_editor.dart';
+
+/// Apre il modulo per aggiungere ([item] null) o modificare un libro o una
+/// rivista. Restituisce l'oggetto salvato, o null se l'utente annulla.
+///
+/// Per un oggetto nuovo [draft] porta i dati già noti (es. l'ISBN letto con
+/// la fotocamera); con [search] il modulo cerca subito l'ISBN nei cataloghi
+/// online e compila i campi; con [focusIsbn] il cursore parte dall'ISBN.
+Future<Item?> editItem(BuildContext context, Library library, Item? item,
+    {Item? draft, bool search = false, bool focusIsbn = false}) {
+  final wide = MediaQuery.sizeOf(context).width >= 700;
+  final form = ItemForm(library: library, item: item, draft: draft, searchOnOpen: search, focusIsbn: focusIsbn);
+  return showDialog<Item>(
+    context: context,
+    builder: (_) => wide
+        ? Dialog(child: ConstrainedBox(constraints: const BoxConstraints(maxWidth: 640, maxHeight: 800), child: form))
+        : Dialog.fullscreen(child: form),
+  );
+}
+
+enum _F { title, subtitle, authors, publisher, isbn, published, pages, language, format, series, genre, issueNumber, issn, loanedTo, description, notes, position }
+
+class ItemForm extends StatefulWidget {
+  const ItemForm({
+    super.key,
+    required this.library,
+    this.item,
+    this.draft,
+    this.searchOnOpen = false,
+    this.focusIsbn = false,
+    this.lookup,
+  });
+
+  final Library library;
+  final Item? item;
+  final Item? draft;
+  final bool searchOnOpen;
+  final bool focusIsbn;
+
+  /// La ricerca nei cataloghi; null usa quella dell'app (serve alle prove).
+  final BookLookup? lookup;
+
+  @override
+  State<ItemForm> createState() => _ItemFormState();
+}
+
+class _ItemFormState extends State<ItemForm> {
+  final _formKey = GlobalKey<FormState>();
+  late final Item _item = widget.item?.copy() ?? widget.draft ?? Item(title: '');
+  late final Map<_F, TextEditingController> _c;
+  late ItemKind _kind = _item.kind;
+  late int? _locationId = _item.locationId;
+  late List<String> _tags = [..._item.tags];
+  Uint8List? _newCover;
+  bool _saving = false;
+
+  /// Ricerca nei cataloghi online: in corso, ultimo ISBN cercato e risultato.
+  bool _searching = false;
+  String? _searchedIsbn;
+  LookupResult? _result;
+  int _filled = 0;
+  final _isbnFocus = FocusNode();
+  String? _isbnError;
+
+  bool get _isNew => widget.item == null;
+
+  @override
+  void initState() {
+    super.initState();
+    final b = _item;
+    String? text(_F f) => switch (f) {
+          _F.title => b.title,
+          _F.subtitle => b.subtitle,
+          _F.authors => b.authors.join(', '),
+          _F.publisher => b.publisher,
+          _F.isbn => b.isbn,
+          _F.published => b.published,
+          _F.pages => b.pages?.toString(),
+          _F.language => b.language,
+          _F.format => b.format,
+          _F.series => b.series,
+          _F.genre => b.genre,
+          _F.issueNumber => b.issueNumber,
+          _F.issn => b.issn,
+          _F.loanedTo => b.loanedTo,
+          _F.description => b.description,
+          _F.notes => b.notes,
+          _F.position => b.shelfPosition?.toString(),
+        };
+    _c = {for (final f in _F.values) f: TextEditingController(text: text(f))};
+    _c[_F.isbn]!.addListener(_onIsbnChanged);
+    if (widget.searchOnOpen) {
+      WidgetsBinding.instance.addPostFrameCallback((_) => _searchCatalogs());
+    } else if (widget.focusIsbn) {
+      WidgetsBinding.instance.addPostFrameCallback((_) => _isbnFocus.requestFocus());
+    }
+  }
+
+  @override
+  void dispose() {
+    for (final c in _c.values) {
+      c.dispose();
+    }
+    _isbnFocus.dispose();
+    super.dispose();
+  }
+
+  /// Appena in un libro nuovo, ancora senza titolo, si finisce di scrivere un
+  /// ISBN valido, lo si cerca da soli nei cataloghi.
+  void _onIsbnChanged() {
+    final digits = cleanCode(_c[_F.isbn]!.text);
+    final error = issnFromEan(digits) != null
+        ? context.l10n.isbnIsMagazine
+        : digits.length > 13 || ((digits.length == 10 || digits.length == 13) && toIsbn13(digits) == null)
+            ? context.l10n.isbnInvalidDigits
+            : null;
+    if (error != _isbnError) setState(() => _isbnError = error);
+    if (!_isNew || _kind != ItemKind.book || _c[_F.title]!.text.trim().isNotEmpty) return;
+    final isbn = toIsbn13(_c[_F.isbn]!.text);
+    if (isbn != null && isbn != _searchedIsbn) _searchCatalogs();
+  }
+
+  /// Cerca l'ISBN scritto nei cataloghi online e compila i campi ancora
+  /// vuoti (quelli già scritti non si toccano).
+  Future<void> _searchCatalogs() async {
+    final isbn = toIsbn13(_c[_F.isbn]!.text);
+    if (isbn == null) {
+      _snack(context.l10n.isbnInvalid);
+      return;
+    }
+    if (_searching && isbn == _searchedIsbn) return;
+    setState(() {
+      _searching = true;
+      _searchedIsbn = isbn;
+    });
+    final result = await (widget.lookup ?? bookLookup).lookup(isbn);
+    if (!mounted || isbn != _searchedIsbn) return;
+    setState(() {
+      _searching = false;
+      _result = result;
+      _filled = _apply(result);
+    });
+    if (!_isNew && result.found) {
+      _snack(_filled == 0 ? context.l10n.catalogsNothingToAdd : context.l10n.filledFields(_filled));
+    }
+  }
+
+  int _apply(LookupResult result) {
+    final book = result.book;
+    if (book == null) return 0;
+    var n = 0;
+    void put(_F f, String? value) {
+      if (value == null || value.trim().isEmpty || _c[f]!.text.trim().isNotEmpty) return;
+      _c[f]!.text = value.trim();
+      n++;
+    }
+
+    put(_F.title, book.title);
+    put(_F.subtitle, book.subtitle);
+    put(_F.authors, book.authors.join(', '));
+    put(_F.publisher, book.publisher);
+    put(_F.published, book.year);
+    put(_F.pages, book.pages?.toString());
+    put(_F.language, book.language);
+    put(_F.series, book.series);
+    put(_F.description, book.description);
+    if (result.cover != null && _newCover == null && !_item.hasCover) {
+      _newCover = result.cover;
+      n++;
+    }
+    return n;
+  }
+
+  Future<void> _scan() async {
+    final magazine = _kind == ItemKind.magazine;
+    final code = await scanBookCode(context, books: !magazine, magazines: magazine);
+    if (!mounted) return;
+    switch (code) {
+      case IsbnCode(:final isbn):
+        _c[_F.isbn]!.text = isbn;
+        await _searchCatalogs();
+      case IssnCode(:final issn):
+        setState(() => _c[_F.issn]!.text = issn);
+      case null:
+        break;
+    }
+  }
+
+  void _snack(String message) =>
+      ScaffoldMessenger.maybeOf(context)?.showSnackBar(SnackBar(content: Text(message)));
+
+  String? _v(_F f) {
+    final s = _c[f]!.text.trim();
+    return s.isEmpty ? null : s;
+  }
+
+  Future<void> _pickCover() async {
+    final files = await FilePicker.pickFiles(type: FileType.image);
+    if (files.isEmpty) return;
+    // Una foto del telefono pesa megabyte: si salva in piccolo, come le altre.
+    final bytes = await prepareCover(await files.first.readAsBytes());
+    if (!mounted) return;
+    if (bytes == null) {
+      _snack(context.l10n.notAnImage);
+      return;
+    }
+    setState(() => _newCover = bytes);
+  }
+
+  Future<void> _save() async {
+    if (!_formKey.currentState!.validate()) return;
+    setState(() => _saving = true);
+    final magazine = _kind == ItemKind.magazine;
+    _item
+      ..kind = _kind
+      ..title = _v(_F.title)!
+      ..subtitle = _v(_F.subtitle)
+      ..authors = (_v(_F.authors) ?? '').split(',').map((s) => s.trim()).where((s) => s.isNotEmpty).toList()
+      ..publisher = _v(_F.publisher)
+      ..isbn = magazine ? null : _v(_F.isbn)
+      ..issueNumber = magazine ? _v(_F.issueNumber) : null
+      ..issn = magazine ? _v(_F.issn) : null
+      ..published = _v(_F.published)
+      ..pages = int.tryParse(_v(_F.pages) ?? '')
+      ..language = _v(_F.language)
+      ..format = _v(_F.format)
+      ..series = _v(_F.series)
+      ..genre = _v(_F.genre)
+      ..tags = _tags
+      ..loanedTo = _v(_F.loanedTo)
+      ..description = _v(_F.description)
+      ..notes = _v(_F.notes);
+    final library = widget.library;
+    final saved = await library.save(_item, cover: _newCover);
+    var position = int.tryParse(_v(_F.position) ?? '');
+    // Su un ripiano nuovo, senza un posto indicato, il volume va in fondo a destra.
+    if (position == null && _locationId != null && _locationId != widget.item?.locationId) {
+      position = library.itemsAt(_locationId!).where((i) => i.id != saved.id).length + 1;
+    }
+    final samePlace = widget.item != null &&
+        widget.item!.locationId == _locationId &&
+        widget.item!.shelfPosition == position;
+    if (!samePlace) await library.placeItem(saved, _locationId, position);
+    if (mounted) Navigator.pop(context, saved);
+  }
+
+  Widget _field(_F f, String label,
+      {int lines = 1,
+      TextInputType? keyboard,
+      bool required = false,
+      String? helper,
+      String? error,
+      Widget? suffix,
+      FocusNode? focus}) {
+    return Padding(
+      padding: const EdgeInsets.only(bottom: 12),
+      child: TextFormField(
+        controller: _c[f],
+        focusNode: focus,
+        decoration: InputDecoration(
+            labelText: required ? '$label *' : label,
+            helperText: helper,
+            helperMaxLines: 2,
+            errorText: error,
+            errorMaxLines: 2,
+            suffixIcon: suffix),
+        minLines: lines,
+        maxLines: lines == 1 ? 1 : null,
+        keyboardType: keyboard,
+        textInputAction: lines == 1 ? TextInputAction.next : TextInputAction.newline,
+        validator: required ? (v) => (v ?? '').trim().isEmpty ? context.l10n.requiredField : null : null,
+      ),
+    );
+  }
+
+  Widget _pair(Widget a, Widget b) => Row(crossAxisAlignment: CrossAxisAlignment.start, children: [
+        Expanded(child: a),
+        const SizedBox(width: 12),
+        Expanded(child: b),
+      ]);
+
+  /// Gli altri volumi della biblioteca con lo stesso ISBN.
+  List<Item> _duplicates() {
+    final isbn = toIsbn13(_c[_F.isbn]!.text);
+    if (isbn == null) return const [];
+    return widget.library.items.where((i) => i.id != _item.id && sameIsbn(i.isbn, isbn)).toList();
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final t = context.l10n;
+    final magazine = _kind == ItemKind.magazine;
+    final shelf = widget.library.location(_locationId);
+    final parent = widget.library.location(shelf?.parentId);
+    final shelfBookcase = shelf != null && shelf.isBookcaseShelf && parent != null && parent.isBookcase ? parent : null;
+    return Scaffold(
+      appBar: AppBar(
+        leading: IconButton(icon: const Icon(Icons.close), tooltip: t.cancel, onPressed: () => Navigator.pop(context)),
+        title: Text(switch ((widget.item == null, magazine)) {
+          (true, true) => t.newMagazine,
+          (true, false) => t.newBook,
+          (false, true) => t.editMagazine,
+          (false, false) => t.editBook,
+        }),
+        actions: [
+          Padding(
+            padding: const EdgeInsets.only(right: 8),
+            child: FilledButton(onPressed: _saving ? null : _save, child: Text(t.save)),
+          ),
+        ],
+      ),
+      body: Form(
+        key: _formKey,
+        child: ListView(padding: const EdgeInsets.all(16), children: [
+          SegmentedButton<ItemKind>(
+            segments: [
+              for (final k in ItemKind.values) ButtonSegment(value: k, label: Text(k.label)),
+            ],
+            selected: {_kind},
+            onSelectionChanged: (s) => setState(() => _kind = s.first),
+          ),
+          const SizedBox(height: 16),
+          if (magazine) ...[
+            _field(_F.title, t.fieldMagazineTitle, required: true),
+            _pair(_field(_F.issueNumber, t.fieldIssueNumber), _field(_F.published, t.fieldIssueDate)),
+            _field(_F.issn, 'ISSN',
+                suffix: IconButton(
+                  tooltip: t.scanBarcode,
+                  icon: const Icon(Icons.barcode_reader),
+                  onPressed: _scan,
+                )),
+            _field(_F.subtitle, t.fieldCoverTitle),
+            _field(_F.publisher, t.fieldPublisher),
+          ] else ...[
+            _field(
+              _F.isbn,
+              'ISBN',
+              keyboard: TextInputType.number,
+              focus: _isbnFocus,
+              error: _isbnError,
+              helper: _isNew ? t.isbnHelper : null,
+              suffix: Row(mainAxisSize: MainAxisSize.min, children: [
+                IconButton(
+                  tooltip: t.scanBarcode,
+                  icon: const Icon(Icons.barcode_reader),
+                  onPressed: _searching ? null : _scan,
+                ),
+                _searching
+                    ? const Padding(
+                        padding: EdgeInsets.all(12),
+                        child: SizedBox.square(dimension: 24, child: CircularProgressIndicator(strokeWidth: 2.5)),
+                      )
+                    : IconButton(
+                        tooltip: t.searchCatalogsTooltip,
+                        icon: const Icon(Icons.manage_search),
+                        onPressed: _searchCatalogs,
+                      ),
+              ]),
+            ),
+            _LookupNotice(
+              searching: _searching,
+              result: _result,
+              isNew: _isNew,
+              duplicates: _duplicates(),
+              onRetry: _searchCatalogs,
+            ),
+            _field(_F.title, t.fieldTitle, required: true),
+            _field(_F.subtitle, t.fieldSubtitle),
+            _field(_F.authors, t.fieldAuthors, helper: t.authorsHelper),
+            _pair(_field(_F.publisher, t.fieldPublisher), _field(_F.published, t.fieldYear)),
+          ],
+          _pair(_field(_F.pages, t.fieldPages, keyboard: TextInputType.number), _field(_F.language, t.fieldLanguage)),
+          _pair(_field(_F.format, t.fieldFormat), _field(_F.genre, t.fieldGenre)),
+          if (!magazine) _field(_F.series, t.fieldSeries),
+          Padding(
+            padding: const EdgeInsets.only(bottom: 16),
+            child: TagEditor(
+              tags: _tags,
+              suggestions: widget.library.tags.keys.toList(),
+              onChanged: (t) => setState(() => _tags = t),
+            ),
+          ),
+          const SizedBox(height: 8),
+          Text(t.whereItIs, style: Theme.of(context).textTheme.titleMedium),
+          const SizedBox(height: 8),
+          Card(
+            margin: const EdgeInsets.only(bottom: 12),
+            child: ListTile(
+              leading: Icon(Icons.shelves, color: Theme.of(context).colorScheme.primary),
+              title: Text(_locationId == null ? t.placeNotSet : widget.library.pathLabel(_locationId)),
+              subtitle: _locationId == null ? Text(t.placeNotSetHint) : null,
+              trailing: Text(_locationId == null ? t.choose : t.change),
+              onTap: () async {
+                final picked = await pickPlace(context, widget.library, _locationId);
+                if (picked != null) setState(() => _locationId = picked.id);
+              },
+            ),
+          ),
+          if (shelfBookcase != null)
+            Padding(
+              padding: const EdgeInsets.only(bottom: 12),
+              child: BookcaseView(
+                library: widget.library,
+                bookcase: shelfBookcase,
+                highlightShelfId: _locationId,
+                maxHeight: 180,
+              ),
+            ),
+          if (_locationId != null)
+            _field(_F.position, t.fieldPosition, keyboard: TextInputType.number, helper: t.positionHelper),
+          _field(_F.loanedTo, t.fieldLentTo),
+          _field(_F.description, t.fieldDescription, lines: 3),
+          _field(_F.notes, t.fieldNotes, lines: 3),
+          Row(children: [
+            if (_newCover != null)
+              Padding(
+                padding: const EdgeInsets.only(right: 12),
+                child: ClipRRect(
+                  borderRadius: BorderRadius.circular(3),
+                  child: Image.memory(_newCover!, width: 56, height: 83, fit: BoxFit.cover),
+                ),
+              )
+            else if (_item.hasCover && _item.id != null)
+              Padding(
+                padding: const EdgeInsets.only(right: 12),
+                child: ItemCover(library: widget.library, item: _item, width: 56),
+              ),
+            OutlinedButton.icon(
+              onPressed: _pickCover,
+              icon: const Icon(Icons.image_outlined),
+              label: Text(_newCover != null || _item.hasCover ? t.changeCover : t.addCover),
+            ),
+          ]),
+        ]),
+      ),
+    );
+  }
+}
+
+/// Sotto l'ISBN: la ricerca in corso, cosa si è trovato e dove, e un avviso
+/// se il libro è già in biblioteca.
+class _LookupNotice extends StatelessWidget {
+  const _LookupNotice({
+    required this.searching,
+    required this.result,
+    required this.isNew,
+    required this.duplicates,
+    required this.onRetry,
+  });
+
+  final bool searching;
+  final LookupResult? result;
+  final bool isNew;
+  final List<Item> duplicates;
+  final VoidCallback onRetry;
+
+  @override
+  Widget build(BuildContext context) {
+    final t = context.l10n;
+    final scheme = Theme.of(context).colorScheme;
+    final r = result;
+    final lines = <Widget>[];
+    if (duplicates.isNotEmpty) {
+      final d = duplicates.first;
+      lines.add(_line(
+        context,
+        Icons.warning_amber_rounded,
+        scheme.error,
+        duplicates.length == 1 ? t.alreadyHaveBook(d.displayTitle) : t.alreadyHaveCopies(duplicates.length),
+      ));
+    }
+    if (searching) {
+      lines.add(_line(context, Icons.travel_explore, scheme.primary, t.searchingCatalogs));
+    } else if (r != null && isNew) {
+      if (r.found) {
+        lines.add(_line(
+          context,
+          Icons.check_circle_outline,
+          scheme.primary,
+          t.dataFoundIn(t.joinAnd(r.book!.sources.map((s) => s.label).toList())),
+        ));
+      } else if (r.offline) {
+        lines.add(_line(context, Icons.cloud_off, scheme.error,
+            t.catalogsOffline,
+            action: TextButton(onPressed: onRetry, child: Text(t.tryAgain))));
+      } else {
+        lines.add(_line(context, Icons.info_outline, scheme.onSurfaceVariant,
+            t.isbnNotFound));
+      }
+    }
+    if (lines.isEmpty) return const SizedBox.shrink();
+    return Card(
+      margin: const EdgeInsets.only(bottom: 16),
+      color: scheme.surfaceContainerHighest,
+      child: Padding(
+        padding: const EdgeInsets.fromLTRB(12, 10, 12, 10),
+        child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+          if (searching) const Padding(padding: EdgeInsets.only(bottom: 8), child: LinearProgressIndicator()),
+          ...lines,
+        ]),
+      ),
+    );
+  }
+
+  Widget _line(BuildContext context, IconData icon, Color color, String text, {Widget? action}) {
+    return Padding(
+      padding: const EdgeInsets.symmetric(vertical: 2),
+      child: Row(children: [
+        Icon(icon, size: 20, color: color),
+        const SizedBox(width: 10),
+        Expanded(child: Text(text)),
+        ?action,
+      ]),
+    );
+  }
+}

@@ -1,0 +1,164 @@
+// Copyright (C) 2026 Gianmarco Florio
+// SPDX-License-Identifier: GPL-3.0-or-later
+//
+// This file is part of Katáloga.
+//
+// Katáloga is free software: you can redistribute it and/or modify it under
+// the terms of the GNU General Public License as published by the Free Software
+// Foundation, either version 3 of the License, or (at your option) any later
+// version.
+//
+// Katáloga is distributed in the hope that it will be useful, but WITHOUT ANY
+// WARRANTY; without even the implied warranty of MERCHANTABILITY or FITNESS FOR
+// A PARTICULAR PURPOSE. See the GNU General Public License for more details.
+//
+// You should have received a copy of the GNU General Public License along with
+// Katáloga. If not, see <https://www.gnu.org/licenses/>.
+
+import 'dart:convert';
+import 'dart:typed_data';
+
+import 'package:archive/archive.dart';
+import 'package:crypto/crypto.dart';
+
+import '../l10n/l10n.dart';
+import '../models/item.dart';
+import '../models/location.dart';
+
+/// Formato del file della biblioteca nel cloud.
+const syncFormat = 'kataloga-sync';
+const syncVersion = 1;
+
+typedef SyncRecord = Map<String, Object?>;
+
+/// Tutta la biblioteca in una forma che non dipende dal dispositivo: ogni
+/// volume e ogni luogo è indicato dal suo identificativo stabile (`uid`) e i
+/// riferimenti fra loro usano quegli identificativi, non i numeri locali.
+///
+/// Un volume ha `location` (uid del luogo) e `cover` (impronta della
+/// copertina) al posto di `locationId` e `hasCover`; un luogo ha `parent`
+/// al posto di `parentId`.
+class SyncSnapshot {
+  SyncSnapshot({Map<String, SyncRecord>? items, Map<String, SyncRecord>? locations})
+    : items = items ?? {},
+      locations = locations ?? {};
+
+  final Map<String, SyncRecord> items;
+  final Map<String, SyncRecord> locations;
+
+  bool get isEmpty => items.isEmpty && locations.isEmpty;
+
+  /// Volumi veri (esclusi i desideri), per i messaggi all'utente.
+  int get volumeCount => items.values.where((m) => m['wishlist'] != true).length;
+
+  Set<String> get coverHashes => {
+    for (final m in items.values)
+      if (m['cover'] is String) m['cover'] as String,
+  };
+
+  Map<String, Object?> toJson() => {'items': items, 'locations': locations};
+
+  factory SyncSnapshot.fromJson(Map<String, Object?> json) {
+    Map<String, SyncRecord> read(Object? v) => {
+      for (final e in ((v as Map?) ?? const {}).entries) e.key as String: (e.value as Map).cast<String, Object?>(),
+    };
+    return SyncSnapshot(items: read(json['items']), locations: read(json['locations']));
+  }
+
+  SyncSnapshot copy() => SyncSnapshot.fromJson(jsonDecode(jsonEncode(toJson())) as Map<String, Object?>);
+
+  bool sameAs(SyncSnapshot other) => deepEquals(items, other.items) && deepEquals(locations, other.locations);
+
+  /// Il file da mettere nel cloud: JSON compresso.
+  Uint8List encode({DateTime? now}) {
+    final json = jsonEncode({
+      'format': syncFormat,
+      'version': syncVersion,
+      'updatedAt': (now ?? DateTime.now()).toUtc().toIso8601String(),
+      ...toJson(),
+    });
+    return Uint8List.fromList(const GZipEncoder().encodeBytes(utf8.encode(json)));
+  }
+
+  static SyncSnapshot decode(Uint8List bytes) {
+    final Object? json;
+    try {
+      json = jsonDecode(utf8.decode(const GZipDecoder().decodeBytes(bytes)));
+    } catch (_) {
+      throw FormatException(tr.cloudDamaged);
+    }
+    if (json is! Map || json['format'] != syncFormat) {
+      throw FormatException(tr.cloudNotKataloga);
+    }
+    if ((json['version'] as num? ?? 0) > syncVersion) {
+      throw FormatException(tr.cloudTooNew);
+    }
+    return SyncSnapshot.fromJson(json.cast<String, Object?>());
+  }
+}
+
+/// Impronta di una copertina: le stesse immagini hanno la stessa impronta,
+/// così ogni copertina si carica nel cloud una volta sola.
+String coverHash(Uint8List bytes) => sha256.convert(bytes).toString().substring(0, 32);
+
+/// Un volume in forma di sincronizzazione.
+SyncRecord itemRecord(Item item, {required String? locationUid, required String? cover}) {
+  final m = item.toMap()
+    ..remove('uid')
+    ..remove('locationId')
+    ..remove('hasCover');
+  if (locationUid != null) m['location'] = locationUid;
+  if (cover != null) m['cover'] = cover;
+  return m;
+}
+
+/// Mappa da salvare nel database locale per un volume arrivato dal cloud.
+Map<String, Object?> itemFromRecord(String uid, SyncRecord r, {required int? locationId}) {
+  final m = {...r}
+    ..remove('location')
+    ..remove('cover');
+  // Passa dal modello: tiene solo i campi conosciuti e li normalizza.
+  final item = Item.fromMap(m)
+    ..uid = uid
+    ..locationId = locationId
+    ..hasCover = r['cover'] != null;
+  if (locationId == null) item.shelfPosition = null;
+  return item.toMap();
+}
+
+SyncRecord locationRecord(Location loc, {required String? parentUid}) {
+  final m = loc.toMap()
+    ..remove('uid')
+    ..remove('parentId');
+  if (parentUid != null) m['parent'] = parentUid;
+  return m;
+}
+
+Map<String, Object?> locationFromRecord(String uid, SyncRecord r, {required int? parentId}) {
+  final m = {...r}..remove('parent');
+  return (Location.fromMap(m)
+        ..uid = uid
+        ..parentId = parentId)
+      .toMap();
+}
+
+/// Uguaglianza profonda fra valori JSON. I numeri si confrontano per valore
+/// (80 e 80.0 sono uguali: il web non li distingue).
+bool deepEquals(Object? a, Object? b) {
+  if (a is num && b is num) return a == b;
+  if (a is List && b is List) {
+    if (a.length != b.length) return false;
+    for (var i = 0; i < a.length; i++) {
+      if (!deepEquals(a[i], b[i])) return false;
+    }
+    return true;
+  }
+  if (a is Map && b is Map) {
+    if (a.length != b.length) return false;
+    for (final k in a.keys) {
+      if (!b.containsKey(k) || !deepEquals(a[k], b[k])) return false;
+    }
+    return true;
+  }
+  return a == b;
+}

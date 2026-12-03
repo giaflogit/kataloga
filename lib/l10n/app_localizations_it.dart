@@ -1,0 +1,1377 @@
+// Copyright (C) 2026 Gianmarco Florio
+// SPDX-License-Identifier: GPL-3.0-or-later
+//
+// This file is part of Katáloga.
+//
+// Katáloga is free software: you can redistribute it and/or modify it under
+// the terms of the GNU General Public License as published by the Free Software
+// Foundation, either version 3 of the License, or (at your option) any later
+// version.
+//
+// Katáloga is distributed in the hope that it will be useful, but WITHOUT ANY
+// WARRANTY; without even the implied warranty of MERCHANTABILITY or FITNESS FOR
+// A PARTICULAR PURPOSE. See the GNU General Public License for more details.
+//
+// You should have received a copy of the GNU General Public License along with
+// Katáloga. If not, see <https://www.gnu.org/licenses/>.
+
+// ignore: unused_import
+import 'package:intl/intl.dart' as intl;
+
+import 'app_localizations.dart';
+
+// ignore_for_file: type=lint
+
+/// The translations for Italian (`it`).
+class AppLocalizationsIt extends AppLocalizations {
+  AppLocalizationsIt([String locale = 'it']) : super(locale);
+
+  @override
+  String get cancel => 'Annulla';
+
+  @override
+  String get save => 'Salva';
+
+  @override
+  String get close => 'Chiudi';
+
+  @override
+  String get delete => 'Elimina';
+
+  @override
+  String get edit => 'Modifica';
+
+  @override
+  String get rename => 'Rinomina';
+
+  @override
+  String get more => 'Altro';
+
+  @override
+  String get back => 'Indietro';
+
+  @override
+  String get tryAgain => 'Riprova';
+
+  @override
+  String get next => 'Avanti';
+
+  @override
+  String get add => 'Aggiungi';
+
+  @override
+  String get choose => 'Scegli';
+
+  @override
+  String get change => 'Cambia';
+
+  @override
+  String get name => 'Nome';
+
+  @override
+  String get book => 'Libro';
+
+  @override
+  String get magazine => 'Rivista';
+
+  @override
+  String get read => 'Letto';
+
+  @override
+  String get toRead => 'Da leggere';
+
+  @override
+  String get wishlist => 'Lista desideri';
+
+  @override
+  String volumes(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count volumi',
+      one: '1 volume',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String places(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count luoghi',
+      one: '1 luogo',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String lentTo(String name) {
+    return 'In prestito a $name';
+  }
+
+  @override
+  String fromLeft(String position) {
+    return '$position da sinistra';
+  }
+
+  @override
+  String positionTitle(String position, String title) {
+    return '$position da sinistra: $title';
+  }
+
+  @override
+  String listAnd(String first, String last) {
+    return '$first e $last';
+  }
+
+  @override
+  String get requiredField => 'Campo obbligatorio';
+
+  @override
+  String rangeError(String min, String max) {
+    return 'Da $min a $max';
+  }
+
+  @override
+  String get whereItIs => 'Dove si trova';
+
+  @override
+  String get scanBarcode => 'Leggi il codice a barre';
+
+  @override
+  String get addBookOrMagazine => 'Aggiungi un libro o una rivista';
+
+  @override
+  String get importFromOtherApp => 'Importa da un\'altra app';
+
+  @override
+  String get privacy => 'Privacy';
+
+  @override
+  String get syncTitle => 'Sincronizzazione nel cloud';
+
+  @override
+  String get saveBackup => 'Salva un backup';
+
+  @override
+  String get restoreBackup => 'Ripristina da un backup';
+
+  @override
+  String get libraryTab => 'Biblioteca';
+
+  @override
+  String get shelvesTab => 'Scaffali';
+
+  @override
+  String issueTitle(String title, String number) {
+    return '$title n. $number';
+  }
+
+  @override
+  String shelfName(String index) {
+    return 'Ripiano $index';
+  }
+
+  @override
+  String sideShelfName(String side, String index) {
+    return 'Lato $side, ripiano $index';
+  }
+
+  @override
+  String get untitled => '(senza titolo)';
+
+  @override
+  String get filterAll => 'Tutti';
+
+  @override
+  String get filterBooks => 'Libri';
+
+  @override
+  String get filterMagazines => 'Riviste';
+
+  @override
+  String get filterLoaned => 'In prestito';
+
+  @override
+  String get filterWishlist => 'Desideri';
+
+  @override
+  String addedToLibrary(String title) {
+    return '«$title» è in biblioteca';
+  }
+
+  @override
+  String get scanAnother => 'Leggi un altro';
+
+  @override
+  String get tagFilterTitle => 'Mostra solo i volumi con il tag';
+
+  @override
+  String get addTooltip => 'Aggiungi (Ctrl+N)';
+
+  @override
+  String get selectItem => 'Seleziona un libro o una rivista';
+
+  @override
+  String get myLibrary => 'La mia biblioteca';
+
+  @override
+  String aboutVersion(String version) {
+    return 'Versione $version';
+  }
+
+  @override
+  String get versionDevelopment => 'sviluppo';
+
+  @override
+  String get versionTestChannel => 'prova';
+
+  @override
+  String get aboutLegalese =>
+      'Un progetto di Gianmarco Florio.\nSuggerimenti e segnalazioni: giaflogit@gmail.com\n\nCopyright © 2026 Gianmarco Florio.\nSoftware libero, licenza GNU GPL versione 3, fornito senza alcuna garanzia: vedi ⋮ › Note legali.\nCodice sorgente: github.com/giaflogit/kataloga';
+
+  @override
+  String get aboutMenu => 'Informazioni e versione';
+
+  @override
+  String get languageMenu => 'Lingua';
+
+  @override
+  String itemsAndVersion(int count, String version) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count volumi',
+      one: '1 volume',
+    );
+    return '$_temp0 · versione $version';
+  }
+
+  @override
+  String get searchHint => 'Cerca titolo, autore, ISBN (Ctrl+F)';
+
+  @override
+  String get clear => 'Cancella';
+
+  @override
+  String get removeFilter => 'Togli il filtro';
+
+  @override
+  String get tags => 'Tag';
+
+  @override
+  String get noResults => 'Nessun risultato';
+
+  @override
+  String get noLocation => 'Posizione non indicata';
+
+  @override
+  String get emptyLibraryTitle => 'La tua biblioteca è vuota';
+
+  @override
+  String get emptyLibraryText =>
+      'Aggiungi un libro o una rivista, oppure importa i dati da un\'altra app.';
+
+  @override
+  String get languageTitle => 'Lingua dell\'app';
+
+  @override
+  String get languageDevice => 'Come il dispositivo';
+
+  @override
+  String languageDeviceNow(String language) {
+    return 'Ora: $language';
+  }
+
+  @override
+  String get scanBarcodeSubtitle =>
+      'Con la fotocamera: i dati li cerco io nei cataloghi online';
+
+  @override
+  String get typeIsbn => 'Scrivi il codice ISBN';
+
+  @override
+  String get typeIsbnSubtitle =>
+      'Le cifre sotto il codice a barre, o nelle prime pagine';
+
+  @override
+  String get fillByHand => 'Compila a mano';
+
+  @override
+  String get addPrivacyNote =>
+      'Per la ricerca invio solo il codice ISBN al catalogo SBN, a Google Books e a Open Library.';
+
+  @override
+  String get backupWhere => 'Dove salvare il backup';
+
+  @override
+  String backupSaved(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count volumi',
+      one: '1 volume',
+    );
+    return 'Backup salvato: $_temp0. Tienine una copia anche fuori da questo dispositivo.';
+  }
+
+  @override
+  String backupFailed(String error) {
+    return 'Backup non riuscito: $error';
+  }
+
+  @override
+  String get restoreChoose => 'Scegli il backup di Katáloga';
+
+  @override
+  String get restoreTitle => 'Ripristinare questo backup?';
+
+  @override
+  String restoreContains(String items, String places) {
+    return 'Il backup contiene $items e $places.';
+  }
+
+  @override
+  String restoreContainsDated(String date, String items, String places) {
+    return 'Il backup del $date contiene $items e $places.';
+  }
+
+  @override
+  String restoreReplaces(String items) {
+    return 'Quello che c\'è ora in Katáloga ($items) verrà sostituito.';
+  }
+
+  @override
+  String get restore => 'Ripristina';
+
+  @override
+  String restored(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Ripristinati $count volumi.',
+      one: 'Ripristinato 1 volume.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String restoreFailed(String error) {
+    return 'Ripristino non riuscito: $error';
+  }
+
+  @override
+  String get backupNever => 'Non hai ancora salvato un backup.';
+
+  @override
+  String backupLast(String date) {
+    return 'Ultimo backup il $date: ci sono modifiche nuove.';
+  }
+
+  @override
+  String get saveBackupShort => 'Salva backup';
+
+  @override
+  String get backupNotKataloga => 'Questo file non è un backup di Katáloga.';
+
+  @override
+  String get backupDamaged => 'Il backup è danneggiato e non si può leggere.';
+
+  @override
+  String get backupTooNew =>
+      'Questo backup viene da una versione più nuova di Katáloga: aggiorna l\'app e riprova.';
+
+  @override
+  String get importChoose => 'Scegli il file da importare';
+
+  @override
+  String get importRunning => 'Importazione in corso…';
+
+  @override
+  String get importIsBackup =>
+      'Questo è un backup di Katáloga: usa \"Ripristina da un backup\".';
+
+  @override
+  String importDone(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Importati $count volumi.',
+      one: 'Importato 1 volume.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String importDoneSkipped(int count, int skipped) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Importati $count volumi',
+      one: 'Importato 1 volume',
+    );
+    String _temp1 = intl.Intl.pluralLogic(
+      skipped,
+      locale: localeName,
+      other: '$skipped erano già presenti',
+      one: '1 era già presente',
+    );
+    return '$_temp0 ($_temp1).';
+  }
+
+  @override
+  String importFailed(String error) {
+    return 'Importazione non riuscita: $error';
+  }
+
+  @override
+  String get importNoDatabase =>
+      'Nel file .zip non c\'è un database da importare.';
+
+  @override
+  String get importUnknownDatabase =>
+      'Questo database non è un backup che Katáloga sa leggere.';
+
+  @override
+  String get importWebUnsupported =>
+      'Questo backup è in un formato che la versione web non sa leggere. Importalo dall\'app Android, oppure usa il file biblioteca_recuperata.zip.';
+
+  @override
+  String importDatabaseError(String error) {
+    return 'Impossibile leggere il database: $error';
+  }
+
+  @override
+  String get importJsonInvalid => 'Il file JSON non è valido.';
+
+  @override
+  String get importJsonEmpty => 'Nel file JSON non ci sono libri.';
+
+  @override
+  String get privacyIntro =>
+      'Katáloga non ha un server suo e non raccoglie dati: la tua biblioteca resta su questo dispositivo, nei file di backup che salvi tu e, se lo colleghi, nel tuo Google Drive.';
+
+  @override
+  String get privacyDrive =>
+      'Se colleghi Google Drive, la biblioteca viene copiata nel tuo Drive, in una cartella «Katáloga». Katáloga può vedere solo i file che crea lei, non gli altri tuoi file, e nessun altro vede i tuoi libri. Puoi scollegare il Drive quando vuoi.';
+
+  @override
+  String get privacyIsbnTitle => 'Ricerca per ISBN';
+
+  @override
+  String get privacyIsbn =>
+      'Quando cerchi un libro, Katáloga invia soltanto il codice ISBN a questi cataloghi pubblici, per avere titolo, autori, editore e copertina:\n• catalogo SBN delle biblioteche italiane (ICCU, opac.sbn.it)\n• Google Books (Google)\n• Open Library (Internet Archive)\nLe copertine si scaricano da Open Library e da Google Books. Come per ogni sito, questi servizi vedono l\'indirizzo internet della connessione; nessun altro dato tuo viene inviato.';
+
+  @override
+  String get privacyCameraTitle => 'Fotocamera';
+
+  @override
+  String get privacyCamera =>
+      'Serve solo a leggere il codice a barre, direttamente sul dispositivo. Le immagini non vengono salvate né inviate a nessuno.';
+
+  @override
+  String get notFound => 'Non trovato';
+
+  @override
+  String get fieldIssue => 'Numero';
+
+  @override
+  String get fieldPublisher => 'Editore';
+
+  @override
+  String get fieldIssueDateShort => 'Uscita';
+
+  @override
+  String get fieldPublishedShort => 'Pubblicazione';
+
+  @override
+  String get fieldPages => 'Pagine';
+
+  @override
+  String get fieldLanguage => 'Lingua';
+
+  @override
+  String get fieldFormat => 'Formato';
+
+  @override
+  String get fieldSeries => 'Collana o serie';
+
+  @override
+  String get fieldGenre => 'Genere';
+
+  @override
+  String get fieldReadOn => 'Letto il';
+
+  @override
+  String get fieldAddedOn => 'Aggiunto il';
+
+  @override
+  String get fieldDescription => 'Descrizione';
+
+  @override
+  String get fieldNotes => 'Note';
+
+  @override
+  String get deleteItemTitle => 'Eliminare?';
+
+  @override
+  String deleteItemText(String title) {
+    return '\"$title\" verrà tolto dalla biblioteca.';
+  }
+
+  @override
+  String get placeSet => 'Indica';
+
+  @override
+  String get placeMove => 'Sposta';
+
+  @override
+  String get noLocationYet => 'Posizione non ancora indicata.';
+
+  @override
+  String ratingOf(int n) {
+    return '$n su 5';
+  }
+
+  @override
+  String removeTag(String tag) {
+    return 'Togli \"$tag\"';
+  }
+
+  @override
+  String get addTag => 'Aggiungi un tag';
+
+  @override
+  String get addTagHelper =>
+      'Es. \"da regalare\", \"cucina\", \"autografato\". Invio per confermare';
+
+  @override
+  String get newMagazine => 'Nuova rivista';
+
+  @override
+  String get newBook => 'Nuovo libro';
+
+  @override
+  String get editMagazine => 'Modifica rivista';
+
+  @override
+  String get editBook => 'Modifica libro';
+
+  @override
+  String get fieldMagazineTitle => 'Testata';
+
+  @override
+  String get fieldIssueNumber => 'Numero';
+
+  @override
+  String get fieldIssueDate => 'Data di uscita';
+
+  @override
+  String get fieldCoverTitle => 'Titolo di copertina o tema';
+
+  @override
+  String get isbnHelper =>
+      'Scrivilo o leggi il codice a barre: i dati li cerco io nei cataloghi online';
+
+  @override
+  String get searchCatalogsTooltip =>
+      'Cerca nei cataloghi online e compila i campi vuoti';
+
+  @override
+  String get fieldTitle => 'Titolo';
+
+  @override
+  String get fieldSubtitle => 'Sottotitolo';
+
+  @override
+  String get fieldAuthors => 'Autori';
+
+  @override
+  String get authorsHelper => 'Più autori separati da virgola';
+
+  @override
+  String get fieldYear => 'Anno di pubblicazione';
+
+  @override
+  String get placeNotSet => 'Non indicato';
+
+  @override
+  String get placeNotSetHint =>
+      'Scegli la stanza, il mobile e il ripiano, o creali qui';
+
+  @override
+  String get fieldPosition => 'Posto sul ripiano';
+
+  @override
+  String get positionHelper =>
+      'Contando da sinistra; se lo lasci vuoto va in fondo';
+
+  @override
+  String get fieldLentTo => 'Prestato a';
+
+  @override
+  String get changeCover => 'Cambia copertina';
+
+  @override
+  String get addCover => 'Aggiungi copertina';
+
+  @override
+  String get isbnIsMagazine =>
+      'È il codice di una rivista: scegli «Rivista» qui sopra';
+
+  @override
+  String get isbnInvalidDigits => 'Codice non valido: controlla le cifre';
+
+  @override
+  String get isbnInvalid =>
+      'Il codice ISBN non è valido: controlla le cifre (sono 13, o 10 nei libri più vecchi).';
+
+  @override
+  String get catalogsNothingToAdd =>
+      'Nei cataloghi non c\'è niente da aggiungere';
+
+  @override
+  String filledFields(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Compilati $count campi vuoti',
+      one: 'Compilato 1 campo vuoto',
+    );
+    return '$_temp0: controlla e salva';
+  }
+
+  @override
+  String get notAnImage => 'Questo file non sembra un\'immagine';
+
+  @override
+  String alreadyHaveBook(String title) {
+    return 'Hai già questo libro: «$title».';
+  }
+
+  @override
+  String alreadyHaveCopies(int count) {
+    return 'Hai già $count copie di questo libro.';
+  }
+
+  @override
+  String get searchingCatalogs => 'Cerco nei cataloghi online…';
+
+  @override
+  String dataFoundIn(String sources) {
+    return 'Dati trovati su $sources. Controllali e premi Salva.';
+  }
+
+  @override
+  String get catalogsOffline =>
+      'Non riesco a raggiungere i cataloghi online: sei senza connessione? Puoi riprovare o compilare a mano.';
+
+  @override
+  String get isbnNotFound =>
+      'Questo ISBN non è nei cataloghi online: compila tu i campi.';
+
+  @override
+  String get catalogSbn => 'catalogo SBN delle biblioteche italiane';
+
+  @override
+  String get scanHintBook => 'Inquadra il codice a barre del libro';
+
+  @override
+  String get scanHintMagazine => 'Inquadra il codice a barre della rivista';
+
+  @override
+  String get scanMagazineCodeTitle => 'È il codice di una rivista';
+
+  @override
+  String get scanMagazineCodeText =>
+      'Per un libro serve il codice ISBN, che comincia con 978 o 979.';
+
+  @override
+  String get scanBookCodeTitle => 'È il codice di un libro';
+
+  @override
+  String get scanBookCodeText =>
+      'Per una rivista serve il codice che comincia con 977.';
+
+  @override
+  String get scanNotIsbnTitle => 'Non è un codice ISBN';
+
+  @override
+  String get scanNotIsbnText =>
+      'Cerca il codice a barre con scritto ISBN sopra, di solito sul retro.';
+
+  @override
+  String get home => 'Casa';
+
+  @override
+  String get tapShelfWhere => 'Tocca il ripiano dove si trova.';
+
+  @override
+  String putIn(String name) {
+    return 'Metti in \"$name\"';
+  }
+
+  @override
+  String newPlaceLevel(String level) {
+    String _temp0 = intl.Intl.selectLogic(level, {
+      'room': 'Nuova stanza',
+      'furniture': 'Nuovo mobile',
+      'shelf': 'Nuovo ripiano',
+      'other': 'Nuovo luogo',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String addPlaceLevel(String level) {
+    String _temp0 = intl.Intl.selectLogic(level, {
+      'room': 'Aggiungi stanza',
+      'furniture': 'Aggiungi mobile',
+      'shelf': 'Aggiungi ripiano',
+      'other': 'Aggiungi luogo',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String placeNameHint(String level) {
+    String _temp0 = intl.Intl.selectLogic(level, {
+      'room': 'Es. Soggiorno',
+      'furniture': 'Es. Libreria grande',
+      'shelf': 'Es. Ripiano 3',
+      'other': 'Es. Scatola blu',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String get newFurnitureHint => 'Per esempio una libreria, con le sue misure';
+
+  @override
+  String get noPosition => 'Nessuna posizione';
+
+  @override
+  String get enterName => 'Scrivi un nome';
+
+  @override
+  String get kindBookcase => 'Libreria';
+
+  @override
+  String get kindWall => 'Mensole';
+
+  @override
+  String get kindOther => 'Altro';
+
+  @override
+  String get columns => 'Colonne';
+
+  @override
+  String get shelvesCountField => 'Ripiani';
+
+  @override
+  String get wallShelvesCountField => 'Mensole';
+
+  @override
+  String get width => 'Larghezza';
+
+  @override
+  String get height => 'Altezza';
+
+  @override
+  String get bookcaseRoughHelp =>
+      'Misure di massima del mobile. Subito dopo potrai dare a ogni ripiano la sua larghezza, altezza e posizione, e aggiungere un lato ad angolo.';
+
+  @override
+  String get wallRoughHelp =>
+      'Mensole appese a una parete, senza un mobile intorno. Subito dopo potrai dare a ognuna la sua larghezza e la sua posizione.';
+
+  @override
+  String get plainPlaceHelp =>
+      'Un mobile, una scatola o un altro luogo, senza disegno.';
+
+  @override
+  String deletePlaceTitle(String name) {
+    return 'Eliminare \"$name\"?';
+  }
+
+  @override
+  String get deletePlaceChildren =>
+      'Verranno eliminati anche i luoghi che contiene.';
+
+  @override
+  String deletePlaceItemsNoPlace(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'I $count volumi che si trovano qui resteranno senza posizione.',
+      one: 'Il volume che si trova qui resterà senza posizione.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String deletePlaceItemsMove(int count, String parent) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'I $count volumi che si trovano qui passeranno in \"$parent\".',
+      one: 'Il volume che si trova qui passerà in \"$parent\".',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get bookcaseMeasures => 'Misure della libreria';
+
+  @override
+  String get drawAsBookcase => 'Disegna come libreria';
+
+  @override
+  String get describeHomeTitle => 'Descrivi la tua casa';
+
+  @override
+  String get describeHomeText =>
+      'Aggiungi le stanze, poi in ogni stanza i mobili e in ogni mobile i ripiani. Così di ogni libro saprai esattamente dove si trova.';
+
+  @override
+  String get tapShelfCloseUp => 'Tocca un ripiano per vederlo da vicino.';
+
+  @override
+  String get shelfMeasuresButton => 'Misure e posizione dei ripiani';
+
+  @override
+  String get leftToRight => 'Da sinistra a destra';
+
+  @override
+  String get reorderHelp =>
+      'Per cambiare l\'ordine trascina un libro dove vuoi: col dito tienilo premuto un attimo, col mouse prendilo e spostalo.';
+
+  @override
+  String get reorderHandleHelp =>
+      'Trascina un libro dai puntini a destra per cambiargli posto';
+
+  @override
+  String get dragToMove => 'Trascina per cambiare posto';
+
+  @override
+  String get dragSpineHint => 'Tieni premuto e trascina per spostarlo';
+
+  @override
+  String get positionNotSet => 'Posto non indicato';
+
+  @override
+  String placesInside(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count luoghi dentro',
+      one: '1 luogo dentro',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get shelvesSubtitle => 'Stanze, mobili e ripiani della tua casa';
+
+  @override
+  String get emptyShelf => 'Ripiano vuoto';
+
+  @override
+  String shelvesCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count ripiani',
+      one: '1 ripiano',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String cornerSides(int count) {
+    return '$count lati ad angolo';
+  }
+
+  @override
+  String get sidesOpenNote => 'lati affiancati come se l\'angolo fosse aperto';
+
+  @override
+  String get viewSidesOpen => 'Vedi i lati aperti, uno accanto all\'altro';
+
+  @override
+  String get viewCorner => 'Vedi l\'angolo com\'è';
+
+  @override
+  String shelfFull(int percent) {
+    return 'pieno al $percent per cento';
+  }
+
+  @override
+  String get removeShelvesTitle => 'Togliere dei ripiani?';
+
+  @override
+  String removeShelvesText(String items) {
+    return 'Sui ripiani che hai tolto ci sono $items: resteranno nella libreria, ma senza un ripiano preciso.';
+  }
+
+  @override
+  String get continueAction => 'Continua';
+
+  @override
+  String get freeHeight => 'Altezza libera';
+
+  @override
+  String freeHeightAuto(String value) {
+    return 'Facoltativa · ora $value';
+  }
+
+  @override
+  String get freeHeightHelp => 'Spazio sopra i libri';
+
+  @override
+  String get freeHeightError => 'Da 5 a 300, o vuota';
+
+  @override
+  String wallShelfName(String index) {
+    return 'Mensola $index';
+  }
+
+  @override
+  String removeShelf(String index) {
+    return 'Togli il ripiano $index';
+  }
+
+  @override
+  String removeWallShelf(String index) {
+    return 'Togli la mensola $index';
+  }
+
+  @override
+  String get fromLeftField => 'Da sinistra';
+
+  @override
+  String get fromRightField => 'Da destra';
+
+  @override
+  String get fromFloorField => 'Da terra';
+
+  @override
+  String sideName(String index) {
+    return 'Lato $index';
+  }
+
+  @override
+  String get overallMeasures => 'Misure generali';
+
+  @override
+  String removeSide(String index) {
+    return 'Togli il lato $index';
+  }
+
+  @override
+  String get kindWallLong => 'Mensole a parete';
+
+  @override
+  String get bookcaseWidth => 'Larghezza mobile';
+
+  @override
+  String get wallWidth => 'Larghezza parete';
+
+  @override
+  String get bookcaseHeight => 'Altezza mobile';
+
+  @override
+  String get wallHeight => 'Altezza parete';
+
+  @override
+  String get addShelf => 'Aggiungi un ripiano';
+
+  @override
+  String get addWallShelf => 'Aggiungi una mensola';
+
+  @override
+  String measuresOf(String name) {
+    return 'Misure di \"$name\"';
+  }
+
+  @override
+  String get bookcaseEditorHelp =>
+      'Ogni ripiano ha le sue misure, in centimetri: la larghezza, l\'altezza libera sopra il piano e la posizione (da sinistra o da destra, e da terra). Il ripiano su cui stai scrivendo è evidenziato nel disegno.';
+
+  @override
+  String get addCornerSide => 'Aggiungi un lato ad angolo';
+
+  @override
+  String get cornerHelp =>
+      'Per una libreria o delle mensole ad angolo: ogni lato ha le sue misure e i suoi ripiani, e nel disegno i lati compaiono uno accanto all\'altro.';
+
+  @override
+  String todayAt(String time) {
+    return 'oggi alle $time';
+  }
+
+  @override
+  String yesterdayAt(String time) {
+    return 'ieri alle $time';
+  }
+
+  @override
+  String dateAt(String date, String time) {
+    return 'il $date alle $time';
+  }
+
+  @override
+  String get syncing => 'Sincronizzazione in corso…';
+
+  @override
+  String get syncTapToSync => 'Tocca per sincronizzare con Google Drive';
+
+  @override
+  String get syncOfflineStatus => 'Senza connessione: sincronizzo appena torna';
+
+  @override
+  String get syncFailed => 'Sincronizzazione non riuscita';
+
+  @override
+  String get syncPending => 'Modifiche da sincronizzare';
+
+  @override
+  String get syncDone => 'Sincronizzata con Google Drive';
+
+  @override
+  String get firstSyncTitle => 'Nel tuo Drive c\'è già una biblioteca';
+
+  @override
+  String firstSyncCounts(int remote, int local) {
+    String _temp0 = intl.Intl.pluralLogic(
+      remote,
+      locale: localeName,
+      other: 'Nel Drive ci sono $remote volumi',
+      one: 'Nel Drive c\'è 1 volume',
+    );
+    return '$_temp0, su questo dispositivo $local. Cosa vuoi fare?';
+  }
+
+  @override
+  String get firstSyncMerge => 'Unisci le due (consigliato)';
+
+  @override
+  String get firstSyncMergeText =>
+      'Lo stesso libro presente in tutte e due resta uno solo. Se ci sono differenze, vale il Drive.';
+
+  @override
+  String get firstSyncUseRemote => 'Usa quella del Drive';
+
+  @override
+  String firstSyncUseRemoteText(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other:
+          'I $count volumi di questo dispositivo vengono sostituiti da quelli del Drive.',
+      one: 'Il volume di questo dispositivo viene sostituito da quelli del Drive.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get firstSyncUseLocal => 'Usa quella di questo dispositivo';
+
+  @override
+  String firstSyncUseLocalText(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'I $count volumi del Drive vengono sostituiti da quelli di qui.',
+      one: 'Il volume del Drive viene sostituito da quelli di qui.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get driveConnected =>
+      'Google Drive collegato: la biblioteca ora si sincronizza da sola.';
+
+  @override
+  String get disconnectTitle => 'Scollegare Google Drive?';
+
+  @override
+  String get disconnectText =>
+      'La biblioteca smette di sincronizzarsi. I libri restano su questo dispositivo e anche nel tuo Drive, nella cartella «Katáloga».';
+
+  @override
+  String get disconnect => 'Scollega';
+
+  @override
+  String get syncIntro =>
+      'Tieni la stessa biblioteca su telefono, tablet e computer, al sicuro nel tuo Google Drive. I dati vanno solo nel tuo Drive, in una cartella «Katáloga»: Katáloga non vede gli altri tuoi file e nessun altro vede i tuoi libri.';
+
+  @override
+  String get syncNotAvailable =>
+      'In questa versione la sincronizzazione con Google Drive non è ancora attiva. Arriverà con un aggiornamento.';
+
+  @override
+  String get connectDrive => 'Collega Google Drive';
+
+  @override
+  String get connectHelp =>
+      'Si apre una finestra di Google: scegli il tuo account e consenti l\'accesso ai file creati da Katáloga.';
+
+  @override
+  String get connectedAccount => 'Account collegato';
+
+  @override
+  String lastSync(String when) {
+    return 'Ultima sincronizzazione $when';
+  }
+
+  @override
+  String get notSyncedYet => 'Non ancora sincronizzata';
+
+  @override
+  String get syncKeepOpen => 'Lascia aperta Katáloga finché non ha finito.';
+
+  @override
+  String get syncNow => 'Sincronizza ora';
+
+  @override
+  String get syncAutoHelp =>
+      'Si sincronizza da sola: all\'apertura, pochi secondi dopo ogni modifica e quando torni nell\'app. Se cambi lo stesso libro su due dispositivi, le modifiche si uniscono.';
+
+  @override
+  String get syncBrowserHelp =>
+      'Nel browser Google chiede conferma una volta ogni ora: quando serve, in alto compare l\'icona della nuvola da toccare.';
+
+  @override
+  String massDeleteTitle(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other:
+          'Nel Drive mancano $count volumi che su questo dispositivo ci sono.',
+      one: 'Nel Drive manca 1 volume che su questo dispositivo c\'è.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get massDeleteText =>
+      'Forse sono stati eliminati da un altro dispositivo, oppure qualcuno ha cancellato la cartella nel Drive. Prima di toglierli anche da qui, scegli tu.';
+
+  @override
+  String get massDeleteKeep => 'Tienili e rimettili nel Drive';
+
+  @override
+  String get massDeleteDelete => 'Eliminali anche qui';
+
+  @override
+  String syncMassDelete(int count) {
+    return 'Il cloud eliminerebbe $count volumi da questo dispositivo: serve una tua conferma.';
+  }
+
+  @override
+  String get syncCancelled => 'Sincronizzazione annullata.';
+
+  @override
+  String syncNewCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count nuovi',
+      one: '1 nuovo',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String syncUpdatedCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count aggiornati',
+      one: '1 aggiornato',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String syncRemovedCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count tolti',
+      one: '1 tolto',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get syncUploaded => 'Modifiche salvate nel cloud.';
+
+  @override
+  String get syncUpToDate => 'Tutto già aggiornato.';
+
+  @override
+  String syncFromCloud(String changes) {
+    return 'Dal cloud: $changes.';
+  }
+
+  @override
+  String get progressPreparing => 'Preparo i dati di questo dispositivo…';
+
+  @override
+  String progressReading(String service) {
+    return 'Leggo la biblioteca nel $service…';
+  }
+
+  @override
+  String progressDownloadingCovers(int done, int total) {
+    return 'Scarico le copertine: $done di $total';
+  }
+
+  @override
+  String get progressUpdatingLocal =>
+      'Aggiorno la biblioteca su questo dispositivo…';
+
+  @override
+  String progressUploadingCovers(String service, int done, int total) {
+    return 'Carico le copertine nel $service: $done di $total';
+  }
+
+  @override
+  String progressSaving(String service) {
+    return 'Salvo la biblioteca nel $service…';
+  }
+
+  @override
+  String get syncChooseFirst =>
+      'Nel cloud c\'è già una biblioteca: apri la sincronizzazione per scegliere cosa fare.';
+
+  @override
+  String syncConnectFailed(String error) {
+    return 'Collegamento non riuscito: $error';
+  }
+
+  @override
+  String syncFailedError(String error) {
+    return 'Sincronizzazione non riuscita: $error';
+  }
+
+  @override
+  String get authNotActive =>
+      'La sincronizzazione con Google Drive non è attiva in questa versione.';
+
+  @override
+  String get authCancelled => 'Accesso a Google annullato.';
+
+  @override
+  String authFailed(String error) {
+    return 'Accesso a Google non riuscito: $error';
+  }
+
+  @override
+  String get authTapToSync => 'Tocca per sincronizzare con Google Drive.';
+
+  @override
+  String get driveOffline =>
+      'Nessuna connessione a Internet: sincronizzo appena torna.';
+
+  @override
+  String get driveAuthAgain =>
+      'Google chiede di nuovo il permesso per il tuo Drive.';
+
+  @override
+  String get driveFull =>
+      'Il tuo Google Drive è pieno: libera spazio e riprova.';
+
+  @override
+  String get driveNotEnabled =>
+      'Google Drive non è ancora attivato per Katáloga nel progetto Google Cloud.';
+
+  @override
+  String driveError(int code) {
+    return 'Google Drive ha risposto con un errore ($code). Riprova più tardi.';
+  }
+
+  @override
+  String get driveFileMissing =>
+      'Un file di Katáloga nel Drive non si trova più: riprova.';
+
+  @override
+  String get driveCoversFolder => 'copertine';
+
+  @override
+  String get cloudDamaged =>
+      'Il file della biblioteca nel cloud è danneggiato.';
+
+  @override
+  String get cloudNotKataloga =>
+      'Il file nel cloud non è una biblioteca di Katáloga.';
+
+  @override
+  String get cloudTooNew =>
+      'La biblioteca nel cloud viene da una versione più nuova di Katáloga: aggiorna l\'app e riprova.';
+
+  @override
+  String get legalNotes => 'Note legali';
+
+  @override
+  String get legalFirstTitle => 'Prima di iniziare';
+
+  @override
+  String get legalAccept => 'Ho letto e accetto';
+
+  @override
+  String get legalIntro =>
+      'Katáloga è software libero, distribuito gratuitamente con licenza GNU GPL versione 3.';
+
+  @override
+  String get legalNoWarrantyTitle => 'Nessuna garanzia';
+
+  @override
+  String get legalNoWarranty =>
+      'L\'app è fornita «così com\'è», senza garanzie di alcun tipo, espresse o implicite: non si garantisce che funzioni senza errori o interruzioni, né che sia adatta a uno scopo particolare. Può contenere errori e malfunzionamenti.';
+
+  @override
+  String get legalDataTitle => 'I tuoi dati';
+
+  @override
+  String get legalData =>
+      'I dati restano sul tuo dispositivo e la loro custodia è affidata a te. Possono andare persi o rovinarsi, ad esempio per un errore dell\'app, un aggiornamento, la cancellazione dei dati del browser, la disinstallazione, un guasto o lo smarrimento del dispositivo, o un problema della sincronizzazione. Salva spesso un backup (⋮ › Salva un backup) e tienine una copia fuori dal dispositivo.';
+
+  @override
+  String get legalDriveTitle => 'Google Drive';
+
+  @override
+  String get legalDrive =>
+      'Se attivi la sincronizzazione, Katáloga legge e scrive nel tuo Google Drive solo la sua cartella «Katáloga», con il file della biblioteca e le copertine, e non può vedere gli altri tuoi file. I dati passano direttamente dal tuo dispositivo al tuo Drive: l\'autore non li riceve, non li raccoglie e non li gestisce, perché Katáloga non ha server propri. Per Google Drive valgono le condizioni e l\'informativa privacy di Google. Altri dettagli in ⋮ › Privacy.';
+
+  @override
+  String get legalOthersTitle => 'Servizi di altri';
+
+  @override
+  String get legalOthers =>
+      'I dati trovati con la ricerca per ISBN vengono da cataloghi pubblici di terzi e possono essere incompleti o sbagliati: controllali prima di salvare. Questi cataloghi e Google Drive non dipendono da Katáloga e possono cambiare, interrompersi o smettere di funzionare in qualsiasi momento.';
+
+  @override
+  String get legalLiabilityTitle => 'Limitazione di responsabilità';
+
+  @override
+  String get legalLiability =>
+      'Nei limiti massimi consentiti dalla legge, l\'autore e chi contribuisce a Katáloga non rispondono di alcun danno, diretto o indiretto, derivante dall\'uso dell\'app o dall\'impossibilità di usarla, compresi la perdita o il danneggiamento di dati, i dati inesatti e i malfunzionamenti. Restano salvi i casi in cui la legge non consente di escludere la responsabilità.';
+
+  @override
+  String get legalLicenseTitle => 'Licenza';
+
+  @override
+  String get legalLicense =>
+      'Valgono anche l\'esclusione di garanzia (sezione 15) e la limitazione di responsabilità (sezione 16) della licenza GPLv3, interpretate secondo la sezione 17. Il testo completo della licenza è nell\'app, in ⋮ › Informazioni e versione, nell\'elenco delle licenze alla voce «Katáloga». Il codice sorgente, con la storia di tutte le modifiche, e queste note, anche in inglese, sono su github.com/giaflogit/kataloga.';
+
+  @override
+  String get legalContactTitle => 'Autore e contatti';
+
+  @override
+  String get legalContact =>
+      'Katáloga è un progetto di Gianmarco Florio. Per suggerimenti e segnalazioni scrivi a giaflogit@gmail.com.';
+}

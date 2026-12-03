@@ -1,0 +1,51 @@
+name: kataloga
+description: "Katáloga: i libri e le riviste di casa, e dove si trovano."
+publish_to: 'none'
+version: 0.2.0+1
+
+environment:
+  sdk: ^3.14.0
+
+dependencies:
+  flutter:
+    sdk: flutter
+  flutter_localizations:
+    sdk: flutter
+  intl: any
+  material_ui: ^1.1.0
+  cupertino_ui: ^1.1.1
+  sembast: ^3.10.1
+  sembast_web: ^2.4.7
+  path_provider: ^2.1.6
+  archive: ^4.7.1
+  sqlite3: ^3.9.2
+  file_picker: ^13.4.1
+  path: ^1.9.1
+  typed_data: ^1.4.0
+  google_sign_in: ^7.2.0
+  http: ^1.6.0
+  crypto: ^3.0.8
+  flutter_zxing: ^4.0.0
+  image: ^4.13.1
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+  flutter_lints: ^6.0.0
+
+flutter:
+  # Testi dell'app in italiano e in inglese: lib/l10n/app_it.arb e app_en.arb.
+  generate: true
+  uses-material-design: true
+  assets:
+    - LICENSE
+    - assets/fonts/OFL-Literata.txt
+    - assets/fonts/OFL-SourceSans3.txt
+    - assets/logo/
+  fonts:
+    - family: Literata
+      fonts:
+        - asset: assets/fonts/Literata.ttf
+    - family: SourceSans3
+      fonts:
+        - asset: assets/fonts/SourceSans3.ttf
