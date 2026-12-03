@@ -18,6 +18,7 @@
 import 'package:material_ui/material_ui.dart';
 
 import '../l10n/l10n.dart';
+import '../models/book_size.dart';
 import '../models/item.dart';
 import 'theme.dart';
 
@@ -56,3 +57,118 @@ final List<(Color, String Function(AppLocalizations))> spinePalette = [
   (const Color(0xFF3A3A3D), (t) => t.colorCharcoal),
   (const Color(0xFF161616), (t) => t.colorBlack),
 ];
+
+/// La scelta del colore del dorso: automatico (dalla copertina) o uno dei
+/// colori proposti.
+class SpineColorPicker extends StatelessWidget {
+  const SpineColorPicker({super.key, required this.value, this.automatic, required this.onChanged});
+
+  /// Il colore scelto (ARGB), null se automatico.
+  final int? value;
+
+  /// Il colore che avrebbe il dorso in automatico (null: più volumi, ognuno il suo).
+  final Color? automatic;
+  final ValueChanged<int?> onChanged;
+
+  @override
+  Widget build(BuildContext context) {
+    final t = context.l10n;
+    final scheme = Theme.of(context).colorScheme;
+    Widget swatch(Color color, bool selected) => Container(
+      width: 32,
+      height: 32,
+      decoration: BoxDecoration(
+        color: color,
+        shape: BoxShape.circle,
+        border: Border.all(color: selected ? scheme.primary : scheme.outlineVariant, width: selected ? 3 : 1),
+      ),
+      child: selected ? Icon(Icons.check, size: 18, color: spineInkOn(color)) : null,
+    );
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        Text(t.spineColorLabel, style: Theme.of(context).textTheme.bodyLarge),
+        const SizedBox(height: 8),
+        Wrap(
+          spacing: 8,
+          runSpacing: 8,
+          crossAxisAlignment: WrapCrossAlignment.center,
+          children: [
+            Tooltip(
+              message: t.spineColorAutoHint,
+              child: ChoiceChip(
+                // Senza il segno di spunta resta visibile il colore automatico.
+                showCheckmark: false,
+                avatar: automatic == null ? const Icon(Icons.auto_awesome) : CircleAvatar(backgroundColor: automatic),
+                label: Text(t.spineColorAuto),
+                selected: value == null,
+                onSelected: (_) => onChanged(null),
+              ),
+            ),
+            for (final (color, name) in spinePalette)
+              Semantics(
+                label: name(t),
+                selected: value == color.toARGB32(),
+                button: true,
+                child: Tooltip(
+                  message: name(t),
+                  child: InkWell(
+                    customBorder: const CircleBorder(),
+                    onTap: () => onChanged(color.toARGB32()),
+                    child: swatch(color, value == color.toARGB32()),
+                  ),
+                ),
+              ),
+            // Un colore scelto prima che non è tra quelli proposti (per esempio
+            // arrivato da un altro dispositivo) resta visibile.
+            if (value != null && !spinePalette.any((p) => p.$1.toARGB32() == value)) swatch(Color(value!), true),
+          ],
+        ),
+      ],
+    );
+  }
+}
+
+/// Il dorso di un volume preso in mano mentre lo si trascina. Il dito (o il
+/// mouse) lo tiene dal fondo, al centro: così si vede dove sta per cadere.
+class DraggedSpine extends StatelessWidget {
+  const DraggedSpine({super.key, required this.item, this.thicknessFactor = 1});
+
+  final Item item;
+  final double thicknessFactor;
+
+  @override
+  Widget build(BuildContext context) {
+    final width = (14 + spineThicknessCm(item, factor: thicknessFactor) * 6).clamp(16, 52) * 0.75;
+    final height = (spineHeightCm(item) * 5).clamp(40, 150) * 0.75;
+    final color = spineColorOf(item);
+    return Transform.translate(
+      offset: Offset(-width / 2, -height - 4),
+      child: Material(
+        type: MaterialType.transparency,
+        child: Container(
+          width: width,
+          height: height,
+          alignment: Alignment.center,
+          decoration: BoxDecoration(
+            color: color,
+            border: Border.all(color: Palette.highlight, width: 2),
+            boxShadow: const [BoxShadow(color: Color(0x66000000), blurRadius: 10, offset: Offset(2, 6))],
+          ),
+          child: RotatedBox(
+            quarterTurns: 3,
+            child: Padding(
+              padding: const EdgeInsets.symmetric(horizontal: 4),
+              child: Text(
+                item.displayTitle,
+                maxLines: 1,
+                overflow: TextOverflow.ellipsis,
+                style: TextStyle(fontSize: 10, color: spineInkOn(color), height: 1),
+              ),
+            ),
+          ),
+        ),
+      ),
+    );
+  }
+}

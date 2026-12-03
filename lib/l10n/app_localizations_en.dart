@@ -1488,4 +1488,175 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get colorBlack => 'Black';
+
+  @override
+  String get selectItems => 'Select';
+
+  @override
+  String selectedCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count selected',
+      one: '1 selected',
+      zero: 'None selected',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get selectAll => 'Select all';
+
+  @override
+  String get deselectAll => 'Deselect all';
+
+  @override
+  String get exitSelection => 'Stop selecting';
+
+  @override
+  String get selectionHint => 'Tap the items you want, then “Edit”.';
+
+  @override
+  String get bulkEdit => 'Edit';
+
+  @override
+  String bulkTitle(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'these $count items',
+      one: 'this item',
+    );
+    return 'What do you want to do with $_temp0?';
+  }
+
+  @override
+  String get bulkMove => 'Move to a shelf or place';
+
+  @override
+  String get bulkMoveHint =>
+      'They go at the right-hand end, in the order you chose them';
+
+  @override
+  String get bulkSize => 'Height and thickness';
+
+  @override
+  String get bulkLookupSizes => 'Look up sizes in the catalogues';
+
+  @override
+  String get bulkLookupSizesHint =>
+      'For books with an ISBN whose height is missing';
+
+  @override
+  String get bulkAddTag => 'Add a tag';
+
+  @override
+  String get bulkRemoveTag => 'Remove a tag';
+
+  @override
+  String get bulkMarkRead => 'Mark as read';
+
+  @override
+  String get bulkMarkUnread => 'Mark as to read';
+
+  @override
+  String bulkDeleteTitle(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'these $count items',
+      one: 'this item',
+    );
+    return 'Delete $_temp0?';
+  }
+
+  @override
+  String get bulkDeleteText =>
+      'They are removed from the library with their covers. This cannot be undone.';
+
+  @override
+  String bulkDone(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count items changed',
+      one: '1 item changed',
+    );
+    return 'Done: $_temp0';
+  }
+
+  @override
+  String bulkMoved(int count, String place) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count items moved',
+      one: '1 item moved',
+    );
+    return '$_temp0 to $place';
+  }
+
+  @override
+  String bulkDeleted(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count items deleted',
+      one: '1 item deleted',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get bulkSizeHelp =>
+      'Only the sizes you fill in change: leave empty what you don\'t want to touch.';
+
+  @override
+  String get bulkSizeClear => 'Remove the sizes (back to the estimate)';
+
+  @override
+  String get apply => 'Apply';
+
+  @override
+  String get stop => 'Stop';
+
+  @override
+  String lookupSizesProgress(int done, int total) {
+    return 'Looking up sizes: $done of $total';
+  }
+
+  @override
+  String lookupSizesResult(int found, int total) {
+    String _temp0 = intl.Intl.pluralLogic(
+      found,
+      locale: localeName,
+      other: 'Sizes found for $found books',
+      one: 'Sizes found for 1 book',
+      zero: 'No sizes found',
+    );
+    return '$_temp0 (searched: $total).';
+  }
+
+  @override
+  String get lookupSizesNone =>
+      'None of the chosen items is a book with an ISBN and no height.';
+
+  @override
+  String get tagToRemove => 'Which tag should be removed?';
+
+  @override
+  String get dragToOtherShelfHelp =>
+      'To move it to another shelf, drag it onto the drawing above.';
+
+  @override
+  String get dragBetweenShelvesHelp =>
+      'To move a book to another shelf, drag it there: with a finger press and hold it for a moment, with a mouse just grab it.';
+
+  @override
+  String movedToShelf(String title, String place) {
+    return '“$title” moved to $place';
+  }
+
+  @override
+  String get undo => 'Undo';
 }

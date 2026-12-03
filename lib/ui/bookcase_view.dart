@@ -24,8 +24,13 @@ import '../l10n/l10n.dart';
 import '../models/book_size.dart';
 import '../models/item.dart';
 import '../models/location.dart';
+import 'drag.dart';
 import 'spine_style.dart';
 import 'theme.dart';
+
+/// Un volume lasciato cadere su un ripiano, nel punto [slot] tra quelli che
+/// ci sono (da 0, contando da sinistra).
+typedef DropItemCallback = void Function(Item item, Location shelf, int slot);
 
 /// Una libreria disegnata in scala: il mobile con colonne e ripiani alle
 /// misure indicate, e su ogni ripiano i dorsi dei volumi, larghi quanto
@@ -42,6 +47,7 @@ class BookcaseView extends StatefulWidget {
     this.onItemTap,
     this.maxHeight = 460,
     this.cornerView = true,
+    this.onDropItem,
   });
 
   final Library library;
@@ -58,6 +64,10 @@ class BookcaseView extends StatefulWidget {
   /// Con più lati: se false si mostrano solo affiancati ("aperti"), come
   /// nella schermata delle misure; se true si parte dall'angolo vero.
   final bool cornerView;
+
+  /// Se c'è, i dorsi si possono prendere e lasciare su un ripiano: [slot] è
+  /// il punto tra i volumi di quel ripiano (da 0, contando da sinistra).
+  final DropItemCallback? onDropItem;
 
   @override
   State<BookcaseView> createState() => _BookcaseViewState();
@@ -85,6 +95,7 @@ class _BookcaseViewState extends State<BookcaseView> {
         highlightShelfKey: widget.highlightShelfKey,
         onShelfTap: widget.onShelfTap,
         onItemTap: widget.onItemTap,
+        onDropItem: widget.onDropItem,
       );
 
   @override
@@ -200,6 +211,7 @@ class _SideView extends StatelessWidget {
     this.highlightShelfKey,
     this.onShelfTap,
     this.onItemTap,
+    this.onDropItem,
   });
 
   final Library library;
@@ -209,6 +221,7 @@ class _SideView extends StatelessWidget {
   final int? highlightItemId, highlightShelfId, highlightShelfKey;
   final ValueChanged<Location>? onShelfTap;
   final ValueChanged<Item>? onItemTap;
+  final DropItemCallback? onDropItem;
 
   @override
   Widget build(BuildContext context) {
@@ -255,6 +268,7 @@ class _SideView extends StatelessWidget {
                 highlighted: spec.key == highlightShelfKey,
                 onShelfTap: onShelfTap,
                 onItemTap: onItemTap,
+                onDropItem: onDropItem,
               ),
             ),
           ],
@@ -264,7 +278,7 @@ class _SideView extends StatelessWidget {
   }
 }
 
-class _Compartment extends StatelessWidget {
+class _Compartment extends StatefulWidget {
   const _Compartment({
     required this.library,
     required this.shelf,
@@ -277,6 +291,7 @@ class _Compartment extends StatelessWidget {
     this.highlightShelfId,
     this.onShelfTap,
     this.onItemTap,
+    this.onDropItem,
   });
 
   final Library library;
@@ -289,90 +304,162 @@ class _Compartment extends StatelessWidget {
   final int? highlightItemId, highlightShelfId;
   final ValueChanged<Location>? onShelfTap;
   final ValueChanged<Item>? onItemTap;
+  final DropItemCallback? onDropItem;
+
+  @override
+  State<_Compartment> createState() => _CompartmentState();
+}
+
+class _CompartmentState extends State<_Compartment> {
+  /// Mentre un libro trascinato passa sopra il ripiano: dove cadrebbe (da 0).
+  int? _slot;
+
+  Library get library => widget.library;
+  Location? get shelf => widget.shelf;
+  double get scale => widget.scale;
+
+  /// I dorsi che si vedono, la loro larghezza in punti e da dove parte la fila.
+  ({List<Item> fitting, List<double> widths, int hidden, double usedCm, double left}) _layout() {
+    final items = shelf == null ? const <Item>[] : library.itemsAt(shelf!.id!);
+    // Mette i dorsi finché ci stanno; quelli che avanzano diventano "+N".
+    // Su un ripiano pieno invece li allarga o li stringe finché lo riempiono.
+    final fit = fitShelf(items, widget.widthCm, full: shelf?.full ?? false, factor: library.thicknessFactor);
+    // Arrotondate per difetto: sommando i decimali, un ripiano pieno non deve
+    // superare la sua larghezza nemmeno di un soffio.
+    final widths = [for (final w in fit.widthsCm) (w * scale * 100).floorToDouble() / 100];
+    final room = (widget.widthCm - 2 * shelfSideGapCm) * scale;
+    final used = widths.fold(0.0, (a, w) => a + w);
+    final free = math.max(0.0, room - used);
+    final left = shelfSideGapCm * scale +
+        switch (shelf?.align ?? ShelfAlign.left) {
+          ShelfAlign.left => 0.0,
+          ShelfAlign.center => free / 2,
+          ShelfAlign.right => free,
+        };
+    return (
+      fitting: items.take(widths.length).toList(),
+      widths: widths,
+      hidden: fit.hidden,
+      usedCm: fit.usedCm,
+      left: left,
+    );
+  }
+
+  /// Il punto tra i dorsi più vicino a [global], contando da sinistra.
+  int _slotAt(Offset global) {
+    final box = context.findRenderObject() as RenderBox?;
+    if (box == null) return 0;
+    final x = box.globalToLocal(global).dx;
+    final l = _layout();
+    var left = l.left;
+    for (final (i, w) in l.widths.indexed) {
+      if (x < left + w / 2) return i;
+      left += w;
+    }
+    return l.widths.length;
+  }
 
   @override
   Widget build(BuildContext context) {
     final items = shelf == null ? const <Item>[] : library.itemsAt(shelf!.id!);
-    final shelfHighlighted = highlighted || (shelf != null && shelf!.id == highlightShelfId);
-    final dim = highlightItemId != null || (highlightShelfId != null && !shelfHighlighted);
-
-    // Mette i dorsi finché ci stanno; quelli che avanzano diventano "+N".
-    // Su un ripiano pieno invece li allarga o li stringe finché lo riempiono.
-    final fit = fitShelf(items, widthCm, full: shelf?.full ?? false, factor: library.thicknessFactor);
-    final fitting = items.take(fit.widthsCm.length).toList();
-    final hidden = fit.hidden;
-    final fill = (fit.usedCm + 2 * shelfSideGapCm) / widthCm;
+    final shelfHighlighted = widget.highlighted || (shelf != null && shelf!.id == widget.highlightShelfId);
+    final dim = widget.highlightItemId != null || (widget.highlightShelfId != null && !shelfHighlighted);
+    final l = _layout();
+    final fill = (l.usedCm + 2 * shelfSideGapCm) / widget.widthCm;
     final align = shelf?.align ?? ShelfAlign.left;
+    final drop = widget.onDropItem;
+    final hovered = _slot != null;
+
+    Widget compartment = Container(
+      decoration: BoxDecoration(
+        // Il fondo della libreria, più chiaro del legno della struttura.
+        gradient: !widget.backPanel
+            ? null
+            : const LinearGradient(
+                begin: Alignment.topCenter,
+                end: Alignment.bottomCenter,
+                colors: [Color(0xFFB08A60), Color(0xFFCBA77B)],
+              ),
+      ),
+      // Il bordo del ripiano evidenziato si disegna sopra i libri, senza
+      // togliere loro spazio: un ripiano pieno resta pieno.
+      foregroundDecoration: shelfHighlighted || hovered
+          ? BoxDecoration(border: Border.all(color: Palette.highlight, width: hovered ? 2 : 3))
+          : null,
+      child: ClipRect(
+        child: Stack(
+          children: [
+            Positioned(
+              left: l.left,
+              bottom: 0,
+              child: Row(
+                crossAxisAlignment: CrossAxisAlignment.end,
+                mainAxisSize: MainAxisSize.min,
+                children: [
+                  for (final (n, item) in l.fitting.indexed)
+                    _Spine(
+                      item: item,
+                      width: l.widths[n],
+                      height: math.min(spineHeightCm(item), widget.heightCm - 0.5) * scale,
+                      highlighted: item.id == widget.highlightItemId,
+                      dimmed: dim && item.id != widget.highlightItemId && !shelfHighlighted,
+                      onTap: widget.onItemTap,
+                      draggable: drop != null,
+                      thicknessFactor: library.thicknessFactor,
+                    ),
+                ],
+              ),
+            ),
+            if (l.hidden > 0)
+              Positioned(
+                right: align == ShelfAlign.right ? null : 2,
+                left: align == ShelfAlign.right ? 2 : null,
+                top: 2,
+                child: Container(
+                  padding: const EdgeInsets.symmetric(horizontal: 4, vertical: 1),
+                  decoration: BoxDecoration(color: Palette.paperLight, borderRadius: BorderRadius.circular(6)),
+                  child: Text('+${l.hidden}', style: const TextStyle(fontSize: 10, color: Palette.ink)),
+                ),
+              ),
+            // Dove cadrebbe il libro che si sta trascinando.
+            if (hovered)
+              Positioned(
+                left: l.left + l.widths.take(_slot!).fold(0.0, (a, w) => a + w) - 1.5,
+                top: 0,
+                bottom: 0,
+                width: 3,
+                child: const IgnorePointer(child: ColoredBox(color: Palette.highlight)),
+              ),
+          ],
+        ),
+      ),
+    );
+    if (drop != null && shelf != null) {
+      final drawn = compartment;
+      compartment = DragTarget<Item>(
+        onMove: (details) {
+          final slot = _slotAt(details.offset);
+          if (slot != _slot) setState(() => _slot = slot);
+        },
+        onLeave: (_) => setState(() => _slot = null),
+        onAcceptWithDetails: (details) {
+          final slot = _slotAt(details.offset);
+          setState(() => _slot = null);
+          drop(details.data, shelf!, slot);
+        },
+        builder: (context, _, _) => drawn,
+      );
+    }
 
     return Semantics(
       label: shelf == null
           ? null
           : '${shelf!.label}: ${context.l10n.volumes(items.length)}'
                 '${items.isEmpty ? '' : ', ${context.l10n.shelfFull((fill * 100).round())}'}',
-      button: onShelfTap != null && shelf != null,
+      button: widget.onShelfTap != null && shelf != null,
       child: GestureDetector(
-        onTap: onShelfTap == null || shelf == null ? null : () => onShelfTap!(shelf!),
-        child: Container(
-          decoration: BoxDecoration(
-            // Il fondo della libreria, più chiaro del legno della struttura.
-            gradient: !backPanel
-                ? null
-                : const LinearGradient(
-              begin: Alignment.topCenter,
-              end: Alignment.bottomCenter,
-              colors: [Color(0xFFB08A60), Color(0xFFCBA77B)],
-            ),
-          ),
-          // Il bordo del ripiano evidenziato si disegna sopra i libri, senza
-          // togliere loro spazio: un ripiano pieno resta pieno.
-          foregroundDecoration: shelfHighlighted
-              ? BoxDecoration(border: Border.all(color: Palette.highlight, width: 3))
-              : null,
-          child: ClipRect(
-            child: Stack(
-              children: [
-                Align(
-                  alignment: switch (align) {
-                    ShelfAlign.left => Alignment.bottomLeft,
-                    ShelfAlign.center => Alignment.bottomCenter,
-                    ShelfAlign.right => Alignment.bottomRight,
-                  },
-                  child: Padding(
-                    padding: EdgeInsets.symmetric(horizontal: shelfSideGapCm * scale),
-                    child: Row(
-                      crossAxisAlignment: CrossAxisAlignment.end,
-                      mainAxisSize: MainAxisSize.min,
-                      children: [
-                        for (final (n, item) in fitting.indexed)
-                          _Spine(
-                            item: item,
-                            // Arrotondata per difetto: sommando i decimali, un ripiano
-                            // pieno non deve superare la sua larghezza nemmeno di un soffio.
-                            width: (fit.widthsCm[n] * scale * 100).floorToDouble() / 100,
-                            height: math.min(spineHeightCm(item), heightCm - 0.5) * scale,
-                            highlighted: item.id == highlightItemId,
-                            dimmed: dim && item.id != highlightItemId && !shelfHighlighted,
-                            onTap: onItemTap,
-                          ),
-                      ],
-                    ),
-                  ),
-                ),
-                if (hidden > 0)
-                  Positioned(
-                    right: align == ShelfAlign.right ? null : 2,
-                    left: align == ShelfAlign.right ? 2 : null,
-                    top: 2,
-                    child: Container(
-                      padding: const EdgeInsets.symmetric(horizontal: 4, vertical: 1),
-                      decoration: BoxDecoration(color: Palette.paperLight, borderRadius: BorderRadius.circular(6)),
-                      child: Text('+$hidden', style: const TextStyle(fontSize: 10, color: Palette.ink)),
-                    ),
-                  ),
-              ],
-            ),
-          ),
-        ),
+        onTap: widget.onShelfTap == null || shelf == null ? null : () => widget.onShelfTap!(shelf!),
+        child: compartment,
       ),
     );
   }
@@ -386,12 +473,18 @@ class _Spine extends StatelessWidget {
     required this.highlighted,
     required this.dimmed,
     this.onTap,
+    this.draggable = false,
+    this.thicknessFactor = 1,
   });
 
   final Item item;
   final double width, height;
   final bool highlighted, dimmed;
   final ValueChanged<Item>? onTap;
+
+  /// Se si può prendere e portare su un altro ripiano.
+  final bool draggable;
+  final double thicknessFactor;
 
   @override
   Widget build(BuildContext context) {
@@ -402,7 +495,12 @@ class _Spine extends StatelessWidget {
       decoration: BoxDecoration(
         color: color,
         border: Border(right: BorderSide(color: Colors.black.withValues(alpha: 0.25), width: 0.5)),
+        boxShadow: highlighted ? const [BoxShadow(color: Palette.highlight, blurRadius: 8)] : null,
       ),
+      // Sopra il dorso, senza allargarlo: il ripiano non cambia.
+      foregroundDecoration: highlighted
+          ? BoxDecoration(border: Border.all(color: Palette.highlight, width: 2.5))
+          : null,
       alignment: Alignment.center,
       child: width >= 11 && height >= 40
           ? RotatedBox(
@@ -419,12 +517,12 @@ class _Spine extends StatelessWidget {
             )
           : null,
     );
-    if (highlighted) {
-      spine = Container(
-        decoration: BoxDecoration(
-          border: Border.all(color: Palette.highlight, width: 2.5),
-          boxShadow: const [BoxShadow(color: Palette.highlight, blurRadius: 8)],
-        ),
+    spine = Opacity(opacity: dimmed ? 0.55 : 1, child: spine);
+    if (draggable) {
+      spine = HybridDraggable<Item>(
+        data: item,
+        feedback: DraggedSpine(item: item, thicknessFactor: thicknessFactor),
+        childWhenDragging: Opacity(opacity: 0.25, child: spine),
         child: spine,
       );
     }
@@ -437,7 +535,9 @@ class _Spine extends StatelessWidget {
         onTap: onTap == null ? null : () => onTap!(item),
         child: Tooltip(
           message: item.displayTitle,
-          child: Opacity(opacity: dimmed ? 0.55 : 1, child: spine),
+          // Col dito la pressione lunga serve per prendere il libro, non per il titolo.
+          triggerMode: draggable ? TooltipTriggerMode.manual : null,
+          child: spine,
         ),
       ),
     );

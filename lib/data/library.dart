@@ -543,6 +543,72 @@ class Library extends ChangeNotifier {
     return location(shelf.parentId)?.allShelves.where((s) => s.key == shelf.shelfKey).firstOrNull;
   }
 
+  /// Mette [item] sul ripiano [locationId] nel punto [slot] tra i volumi che
+  /// ci sono adesso (da 0: 0 = prima del primo, il loro numero = in fondo),
+  /// come quando lo si lascia cadere lì trascinandolo. Se è già su quel
+  /// ripiano cambia solo posto; se viene da un altro, ci si sposta.
+  Future<void> dropItem(Item item, int locationId, int slot) {
+    final row = itemsAt(locationId);
+    final from = row.indexWhere((i) => i.id == item.id);
+    if (from >= 0) return moveOnShelf(row[from], slot > from ? slot - 1 : slot);
+    return placeItem(item, locationId, slot + 1);
+  }
+
+  // ---------------------------------------------------- modifiche in blocco
+
+  /// Salva in un colpo solo più oggetti già modificati.
+  Future<void> saveAll(Iterable<Item> items) async {
+    final list = items.toList();
+    if (list.isEmpty) return;
+    await _db.transaction((txn) async {
+      for (final i in list) {
+        await _put(txn, i, null);
+      }
+    });
+    final ids = {for (final i in list) i.id};
+    _items
+      ..removeWhere((b) => ids.contains(b.id))
+      ..addAll(list);
+    _sort();
+    _changed();
+  }
+
+  /// Sposta più oggetti in [locationId] (null: senza posto). Su un ripiano
+  /// vanno in fondo a destra, uno dopo l'altro nell'ordine dato.
+  Future<void> moveAll(List<Item> items, int? locationId) async {
+    final ids = {for (final i in items) i.id};
+    final row = locationId == null ? <Item>[] : itemsAt(locationId).where((i) => !ids.contains(i.id)).toList();
+    for (final item in items) {
+      item
+        ..locationId = locationId
+        ..shelfPosition = null;
+    }
+    final changed = <Item>{...items};
+    if (locationId != null) {
+      for (final (n, item) in [...row, ...items].indexed) {
+        if (item.shelfPosition != n + 1) {
+          item.shelfPosition = n + 1;
+          changed.add(item);
+        }
+      }
+    }
+    await saveAll(changed);
+  }
+
+  /// Elimina più oggetti, con le loro copertine.
+  Future<void> deleteAll(List<Item> items) async {
+    final ids = {for (final i in items) if (i.id != null) i.id!};
+    if (ids.isEmpty) return;
+    await _db.transaction((txn) async {
+      for (final id in ids) {
+        await _itemsStore.record(id).delete(txn);
+        await _covers.record(id).delete(txn);
+      }
+    });
+    _items.removeWhere((b) => ids.contains(b.id));
+    _changed();
+  }
+
   // -------------------------------------------------------- sincronizzazione
 
   /// Dà un identificativo stabile ai volumi e ai luoghi salvati prima che

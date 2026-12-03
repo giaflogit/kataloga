@@ -2358,6 +2358,210 @@ abstract class AppLocalizations {
   /// In it, this message translates to:
   /// **'Nero'**
   String get colorBlack;
+
+  /// No description provided for @selectItems.
+  ///
+  /// In it, this message translates to:
+  /// **'Seleziona'**
+  String get selectItems;
+
+  /// No description provided for @selectedCount.
+  ///
+  /// In it, this message translates to:
+  /// **'{count, plural, =0{Nessuno selezionato} =1{1 selezionato} other{{count} selezionati}}'**
+  String selectedCount(int count);
+
+  /// No description provided for @selectAll.
+  ///
+  /// In it, this message translates to:
+  /// **'Seleziona tutti'**
+  String get selectAll;
+
+  /// No description provided for @deselectAll.
+  ///
+  /// In it, this message translates to:
+  /// **'Deseleziona tutti'**
+  String get deselectAll;
+
+  /// No description provided for @exitSelection.
+  ///
+  /// In it, this message translates to:
+  /// **'Esci dalla selezione'**
+  String get exitSelection;
+
+  /// No description provided for @selectionHint.
+  ///
+  /// In it, this message translates to:
+  /// **'Tocca i volumi da scegliere, poi «Modifica».'**
+  String get selectionHint;
+
+  /// No description provided for @bulkEdit.
+  ///
+  /// In it, this message translates to:
+  /// **'Modifica'**
+  String get bulkEdit;
+
+  /// No description provided for @bulkTitle.
+  ///
+  /// In it, this message translates to:
+  /// **'Cosa vuoi fare con {count, plural, =1{questo volume} other{questi {count} volumi}}?'**
+  String bulkTitle(int count);
+
+  /// No description provided for @bulkMove.
+  ///
+  /// In it, this message translates to:
+  /// **'Sposta in un ripiano o luogo'**
+  String get bulkMove;
+
+  /// No description provided for @bulkMoveHint.
+  ///
+  /// In it, this message translates to:
+  /// **'Vanno in fondo a destra, nell\'ordine in cui li hai scelti'**
+  String get bulkMoveHint;
+
+  /// No description provided for @bulkSize.
+  ///
+  /// In it, this message translates to:
+  /// **'Altezza e spessore'**
+  String get bulkSize;
+
+  /// No description provided for @bulkLookupSizes.
+  ///
+  /// In it, this message translates to:
+  /// **'Cerca le misure nei cataloghi'**
+  String get bulkLookupSizes;
+
+  /// No description provided for @bulkLookupSizesHint.
+  ///
+  /// In it, this message translates to:
+  /// **'Per i libri con ISBN di cui manca l\'altezza'**
+  String get bulkLookupSizesHint;
+
+  /// No description provided for @bulkAddTag.
+  ///
+  /// In it, this message translates to:
+  /// **'Aggiungi un tag'**
+  String get bulkAddTag;
+
+  /// No description provided for @bulkRemoveTag.
+  ///
+  /// In it, this message translates to:
+  /// **'Togli un tag'**
+  String get bulkRemoveTag;
+
+  /// No description provided for @bulkMarkRead.
+  ///
+  /// In it, this message translates to:
+  /// **'Segna come letti'**
+  String get bulkMarkRead;
+
+  /// No description provided for @bulkMarkUnread.
+  ///
+  /// In it, this message translates to:
+  /// **'Segna come da leggere'**
+  String get bulkMarkUnread;
+
+  /// No description provided for @bulkDeleteTitle.
+  ///
+  /// In it, this message translates to:
+  /// **'Eliminare {count, plural, =1{questo volume} other{questi {count} volumi}}?'**
+  String bulkDeleteTitle(int count);
+
+  /// No description provided for @bulkDeleteText.
+  ///
+  /// In it, this message translates to:
+  /// **'Spariscono dalla biblioteca con le loro copertine. Non si può annullare.'**
+  String get bulkDeleteText;
+
+  /// No description provided for @bulkDone.
+  ///
+  /// In it, this message translates to:
+  /// **'Fatto: {count, plural, =1{1 volume modificato} other{{count} volumi modificati}}'**
+  String bulkDone(int count);
+
+  /// No description provided for @bulkMoved.
+  ///
+  /// In it, this message translates to:
+  /// **'{count, plural, =1{1 volume spostato} other{{count} volumi spostati}} in {place}'**
+  String bulkMoved(int count, String place);
+
+  /// No description provided for @bulkDeleted.
+  ///
+  /// In it, this message translates to:
+  /// **'{count, plural, =1{1 volume eliminato} other{{count} volumi eliminati}}'**
+  String bulkDeleted(int count);
+
+  /// No description provided for @bulkSizeHelp.
+  ///
+  /// In it, this message translates to:
+  /// **'Cambiano solo le misure che scrivi: lascia vuoto quello che non vuoi toccare.'**
+  String get bulkSizeHelp;
+
+  /// No description provided for @bulkSizeClear.
+  ///
+  /// In it, this message translates to:
+  /// **'Togli le misure (torna la stima)'**
+  String get bulkSizeClear;
+
+  /// No description provided for @apply.
+  ///
+  /// In it, this message translates to:
+  /// **'Applica'**
+  String get apply;
+
+  /// No description provided for @stop.
+  ///
+  /// In it, this message translates to:
+  /// **'Interrompi'**
+  String get stop;
+
+  /// No description provided for @lookupSizesProgress.
+  ///
+  /// In it, this message translates to:
+  /// **'Cerco le misure: {done} di {total}'**
+  String lookupSizesProgress(int done, int total);
+
+  /// No description provided for @lookupSizesResult.
+  ///
+  /// In it, this message translates to:
+  /// **'{found, plural, =0{Nessuna misura trovata} =1{Misure trovate per 1 libro} other{Misure trovate per {found} libri}} (cercati: {total}).'**
+  String lookupSizesResult(int found, int total);
+
+  /// No description provided for @lookupSizesNone.
+  ///
+  /// In it, this message translates to:
+  /// **'Nessuno dei volumi scelti è un libro con ISBN senza altezza.'**
+  String get lookupSizesNone;
+
+  /// No description provided for @tagToRemove.
+  ///
+  /// In it, this message translates to:
+  /// **'Quale tag togliere?'**
+  String get tagToRemove;
+
+  /// No description provided for @dragToOtherShelfHelp.
+  ///
+  /// In it, this message translates to:
+  /// **'Per spostarlo su un altro ripiano, trascinalo sul disegno qui sopra.'**
+  String get dragToOtherShelfHelp;
+
+  /// No description provided for @dragBetweenShelvesHelp.
+  ///
+  /// In it, this message translates to:
+  /// **'Per spostare un libro su un altro ripiano trascinalo lì: col dito tienilo premuto un attimo, col mouse prendilo e spostalo.'**
+  String get dragBetweenShelvesHelp;
+
+  /// No description provided for @movedToShelf.
+  ///
+  /// In it, this message translates to:
+  /// **'«{title}» spostato in {place}'**
+  String movedToShelf(String title, String place);
+
+  /// No description provided for @undo.
+  ///
+  /// In it, this message translates to:
+  /// **'Annulla'**
+  String get undo;
 }
 
 class _AppLocalizationsDelegate

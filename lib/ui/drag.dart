@@ -142,3 +142,25 @@ class ReorderGrip extends ReorderableDragStartListener {
     );
   }
 }
+
+/// Un oggetto che si trascina come i libri sul ripiano: col mouse subito,
+/// col dito dopo averlo tenuto premuto un attimo (vedi [HybridDragRecognizer]).
+///
+/// Chi lo riceve trova in [DragTargetDetails.offset] il punto esatto sotto
+/// il dito o il mouse: il disegno che lo segue va spostato da [feedback]
+/// stesso, se non deve stare in basso a destra del puntatore.
+class HybridDraggable<T extends Object> extends Draggable<T> {
+  const HybridDraggable({
+    super.key,
+    required super.child,
+    required super.feedback,
+    super.data,
+    super.childWhenDragging,
+    super.onDragStarted,
+    super.onDragEnd,
+  }) : super(dragAnchorStrategy: pointerDragAnchorStrategy);
+
+  @override
+  MultiDragGestureRecognizer createRecognizer(GestureMultiDragStartCallback onStart) =>
+      HybridDragRecognizer(debugOwner: this)..onStart = onStart;
+}
