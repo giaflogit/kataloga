@@ -512,5 +512,10 @@
       }
     }
   },
-  "undo": "Undo"
+  "undo": "Undo",
+  "duplicate": "Duplicate",
+  "duplicateTooltip": "Add another volume with the same details, for example from the same series",
+  "duplicateAgain": "Duplicate again",
+  "copyNoticeBook": "Copy of \"{title}\": the shared details are already filled in. Add the new volume's ISBN (I'll look it up in the catalogs) and check the title and number.",
+  "copyNoticeMagazine": "Copy of \"{title}\": the magazine's details are already filled in. Check the issue number and add the release date."
 }

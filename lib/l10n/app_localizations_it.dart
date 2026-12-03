@@ -1694,4 +1694,24 @@ class AppLocalizationsIt extends AppLocalizations {
 
   @override
   String get undo => 'Annulla';
+
+  @override
+  String get duplicate => 'Duplica';
+
+  @override
+  String get duplicateTooltip =>
+      'Aggiungi un altro volume con gli stessi dati, per esempio della stessa collana';
+
+  @override
+  String get duplicateAgain => 'Duplica ancora';
+
+  @override
+  String copyNoticeBook(String title) {
+    return 'Copia di «$title»: i dati in comune ci sono già. Aggiungi l\'ISBN del nuovo volume (lo cerco nei cataloghi) e controlla titolo e numero.';
+  }
+
+  @override
+  String copyNoticeMagazine(String title) {
+    return 'Copia di «$title»: i dati della testata ci sono già. Controlla il numero e aggiungi la data di uscita.';
+  }
 }
