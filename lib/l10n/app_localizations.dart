@@ -2112,6 +2112,252 @@ abstract class AppLocalizations {
   /// In it, this message translates to:
   /// **'Katáloga è un progetto di Gianmarco Florio. Per suggerimenti e segnalazioni scrivi a giaflogit@gmail.com.'**
   String get legalContact;
+
+  /// No description provided for @shelfFullSwitch.
+  ///
+  /// In it, this message translates to:
+  /// **'Ripiano pieno'**
+  String get shelfFullSwitch;
+
+  /// No description provided for @shelfFullHelp.
+  ///
+  /// In it, this message translates to:
+  /// **'I libri registrati occupano tutta la larghezza: nel disegno i dorsi si allargano fino a riempirla, e l\'app impara quanto sono spessi i tuoi libri.'**
+  String get shelfFullHelp;
+
+  /// No description provided for @shelfAlignLabel.
+  ///
+  /// In it, this message translates to:
+  /// **'Libri allineati'**
+  String get shelfAlignLabel;
+
+  /// No description provided for @alignLeft.
+  ///
+  /// In it, this message translates to:
+  /// **'A sinistra'**
+  String get alignLeft;
+
+  /// No description provided for @alignCenter.
+  ///
+  /// In it, this message translates to:
+  /// **'Al centro'**
+  String get alignCenter;
+
+  /// No description provided for @alignRight.
+  ///
+  /// In it, this message translates to:
+  /// **'A destra'**
+  String get alignRight;
+
+  /// No description provided for @calibrationThicker.
+  ///
+  /// In it, this message translates to:
+  /// **'Taratura dai ripiani pieni: i tuoi libri sono in media il {percent}% più spessi della stima, e il disegno ne tiene conto su tutti i ripiani.'**
+  String calibrationThicker(int percent);
+
+  /// No description provided for @calibrationThinner.
+  ///
+  /// In it, this message translates to:
+  /// **'Taratura dai ripiani pieni: i tuoi libri sono in media il {percent}% più sottili della stima, e il disegno ne tiene conto su tutti i ripiani.'**
+  String calibrationThinner(int percent);
+
+  /// No description provided for @calibrationExact.
+  ///
+  /// In it, this message translates to:
+  /// **'Taratura dai ripiani pieni: i tuoi libri corrispondono alla stima.'**
+  String get calibrationExact;
+
+  /// No description provided for @shelfNotCalibrated.
+  ///
+  /// In it, this message translates to:
+  /// **'Questo ripiano non serve alla taratura: per la sua larghezza i libri registrati sembrano troppo pochi o troppi.'**
+  String get shelfNotCalibrated;
+
+  /// No description provided for @onTheShelf.
+  ///
+  /// In it, this message translates to:
+  /// **'Sullo scaffale'**
+  String get onTheShelf;
+
+  /// No description provided for @fieldHeightCm.
+  ///
+  /// In it, this message translates to:
+  /// **'Altezza (cm)'**
+  String get fieldHeightCm;
+
+  /// No description provided for @fieldThicknessCm.
+  ///
+  /// In it, this message translates to:
+  /// **'Spessore (cm)'**
+  String get fieldThicknessCm;
+
+  /// No description provided for @sizeHelper.
+  ///
+  /// In it, this message translates to:
+  /// **'Facoltativi: senza, l\'app usa una stima'**
+  String get sizeHelper;
+
+  /// No description provided for @invalidCm.
+  ///
+  /// In it, this message translates to:
+  /// **'Scrivi i centimetri, per esempio 21 o 2,5'**
+  String get invalidCm;
+
+  /// No description provided for @spineColorLabel.
+  ///
+  /// In it, this message translates to:
+  /// **'Colore del dorso'**
+  String get spineColorLabel;
+
+  /// No description provided for @spineColorAuto.
+  ///
+  /// In it, this message translates to:
+  /// **'Automatico'**
+  String get spineColorAuto;
+
+  /// No description provided for @spineColorAutoHint.
+  ///
+  /// In it, this message translates to:
+  /// **'Automatico: preso dalla copertina, se c\'è'**
+  String get spineColorAutoHint;
+
+  /// No description provided for @fieldSize.
+  ///
+  /// In it, this message translates to:
+  /// **'Misure'**
+  String get fieldSize;
+
+  /// No description provided for @sizeHeight.
+  ///
+  /// In it, this message translates to:
+  /// **'{cm} cm di altezza'**
+  String sizeHeight(String cm);
+
+  /// No description provided for @sizeThickness.
+  ///
+  /// In it, this message translates to:
+  /// **'{cm} cm di spessore'**
+  String sizeThickness(String cm);
+
+  /// No description provided for @colorWhite.
+  ///
+  /// In it, this message translates to:
+  /// **'Bianco'**
+  String get colorWhite;
+
+  /// No description provided for @colorCream.
+  ///
+  /// In it, this message translates to:
+  /// **'Crema'**
+  String get colorCream;
+
+  /// No description provided for @colorSand.
+  ///
+  /// In it, this message translates to:
+  /// **'Sabbia'**
+  String get colorSand;
+
+  /// No description provided for @colorYellow.
+  ///
+  /// In it, this message translates to:
+  /// **'Giallo'**
+  String get colorYellow;
+
+  /// No description provided for @colorOrange.
+  ///
+  /// In it, this message translates to:
+  /// **'Arancione'**
+  String get colorOrange;
+
+  /// No description provided for @colorRed.
+  ///
+  /// In it, this message translates to:
+  /// **'Rosso'**
+  String get colorRed;
+
+  /// No description provided for @colorBurgundy.
+  ///
+  /// In it, this message translates to:
+  /// **'Bordeaux'**
+  String get colorBurgundy;
+
+  /// No description provided for @colorPink.
+  ///
+  /// In it, this message translates to:
+  /// **'Rosa'**
+  String get colorPink;
+
+  /// No description provided for @colorPurple.
+  ///
+  /// In it, this message translates to:
+  /// **'Viola'**
+  String get colorPurple;
+
+  /// No description provided for @colorNavy.
+  ///
+  /// In it, this message translates to:
+  /// **'Blu scuro'**
+  String get colorNavy;
+
+  /// No description provided for @colorBlue.
+  ///
+  /// In it, this message translates to:
+  /// **'Blu'**
+  String get colorBlue;
+
+  /// No description provided for @colorLightBlue.
+  ///
+  /// In it, this message translates to:
+  /// **'Azzurro'**
+  String get colorLightBlue;
+
+  /// No description provided for @colorTeal.
+  ///
+  /// In it, this message translates to:
+  /// **'Verde acqua'**
+  String get colorTeal;
+
+  /// No description provided for @colorGreen.
+  ///
+  /// In it, this message translates to:
+  /// **'Verde'**
+  String get colorGreen;
+
+  /// No description provided for @colorDarkGreen.
+  ///
+  /// In it, this message translates to:
+  /// **'Verde scuro'**
+  String get colorDarkGreen;
+
+  /// No description provided for @colorOlive.
+  ///
+  /// In it, this message translates to:
+  /// **'Verde oliva'**
+  String get colorOlive;
+
+  /// No description provided for @colorBrown.
+  ///
+  /// In it, this message translates to:
+  /// **'Marrone'**
+  String get colorBrown;
+
+  /// No description provided for @colorGrey.
+  ///
+  /// In it, this message translates to:
+  /// **'Grigio'**
+  String get colorGrey;
+
+  /// No description provided for @colorCharcoal.
+  ///
+  /// In it, this message translates to:
+  /// **'Antracite'**
+  String get colorCharcoal;
+
+  /// No description provided for @colorBlack.
+  ///
+  /// In it, this message translates to:
+  /// **'Nero'**
+  String get colorBlack;
 }
 
 class _AppLocalizationsDelegate

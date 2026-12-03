@@ -332,5 +332,74 @@
   "legalLicenseTitle": "License",
   "legalLicense": "The disclaimer of warranty (section 15) and the limitation of liability (section 16) of the GPLv3 also apply, interpreted according to section 17. The full license text is in the app, under ⋮ › About and version, in the list of licenses under \"Katáloga\". The source code, with the history of every change, and this notice are at github.com/giaflogit/kataloga.",
   "legalContactTitle": "Author and contact",
-  "legalContact": "Katáloga is a project by Gianmarco Florio. For suggestions and reports, write to giaflogit@gmail.com."
+  "legalContact": "Katáloga is a project by Gianmarco Florio. For suggestions and reports, write to giaflogit@gmail.com.",
+  "shelfFullSwitch": "Full shelf",
+  "shelfFullHelp": "The recorded books take up the whole width: the drawing widens the spines to fill it, and the app learns how thick your books are.",
+  "shelfAlignLabel": "Books aligned",
+  "alignLeft": "Left",
+  "alignCenter": "Centre",
+  "alignRight": "Right",
+  "calibrationThicker": "Calibrated from full shelves: your books are on average {percent}% thicker than estimated, and the drawing takes this into account on every shelf.",
+  "@calibrationThicker": {
+    "placeholders": {
+      "percent": {
+        "type": "int"
+      }
+    }
+  },
+  "calibrationThinner": "Calibrated from full shelves: your books are on average {percent}% thinner than estimated, and the drawing takes this into account on every shelf.",
+  "@calibrationThinner": {
+    "placeholders": {
+      "percent": {
+        "type": "int"
+      }
+    }
+  },
+  "calibrationExact": "Calibrated from full shelves: your books match the estimate.",
+  "shelfNotCalibrated": "This shelf is left out of the calibration: for its width, the recorded books seem too few or too many.",
+  "onTheShelf": "On the shelf",
+  "fieldHeightCm": "Height (cm)",
+  "fieldThicknessCm": "Thickness (cm)",
+  "sizeHelper": "Optional: without them, the app uses an estimate",
+  "invalidCm": "Enter centimetres, for example 21 or 2.5",
+  "spineColorLabel": "Spine colour",
+  "spineColorAuto": "Automatic",
+  "spineColorAutoHint": "Automatic: taken from the cover, if there is one",
+  "fieldSize": "Size",
+  "sizeHeight": "{cm} cm high",
+  "@sizeHeight": {
+    "placeholders": {
+      "cm": {
+        "type": "String"
+      }
+    }
+  },
+  "sizeThickness": "{cm} cm thick",
+  "@sizeThickness": {
+    "placeholders": {
+      "cm": {
+        "type": "String"
+      }
+    }
+  },
+  "colorWhite": "White",
+  "colorCream": "Cream",
+  "colorSand": "Sand",
+  "colorYellow": "Yellow",
+  "colorOrange": "Orange",
+  "colorRed": "Red",
+  "colorBurgundy": "Burgundy",
+  "colorPink": "Pink",
+  "colorPurple": "Purple",
+  "colorNavy": "Navy blue",
+  "colorBlue": "Blue",
+  "colorLightBlue": "Light blue",
+  "colorTeal": "Teal",
+  "colorGreen": "Green",
+  "colorDarkGreen": "Dark green",
+  "colorOlive": "Olive green",
+  "colorBrown": "Brown",
+  "colorGrey": "Grey",
+  "colorCharcoal": "Charcoal",
+  "colorBlack": "Black"
 }

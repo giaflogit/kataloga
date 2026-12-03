@@ -57,6 +57,8 @@ class BookRecord {
     this.series,
     this.description,
     this.coverUrls = const [],
+    this.heightCm,
+    this.thicknessCm,
   });
 
   final List<CatalogSource> sources;
@@ -72,6 +74,10 @@ class BookRecord {
 
   /// Indirizzi delle copertine, dal migliore.
   final List<String> coverUrls;
+
+  /// Altezza e spessore del volume in centimetri, se il catalogo li indica.
+  final double? heightCm;
+  final double? thicknessCm;
 
   bool get isEmpty => title == null;
 }
@@ -214,7 +220,7 @@ class BookLookup {
       'q': 'isbn:$isbn13',
       'maxResults': '5',
       'fields': 'items(volumeInfo(title,subtitle,authors,publisher,publishedDate,description,'
-          'pageCount,language,imageLinks,industryIdentifiers))',
+          'pageCount,language,imageLinks,industryIdentifiers,dimensions))',
     }));
     return parseGoogle(json, isbn13);
   }
@@ -277,6 +283,8 @@ BookRecord? mergeRecords(Map<CatalogSource, BookRecord> records, {required bool 
     pages: first((r) => r.pages),
     language: first((r) => r.language),
     series: first((r) => r.series),
+    heightCm: first((r) => r.heightCm),
+    thicknessCm: first((r) => r.thicknessCm),
     description: [records[CatalogSource.google]?.description, records[CatalogSource.openLibrary]?.description]
         .nonNulls
         .firstOrNull,
@@ -347,8 +355,11 @@ BookRecord? parseGoogle(Object? json, String isbn13) {
   final images = info['imageLinks'] is Map ? (info['imageLinks'] as Map).cast<String, Object?>() : const <String, Object?>{};
   final cover = _str(images['thumbnail']) ?? _str(images['smallThumbnail']);
   final pages = (info['pageCount'] as num?)?.toInt();
+  final size = info['dimensions'] is Map ? (info['dimensions'] as Map).cast<String, Object?>() : const <String, Object?>{};
   return BookRecord(
     sources: const [CatalogSource.google],
+    heightCm: _googleCm(size['height']),
+    thicknessCm: _googleCm(size['thickness']),
     title: _str(info['title']),
     subtitle: _str(info['subtitle']),
     authors: [for (final a in info['authors'] as List? ?? const []) ?_str(a)],
@@ -409,14 +420,16 @@ BookRecord? parseSbn(Map<String, Object?> brief, [Object? full]) {
   final (title, subtitle) = _sbnTitle(rawTitle);
   final author = _sbnAuthor(field(['autorePrincipale', 'Autore principale', 'autore']));
   final publication = field(['pubblicazione', 'Pubblicazione']);
+  final physical = field(['descrizioneFisica', 'Descrizione fisica']);
   return BookRecord(
     sources: const [CatalogSource.sbn],
+    heightCm: _sbnHeight(physical),
     title: title,
     subtitle: subtitle,
     authors: [?author],
     publisher: _sbnPublisher(publication),
     year: _sbnYear(publication),
-    pages: _sbnPages(field(['descrizioneFisica', 'Descrizione fisica'])),
+    pages: _sbnPages(physical),
     language: languageName(field(['linguaPubblicazione', 'Lingua di pubblicazione', 'lingua'])),
     series: _sbnSeries(field(['collezione', 'Collezione'])),
   );
@@ -520,6 +533,24 @@ int? _sbnPages(String? physical) {
   if (physical == null) return null;
   final counts = RegExp(r'(\d+)\s*p\.').allMatches(physical).map((m) => int.parse(m.group(1)!));
   return counts.isEmpty ? null : counts.reduce(math.max);
+}
+
+/// L'altezza dalla descrizione fisica SBN: "XII, 340 p. : ill. ; 21 cm"
+/// (oppure "; 24x17 cm", altezza per larghezza).
+double? _sbnHeight(String? physical) {
+  if (physical == null) return null;
+  final m = RegExp(r'(\d+(?:[.,]\d+)?)\s*(?:x\s*\d+(?:[.,]\d+)?\s*)?cm\b').firstMatch(physical);
+  final cm = m == null ? null : double.tryParse(m.group(1)!.replaceAll(',', '.'));
+  return cm != null && cm >= 5 && cm <= 80 ? cm : null;
+}
+
+/// Una misura di Google Books, come "24.00 cm" (o, di rado, in pollici).
+double? _googleCm(Object? v) {
+  final m = RegExp(r'(\d+(?:\.\d+)?)\s*(cm|in)').firstMatch(_str(v) ?? '');
+  if (m == null) return null;
+  var cm = double.parse(m.group(1)!);
+  if (m.group(2) == 'in') cm *= 2.54;
+  return cm > 0 && cm <= 80 ? (cm * 10).roundToDouble() / 10 : null;
 }
 
 String? _sbnSeries(String? raw) {

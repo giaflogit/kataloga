@@ -924,5 +924,74 @@
   "legalLicenseTitle": "Licenza",
   "legalLicense": "Valgono anche l'esclusione di garanzia (sezione 15) e la limitazione di responsabilità (sezione 16) della licenza GPLv3, interpretate secondo la sezione 17. Il testo completo della licenza è nell'app, in ⋮ › Informazioni e versione, nell'elenco delle licenze alla voce «Katáloga». Il codice sorgente, con la storia di tutte le modifiche, e queste note, anche in inglese, sono su github.com/giaflogit/kataloga.",
   "legalContactTitle": "Autore e contatti",
-  "legalContact": "Katáloga è un progetto di Gianmarco Florio. Per suggerimenti e segnalazioni scrivi a giaflogit@gmail.com."
+  "legalContact": "Katáloga è un progetto di Gianmarco Florio. Per suggerimenti e segnalazioni scrivi a giaflogit@gmail.com.",
+  "shelfFullSwitch": "Ripiano pieno",
+  "shelfFullHelp": "I libri registrati occupano tutta la larghezza: nel disegno i dorsi si allargano fino a riempirla, e l'app impara quanto sono spessi i tuoi libri.",
+  "shelfAlignLabel": "Libri allineati",
+  "alignLeft": "A sinistra",
+  "alignCenter": "Al centro",
+  "alignRight": "A destra",
+  "calibrationThicker": "Taratura dai ripiani pieni: i tuoi libri sono in media il {percent}% più spessi della stima, e il disegno ne tiene conto su tutti i ripiani.",
+  "@calibrationThicker": {
+    "placeholders": {
+      "percent": {
+        "type": "int"
+      }
+    }
+  },
+  "calibrationThinner": "Taratura dai ripiani pieni: i tuoi libri sono in media il {percent}% più sottili della stima, e il disegno ne tiene conto su tutti i ripiani.",
+  "@calibrationThinner": {
+    "placeholders": {
+      "percent": {
+        "type": "int"
+      }
+    }
+  },
+  "calibrationExact": "Taratura dai ripiani pieni: i tuoi libri corrispondono alla stima.",
+  "shelfNotCalibrated": "Questo ripiano non serve alla taratura: per la sua larghezza i libri registrati sembrano troppo pochi o troppi.",
+  "onTheShelf": "Sullo scaffale",
+  "fieldHeightCm": "Altezza (cm)",
+  "fieldThicknessCm": "Spessore (cm)",
+  "sizeHelper": "Facoltativi: senza, l'app usa una stima",
+  "invalidCm": "Scrivi i centimetri, per esempio 21 o 2,5",
+  "spineColorLabel": "Colore del dorso",
+  "spineColorAuto": "Automatico",
+  "spineColorAutoHint": "Automatico: preso dalla copertina, se c'è",
+  "fieldSize": "Misure",
+  "sizeHeight": "{cm} cm di altezza",
+  "@sizeHeight": {
+    "placeholders": {
+      "cm": {
+        "type": "String"
+      }
+    }
+  },
+  "sizeThickness": "{cm} cm di spessore",
+  "@sizeThickness": {
+    "placeholders": {
+      "cm": {
+        "type": "String"
+      }
+    }
+  },
+  "colorWhite": "Bianco",
+  "colorCream": "Crema",
+  "colorSand": "Sabbia",
+  "colorYellow": "Giallo",
+  "colorOrange": "Arancione",
+  "colorRed": "Rosso",
+  "colorBurgundy": "Bordeaux",
+  "colorPink": "Rosa",
+  "colorPurple": "Viola",
+  "colorNavy": "Blu scuro",
+  "colorBlue": "Blu",
+  "colorLightBlue": "Azzurro",
+  "colorTeal": "Verde acqua",
+  "colorGreen": "Verde",
+  "colorDarkGreen": "Verde scuro",
+  "colorOlive": "Verde oliva",
+  "colorBrown": "Marrone",
+  "colorGrey": "Grigio",
+  "colorCharcoal": "Antracite",
+  "colorBlack": "Nero"
 }

@@ -1353,4 +1353,139 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get legalContact =>
       'Katáloga is a project by Gianmarco Florio. For suggestions and reports, write to giaflogit@gmail.com.';
+
+  @override
+  String get shelfFullSwitch => 'Full shelf';
+
+  @override
+  String get shelfFullHelp =>
+      'The recorded books take up the whole width: the drawing widens the spines to fill it, and the app learns how thick your books are.';
+
+  @override
+  String get shelfAlignLabel => 'Books aligned';
+
+  @override
+  String get alignLeft => 'Left';
+
+  @override
+  String get alignCenter => 'Centre';
+
+  @override
+  String get alignRight => 'Right';
+
+  @override
+  String calibrationThicker(int percent) {
+    return 'Calibrated from full shelves: your books are on average $percent% thicker than estimated, and the drawing takes this into account on every shelf.';
+  }
+
+  @override
+  String calibrationThinner(int percent) {
+    return 'Calibrated from full shelves: your books are on average $percent% thinner than estimated, and the drawing takes this into account on every shelf.';
+  }
+
+  @override
+  String get calibrationExact =>
+      'Calibrated from full shelves: your books match the estimate.';
+
+  @override
+  String get shelfNotCalibrated =>
+      'This shelf is left out of the calibration: for its width, the recorded books seem too few or too many.';
+
+  @override
+  String get onTheShelf => 'On the shelf';
+
+  @override
+  String get fieldHeightCm => 'Height (cm)';
+
+  @override
+  String get fieldThicknessCm => 'Thickness (cm)';
+
+  @override
+  String get sizeHelper => 'Optional: without them, the app uses an estimate';
+
+  @override
+  String get invalidCm => 'Enter centimetres, for example 21 or 2.5';
+
+  @override
+  String get spineColorLabel => 'Spine colour';
+
+  @override
+  String get spineColorAuto => 'Automatic';
+
+  @override
+  String get spineColorAutoHint =>
+      'Automatic: taken from the cover, if there is one';
+
+  @override
+  String get fieldSize => 'Size';
+
+  @override
+  String sizeHeight(String cm) {
+    return '$cm cm high';
+  }
+
+  @override
+  String sizeThickness(String cm) {
+    return '$cm cm thick';
+  }
+
+  @override
+  String get colorWhite => 'White';
+
+  @override
+  String get colorCream => 'Cream';
+
+  @override
+  String get colorSand => 'Sand';
+
+  @override
+  String get colorYellow => 'Yellow';
+
+  @override
+  String get colorOrange => 'Orange';
+
+  @override
+  String get colorRed => 'Red';
+
+  @override
+  String get colorBurgundy => 'Burgundy';
+
+  @override
+  String get colorPink => 'Pink';
+
+  @override
+  String get colorPurple => 'Purple';
+
+  @override
+  String get colorNavy => 'Navy blue';
+
+  @override
+  String get colorBlue => 'Blue';
+
+  @override
+  String get colorLightBlue => 'Light blue';
+
+  @override
+  String get colorTeal => 'Teal';
+
+  @override
+  String get colorGreen => 'Green';
+
+  @override
+  String get colorDarkGreen => 'Dark green';
+
+  @override
+  String get colorOlive => 'Olive green';
+
+  @override
+  String get colorBrown => 'Brown';
+
+  @override
+  String get colorGrey => 'Grey';
+
+  @override
+  String get colorCharcoal => 'Charcoal';
+
+  @override
+  String get colorBlack => 'Black';
 }

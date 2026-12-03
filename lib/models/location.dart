@@ -121,8 +121,28 @@ class BookcaseSide {
 /// Un luogo può essere una **libreria disegnata** (o un gruppo di mensole):
 /// uno o più lati, ciascuno con ripiani di posizione e misure libere. I
 /// ripiani diventano luoghi figli e vengono disegnati in proporzione.
+/// Da che parte stanno i volumi su un ripiano che non riempiono.
+enum ShelfAlign {
+  left,
+  center,
+  right;
+
+  static ShelfAlign fromName(Object? name) =>
+      ShelfAlign.values.where((a) => a.name == name).firstOrNull ?? ShelfAlign.left;
+}
+
 class Location {
-  Location({this.id, this.uid, required this.name, this.parentId, this.order = 0, this.sides, this.shelfKey});
+  Location({
+    this.id,
+    this.uid,
+    required this.name,
+    this.parentId,
+    this.order = 0,
+    this.sides,
+    this.shelfKey,
+    this.full = false,
+    this.align = ShelfAlign.left,
+  });
 
   int? id;
 
@@ -141,6 +161,15 @@ class Location {
 
   /// Solo per un ripiano di una libreria disegnata: il suo [ShelfSpec.key].
   int? shelfKey;
+
+  /// Solo per un ripiano: l'utente dice che è pieno, cioè che i volumi
+  /// registrati occupano tutta la sua larghezza. Nel disegno i dorsi si
+  /// allargano (o si stringono) finché lo riempiono, e da questi ripiani
+  /// l'app impara quanto sono spessi davvero i libri.
+  bool full;
+
+  /// Solo per un ripiano: dove stanno i volumi se non lo riempiono.
+  ShelfAlign align;
 
   bool get isBookcase => sides != null && sides!.isNotEmpty;
   bool get isBookcaseShelf => shelfKey != null;
@@ -198,6 +227,8 @@ class Location {
         'order': order,
         'sides': sides?.map((s) => s.toMap()).toList(),
         'shelfKey': shelfKey,
+        if (full) 'full': true,
+        if (align != ShelfAlign.left) 'align': align.name,
       }..removeWhere((_, v) => v == null);
 
   factory Location.fromMap(Map<String, Object?> m, {int? id}) {
@@ -224,6 +255,8 @@ class Location {
           // Ripiano delle prime anteprime: non corrisponde a nessun ripiano nuovo
           // e viene tolto alla prima sistemazione (i volumi restano nella libreria).
           (m['row'] is num ? -1 : null),
+      full: m['full'] as bool? ?? false,
+      align: ShelfAlign.fromName(m['align']),
     );
   }
 

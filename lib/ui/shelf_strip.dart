@@ -18,9 +18,10 @@
 import 'package:material_ui/material_ui.dart';
 
 import '../l10n/l10n.dart';
+import '../models/book_size.dart';
 import '../models/item.dart';
-import 'bookcase_view.dart';
 import 'drag.dart';
+import 'spine_style.dart';
 import 'theme.dart';
 
 /// Un ripiano disegnato: i dorsi degli oggetti in ordine da sinistra,
@@ -30,7 +31,15 @@ import 'theme.dart';
 /// si prende un libro e lo si sposta, col dito lo si tiene premuto un attimo
 /// e poi lo si porta dove si vuole; gli altri si scostano per fargli posto.
 class ShelfStrip extends StatefulWidget {
-  const ShelfStrip({super.key, required this.items, this.highlightId, this.onTap, this.onReorder, this.height = 78});
+  const ShelfStrip({
+    super.key,
+    required this.items,
+    this.highlightId,
+    this.onTap,
+    this.onReorder,
+    this.height = 78,
+    this.thicknessFactor = 1,
+  });
 
   final List<Item> items;
   final int? highlightId;
@@ -42,6 +51,9 @@ class ShelfStrip extends StatefulWidget {
   /// Altezza dello spazio per i dorsi: più alto, i dorsi sono più grandi e
   /// mostrano il titolo.
   final double height;
+
+  /// Correzione degli spessori stimati (vedi [Library.thicknessFactor]).
+  final double thicknessFactor;
 
   @override
   State<ShelfStrip> createState() => _ShelfStripState();
@@ -63,8 +75,8 @@ class _ShelfStripState extends State<ShelfStrip> {
 
   Widget _spine(Item item, {bool lifted = false}) => _Spine(
     item: item,
-    width: ((14 + thicknessCm(item) * 6).clamp(16, 52) * _k).toDouble(),
-    height: (bookHeightCm(item) * 5 * _k).clamp(0, widget.height).toDouble(),
+    width: ((14 + spineThicknessCm(item, factor: widget.thicknessFactor) * 6).clamp(16, 52) * _k).toDouble(),
+    height: (spineHeightCm(item) * 5 * _k).clamp(0, widget.height).toDouble(),
     highlighted: item.id == widget.highlightId,
     lifted: lifted,
     draggable: widget.onReorder != null,
@@ -152,13 +164,14 @@ class _Spine extends StatelessWidget {
   Widget build(BuildContext context) {
     final t = context.l10n;
     final showTitle = width >= 16 && height >= 60;
+    final color = spineColorOf(item);
     final spine = Container(
       width: width,
       height: height,
       margin: const EdgeInsets.symmetric(horizontal: 1.5),
       alignment: Alignment.center,
       decoration: BoxDecoration(
-        color: spineColor(item.title),
+        color: color,
         border: highlighted
             ? Border.all(color: Palette.highlight, width: 3)
             : Border(right: BorderSide(color: Colors.black.withValues(alpha: 0.25), width: 0.5)),
@@ -173,7 +186,7 @@ class _Spine extends StatelessWidget {
                   item.displayTitle,
                   maxLines: 1,
                   overflow: TextOverflow.ellipsis,
-                  style: TextStyle(fontSize: (width * 0.5).clamp(9, 12), color: Colors.white, height: 1),
+                  style: TextStyle(fontSize: (width * 0.5).clamp(9, 12), color: spineInkOn(color), height: 1),
                 ),
               ),
             )

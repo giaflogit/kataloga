@@ -25,6 +25,7 @@ import 'data/library.dart';
 import 'data/persistent_storage.dart';
 import 'l10n/l10n.dart';
 import 'sync/sync_controller.dart';
+import 'ui/cover_color.dart';
 import 'ui/home_page.dart';
 import 'ui/theme.dart';
 
@@ -33,7 +34,9 @@ Future<void> main() async {
   registerLicenses();
   // Non si aspetta la risposta: il browser può metterci un po'.
   requestPersistentStorage();
-  final library = Library(await openLibraryDatabase());
+  final library = Library(await openLibraryDatabase())
+    // Il colore dei dorsi si ricava dalle copertine.
+    ..coverColorOf = extractCoverColor;
   await library.load();
   // Lingua giusta subito, anche per i messaggi della sincronizzazione che
   // partono prima che l'app sia sullo schermo.

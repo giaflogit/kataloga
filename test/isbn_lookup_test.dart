@@ -108,6 +108,7 @@ void main() {
       expect(book.pages, 245);
       expect(book.language, 'Italiano');
       expect(book.series, 'Narratori di prova, 42');
+      expect(book.heightCm, 21);
     });
 
     test('SBN: campi nella forma etichetta e valore, editore sconosciuto', () {
@@ -115,7 +116,7 @@ void main() {
         'titolo': 'Quaderno [di appunti] / a cura di Piero Blu',
         'pubblicazione': '[S.l.] : s.n., c2001',
       }, [
-        {'label': 'Descrizione fisica', 'value': '2 v. (1200 p. complessive)'},
+        {'label': 'Descrizione fisica', 'value': '2 v. (1200 p. complessive) ; 24x17 cm'},
       ])!;
       expect(book.title, 'Quaderno');
       expect(book.subtitle, isNull);
@@ -123,6 +124,7 @@ void main() {
       expect(book.publisher, isNull);
       expect(book.year, '2001');
       expect(book.pages, 1200);
+      expect(book.heightCm, 24);
     });
 
     test('Google Books: sceglie la voce con lo stesso ISBN e pulisce la descrizione', () {
@@ -144,6 +146,7 @@ void main() {
               'publishedDate': '2019-03-01',
               'pageCount': 240,
               'language': 'it',
+              'dimensions': {'height': '24.00 cm', 'width': '16.00 cm', 'thickness': '2.50 cm'},
               'description': '<p>Una storia <b>inventata</b>.</p><p>Per le prove &amp; basta.</p>',
               'imageLinks': {
                 'thumbnail': 'http://books.google.com/books/content?id=x&printsec=frontcover&img=1&zoom=1&edge=curl',
@@ -162,6 +165,7 @@ void main() {
       expect(book.language, 'Italiano');
       expect(book.description, 'Una storia inventata.\nPer le prove & basta.');
       expect(book.coverUrls.single, 'https://books.google.com/books/content?id=x&printsec=frontcover&img=1&zoom=1');
+      expect((book.heightCm, book.thicknessCm), (24.0, 2.5));
     });
 
     test('Google Books: una voce con un ISBN diverso non vale', () {
@@ -346,6 +350,8 @@ void main() {
       expect(find.text('Edizioni Esempio'), findsOneWidget);
       expect(find.text('245'), findsOneWidget);
       expect(find.text('Narratori di prova, 42'), findsOneWidget);
+      // L'altezza della descrizione fisica ("; 21 cm") va nel suo campo.
+      expect(find.widgetWithText(TextFormField, '21'), findsOneWidget);
       expect(find.textContaining('Dati trovati su catalogo SBN'), findsOneWidget);
       expect(find.textContaining('Hai già questo libro'), findsOneWidget);
     });

@@ -87,6 +87,12 @@ extension L10nHelpers on AppLocalizations {
     return '$n$suffix';
   }
 
+  /// Una misura in centimetri senza decimali inutili: "21", "2,5" / "2.5".
+  String cm(double v) {
+    final s = (v * 10).round() % 10 == 0 ? v.round().toString() : v.toStringAsFixed(1);
+    return isEnglish ? s : s.replaceAll('.', ',');
+  }
+
   /// "A, B e C" / "A, B and C".
   String joinAnd(List<String> items) => items.length <= 1
       ? items.join()

@@ -21,26 +21,11 @@ import 'package:material_ui/material_ui.dart';
 
 import '../data/library.dart';
 import '../l10n/l10n.dart';
+import '../models/book_size.dart';
 import '../models/item.dart';
 import '../models/location.dart';
+import 'spine_style.dart';
 import 'theme.dart';
-
-/// Spessore stimato del volume in centimetri (dalle pagine, se note).
-double thicknessCm(Item item) {
-  final pages = item.pages;
-  if (pages == null || pages <= 0) return item.isMagazine ? 0.6 : 2.2;
-  return (pages * 0.006 + 0.3).clamp(0.3, 8.0);
-}
-
-/// Altezza stimata del volume in centimetri: varia un po' da libro a libro.
-double bookHeightCm(Item item) {
-  if (item.isMagazine) return 28;
-  var h = 0;
-  for (final c in item.title.codeUnits) {
-    h = (h * 31 + c) & 0xffff;
-  }
-  return 18 + (h % 7);
-}
 
 /// Una libreria disegnata in scala: il mobile con colonne e ripiani alle
 /// misure indicate, e su ogni ripiano i dorsi dei volumi, larghi quanto
@@ -312,22 +297,18 @@ class _Compartment extends StatelessWidget {
     final dim = highlightItemId != null || (highlightShelfId != null && !shelfHighlighted);
 
     // Mette i dorsi finché ci stanno; quelli che avanzano diventano "+N".
-    var used = 0.3;
-    final fitting = <Item>[];
-    for (final item in items) {
-      final t = thicknessCm(item);
-      if (used + t > widthCm - 0.3) break;
-      used += t;
-      fitting.add(item);
-    }
-    final hidden = items.length - fitting.length;
-    final full = used / widthCm;
+    // Su un ripiano pieno invece li allarga o li stringe finché lo riempiono.
+    final fit = fitShelf(items, widthCm, full: shelf?.full ?? false, factor: library.thicknessFactor);
+    final fitting = items.take(fit.widthsCm.length).toList();
+    final hidden = fit.hidden;
+    final fill = (fit.usedCm + 2 * shelfSideGapCm) / widthCm;
+    final align = shelf?.align ?? ShelfAlign.left;
 
     return Semantics(
       label: shelf == null
           ? null
           : '${shelf!.label}: ${context.l10n.volumes(items.length)}'
-                '${items.isEmpty ? '' : ', ${context.l10n.shelfFull((full * 100).round())}'}',
+                '${items.isEmpty ? '' : ', ${context.l10n.shelfFull((fill * 100).round())}'}',
       button: onShelfTap != null && shelf != null,
       child: GestureDetector(
         onTap: onShelfTap == null || shelf == null ? null : () => onShelfTap!(shelf!),
@@ -341,24 +322,34 @@ class _Compartment extends StatelessWidget {
               end: Alignment.bottomCenter,
               colors: [Color(0xFFB08A60), Color(0xFFCBA77B)],
             ),
-            border: shelfHighlighted ? Border.all(color: Palette.highlight, width: 3) : null,
           ),
+          // Il bordo del ripiano evidenziato si disegna sopra i libri, senza
+          // togliere loro spazio: un ripiano pieno resta pieno.
+          foregroundDecoration: shelfHighlighted
+              ? BoxDecoration(border: Border.all(color: Palette.highlight, width: 3))
+              : null,
           child: ClipRect(
             child: Stack(
               children: [
                 Align(
-                  alignment: Alignment.bottomLeft,
+                  alignment: switch (align) {
+                    ShelfAlign.left => Alignment.bottomLeft,
+                    ShelfAlign.center => Alignment.bottomCenter,
+                    ShelfAlign.right => Alignment.bottomRight,
+                  },
                   child: Padding(
-                    padding: EdgeInsets.only(left: 0.3 * scale),
+                    padding: EdgeInsets.symmetric(horizontal: shelfSideGapCm * scale),
                     child: Row(
                       crossAxisAlignment: CrossAxisAlignment.end,
                       mainAxisSize: MainAxisSize.min,
                       children: [
-                        for (final item in fitting)
+                        for (final (n, item) in fitting.indexed)
                           _Spine(
                             item: item,
-                            width: thicknessCm(item) * scale,
-                            height: (bookHeightCm(item) < heightCm - 0.5 ? bookHeightCm(item) : heightCm - 0.5) * scale,
+                            // Arrotondata per difetto: sommando i decimali, un ripiano
+                            // pieno non deve superare la sua larghezza nemmeno di un soffio.
+                            width: (fit.widthsCm[n] * scale * 100).floorToDouble() / 100,
+                            height: math.min(spineHeightCm(item), heightCm - 0.5) * scale,
                             highlighted: item.id == highlightItemId,
                             dimmed: dim && item.id != highlightItemId && !shelfHighlighted,
                             onTap: onItemTap,
@@ -369,7 +360,8 @@ class _Compartment extends StatelessWidget {
                 ),
                 if (hidden > 0)
                   Positioned(
-                    right: 2,
+                    right: align == ShelfAlign.right ? null : 2,
+                    left: align == ShelfAlign.right ? 2 : null,
                     top: 2,
                     child: Container(
                       padding: const EdgeInsets.symmetric(horizontal: 4, vertical: 1),
@@ -403,7 +395,7 @@ class _Spine extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final color = spineColor(item.title);
+    final color = spineColorOf(item);
     Widget spine = Container(
       width: width,
       height: height,
@@ -421,7 +413,7 @@ class _Spine extends StatelessWidget {
                   item.displayTitle,
                   maxLines: 1,
                   overflow: TextOverflow.ellipsis,
-                  style: TextStyle(fontSize: (width * 0.55).clamp(6, 11), color: Colors.white, height: 1),
+                  style: TextStyle(fontSize: (width * 0.55).clamp(6, 11), color: spineInkOn(color), height: 1),
                 ),
               ),
             )
