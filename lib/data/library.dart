@@ -15,12 +15,14 @@
 // You should have received a copy of the GNU General Public License along with
 // Katáloga. If not, see <https://www.gnu.org/licenses/>.
 
+import 'dart:async';
 import 'dart:convert';
 
 import 'package:flutter/foundation.dart';
 import 'package:sembast/sembast.dart';
 
 import '../l10n/l10n.dart';
+import '../models/book_size.dart';
 import '../models/item.dart';
 import '../models/location.dart';
 import 'uid.dart';
@@ -85,6 +87,7 @@ class Library extends ChangeNotifier {
       }
     }
     notifyListeners();
+    unawaited(fillCoverColors());
   }
 
   /// Segna che i dati sono cambiati (per il promemoria del backup) e avvisa le schermate.
@@ -92,6 +95,13 @@ class Library extends ChangeNotifier {
     _lastChange = DateTime.now();
     _meta.record('lastChange').put(_db, _lastChange!.toIso8601String());
     notifyListeners();
+    unawaited(fillCoverColors());
+  }
+
+  @override
+  void notifyListeners() {
+    _calibration = null;
+    super.notifyListeners();
   }
 
   /// Da chiamare dopo aver salvato un backup.
@@ -169,6 +179,7 @@ class Library extends ChangeNotifier {
   // ---------------------------------------------------------------- oggetti
 
   Future<Item> save(Item item, {Uint8List? cover}) async {
+    if (cover != null) item.coverColor = await _colorOf(cover);
     await _db.transaction((txn) => _put(txn, item, cover));
     _items.removeWhere((b) => b.id == item.id);
     _items.add(item);
@@ -445,6 +456,91 @@ class Library extends ChangeNotifier {
     if (!_items.contains(item)) _items.add(item);
     _sort();
     _changed();
+  }
+
+  // ------------------------------------------------------ dorsi e ripiani
+
+  /// Ricava il colore di una copertina (ARGB). Lo imposta l'app all'avvio;
+  /// senza (nelle prove) i dorsi usano i colori di riserva.
+  Future<int?> Function(Uint8List cover)? coverColorOf;
+
+  Future<int?> _colorOf(Uint8List cover) async {
+    try {
+      return await coverColorOf?.call(cover);
+    } catch (e) {
+      debugPrint('Colore della copertina non ricavato: $e');
+      return null;
+    }
+  }
+
+  Future<void>? _colorJob;
+
+  /// Copertine da cui non si è riusciti a ricavare un colore: non si riprova.
+  final _colorless = <int>{};
+
+  /// Ricava in sottofondo il colore delle copertine che non ce l'hanno ancora:
+  /// arrivate da un backup, da un import o da un altro dispositivo, o salvate
+  /// da una versione dell'app che non lo calcolava.
+  ///
+  /// Se il lavoro è già in corso restituisce quello: nuove copertine arrivate
+  /// nel frattempo le trova da solo, perché ricontrolla a ogni giro.
+  Future<void> fillCoverColors() {
+    if (coverColorOf == null) return Future.value();
+    return _colorJob ??= _fillCoverColors().whenComplete(() => _colorJob = null);
+  }
+
+  Future<void> _fillCoverColors() async {
+    while (true) {
+      final todo = _items
+          .where((i) => i.hasCover && i.coverColor == null && i.id != null && !_colorless.contains(i.id))
+          .take(20)
+          .map((i) => i.id!)
+          .toList();
+      if (todo.isEmpty) break;
+      final colors = <int, int>{};
+      for (final id in todo) {
+        final bytes = await cover(id);
+        final color = bytes == null ? null : await _colorOf(bytes);
+        if (color == null) {
+          _colorless.add(id);
+        } else {
+          colors[id] = color;
+        }
+      }
+      // Si scrive sull'oggetto attuale: nel frattempo l'utente può averlo modificato.
+      final changed = [
+        for (final MapEntry(key: id, value: color) in colors.entries)
+          if (byId(id) case final item? when item.hasCover && item.coverColor == null) item..coverColor = color,
+      ];
+      if (changed.isEmpty) continue;
+      await _db.transaction((txn) async {
+        for (final i in changed) {
+          await _itemsStore.record(i.id!).put(txn, i.toMap());
+        }
+      });
+      _changed();
+    }
+  }
+
+  double? _calibration;
+
+  /// Quanto correggere gli spessori stimati dei libri, imparato dai ripiani
+  /// segnati come pieni (1 = nessuna correzione). Vedi [thicknessCalibration].
+  double get thicknessFactor => _calibration ??= thicknessCalibration(fullShelves());
+
+  /// I ripiani segnati come pieni, con la loro larghezza e i loro volumi.
+  Iterable<FullShelf> fullShelves() sync* {
+    for (final shelf in _locations) {
+      if (!shelf.full) continue;
+      final spec = shelfSpec(shelf);
+      if (spec != null) yield (widthCm: spec.widthCm, items: itemsAt(shelf.id!));
+    }
+  }
+
+  /// Le misure di un ripiano di una libreria disegnata.
+  ShelfSpec? shelfSpec(Location shelf) {
+    if (shelf.shelfKey == null) return null;
+    return location(shelf.parentId)?.allShelves.where((s) => s.key == shelf.shelfKey).firstOrNull;
   }
 
   // -------------------------------------------------------- sincronizzazione

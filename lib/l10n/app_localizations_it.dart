@@ -1374,4 +1374,138 @@ class AppLocalizationsIt extends AppLocalizations {
   @override
   String get legalContact =>
       'Katáloga è un progetto di Gianmarco Florio. Per suggerimenti e segnalazioni scrivi a giaflogit@gmail.com.';
+
+  @override
+  String get shelfFullSwitch => 'Ripiano pieno';
+
+  @override
+  String get shelfFullHelp =>
+      'I libri registrati occupano tutta la larghezza: nel disegno i dorsi si allargano fino a riempirla, e l\'app impara quanto sono spessi i tuoi libri.';
+
+  @override
+  String get shelfAlignLabel => 'Libri allineati';
+
+  @override
+  String get alignLeft => 'A sinistra';
+
+  @override
+  String get alignCenter => 'Al centro';
+
+  @override
+  String get alignRight => 'A destra';
+
+  @override
+  String calibrationThicker(int percent) {
+    return 'Taratura dai ripiani pieni: i tuoi libri sono in media il $percent% più spessi della stima, e il disegno ne tiene conto su tutti i ripiani.';
+  }
+
+  @override
+  String calibrationThinner(int percent) {
+    return 'Taratura dai ripiani pieni: i tuoi libri sono in media il $percent% più sottili della stima, e il disegno ne tiene conto su tutti i ripiani.';
+  }
+
+  @override
+  String get calibrationExact =>
+      'Taratura dai ripiani pieni: i tuoi libri corrispondono alla stima.';
+
+  @override
+  String get shelfNotCalibrated =>
+      'Questo ripiano non serve alla taratura: per la sua larghezza i libri registrati sembrano troppo pochi o troppi.';
+
+  @override
+  String get onTheShelf => 'Sullo scaffale';
+
+  @override
+  String get fieldHeightCm => 'Altezza (cm)';
+
+  @override
+  String get fieldThicknessCm => 'Spessore (cm)';
+
+  @override
+  String get sizeHelper => 'Facoltativi: senza, l\'app usa una stima';
+
+  @override
+  String get invalidCm => 'Scrivi i centimetri, per esempio 21 o 2,5';
+
+  @override
+  String get spineColorLabel => 'Colore del dorso';
+
+  @override
+  String get spineColorAuto => 'Automatico';
+
+  @override
+  String get spineColorAutoHint => 'Automatico: preso dalla copertina, se c\'è';
+
+  @override
+  String get fieldSize => 'Misure';
+
+  @override
+  String sizeHeight(String cm) {
+    return '$cm cm di altezza';
+  }
+
+  @override
+  String sizeThickness(String cm) {
+    return '$cm cm di spessore';
+  }
+
+  @override
+  String get colorWhite => 'Bianco';
+
+  @override
+  String get colorCream => 'Crema';
+
+  @override
+  String get colorSand => 'Sabbia';
+
+  @override
+  String get colorYellow => 'Giallo';
+
+  @override
+  String get colorOrange => 'Arancione';
+
+  @override
+  String get colorRed => 'Rosso';
+
+  @override
+  String get colorBurgundy => 'Bordeaux';
+
+  @override
+  String get colorPink => 'Rosa';
+
+  @override
+  String get colorPurple => 'Viola';
+
+  @override
+  String get colorNavy => 'Blu scuro';
+
+  @override
+  String get colorBlue => 'Blu';
+
+  @override
+  String get colorLightBlue => 'Azzurro';
+
+  @override
+  String get colorTeal => 'Verde acqua';
+
+  @override
+  String get colorGreen => 'Verde';
+
+  @override
+  String get colorDarkGreen => 'Verde scuro';
+
+  @override
+  String get colorOlive => 'Verde oliva';
+
+  @override
+  String get colorBrown => 'Marrone';
+
+  @override
+  String get colorGrey => 'Grigio';
+
+  @override
+  String get colorCharcoal => 'Antracite';
+
+  @override
+  String get colorBlack => 'Nero';
 }

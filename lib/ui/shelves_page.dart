@@ -19,6 +19,7 @@ import 'package:material_ui/material_ui.dart';
 
 import '../data/library.dart';
 import '../l10n/l10n.dart';
+import '../models/book_size.dart';
 import '../models/item.dart';
 import '../models/location.dart';
 import 'bookcase_editor.dart';
@@ -238,6 +239,7 @@ class _ShelvesPageState extends State<ShelvesPage> {
                           ShelfStrip(
                             items: items,
                             height: 150,
+                            thicknessFactor: library.thicknessFactor,
                             onTap: (item) => openItem(context, library, item),
                             onReorder: _move,
                           ),
@@ -245,6 +247,10 @@ class _ShelvesPageState extends State<ShelvesPage> {
                             const SizedBox(height: 6),
                             Text(t.reorderHelp, textAlign: TextAlign.center, style: text.bodySmall),
                           ],
+                          const SizedBox(height: 16),
+                        ],
+                        if (bookcase != null) ...[
+                          _ShelfStyle(library: library, shelf: current!),
                           const SizedBox(height: 16),
                         ],
                         for (final loc in children.where(
@@ -311,6 +317,92 @@ class _ShelvesPageState extends State<ShelvesPage> {
     final subs = library.childrenOf(loc.id).length;
     final count = library.countIn(loc.id!);
     return [if (subs > 0) t.placesInside(subs), t.volumes(count)].join(' · ');
+  }
+}
+
+/// Come stanno i libri su un ripiano di una libreria disegnata: se lo
+/// riempiono e da che parte sono, con la taratura degli spessori.
+class _ShelfStyle extends StatelessWidget {
+  const _ShelfStyle({required this.library, required this.shelf});
+
+  final Library library;
+  final Location shelf;
+
+  @override
+  Widget build(BuildContext context) {
+    final t = context.l10n;
+    final text = Theme.of(context).textTheme;
+    final scheme = Theme.of(context).colorScheme;
+    final full = library.fullShelves().toList();
+    final spec = library.shelfSpec(shelf);
+    final excluded = shelf.full &&
+        spec != null &&
+        !countsForCalibration((widthCm: spec.widthCm, items: library.itemsAt(shelf.id!)));
+    final percent = ((library.thicknessFactor - 1) * 100).round();
+    final calibrated = full.any(countsForCalibration);
+    return Card(
+      margin: EdgeInsets.zero,
+      child: Padding(
+        padding: const EdgeInsets.only(bottom: 12),
+        child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+          SwitchListTile(
+            title: Text(t.shelfFullSwitch),
+            subtitle: Text(t.shelfFullHelp),
+            value: shelf.full,
+            onChanged: (v) => library.saveLocation(shelf..full = v),
+          ),
+          Padding(
+            padding: const EdgeInsets.fromLTRB(16, 4, 16, 0),
+            child: Wrap(spacing: 12, runSpacing: 8, crossAxisAlignment: WrapCrossAlignment.center, children: [
+              Text(t.shelfAlignLabel, style: text.bodyLarge),
+              SegmentedButton<ShelfAlign>(
+                showSelectedIcon: false,
+                segments: [
+                  ButtonSegment(
+                    value: ShelfAlign.left,
+                    icon: const Icon(Icons.align_horizontal_left),
+                    tooltip: t.alignLeft,
+                  ),
+                  ButtonSegment(
+                    value: ShelfAlign.center,
+                    icon: const Icon(Icons.align_horizontal_center),
+                    tooltip: t.alignCenter,
+                  ),
+                  ButtonSegment(
+                    value: ShelfAlign.right,
+                    icon: const Icon(Icons.align_horizontal_right),
+                    tooltip: t.alignRight,
+                  ),
+                ],
+                selected: {shelf.align},
+                // Su un ripiano pieno i libri occupano tutto: l'allineamento non conta.
+                onSelectionChanged: shelf.full ? null : (v) => library.saveLocation(shelf..align = v.first),
+              ),
+            ]),
+          ),
+          if (excluded || calibrated)
+            Padding(
+              padding: const EdgeInsets.fromLTRB(16, 12, 16, 0),
+              child: Row(crossAxisAlignment: CrossAxisAlignment.start, children: [
+                Icon(excluded ? Icons.info_outline : Icons.straighten, size: 18, color: scheme.onSurfaceVariant),
+                const SizedBox(width: 8),
+                Expanded(
+                  child: Text(
+                    excluded
+                        ? t.shelfNotCalibrated
+                        : percent > 0
+                            ? t.calibrationThicker(percent)
+                            : percent < 0
+                                ? t.calibrationThinner(-percent)
+                                : t.calibrationExact,
+                    style: text.bodySmall?.copyWith(color: scheme.onSurfaceVariant),
+                  ),
+                ),
+              ]),
+            ),
+        ]),
+      ),
+    );
   }
 }
 

@@ -65,6 +65,10 @@ class Item {
     DateTime? addedOn,
     this.description,
     this.hasCover = false,
+    this.heightCm,
+    this.thicknessCm,
+    this.spineColor,
+    this.coverColor,
     this.legacyId,
     this.legacyPlacement,
   }) : addedOn = addedOn ?? DateTime.now();
@@ -119,6 +123,18 @@ class Item {
   String? description;
   bool hasCover;
 
+  /// Misure vere del volume in centimetri, se note: l'altezza e lo spessore
+  /// (la larghezza del dorso). Senza, sullo scaffale si usano delle stime.
+  double? heightCm;
+  double? thicknessCm;
+
+  /// Colore del dorso scelto dall'utente (ARGB); null: automatico.
+  int? spineColor;
+
+  /// Colore ricavato dalla copertina (ARGB), usato per il dorso quando
+  /// l'utente non ne ha scelto uno. Lo calcola l'app da sola.
+  int? coverColor;
+
   /// Id nell'archivio di un'altra app, se importato da lì.
   int? legacyId;
 
@@ -168,6 +184,10 @@ class Item {
         'addedOn': addedOn.toIso8601String(),
         'description': description,
         'hasCover': hasCover,
+        'heightCm': heightCm,
+        'thicknessCm': thicknessCm,
+        'spineColor': spineColor,
+        'coverColor': coverColor,
         'legacyId': legacyId,
       }..removeWhere((_, v) => v == null);
 
@@ -201,10 +221,20 @@ class Item {
         addedOn: _date(m['addedOn']),
         description: m['description'] as String?,
         hasCover: m['hasCover'] as bool? ?? false,
+        heightCm: _cm(m['heightCm']),
+        thicknessCm: _cm(m['thicknessCm']),
+        spineColor: (m['spineColor'] as num?)?.toInt(),
+        coverColor: (m['coverColor'] as num?)?.toInt(),
         legacyId: (m['legacyId'] as num?)?.toInt(),
       );
 
   Item copy() => Item.fromMap(toMap(), id: id);
 
   static DateTime? _date(Object? v) => v is String ? DateTime.tryParse(v) : null;
+
+  /// Una misura plausibile in centimetri, o null.
+  static double? _cm(Object? v) {
+    final d = (v as num?)?.toDouble();
+    return d == null || d <= 0 || d > 200 ? null : d;
+  }
 }

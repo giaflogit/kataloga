@@ -21,7 +21,7 @@ import 'package:material_ui/material_ui.dart';
 
 import '../data/library.dart';
 import '../models/item.dart';
-import 'theme.dart';
+import 'spine_style.dart';
 
 /// Copertina dell'oggetto o, se manca, un dorso colorato con il titolo.
 class ItemCover extends StatelessWidget {
@@ -34,13 +34,14 @@ class ItemCover extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final height = width * 1.48;
+    final color = spineColorOf(item);
     final placeholder = Container(
       width: width,
       height: height,
       padding: EdgeInsets.all(width * 0.1),
       alignment: Alignment.bottomLeft,
       decoration: BoxDecoration(
-        color: spineColor(item.title),
+        color: color,
         borderRadius: BorderRadius.circular(3),
         boxShadow: const [BoxShadow(color: Color(0x2E3C2814), offset: Offset(2, 2))],
       ),
@@ -48,7 +49,7 @@ class ItemCover extends StatelessWidget {
         item.title,
         maxLines: 4,
         overflow: TextOverflow.fade,
-        style: TextStyle(fontFamily: 'Literata', fontSize: width * 0.17, height: 1.1, color: Palette.paperLight),
+        style: TextStyle(fontFamily: 'Literata', fontSize: width * 0.17, height: 1.1, color: spineInkOn(color)),
       ),
     );
     if (!item.hasCover || item.id == null) return placeholder;

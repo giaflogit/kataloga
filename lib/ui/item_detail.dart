@@ -56,6 +56,13 @@ class ItemDetail extends StatelessWidget {
           (item.isMagazine ? t.fieldIssueDateShort : t.fieldPublishedShort, item.published),
           ('ISBN', item.isbn),
           (t.fieldPages, item.pages?.toString()),
+          (
+            t.fieldSize,
+            [
+              if (item.heightCm != null) t.sizeHeight(t.cm(item.heightCm!)),
+              if (item.thicknessCm != null) t.sizeThickness(t.cm(item.thicknessCm!)),
+            ].join(', '),
+          ),
           (t.fieldLanguage, item.language),
           (t.fieldFormat, item.format),
           (t.fieldSeries, item.series),
@@ -210,6 +217,7 @@ class _WhereCard extends StatelessWidget {
             ],
             ShelfStrip(
               items: library.itemsAt(item.locationId!),
+              thicknessFactor: library.thicknessFactor,
               highlightId: item.id,
               onTap: (other) {
                 if (other.id != item.id) openItem(context, library, other);

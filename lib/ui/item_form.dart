@@ -30,6 +30,7 @@ import 'bookcase_view.dart';
 import 'item_cover.dart';
 import 'place_picker.dart';
 import 'scan_code.dart';
+import 'spine_style.dart';
 import 'tag_editor.dart';
 
 /// Apre il modulo per aggiungere ([item] null) o modificare un libro o una
@@ -50,7 +51,7 @@ Future<Item?> editItem(BuildContext context, Library library, Item? item,
   );
 }
 
-enum _F { title, subtitle, authors, publisher, isbn, published, pages, language, format, series, genre, issueNumber, issn, loanedTo, description, notes, position }
+enum _F { title, subtitle, authors, publisher, isbn, published, pages, language, format, series, genre, issueNumber, issn, loanedTo, description, notes, position, height, thickness }
 
 class ItemForm extends StatefulWidget {
   const ItemForm({
@@ -83,6 +84,7 @@ class _ItemFormState extends State<ItemForm> {
   late ItemKind _kind = _item.kind;
   late int? _locationId = _item.locationId;
   late List<String> _tags = [..._item.tags];
+  late int? _spineColor = _item.spineColor;
   Uint8List? _newCover;
   bool _saving = false;
 
@@ -118,6 +120,8 @@ class _ItemFormState extends State<ItemForm> {
           _F.description => b.description,
           _F.notes => b.notes,
           _F.position => b.shelfPosition?.toString(),
+          _F.height => b.heightCm == null ? null : tr.cm(b.heightCm!),
+          _F.thickness => b.thicknessCm == null ? null : tr.cm(b.thicknessCm!),
         };
     _c = {for (final f in _F.values) f: TextEditingController(text: text(f))};
     _c[_F.isbn]!.addListener(_onIsbnChanged);
@@ -196,6 +200,8 @@ class _ItemFormState extends State<ItemForm> {
     put(_F.language, book.language);
     put(_F.series, book.series);
     put(_F.description, book.description);
+    put(_F.height, book.heightCm == null ? null : context.l10n.cm(book.heightCm!));
+    put(_F.thickness, book.thicknessCm == null ? null : context.l10n.cm(book.thicknessCm!));
     if (result.cover != null && _newCover == null && !_item.hasCover) {
       _newCover = result.cover;
       n++;
@@ -225,6 +231,15 @@ class _ItemFormState extends State<ItemForm> {
     final s = _c[f]!.text.trim();
     return s.isEmpty ? null : s;
   }
+
+  /// Una misura in centimetri scritta dall'utente, con la virgola o col punto.
+  static double? _parseCm(String? s) {
+    final v = double.tryParse((s ?? '').trim().replaceAll(',', '.'));
+    return v == null || v <= 0 || v > 200 ? null : v;
+  }
+
+  String? _validateCm(String? s) =>
+      (s ?? '').trim().isEmpty || _parseCm(s) != null ? null : context.l10n.invalidCm;
 
   Future<void> _pickCover() async {
     final files = await FilePicker.pickFiles(type: FileType.image);
@@ -261,7 +276,10 @@ class _ItemFormState extends State<ItemForm> {
       ..tags = _tags
       ..loanedTo = _v(_F.loanedTo)
       ..description = _v(_F.description)
-      ..notes = _v(_F.notes);
+      ..notes = _v(_F.notes)
+      ..heightCm = _parseCm(_v(_F.height))
+      ..thicknessCm = _parseCm(_v(_F.thickness))
+      ..spineColor = _spineColor;
     final library = widget.library;
     final saved = await library.save(_item, cover: _newCover);
     var position = int.tryParse(_v(_F.position) ?? '');
@@ -283,7 +301,8 @@ class _ItemFormState extends State<ItemForm> {
       String? helper,
       String? error,
       Widget? suffix,
-      FocusNode? focus}) {
+      FocusNode? focus,
+      FormFieldValidator<String>? validator}) {
     return Padding(
       padding: const EdgeInsets.only(bottom: 12),
       child: TextFormField(
@@ -300,7 +319,7 @@ class _ItemFormState extends State<ItemForm> {
         maxLines: lines == 1 ? 1 : null,
         keyboardType: keyboard,
         textInputAction: lines == 1 ? TextInputAction.next : TextInputAction.newline,
-        validator: required ? (v) => (v ?? '').trim().isEmpty ? context.l10n.requiredField : null : null,
+        validator: required ? (v) => (v ?? '').trim().isEmpty ? context.l10n.requiredField : null : validator,
       ),
     );
   }
@@ -440,6 +459,25 @@ class _ItemFormState extends State<ItemForm> {
             ),
           if (_locationId != null)
             _field(_F.position, t.fieldPosition, keyboard: TextInputType.number, helper: t.positionHelper),
+          const SizedBox(height: 8),
+          Text(t.onTheShelf, style: Theme.of(context).textTheme.titleMedium),
+          const SizedBox(height: 8),
+          _pair(
+            _field(_F.height, t.fieldHeightCm,
+                keyboard: const TextInputType.numberWithOptions(decimal: true),
+                helper: t.sizeHelper,
+                validator: _validateCm),
+            _field(_F.thickness, t.fieldThicknessCm,
+                keyboard: const TextInputType.numberWithOptions(decimal: true), validator: _validateCm),
+          ),
+          _SpineColorPicker(
+            value: _spineColor,
+            automatic: Color(_item.hasCover && _newCover == null && _item.coverColor != null
+                ? _item.coverColor!
+                : spineColorOf(Item(title: _c[_F.title]!.text)).toARGB32()),
+            onChanged: (c) => setState(() => _spineColor = c),
+          ),
+          const SizedBox(height: 16),
           _field(_F.loanedTo, t.fieldLentTo),
           _field(_F.description, t.fieldDescription, lines: 3),
           _field(_F.notes, t.fieldNotes, lines: 3),
@@ -471,6 +509,72 @@ class _ItemFormState extends State<ItemForm> {
 
 /// Sotto l'ISBN: la ricerca in corso, cosa si è trovato e dove, e un avviso
 /// se il libro è già in biblioteca.
+/// La scelta del colore del dorso: automatico (dalla copertina) o uno dei
+/// colori proposti.
+class _SpineColorPicker extends StatelessWidget {
+  const _SpineColorPicker({required this.value, required this.automatic, required this.onChanged});
+
+  /// Il colore scelto (ARGB), null se automatico.
+  final int? value;
+
+  /// Il colore che avrebbe il dorso in automatico.
+  final Color automatic;
+  final ValueChanged<int?> onChanged;
+
+  @override
+  Widget build(BuildContext context) {
+    final t = context.l10n;
+    final scheme = Theme.of(context).colorScheme;
+    Widget swatch(Color color, bool selected) => Container(
+          width: 32,
+          height: 32,
+          decoration: BoxDecoration(
+            color: color,
+            shape: BoxShape.circle,
+            border: Border.all(
+              color: selected ? scheme.primary : scheme.outlineVariant,
+              width: selected ? 3 : 1,
+            ),
+          ),
+          child: selected ? Icon(Icons.check, size: 18, color: spineInkOn(color)) : null,
+        );
+    return Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+      Text(t.spineColorLabel, style: Theme.of(context).textTheme.bodyLarge),
+      const SizedBox(height: 8),
+      Wrap(spacing: 8, runSpacing: 8, crossAxisAlignment: WrapCrossAlignment.center, children: [
+        Tooltip(
+          message: t.spineColorAutoHint,
+          child: ChoiceChip(
+            // Senza il segno di spunta resta visibile il colore automatico.
+            showCheckmark: false,
+            avatar: CircleAvatar(backgroundColor: automatic),
+            label: Text(t.spineColorAuto),
+            selected: value == null,
+            onSelected: (_) => onChanged(null),
+          ),
+        ),
+        for (final (color, name) in spinePalette)
+          Semantics(
+            label: name(t),
+            selected: value == color.toARGB32(),
+            button: true,
+            child: Tooltip(
+              message: name(t),
+              child: InkWell(
+                customBorder: const CircleBorder(),
+                onTap: () => onChanged(color.toARGB32()),
+                child: swatch(color, value == color.toARGB32()),
+              ),
+            ),
+          ),
+        // Un colore scelto prima che non è tra quelli proposti (per esempio
+        // arrivato da un altro dispositivo) resta visibile.
+        if (value != null && !spinePalette.any((p) => p.$1.toARGB32() == value)) swatch(Color(value!), true),
+      ]),
+    ]);
+  }
+}
+
 class _LookupNotice extends StatelessWidget {
   const _LookupNotice({
     required this.searching,
