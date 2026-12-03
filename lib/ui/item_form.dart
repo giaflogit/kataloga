@@ -26,6 +26,7 @@ import '../lookup/book_lookup.dart';
 import '../lookup/cover_image.dart';
 import '../lookup/isbn.dart';
 import '../models/book_size.dart';
+import '../models/duplicate.dart';
 import '../models/item.dart';
 import 'bookcase_view.dart';
 import 'item_cover.dart';
@@ -40,10 +41,13 @@ import 'tag_editor.dart';
 /// Per un oggetto nuovo [draft] porta i dati già noti (es. l'ISBN letto con
 /// la fotocamera); con [search] il modulo cerca subito l'ISBN nei cataloghi
 /// online e compila i campi; con [focusIsbn] il cursore parte dall'ISBN.
+/// Con [copyOf] il nuovo oggetto parte come copia di quello (vedi
+/// [duplicateOf]), per aggiungere gli altri volumi di una collana.
 Future<Item?> editItem(BuildContext context, Library library, Item? item,
-    {Item? draft, bool search = false, bool focusIsbn = false}) {
+    {Item? draft, Item? copyOf, bool search = false, bool focusIsbn = false}) {
   final wide = MediaQuery.sizeOf(context).width >= 700;
-  final form = ItemForm(library: library, item: item, draft: draft, searchOnOpen: search, focusIsbn: focusIsbn);
+  final form = ItemForm(
+      library: library, item: item, draft: draft, copyOf: copyOf, searchOnOpen: search, focusIsbn: focusIsbn);
   return showDialog<Item>(
     context: context,
     builder: (_) => wide
@@ -60,6 +64,7 @@ class ItemForm extends StatefulWidget {
     required this.library,
     this.item,
     this.draft,
+    this.copyOf,
     this.searchOnOpen = false,
     this.focusIsbn = false,
     this.lookup,
@@ -68,6 +73,9 @@ class ItemForm extends StatefulWidget {
   final Library library;
   final Item? item;
   final Item? draft;
+
+  /// L'oggetto di cui il nuovo è una copia (pulsante «Duplica»).
+  final Item? copyOf;
   final bool searchOnOpen;
   final bool focusIsbn;
 
@@ -80,7 +88,14 @@ class ItemForm extends StatefulWidget {
 
 class _ItemFormState extends State<ItemForm> {
   final _formKey = GlobalKey<FormState>();
-  late final Item _item = widget.item?.copy() ?? widget.draft ?? Item(title: '');
+  late final Item _item = widget.item?.copy() ??
+      widget.draft ??
+      (widget.copyOf == null ? Item(title: '') : _duplicate(widget.copyOf!));
+
+  /// In una copia, i campi che l'ISBN del nuovo volume può ancora cambiare,
+  /// con il testo copiato dall'originale: se l'utente non li tocca, i dati
+  /// trovati nei cataloghi prendono il loro posto.
+  final Map<_F, String> _copied = {};
   late final Map<_F, TextEditingController> _c;
   late ItemKind _kind = _item.kind;
   late int? _locationId = _item.locationId;
@@ -98,6 +113,21 @@ class _ItemFormState extends State<ItemForm> {
   String? _isbnError;
 
   bool get _isNew => widget.item == null;
+
+  /// La copia di [original]: sullo stesso ripiano, subito alla sua destra,
+  /// e con il dorso dello stesso colore.
+  Item _duplicate(Item original) {
+    final loc = original.locationId;
+    final at = loc == null ? -1 : widget.library.itemsAt(loc).indexWhere((i) => i.id == original.id);
+    return duplicateOf(original,
+        shelfPosition: at < 0 ? null : at + 2, spineColor: spineColorOf(original).toARGB32());
+  }
+
+  /// Il titolo l'ha scritto l'utente (non è vuoto e non è quello copiato).
+  bool get _hasOwnTitle {
+    final title = _c[_F.title]!.text.trim();
+    return title.isNotEmpty && title != _copied[_F.title];
+  }
 
   @override
   void initState() {
@@ -125,6 +155,12 @@ class _ItemFormState extends State<ItemForm> {
           _F.thickness => b.thicknessCm == null ? null : tr.cm(b.thicknessCm!),
         };
     _c = {for (final f in _F.values) f: TextEditingController(text: text(f))};
+    if (widget.copyOf != null) {
+      for (final f in [_F.title, _F.authors, _F.published]) {
+        final copied = _c[f]!.text.trim();
+        if (copied.isNotEmpty) _copied[f] = copied;
+      }
+    }
     _c[_F.isbn]!.addListener(_onIsbnChanged);
     if (widget.searchOnOpen) {
       WidgetsBinding.instance.addPostFrameCallback((_) => _searchCatalogs());
@@ -152,13 +188,14 @@ class _ItemFormState extends State<ItemForm> {
             ? context.l10n.isbnInvalidDigits
             : null;
     if (error != _isbnError) setState(() => _isbnError = error);
-    if (!_isNew || _kind != ItemKind.book || _c[_F.title]!.text.trim().isNotEmpty) return;
+    if (!_isNew || _kind != ItemKind.book || _hasOwnTitle) return;
     final isbn = toIsbn13(_c[_F.isbn]!.text);
     if (isbn != null && isbn != _searchedIsbn) _searchCatalogs();
   }
 
   /// Cerca l'ISBN scritto nei cataloghi online e compila i campi ancora
-  /// vuoti (quelli già scritti non si toccano).
+  /// vuoti (quelli già scritti non si toccano, tranne in una copia quelli
+  /// copiati e lasciati com'erano: titolo, autori e anno).
   Future<void> _searchCatalogs() async {
     final isbn = toIsbn13(_c[_F.isbn]!.text);
     if (isbn == null) {
@@ -187,7 +224,10 @@ class _ItemFormState extends State<ItemForm> {
     if (book == null) return 0;
     var n = 0;
     void put(_F f, String? value) {
-      if (value == null || value.trim().isEmpty || _c[f]!.text.trim().isNotEmpty) return;
+      if (value == null || value.trim().isEmpty) return;
+      final current = _c[f]!.text.trim();
+      if (current.isNotEmpty && current != _copied[f]) return;
+      if (current == value.trim()) return;
       _c[f]!.text = value.trim();
       n++;
     }
@@ -366,6 +406,8 @@ class _ItemFormState extends State<ItemForm> {
             onSelectionChanged: (s) => setState(() => _kind = s.first),
           ),
           const SizedBox(height: 16),
+          if (widget.copyOf case final original?)
+            _CopyNotice(magazine ? t.copyNoticeMagazine(original.displayTitle) : t.copyNoticeBook(original.displayTitle)),
           if (magazine) ...[
             _field(_F.title, t.fieldMagazineTitle, required: true),
             _pair(_field(_F.issueNumber, t.fieldIssueNumber), _field(_F.published, t.fieldIssueDate)),
@@ -496,6 +538,30 @@ class _ItemFormState extends State<ItemForm> {
               label: Text(_newCover != null || _item.hasCover ? t.changeCover : t.addCover),
             ),
           ]),
+        ]),
+      ),
+    );
+  }
+}
+
+/// In cima a una copia: di chi è copia e cosa resta da fare.
+class _CopyNotice extends StatelessWidget {
+  const _CopyNotice(this.text);
+
+  final String text;
+
+  @override
+  Widget build(BuildContext context) {
+    final scheme = Theme.of(context).colorScheme;
+    return Card(
+      margin: const EdgeInsets.only(bottom: 16),
+      color: scheme.secondaryContainer,
+      child: Padding(
+        padding: const EdgeInsets.fromLTRB(12, 10, 12, 10),
+        child: Row(children: [
+          Icon(Icons.content_copy, size: 20, color: scheme.onSecondaryContainer),
+          const SizedBox(width: 10),
+          Expanded(child: Text(text, style: TextStyle(color: scheme.onSecondaryContainer))),
         ]),
       ),
     );

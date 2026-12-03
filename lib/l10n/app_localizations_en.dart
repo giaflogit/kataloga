@@ -1674,4 +1674,24 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get undo => 'Undo';
+
+  @override
+  String get duplicate => 'Duplicate';
+
+  @override
+  String get duplicateTooltip =>
+      'Add another volume with the same details, for example from the same series';
+
+  @override
+  String get duplicateAgain => 'Duplicate again';
+
+  @override
+  String copyNoticeBook(String title) {
+    return 'Copy of \"$title\": the shared details are already filled in. Add the new volume\'s ISBN (I\'ll look it up in the catalogs) and check the title and number.';
+  }
+
+  @override
+  String copyNoticeMagazine(String title) {
+    return 'Copy of \"$title\": the magazine\'s details are already filled in. Check the issue number and add the release date.';
+  }
 }

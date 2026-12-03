@@ -302,7 +302,12 @@ class _LibraryTabState extends State<LibraryTab> {
                             const VerticalDivider(width: 1),
                             Expanded(
                               child: _selectedId != null && library.byId(_selectedId!) != null
-                                  ? ItemDetail(key: ValueKey(_selectedId), library: library, itemId: _selectedId!)
+                                  ? ItemDetail(
+                                      key: ValueKey(_selectedId),
+                                      library: library,
+                                      itemId: _selectedId!,
+                                      onOpen: (item) => setState(() => _selectedId = item.id),
+                                    )
                                   : Center(child: Text(context.l10n.selectItem)),
                             ),
                           ],

@@ -27,16 +27,58 @@ import 'shelf_strip.dart';
 
 /// Apre la scheda a tutto schermo (telefono).
 void openItem(BuildContext context, Library library, Item item) {
-  Navigator.of(context).push(MaterialPageRoute<void>(
-    builder: (_) => Scaffold(appBar: AppBar(), body: ItemDetail(library: library, itemId: item.id!)),
-  ));
+  Navigator.of(context).push(_itemRoute(library, item));
+}
+
+Route<void> _itemRoute(Library library, Item item) => MaterialPageRoute<void>(
+      builder: (_) => Scaffold(appBar: AppBar(), body: ItemDetail(library: library, itemId: item.id!)),
+    );
+
+/// «Duplica»: apre il modulo per un nuovo volume che parte come copia di
+/// [original] (stessa collana, stesso autore, stesso ripiano...). Salvata la
+/// copia, ne mostra la scheda: con [onOpen] se la scheda sta accanto
+/// all'elenco, altrimenti a tutto schermo sopra l'elenco. Un avviso offre di
+/// duplicare ancora, per inserire di seguito tutti i volumi di una collana.
+Future<void> duplicateItem(BuildContext context, Library library, Item original,
+    {ValueChanged<Item>? onOpen}) async {
+  final navigator = Navigator.of(context);
+  final messenger = ScaffoldMessenger.of(context);
+  final t = context.l10n;
+  final copy = await editItem(context, library, null, copyOf: original);
+  if (copy == null || !navigator.mounted) return;
+  if (onOpen != null) {
+    onOpen(copy);
+  } else {
+    navigator.pushAndRemoveUntil(_itemRoute(library, copy), (route) => route.isFirst);
+  }
+  messenger
+    ..hideCurrentSnackBar()
+    ..showSnackBar(SnackBar(
+      content: Text(t.addedToLibrary(copy.displayTitle)),
+      persist: false,
+      duration: const Duration(seconds: 8),
+      action: SnackBarAction(
+        label: t.duplicateAgain,
+        onPressed: () {
+          // La copia appena salvata, con le eventuali modifiche fatte nel frattempo.
+          final latest = library.byId(copy.id!);
+          if (latest != null && navigator.mounted) {
+            duplicateItem(navigator.context, library, latest, onOpen: onOpen);
+          }
+        },
+      ),
+    ));
 }
 
 class ItemDetail extends StatelessWidget {
-  const ItemDetail({super.key, required this.library, required this.itemId});
+  const ItemDetail({super.key, required this.library, required this.itemId, this.onOpen});
 
   final Library library;
   final int itemId;
+
+  /// Mostra la scheda di un altro oggetto al posto di questa (accanto
+  /// all'elenco); null: la scheda è a tutto schermo.
+  final ValueChanged<Item>? onOpen;
 
   @override
   Widget build(BuildContext context) {
@@ -128,11 +170,19 @@ class ItemDetail extends StatelessWidget {
             SelectableText(item.notes!),
           ],
           const SizedBox(height: 24),
-          Wrap(spacing: 8, children: [
+          Wrap(spacing: 8, runSpacing: 8, children: [
             FilledButton.icon(
               onPressed: () => editItem(context, library, item),
               icon: const Icon(Icons.edit_outlined),
               label: Text(t.edit),
+            ),
+            Tooltip(
+              message: t.duplicateTooltip,
+              child: OutlinedButton.icon(
+                onPressed: () => duplicateItem(context, library, item, onOpen: onOpen),
+                icon: const Icon(Icons.content_copy),
+                label: Text(t.duplicate),
+              ),
             ),
             TextButton.icon(
               onPressed: () => _confirmDelete(context, item),

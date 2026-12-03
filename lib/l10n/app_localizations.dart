@@ -2574,6 +2574,36 @@ abstract class AppLocalizations {
   /// In it, this message translates to:
   /// **'Annulla'**
   String get undo;
+
+  /// Pulsante della scheda: crea un nuovo volume con gli stessi dati (per collane e opere in più volumi)
+  ///
+  /// In it, this message translates to:
+  /// **'Duplica'**
+  String get duplicate;
+
+  /// No description provided for @duplicateTooltip.
+  ///
+  /// In it, this message translates to:
+  /// **'Aggiungi un altro volume con gli stessi dati, per esempio della stessa collana'**
+  String get duplicateTooltip;
+
+  /// No description provided for @duplicateAgain.
+  ///
+  /// In it, this message translates to:
+  /// **'Duplica ancora'**
+  String get duplicateAgain;
+
+  /// No description provided for @copyNoticeBook.
+  ///
+  /// In it, this message translates to:
+  /// **'Copia di «{title}»: i dati in comune ci sono già. Aggiungi l\'ISBN del nuovo volume (lo cerco nei cataloghi) e controlla titolo e numero.'**
+  String copyNoticeBook(String title);
+
+  /// No description provided for @copyNoticeMagazine.
+  ///
+  /// In it, this message translates to:
+  /// **'Copia di «{title}»: i dati della testata ci sono già. Controlla il numero e aggiungi la data di uscita.'**
+  String copyNoticeMagazine(String title);
 }
 
 class _AppLocalizationsDelegate
