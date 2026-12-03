@@ -26,6 +26,7 @@ import '../version.dart';
 import 'add_item.dart';
 import 'backup_actions.dart';
 import 'brand.dart';
+import 'bulk_edit.dart';
 import 'import_action.dart';
 import 'item_cover.dart';
 import 'item_detail.dart';
@@ -149,7 +150,36 @@ class _LibraryTabState extends State<LibraryTab> {
   String? _tag;
   int? _selectedId;
 
+  /// Scelta di più volumi da modificare insieme: attiva o no, e quali
+  /// (nell'ordine in cui sono stati scelti).
+  bool _selecting = false;
+  final _picked = <int>{};
+
   Library get library => widget.library;
+
+  void _startSelecting([Item? first]) => setState(() {
+    _selecting = true;
+    if (first?.id != null) _picked.add(first!.id!);
+  });
+
+  void _stopSelecting() => setState(() {
+    _selecting = false;
+    _picked.clear();
+  });
+
+  void _toggle(Item item) => setState(() {
+    if (!_picked.remove(item.id)) _picked.add(item.id!);
+  });
+
+  Future<void> _bulk() async {
+    final items = [for (final id in _picked) ?library.byId(id)];
+    final message = await bulkEdit(context, library, items);
+    if (message == null || !mounted) return;
+    _stopSelecting();
+    ScaffoldMessenger.of(context)
+      ..hideCurrentSnackBar()
+      ..showSnackBar(SnackBar(content: Text(message)));
+  }
 
   @override
   void dispose() {
@@ -235,6 +265,9 @@ class _LibraryTabState extends State<LibraryTab> {
       bindings: {
         const SingleActivator(LogicalKeyboardKey.keyF, control: true): () => _searchFocus.requestFocus(),
         const SingleActivator(LogicalKeyboardKey.keyN, control: true): _add,
+        const SingleActivator(LogicalKeyboardKey.escape): () {
+          if (_selecting) _stopSelecting();
+        },
       },
       child: Focus(
         autofocus: true,
@@ -246,12 +279,21 @@ class _LibraryTabState extends State<LibraryTab> {
               final items = _visible();
               final list = _buildList(items, wide);
               return Scaffold(
-                floatingActionButton: FloatingActionButton.extended(
-                  onPressed: _add,
-                  tooltip: context.l10n.addTooltip,
-                  icon: const Icon(Icons.add),
-                  label: Text(context.l10n.add),
-                ),
+                floatingActionButton: _selecting
+                    ? (_picked.isEmpty
+                          ? null
+                          : FloatingActionButton.extended(
+                              heroTag: null,
+                              onPressed: _bulk,
+                              icon: const Icon(Icons.edit_note),
+                              label: Text('${context.l10n.bulkEdit} (${_picked.length})'),
+                            ))
+                    : FloatingActionButton.extended(
+                        onPressed: _add,
+                        tooltip: context.l10n.addTooltip,
+                        icon: const Icon(Icons.add),
+                        label: Text(context.l10n.add),
+                      ),
                 body: SafeArea(
                   child: wide
                       ? Row(
@@ -282,89 +324,116 @@ class _LibraryTabState extends State<LibraryTab> {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
-        Padding(
-          padding: const EdgeInsets.fromLTRB(20, 16, 12, 0),
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              Row(
-                children: [
-                  const KatalogaLogo(),
-                  const Spacer(),
-                  LanguageFlags(library: library),
-                  if (widget.sync != null) SyncStatusButton(sync: widget.sync!),
-                  PopupMenuButton<String>(
-                    tooltip: t.more,
-                    onSelected: (v) => switch (v) {
-                      'sync' => openSyncPage(context, widget.sync!),
-                      'backup' => saveBackup(context, library),
-                      'restore' => restoreBackup(context, library),
-                      'language' => chooseLanguage(context, library),
-                      'about' => showAboutDialog(
-                        context: context,
-                        applicationName: 'Katáloga',
-                        applicationIcon: Image.asset('assets/logo/marchio.png', height: 48),
-                        applicationVersion: t.aboutVersion(appVersionLabelIn(t)),
-                        applicationLegalese: t.aboutLegalese,
-                      ),
-                      'privacy' => showPrivacy(context),
-                      'legal' => showLegalNotes(context),
-                      _ => importBackup(context, library),
-                    },
-                    itemBuilder: (_) => [
-                      if (widget.sync != null) ...[
+        if (_selecting)
+          _SelectionBar(
+            count: _picked.length,
+            allPicked: items.isNotEmpty && items.every((i) => _picked.contains(i.id)),
+            onClose: _stopSelecting,
+            onAll: (all) => setState(() {
+              if (all) {
+                _picked.addAll([for (final i in items) i.id!]);
+              } else {
+                _picked.removeAll([for (final i in items) i.id]);
+              }
+            }),
+          )
+        else
+          Padding(
+            padding: const EdgeInsets.fromLTRB(20, 16, 12, 0),
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Row(
+                  children: [
+                    const KatalogaLogo(),
+                    const Spacer(),
+                    LanguageFlags(library: library),
+                    if (widget.sync != null) SyncStatusButton(sync: widget.sync!),
+                    PopupMenuButton<String>(
+                      tooltip: t.more,
+                      onSelected: (v) => switch (v) {
+                        'sync' => openSyncPage(context, widget.sync!),
+                        'backup' => saveBackup(context, library),
+                        'restore' => restoreBackup(context, library),
+                        'language' => chooseLanguage(context, library),
+                        'about' => showAboutDialog(
+                          context: context,
+                          applicationName: 'Katáloga',
+                          applicationIcon: Image.asset('assets/logo/marchio.png', height: 48),
+                          applicationVersion: t.aboutVersion(appVersionLabelIn(t)),
+                          applicationLegalese: t.aboutLegalese,
+                        ),
+                        'privacy' => showPrivacy(context),
+                        'legal' => showLegalNotes(context),
+                        _ => importBackup(context, library),
+                      },
+                      itemBuilder: (_) => [
+                        if (widget.sync != null) ...[
+                          PopupMenuItem(
+                            value: 'sync',
+                            child: ListTile(leading: const Icon(Icons.cloud_outlined), title: Text(t.syncTitle)),
+                          ),
+                          const PopupMenuDivider(),
+                        ],
                         PopupMenuItem(
-                          value: 'sync',
-                          child: ListTile(leading: const Icon(Icons.cloud_outlined), title: Text(t.syncTitle)),
+                          value: 'backup',
+                          child: ListTile(leading: const Icon(Icons.save_outlined), title: Text(t.saveBackup)),
+                        ),
+                        PopupMenuItem(
+                          value: 'restore',
+                          child: ListTile(leading: const Icon(Icons.restore), title: Text(t.restoreBackup)),
                         ),
                         const PopupMenuDivider(),
+                        PopupMenuItem(
+                          value: 'import',
+                          child: ListTile(leading: const Icon(Icons.upload_file), title: Text(t.importFromOtherApp)),
+                        ),
+                        const PopupMenuDivider(),
+                        PopupMenuItem(
+                          value: 'language',
+                          child: ListTile(leading: const Icon(Icons.translate), title: Text(t.languageMenu)),
+                        ),
+                        const PopupMenuDivider(),
+                        PopupMenuItem(
+                          value: 'about',
+                          child: ListTile(leading: const Icon(Icons.info_outline), title: Text(t.aboutMenu)),
+                        ),
+                        PopupMenuItem(
+                          value: 'privacy',
+                          child: ListTile(leading: const Icon(Icons.privacy_tip_outlined), title: Text(t.privacy)),
+                        ),
+                        PopupMenuItem(
+                          value: 'legal',
+                          child: ListTile(leading: const Icon(Icons.gavel_outlined), title: Text(t.legalNotes)),
+                        ),
                       ],
-                      PopupMenuItem(
-                        value: 'backup',
-                        child: ListTile(leading: const Icon(Icons.save_outlined), title: Text(t.saveBackup)),
-                      ),
-                      PopupMenuItem(
-                        value: 'restore',
-                        child: ListTile(leading: const Icon(Icons.restore), title: Text(t.restoreBackup)),
-                      ),
-                      const PopupMenuDivider(),
-                      PopupMenuItem(
-                        value: 'import',
-                        child: ListTile(leading: const Icon(Icons.upload_file), title: Text(t.importFromOtherApp)),
-                      ),
-                      const PopupMenuDivider(),
-                      PopupMenuItem(
-                        value: 'language',
-                        child: ListTile(leading: const Icon(Icons.translate), title: Text(t.languageMenu)),
-                      ),
-                      const PopupMenuDivider(),
-                      PopupMenuItem(
-                        value: 'about',
-                        child: ListTile(leading: const Icon(Icons.info_outline), title: Text(t.aboutMenu)),
-                      ),
-                      PopupMenuItem(
-                        value: 'privacy',
-                        child: ListTile(leading: const Icon(Icons.privacy_tip_outlined), title: Text(t.privacy)),
-                      ),
-                      PopupMenuItem(
-                        value: 'legal',
-                        child: ListTile(leading: const Icon(Icons.gavel_outlined), title: Text(t.legalNotes)),
-                      ),
-                    ],
+                    ),
+                  ],
+                ),
+                Text(t.myLibrary, style: text.headlineMedium),
+              ],
+            ),
+          ),
+        if (!_selecting)
+          Padding(
+            padding: const EdgeInsets.fromLTRB(20, 0, 12, 4),
+            child: Row(
+              children: [
+                Expanded(
+                  child: Text(
+                    t.itemsAndVersion(library.items.where((i) => !i.wishlist).length, appVersionLabelIn(t)),
+                    style: text.bodyMedium?.copyWith(color: scheme.onSurfaceVariant),
                   ),
-                ],
-              ),
-              Text(t.myLibrary, style: text.headlineMedium),
-            ],
+                ),
+                if (library.items.isNotEmpty)
+                  TextButton.icon(
+                    onPressed: _startSelecting,
+                    icon: const Icon(Icons.checklist, size: 20),
+                    label: Text(t.selectItems),
+                  ),
+              ],
+            ),
           ),
-        ),
-        Padding(
-          padding: const EdgeInsets.fromLTRB(20, 0, 20, 8),
-          child: Text(
-            t.itemsAndVersion(library.items.where((i) => !i.wishlist).length, appVersionLabelIn(t)),
-            style: text.bodyMedium?.copyWith(color: scheme.onSurfaceVariant),
-          ),
-        ),
         BackupReminder(library: library),
         Padding(
           padding: const EdgeInsets.symmetric(horizontal: 20),
@@ -442,8 +511,10 @@ class _LibraryTabState extends State<LibraryTab> {
                   itemBuilder: (context, i) => _ItemRow(
                     library: library,
                     item: items[i],
-                    selected: wide && items[i].id == _selectedId,
-                    onTap: () => _open(items[i], wide),
+                    selected: wide && !_selecting && items[i].id == _selectedId,
+                    checked: _selecting ? _picked.contains(items[i].id) : null,
+                    onTap: () => _selecting ? _toggle(items[i]) : _open(items[i], wide),
+                    onLongPress: () => _selecting ? _toggle(items[i]) : _startSelecting(items[i]),
                   ),
                 ),
         ),
@@ -452,13 +523,60 @@ class _LibraryTabState extends State<LibraryTab> {
   }
 }
 
+/// In cima alla Biblioteca mentre si scelgono più volumi.
+class _SelectionBar extends StatelessWidget {
+  const _SelectionBar({required this.count, required this.allPicked, required this.onClose, required this.onAll});
+
+  final int count;
+  final bool allPicked;
+  final VoidCallback onClose;
+  final ValueChanged<bool> onAll;
+
+  @override
+  Widget build(BuildContext context) {
+    final t = context.l10n;
+    final text = Theme.of(context).textTheme;
+    return Padding(
+      padding: const EdgeInsets.fromLTRB(8, 12, 12, 8),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Row(
+            children: [
+              IconButton(tooltip: t.exitSelection, icon: const Icon(Icons.close), onPressed: onClose),
+              const SizedBox(width: 4),
+              Expanded(child: Text(t.selectedCount(count), style: text.headlineSmall)),
+              TextButton(onPressed: () => onAll(!allPicked), child: Text(allPicked ? t.deselectAll : t.selectAll)),
+            ],
+          ),
+          Padding(
+            padding: const EdgeInsets.only(left: 12),
+            child: Text(t.selectionHint, style: text.bodyMedium),
+          ),
+        ],
+      ),
+    );
+  }
+}
+
 class _ItemRow extends StatelessWidget {
-  const _ItemRow({required this.library, required this.item, required this.selected, required this.onTap});
+  const _ItemRow({
+    required this.library,
+    required this.item,
+    required this.selected,
+    required this.onTap,
+    this.checked,
+    this.onLongPress,
+  });
 
   final Library library;
   final Item item;
   final bool selected;
   final VoidCallback onTap;
+
+  /// Mentre si scelgono più volumi: se questo è tra quelli scelti.
+  final bool? checked;
+  final VoidCallback? onLongPress;
 
   @override
   Widget build(BuildContext context) {
@@ -473,15 +591,17 @@ class _ItemRow extends StatelessWidget {
     final subtitle = item.isMagazine ? (item.published ?? t.magazine) : item.authorsLabel;
     final tag = item.isMagazine ? t.magazine : (item.read ? t.read : '');
     return Material(
-      color: selected ? scheme.secondaryContainer : Colors.transparent,
+      color: selected || (checked ?? false) ? scheme.secondaryContainer : Colors.transparent,
       borderRadius: BorderRadius.circular(8),
       child: InkWell(
         borderRadius: BorderRadius.circular(8),
         onTap: onTap,
+        onLongPress: onLongPress,
         child: Padding(
           padding: const EdgeInsets.symmetric(vertical: 10, horizontal: 4),
           child: Row(
             children: [
+              if (checked != null) Checkbox(value: checked, onChanged: (_) => onTap()),
               ItemCover(library: library, item: item),
               const SizedBox(width: 14),
               Expanded(

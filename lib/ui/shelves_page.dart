@@ -117,6 +117,26 @@ class _ShelvesPageState extends State<ShelvesPage> {
     setState(() {});
   }
 
+  /// Un libro trascinato su un ripiano (lo stesso o un altro), nel punto
+  /// [slot] tra i volumi che ci sono. Se ha cambiato ripiano lo si dice, con
+  /// la possibilità di rimetterlo dov'era.
+  void _drop(Item item, Location shelf, int slot) {
+    final (fromId, fromPosition) = (item.locationId, item.shelfPosition);
+    library.dropItem(item, shelf.id!, slot);
+    setState(() {});
+    if (fromId == shelf.id) return;
+    final t = context.l10n;
+    ScaffoldMessenger.of(context)
+      ..hideCurrentSnackBar()
+      ..showSnackBar(
+        SnackBar(
+          content: Text(t.movedToShelf(item.displayTitle, library.pathLabel(shelf.id))),
+          persist: false,
+          action: SnackBarAction(label: t.undo, onPressed: () => library.placeItem(item, fromId, fromPosition)),
+        ),
+      );
+  }
+
   @override
   Widget build(BuildContext context) {
     return ListenableBuilder(
@@ -211,9 +231,12 @@ class _ShelvesPageState extends State<ShelvesPage> {
                             bookcase: current,
                             onShelfTap: (shelf) => setState(() => _currentId = shelf.id),
                             onItemTap: (item) => openItem(context, library, item),
+                            onDropItem: _drop,
                           ),
                           const SizedBox(height: 8),
                           Text(t.tapShelfCloseUp, textAlign: TextAlign.center, style: text.bodySmall),
+                          if (library.countIn(current.id!) > 0)
+                            Text(t.dragBetweenShelvesHelp, textAlign: TextAlign.center, style: text.bodySmall),
                           const SizedBox(height: 4),
                           Center(
                             child: TextButton.icon(
@@ -231,6 +254,7 @@ class _ShelvesPageState extends State<ShelvesPage> {
                             highlightShelfId: current!.id,
                             maxHeight: 240,
                             onShelfTap: (shelf) => setState(() => _currentId = shelf.id),
+                            onDropItem: _drop,
                           ),
                           const SizedBox(height: 16),
                         ],
@@ -242,11 +266,14 @@ class _ShelvesPageState extends State<ShelvesPage> {
                             thicknessFactor: library.thicknessFactor,
                             onTap: (item) => openItem(context, library, item),
                             onReorder: _move,
+                            onAccept: (item, slot) => _drop(item, current, slot),
                           ),
                           if (items.length > 1) ...[
                             const SizedBox(height: 6),
                             Text(t.reorderHelp, textAlign: TextAlign.center, style: text.bodySmall),
                           ],
+                          if (bookcase != null && items.isNotEmpty)
+                            Text(t.dragToOtherShelfHelp, textAlign: TextAlign.center, style: text.bodySmall),
                           const SizedBox(height: 16),
                         ],
                         if (bookcase != null) ...[
@@ -335,72 +362,82 @@ class _ShelfStyle extends StatelessWidget {
     final scheme = Theme.of(context).colorScheme;
     final full = library.fullShelves().toList();
     final spec = library.shelfSpec(shelf);
-    final excluded = shelf.full &&
-        spec != null &&
-        !countsForCalibration((widthCm: spec.widthCm, items: library.itemsAt(shelf.id!)));
+    final excluded =
+        shelf.full && spec != null && !countsForCalibration((widthCm: spec.widthCm, items: library.itemsAt(shelf.id!)));
     final percent = ((library.thicknessFactor - 1) * 100).round();
     final calibrated = full.any(countsForCalibration);
     return Card(
       margin: EdgeInsets.zero,
       child: Padding(
         padding: const EdgeInsets.only(bottom: 12),
-        child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-          SwitchListTile(
-            title: Text(t.shelfFullSwitch),
-            subtitle: Text(t.shelfFullHelp),
-            value: shelf.full,
-            onChanged: (v) => library.saveLocation(shelf..full = v),
-          ),
-          Padding(
-            padding: const EdgeInsets.fromLTRB(16, 4, 16, 0),
-            child: Wrap(spacing: 12, runSpacing: 8, crossAxisAlignment: WrapCrossAlignment.center, children: [
-              Text(t.shelfAlignLabel, style: text.bodyLarge),
-              SegmentedButton<ShelfAlign>(
-                showSelectedIcon: false,
-                segments: [
-                  ButtonSegment(
-                    value: ShelfAlign.left,
-                    icon: const Icon(Icons.align_horizontal_left),
-                    tooltip: t.alignLeft,
-                  ),
-                  ButtonSegment(
-                    value: ShelfAlign.center,
-                    icon: const Icon(Icons.align_horizontal_center),
-                    tooltip: t.alignCenter,
-                  ),
-                  ButtonSegment(
-                    value: ShelfAlign.right,
-                    icon: const Icon(Icons.align_horizontal_right),
-                    tooltip: t.alignRight,
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            SwitchListTile(
+              title: Text(t.shelfFullSwitch),
+              subtitle: Text(t.shelfFullHelp),
+              value: shelf.full,
+              onChanged: (v) => library.saveLocation(shelf..full = v),
+            ),
+            Padding(
+              padding: const EdgeInsets.fromLTRB(16, 4, 16, 0),
+              child: Wrap(
+                spacing: 12,
+                runSpacing: 8,
+                crossAxisAlignment: WrapCrossAlignment.center,
+                children: [
+                  Text(t.shelfAlignLabel, style: text.bodyLarge),
+                  SegmentedButton<ShelfAlign>(
+                    showSelectedIcon: false,
+                    segments: [
+                      ButtonSegment(
+                        value: ShelfAlign.left,
+                        icon: const Icon(Icons.align_horizontal_left),
+                        tooltip: t.alignLeft,
+                      ),
+                      ButtonSegment(
+                        value: ShelfAlign.center,
+                        icon: const Icon(Icons.align_horizontal_center),
+                        tooltip: t.alignCenter,
+                      ),
+                      ButtonSegment(
+                        value: ShelfAlign.right,
+                        icon: const Icon(Icons.align_horizontal_right),
+                        tooltip: t.alignRight,
+                      ),
+                    ],
+                    selected: {shelf.align},
+                    // Su un ripiano pieno i libri occupano tutto: l'allineamento non conta.
+                    onSelectionChanged: shelf.full ? null : (v) => library.saveLocation(shelf..align = v.first),
                   ),
                 ],
-                selected: {shelf.align},
-                // Su un ripiano pieno i libri occupano tutto: l'allineamento non conta.
-                onSelectionChanged: shelf.full ? null : (v) => library.saveLocation(shelf..align = v.first),
               ),
-            ]),
-          ),
-          if (excluded || calibrated)
-            Padding(
-              padding: const EdgeInsets.fromLTRB(16, 12, 16, 0),
-              child: Row(crossAxisAlignment: CrossAxisAlignment.start, children: [
-                Icon(excluded ? Icons.info_outline : Icons.straighten, size: 18, color: scheme.onSurfaceVariant),
-                const SizedBox(width: 8),
-                Expanded(
-                  child: Text(
-                    excluded
-                        ? t.shelfNotCalibrated
-                        : percent > 0
+            ),
+            if (excluded || calibrated)
+              Padding(
+                padding: const EdgeInsets.fromLTRB(16, 12, 16, 0),
+                child: Row(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Icon(excluded ? Icons.info_outline : Icons.straighten, size: 18, color: scheme.onSurfaceVariant),
+                    const SizedBox(width: 8),
+                    Expanded(
+                      child: Text(
+                        excluded
+                            ? t.shelfNotCalibrated
+                            : percent > 0
                             ? t.calibrationThicker(percent)
                             : percent < 0
-                                ? t.calibrationThinner(-percent)
-                                : t.calibrationExact,
-                    style: text.bodySmall?.copyWith(color: scheme.onSurfaceVariant),
-                  ),
+                            ? t.calibrationThinner(-percent)
+                            : t.calibrationExact,
+                        style: text.bodySmall?.copyWith(color: scheme.onSurfaceVariant),
+                      ),
+                    ),
+                  ],
                 ),
-              ]),
-            ),
-        ]),
+              ),
+          ],
+        ),
       ),
     );
   }

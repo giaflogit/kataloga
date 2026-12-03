@@ -401,5 +401,114 @@
   "colorBrown": "Brown",
   "colorGrey": "Grey",
   "colorCharcoal": "Charcoal",
-  "colorBlack": "Black"
+  "colorBlack": "Black",
+  "selectItems": "Select",
+  "selectedCount": "{count, plural, =0{None selected} =1{1 selected} other{{count} selected}}",
+  "@selectedCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "selectAll": "Select all",
+  "deselectAll": "Deselect all",
+  "exitSelection": "Stop selecting",
+  "selectionHint": "Tap the items you want, then “Edit”.",
+  "bulkEdit": "Edit",
+  "bulkTitle": "What do you want to do with {count, plural, =1{this item} other{these {count} items}}?",
+  "@bulkTitle": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "bulkMove": "Move to a shelf or place",
+  "bulkMoveHint": "They go at the right-hand end, in the order you chose them",
+  "bulkSize": "Height and thickness",
+  "bulkLookupSizes": "Look up sizes in the catalogues",
+  "bulkLookupSizesHint": "For books with an ISBN whose height is missing",
+  "bulkAddTag": "Add a tag",
+  "bulkRemoveTag": "Remove a tag",
+  "bulkMarkRead": "Mark as read",
+  "bulkMarkUnread": "Mark as to read",
+  "bulkDeleteTitle": "Delete {count, plural, =1{this item} other{these {count} items}}?",
+  "@bulkDeleteTitle": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "bulkDeleteText": "They are removed from the library with their covers. This cannot be undone.",
+  "bulkDone": "Done: {count, plural, =1{1 item changed} other{{count} items changed}}",
+  "@bulkDone": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "bulkMoved": "{count, plural, =1{1 item moved} other{{count} items moved}} to {place}",
+  "@bulkMoved": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      },
+      "place": {
+        "type": "String"
+      }
+    }
+  },
+  "bulkDeleted": "{count, plural, =1{1 item deleted} other{{count} items deleted}}",
+  "@bulkDeleted": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "bulkSizeHelp": "Only the sizes you fill in change: leave empty what you don't want to touch.",
+  "bulkSizeClear": "Remove the sizes (back to the estimate)",
+  "apply": "Apply",
+  "stop": "Stop",
+  "lookupSizesProgress": "Looking up sizes: {done} of {total}",
+  "@lookupSizesProgress": {
+    "placeholders": {
+      "done": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "lookupSizesResult": "{found, plural, =0{No sizes found} =1{Sizes found for 1 book} other{Sizes found for {found} books}} (searched: {total}).",
+  "@lookupSizesResult": {
+    "placeholders": {
+      "found": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "lookupSizesNone": "None of the chosen items is a book with an ISBN and no height.",
+  "tagToRemove": "Which tag should be removed?",
+  "dragToOtherShelfHelp": "To move it to another shelf, drag it onto the drawing above.",
+  "dragBetweenShelvesHelp": "To move a book to another shelf, drag it there: with a finger press and hold it for a moment, with a mouse just grab it.",
+  "movedToShelf": "“{title}” moved to {place}",
+  "@movedToShelf": {
+    "placeholders": {
+      "title": {
+        "type": "String"
+      },
+      "place": {
+        "type": "String"
+      }
+    }
+  },
+  "undo": "Undo"
 }

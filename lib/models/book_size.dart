@@ -27,6 +27,13 @@ const defaultMagazineHeightCm = 28.0;
 /// Spazio lasciato libero a ciascun lato di un ripiano, in centimetri.
 const shelfSideGapCm = 0.2;
 
+/// Una misura in centimetri scritta dall'utente, con la virgola o col punto
+/// ("21", "2,5"); null se vuota o non plausibile.
+double? parseCm(String? text) {
+  final v = double.tryParse((text ?? '').trim().replaceAll(',', '.'));
+  return v == null || v <= 0 || v > 200 ? null : v;
+}
+
 /// Spessore stimato del volume in centimetri, dalle pagine se sono note:
 /// circa 0,06 mm per pagina più la copertina.
 double estimatedThicknessCm(Item item) {

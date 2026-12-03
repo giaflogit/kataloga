@@ -1508,4 +1508,175 @@ class AppLocalizationsIt extends AppLocalizations {
 
   @override
   String get colorBlack => 'Nero';
+
+  @override
+  String get selectItems => 'Seleziona';
+
+  @override
+  String selectedCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count selezionati',
+      one: '1 selezionato',
+      zero: 'Nessuno selezionato',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get selectAll => 'Seleziona tutti';
+
+  @override
+  String get deselectAll => 'Deseleziona tutti';
+
+  @override
+  String get exitSelection => 'Esci dalla selezione';
+
+  @override
+  String get selectionHint => 'Tocca i volumi da scegliere, poi «Modifica».';
+
+  @override
+  String get bulkEdit => 'Modifica';
+
+  @override
+  String bulkTitle(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'questi $count volumi',
+      one: 'questo volume',
+    );
+    return 'Cosa vuoi fare con $_temp0?';
+  }
+
+  @override
+  String get bulkMove => 'Sposta in un ripiano o luogo';
+
+  @override
+  String get bulkMoveHint =>
+      'Vanno in fondo a destra, nell\'ordine in cui li hai scelti';
+
+  @override
+  String get bulkSize => 'Altezza e spessore';
+
+  @override
+  String get bulkLookupSizes => 'Cerca le misure nei cataloghi';
+
+  @override
+  String get bulkLookupSizesHint =>
+      'Per i libri con ISBN di cui manca l\'altezza';
+
+  @override
+  String get bulkAddTag => 'Aggiungi un tag';
+
+  @override
+  String get bulkRemoveTag => 'Togli un tag';
+
+  @override
+  String get bulkMarkRead => 'Segna come letti';
+
+  @override
+  String get bulkMarkUnread => 'Segna come da leggere';
+
+  @override
+  String bulkDeleteTitle(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'questi $count volumi',
+      one: 'questo volume',
+    );
+    return 'Eliminare $_temp0?';
+  }
+
+  @override
+  String get bulkDeleteText =>
+      'Spariscono dalla biblioteca con le loro copertine. Non si può annullare.';
+
+  @override
+  String bulkDone(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count volumi modificati',
+      one: '1 volume modificato',
+    );
+    return 'Fatto: $_temp0';
+  }
+
+  @override
+  String bulkMoved(int count, String place) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count volumi spostati',
+      one: '1 volume spostato',
+    );
+    return '$_temp0 in $place';
+  }
+
+  @override
+  String bulkDeleted(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count volumi eliminati',
+      one: '1 volume eliminato',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get bulkSizeHelp =>
+      'Cambiano solo le misure che scrivi: lascia vuoto quello che non vuoi toccare.';
+
+  @override
+  String get bulkSizeClear => 'Togli le misure (torna la stima)';
+
+  @override
+  String get apply => 'Applica';
+
+  @override
+  String get stop => 'Interrompi';
+
+  @override
+  String lookupSizesProgress(int done, int total) {
+    return 'Cerco le misure: $done di $total';
+  }
+
+  @override
+  String lookupSizesResult(int found, int total) {
+    String _temp0 = intl.Intl.pluralLogic(
+      found,
+      locale: localeName,
+      other: 'Misure trovate per $found libri',
+      one: 'Misure trovate per 1 libro',
+      zero: 'Nessuna misura trovata',
+    );
+    return '$_temp0 (cercati: $total).';
+  }
+
+  @override
+  String get lookupSizesNone =>
+      'Nessuno dei volumi scelti è un libro con ISBN senza altezza.';
+
+  @override
+  String get tagToRemove => 'Quale tag togliere?';
+
+  @override
+  String get dragToOtherShelfHelp =>
+      'Per spostarlo su un altro ripiano, trascinalo sul disegno qui sopra.';
+
+  @override
+  String get dragBetweenShelvesHelp =>
+      'Per spostare un libro su un altro ripiano trascinalo lì: col dito tienilo premuto un attimo, col mouse prendilo e spostalo.';
+
+  @override
+  String movedToShelf(String title, String place) {
+    return '«$title» spostato in $place';
+  }
+
+  @override
+  String get undo => 'Annulla';
 }

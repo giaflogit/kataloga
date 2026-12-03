@@ -25,6 +25,7 @@ import '../l10n/l10n.dart';
 import '../lookup/book_lookup.dart';
 import '../lookup/cover_image.dart';
 import '../lookup/isbn.dart';
+import '../models/book_size.dart';
 import '../models/item.dart';
 import 'bookcase_view.dart';
 import 'item_cover.dart';
@@ -232,14 +233,8 @@ class _ItemFormState extends State<ItemForm> {
     return s.isEmpty ? null : s;
   }
 
-  /// Una misura in centimetri scritta dall'utente, con la virgola o col punto.
-  static double? _parseCm(String? s) {
-    final v = double.tryParse((s ?? '').trim().replaceAll(',', '.'));
-    return v == null || v <= 0 || v > 200 ? null : v;
-  }
-
   String? _validateCm(String? s) =>
-      (s ?? '').trim().isEmpty || _parseCm(s) != null ? null : context.l10n.invalidCm;
+      (s ?? '').trim().isEmpty || parseCm(s) != null ? null : context.l10n.invalidCm;
 
   Future<void> _pickCover() async {
     final files = await FilePicker.pickFiles(type: FileType.image);
@@ -277,8 +272,8 @@ class _ItemFormState extends State<ItemForm> {
       ..loanedTo = _v(_F.loanedTo)
       ..description = _v(_F.description)
       ..notes = _v(_F.notes)
-      ..heightCm = _parseCm(_v(_F.height))
-      ..thicknessCm = _parseCm(_v(_F.thickness))
+      ..heightCm = parseCm(_v(_F.height))
+      ..thicknessCm = parseCm(_v(_F.thickness))
       ..spineColor = _spineColor;
     final library = widget.library;
     final saved = await library.save(_item, cover: _newCover);
@@ -470,7 +465,7 @@ class _ItemFormState extends State<ItemForm> {
             _field(_F.thickness, t.fieldThicknessCm,
                 keyboard: const TextInputType.numberWithOptions(decimal: true), validator: _validateCm),
           ),
-          _SpineColorPicker(
+          SpineColorPicker(
             value: _spineColor,
             automatic: Color(_item.hasCover && _newCover == null && _item.coverColor != null
                 ? _item.coverColor!
@@ -509,72 +504,6 @@ class _ItemFormState extends State<ItemForm> {
 
 /// Sotto l'ISBN: la ricerca in corso, cosa si è trovato e dove, e un avviso
 /// se il libro è già in biblioteca.
-/// La scelta del colore del dorso: automatico (dalla copertina) o uno dei
-/// colori proposti.
-class _SpineColorPicker extends StatelessWidget {
-  const _SpineColorPicker({required this.value, required this.automatic, required this.onChanged});
-
-  /// Il colore scelto (ARGB), null se automatico.
-  final int? value;
-
-  /// Il colore che avrebbe il dorso in automatico.
-  final Color automatic;
-  final ValueChanged<int?> onChanged;
-
-  @override
-  Widget build(BuildContext context) {
-    final t = context.l10n;
-    final scheme = Theme.of(context).colorScheme;
-    Widget swatch(Color color, bool selected) => Container(
-          width: 32,
-          height: 32,
-          decoration: BoxDecoration(
-            color: color,
-            shape: BoxShape.circle,
-            border: Border.all(
-              color: selected ? scheme.primary : scheme.outlineVariant,
-              width: selected ? 3 : 1,
-            ),
-          ),
-          child: selected ? Icon(Icons.check, size: 18, color: spineInkOn(color)) : null,
-        );
-    return Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-      Text(t.spineColorLabel, style: Theme.of(context).textTheme.bodyLarge),
-      const SizedBox(height: 8),
-      Wrap(spacing: 8, runSpacing: 8, crossAxisAlignment: WrapCrossAlignment.center, children: [
-        Tooltip(
-          message: t.spineColorAutoHint,
-          child: ChoiceChip(
-            // Senza il segno di spunta resta visibile il colore automatico.
-            showCheckmark: false,
-            avatar: CircleAvatar(backgroundColor: automatic),
-            label: Text(t.spineColorAuto),
-            selected: value == null,
-            onSelected: (_) => onChanged(null),
-          ),
-        ),
-        for (final (color, name) in spinePalette)
-          Semantics(
-            label: name(t),
-            selected: value == color.toARGB32(),
-            button: true,
-            child: Tooltip(
-              message: name(t),
-              child: InkWell(
-                customBorder: const CircleBorder(),
-                onTap: () => onChanged(color.toARGB32()),
-                child: swatch(color, value == color.toARGB32()),
-              ),
-            ),
-          ),
-        // Un colore scelto prima che non è tra quelli proposti (per esempio
-        // arrivato da un altro dispositivo) resta visibile.
-        if (value != null && !spinePalette.any((p) => p.$1.toARGB32() == value)) swatch(Color(value!), true),
-      ]),
-    ]);
-  }
-}
-
 class _LookupNotice extends StatelessWidget {
   const _LookupNotice({
     required this.searching,

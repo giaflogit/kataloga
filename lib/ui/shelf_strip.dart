@@ -15,6 +15,8 @@
 // You should have received a copy of the GNU General Public License along with
 // Katáloga. If not, see <https://www.gnu.org/licenses/>.
 
+import 'dart:async';
+
 import 'package:material_ui/material_ui.dart';
 
 import '../l10n/l10n.dart';
@@ -37,6 +39,7 @@ class ShelfStrip extends StatefulWidget {
     this.highlightId,
     this.onTap,
     this.onReorder,
+    this.onAccept,
     this.height = 78,
     this.thicknessFactor = 1,
   });
@@ -46,7 +49,12 @@ class ShelfStrip extends StatefulWidget {
   final ValueChanged<Item>? onTap;
 
   /// Il volume è stato trascinato al posto indicato (da 0, contando da sinistra).
+  /// Se c'è, i dorsi si possono prendere e trascinare, anche fuori dal ripiano.
   final void Function(Item item, int index)? onReorder;
+
+  /// Un volume di un altro ripiano è stato lasciato qui, nel punto [slot]
+  /// tra quelli presenti (da 0: 0 = prima del primo).
+  final void Function(Item item, int slot)? onAccept;
 
   /// Altezza dello spazio per i dorsi: più alto, i dorsi sono più grandi e
   /// mostrano il titolo.
@@ -64,73 +72,179 @@ class _ShelfStripState extends State<ShelfStrip> {
   /// che il nuovo ordine sia salvato.
   late List<Item> _items = [...widget.items];
 
+  final _scroll = ScrollController();
+  final _rowKey = GlobalKey();
+
+  /// Mentre un libro passa sopra il ripiano: il punto dove cadrebbe (da 0)
+  /// e l'ultima posizione del puntatore, per lo scorrimento automatico.
+  int? _slot;
+  Offset? _pointer;
+  Timer? _autoScroll;
+  double _speed = 0;
+
+  static const _margin = 1.5;
+  static const _padding = 6.0;
+
   @override
   void didUpdateWidget(ShelfStrip old) {
     super.didUpdateWidget(old);
     _items = [...widget.items];
   }
 
+  @override
+  void dispose() {
+    _autoScroll?.cancel();
+    _scroll.dispose();
+    super.dispose();
+  }
+
   /// Quanto ingrandire i dorsi rispetto al ripiano visto da vicino (alto 150).
   double get _k => widget.height / 150;
 
-  Widget _spine(Item item, {bool lifted = false}) => _Spine(
+  double _width(Item item) =>
+      ((14 + spineThicknessCm(item, factor: widget.thicknessFactor) * 6).clamp(16, 52) * _k).toDouble();
+
+  Widget _spine(Item item) => _Spine(
     item: item,
-    width: ((14 + spineThicknessCm(item, factor: widget.thicknessFactor) * 6).clamp(16, 52) * _k).toDouble(),
+    width: _width(item),
     height: (spineHeightCm(item) * 5 * _k).clamp(0, widget.height).toDouble(),
     highlighted: item.id == widget.highlightId,
-    lifted: lifted,
     draggable: widget.onReorder != null,
     onTap: widget.onTap,
   );
 
+  bool get _accepts => widget.onReorder != null || widget.onAccept != null;
+
+  /// Il punto tra i dorsi più vicino al puntatore, contando da sinistra.
+  int _slotAt(Offset global) {
+    final box = _rowKey.currentContext?.findRenderObject() as RenderBox?;
+    if (box == null) return _items.length;
+    final x = box.globalToLocal(global).dx;
+    var left = 0.0;
+    for (final (i, item) in _items.indexed) {
+      final w = _width(item) + 2 * _margin;
+      if (x < left + w / 2) return i;
+      left += w;
+    }
+    return _items.length;
+  }
+
+  /// La distanza da sinistra, nella fila dei dorsi, del punto [slot].
+  double _slotX(int slot) => _items.take(slot).fold(0.0, (a, i) => a + _width(i) + 2 * _margin);
+
+  void _hover(Offset pointer) {
+    _pointer = pointer;
+    // Vicino ai bordi la fila scorre da sola, per portare il libro più in là.
+    final box = context.findRenderObject() as RenderBox?;
+    if (box != null) {
+      final x = box.globalToLocal(pointer).dx;
+      const edge = 48.0;
+      _speed = x < edge ? -(edge - x) / 3 : (x > box.size.width - edge ? (x - box.size.width + edge) / 3 : 0);
+      if (_speed != 0) {
+        _autoScroll ??= Timer.periodic(const Duration(milliseconds: 16), (_) => _scrollStep());
+      } else {
+        _stopScroll();
+      }
+    }
+    final slot = _slotAt(pointer);
+    if (slot != _slot) setState(() => _slot = slot);
+  }
+
+  void _scrollStep() {
+    if (!_scroll.hasClients || _speed == 0) return;
+    final p = _scroll.position;
+    final to = (p.pixels + _speed).clamp(p.minScrollExtent, p.maxScrollExtent);
+    if (to == p.pixels) return;
+    _scroll.jumpTo(to);
+    if (_pointer != null) {
+      final slot = _slotAt(_pointer!);
+      if (slot != _slot) setState(() => _slot = slot);
+    }
+  }
+
+  void _stopScroll() {
+    _autoScroll?.cancel();
+    _autoScroll = null;
+    _speed = 0;
+  }
+
+  void _leave() {
+    _stopScroll();
+    _pointer = null;
+    if (_slot != null) setState(() => _slot = null);
+  }
+
+  void _drop(Item item, Offset pointer) {
+    final slot = _slotAt(pointer);
+    _leave();
+    final from = _items.indexWhere((i) => i.id == item.id);
+    if (from < 0) {
+      widget.onAccept?.call(item, slot);
+      return;
+    }
+    final to = slot > from ? slot - 1 : slot;
+    if (to == from || widget.onReorder == null) return;
+    setState(() => _items.insert(to, _items.removeAt(from)));
+    widget.onReorder!(item, to);
+  }
+
   @override
   Widget build(BuildContext context) {
     final reorder = widget.onReorder;
-    const padding = EdgeInsets.symmetric(horizontal: 6);
-    final Widget shelf;
+    final Widget row;
     if (_items.isEmpty) {
-      shelf = Center(
-        child: Text(context.l10n.emptyShelf, style: const TextStyle(color: Palette.paperLight)),
-      );
-    } else if (reorder == null) {
-      shelf = SingleChildScrollView(
-        scrollDirection: Axis.horizontal,
-        padding: padding,
-        child: Row(crossAxisAlignment: CrossAxisAlignment.end, children: [for (final item in _items) _spine(item)]),
+      row = SizedBox(
+        width: double.infinity,
+        child: Center(
+          child: Text(context.l10n.emptyShelf, style: const TextStyle(color: Palette.paperLight)),
+        ),
       );
     } else {
-      shelf = ReorderableListView.builder(
+      row = SingleChildScrollView(
+        controller: _scroll,
         scrollDirection: Axis.horizontal,
-        buildDefaultDragHandles: false,
-        padding: padding,
-        itemCount: _items.length,
-        itemBuilder: (context, i) => ReorderGrip(
-          key: ValueKey(_items[i].id),
-          index: i,
-          child: Align(alignment: Alignment.bottomCenter, child: _spine(_items[i])),
-        ),
-        // Il libro preso si alza un poco dal ripiano e fa ombra.
-        proxyDecorator: (child, i, animation) => AnimatedBuilder(
-          animation: animation,
-          builder: (context, _) {
-            final t = Curves.easeOut.transform(animation.value);
-            return Align(
-              alignment: Alignment.bottomCenter,
-              child: Transform.translate(
-                offset: Offset(0, -10 * t),
-                child: Material(type: MaterialType.transparency, child: _spine(_items[i], lifted: true)),
+        padding: const EdgeInsets.symmetric(horizontal: _padding),
+        child: Stack(
+          clipBehavior: Clip.none,
+          children: [
+            Row(
+              key: _rowKey,
+              crossAxisAlignment: CrossAxisAlignment.end,
+              children: [
+                for (final item in _items)
+                  if (reorder == null)
+                    _spine(item)
+                  else
+                    HybridDraggable<Item>(
+                      key: ValueKey(item.id),
+                      data: item,
+                      feedback: DraggedSpine(item: item, thicknessFactor: widget.thicknessFactor),
+                      childWhenDragging: Opacity(opacity: 0.3, child: _spine(item)),
+                      child: _spine(item),
+                    ),
+              ],
+            ),
+            // Dove cadrebbe il libro che si sta trascinando.
+            if (_slot != null)
+              Positioned(
+                left: _slotX(_slot!) - 2,
+                top: 0,
+                bottom: 0,
+                width: 4,
+                child: const IgnorePointer(child: ColoredBox(color: Palette.highlight)),
               ),
-            );
-          },
+          ],
         ),
-        onReorderItem: (from, to) {
-          if (from == to) return;
-          final item = _items[from];
-          setState(() => _items.insert(to, _items.removeAt(from)));
-          reorder(item, to);
-        },
       );
     }
+    final shelf = !_accepts
+        ? row
+        : DragTarget<Item>(
+            onMove: (details) => _hover(details.offset),
+            onLeave: (_) => _leave(),
+            onAcceptWithDetails: (details) => _drop(details.data, details.offset),
+            builder: (context, candidates, _) => row,
+          );
     return Container(
       decoration: BoxDecoration(color: Palette.woodLight, borderRadius: BorderRadius.circular(6)),
       padding: const EdgeInsets.fromLTRB(4, 10, 4, 0),
@@ -150,14 +264,13 @@ class _Spine extends StatelessWidget {
     required this.width,
     required this.height,
     required this.highlighted,
-    required this.lifted,
     required this.draggable,
     this.onTap,
   });
 
   final Item item;
   final double width, height;
-  final bool highlighted, lifted, draggable;
+  final bool highlighted, draggable;
   final ValueChanged<Item>? onTap;
 
   @override
@@ -175,7 +288,6 @@ class _Spine extends StatelessWidget {
         border: highlighted
             ? Border.all(color: Palette.highlight, width: 3)
             : Border(right: BorderSide(color: Colors.black.withValues(alpha: 0.25), width: 0.5)),
-        boxShadow: lifted ? const [BoxShadow(color: Color(0x66000000), blurRadius: 10, offset: Offset(2, 6))] : null,
       ),
       child: showTitle
           ? RotatedBox(
