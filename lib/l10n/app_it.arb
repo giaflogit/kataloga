@@ -445,7 +445,19 @@
   },
   "catalogsOffline": "Non riesco a raggiungere i cataloghi online: sei senza connessione? Puoi riprovare o compilare a mano.",
   "isbnNotFound": "Questo ISBN non è nei cataloghi online: compila tu i campi.",
+  "isbnNotFoundSomeOffline": "Non l'ho trovato negli altri cataloghi. {count, plural, =1{Non ha risposto} other{Non hanno risposto}}: {catalogs}. Puoi riprovare o compilare tu i campi.",
+  "@isbnNotFoundSomeOffline": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      },
+      "catalogs": {
+        "type": "String"
+      }
+    }
+  },
   "catalogSbn": "catalogo SBN delle biblioteche italiane",
+  "sbnOnlyInApp": "Dal sito non posso consultare il catalogo SBN delle biblioteche italiane: l'app Android cerca anche lì.",
   "scanHintBook": "Inquadra il codice a barre del libro",
   "scanHintMagazine": "Inquadra il codice a barre della rivista",
   "scanMagazineCodeTitle": "È il codice di una rivista",

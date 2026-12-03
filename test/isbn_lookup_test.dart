@@ -209,6 +209,44 @@ void main() {
       expect(book.coverUrls, ['https://covers.openlibrary.org/b/id/1-L.jpg']);
     });
 
+    test('Open Library: un\'edizione registrata solo con l\'ISBN a 10 cifre', () {
+      final book = parseOpenLibrary({
+        'ISBN:${toIsbn10(englishIsbn)}': {'title': 'The Garden of Trials'},
+      }, englishIsbn)!;
+      expect(book.title, 'The Garden of Trials');
+    });
+
+    test('SBN: vale solo la scheda con lo stesso ISBN', () {
+      // Per un ISBN che non ha, SBN risponde con quello più simile.
+      final nearMiss = {
+        'numFound': 1,
+        'briefRecords': [
+          {...sbnBrief('978-88-0000-002-4'), 'titolo': 'Un altro libro dello stesso editore'},
+        ],
+      };
+      expect(toIsbn13('978-88-0000-002-4'), isNotNull, reason: 'un ISBN valido, ma diverso');
+      expect(sameIsbn('978-88-0000-002-4', italianIsbn), isFalse);
+      expect(matchingSbnRecord(nearMiss, italianIsbn), isNull);
+
+      // Con trattini, insieme ad altri ISBN o in una lista: si trova.
+      final hyphenated = '978-88-0000-001-${italianIsbn[12]}';
+      for (final field in [
+        hyphenated,
+        '978-88-0000-002-4 (broch.) ; $hyphenated',
+        ['978-88-0000-002-4', hyphenated],
+        toIsbn10(italianIsbn)!,
+      ]) {
+        final json = {
+          'briefRecords': [
+            {...sbnBrief('978-88-0000-002-4'), 'titolo': 'Un altro libro'},
+            {...sbnBrief(italianIsbn), 'isbn': field},
+          ],
+        };
+        expect(matchingSbnRecord(json, italianIsbn)?['isbn'], field, reason: '$field');
+      }
+      expect(matchingSbnRecord({'numFound': 0}, italianIsbn), isNull);
+    });
+
     test('unione: per i libri italiani vince SBN, gli autori dalla lista più lunga', () {
       final sbn = parseSbn(sbnBrief(italianIsbn), sbnFull)!;
       final google = BookRecord(
@@ -286,6 +324,58 @@ void main() {
       final r2 = await unknown.lookup(englishIsbn);
       expect(r2.found, isFalse);
       expect(r2.offline, isFalse);
+    });
+
+    test('se SBN risponde con un altro libro, non lo prende', () async {
+      final lookup = BookLookup(client: MockClient((request) async {
+        if (request.url.path == '/opacmobilegw/search.json') {
+          return http.Response(
+              jsonEncode({
+                'numFound': 1,
+                'briefRecords': [sbnBrief('978-88-0000-002-4')],
+              }),
+              200);
+        }
+        return http.Response('{}', 200);
+      }));
+      final result = await lookup.lookup(italianIsbn);
+      expect(result.found, isFalse);
+      expect(result.unreachable, isEmpty);
+    });
+
+    test('dal sito SBN passa dal ponte, e senza ponte non si cerca', () async {
+      expect(BookLookup.defaultSbnBase(web: false), Uri.https('opac.sbn.it'));
+      expect(BookLookup.defaultSbnBase(web: true, bridge: ''), isNull);
+      expect(BookLookup.defaultSbnBase(web: true, bridge: 'https://ponte.example.org'),
+          Uri.parse('https://ponte.example.org'));
+
+      final requested = <Uri>[];
+      final lookup = BookLookup(
+        sbn: Uri.https('ponte.example.org'),
+        client: MockClient((request) async {
+          requested.add(request.url);
+          return switch (request.url.path) {
+            '/opacmobilegw/search.json' => http.Response(jsonEncode({'briefRecords': [sbnBrief(italianIsbn)]}), 200),
+            '/opacmobilegw/full.json' => http.Response(jsonEncode(sbnFull), 200),
+            _ => http.Response('{}', 200),
+          };
+        }),
+      );
+      final result = await lookup.lookup(italianIsbn);
+      expect(result.book!.title, 'Il giardino delle prove');
+      expect(result.book!.pages, 245);
+      expect(requested.where((u) => u.path.startsWith('/opacmobilegw')).map((u) => u.host).toSet(),
+          {'ponte.example.org'});
+      expect(requested.any((u) => u.host == 'opac.sbn.it'), isFalse);
+      expect(requested.firstWhere((u) => u.path.endsWith('search.json')).queryParameters, {'isbn': italianIsbn});
+
+      // Senza SBN, se gli altri due non rispondono si è davvero senza rete.
+      final noSbn = LookupResult(
+        isbn: englishIsbn,
+        searched: const [CatalogSource.google, CatalogSource.openLibrary],
+        unreachable: const [CatalogSource.google, CatalogSource.openLibrary],
+      );
+      expect(noSbn.offline, isTrue);
     });
 
     test('l\'intestazione con il nome dell\'app passa davvero dalla rete del telefono', () async {
@@ -368,6 +458,72 @@ void main() {
       await tester.pump();
       expect(find.text('Codice non valido: controlla le cifre'), findsOneWidget);
       expect(requests, 0);
+    });
+
+    testWidgets('se un catalogo non risponde lo dice, e si può riprovare', (tester) async {
+      final library = await tester.runAsync(() => newLibrary('isbn-parziale'));
+      var googleUp = false;
+      final lookup = BookLookup(client: MockClient((request) async {
+        if (request.url.host != 'www.googleapis.com') return http.Response('{}', 200);
+        if (!googleUp) return http.Response('', 503);
+        return http.Response(
+            jsonEncode({
+              'items': [
+                {
+                  'volumeInfo': {
+                    'title': 'The Garden of Trials',
+                    'industryIdentifiers': [
+                      {'type': 'ISBN_13', 'identifier': englishIsbn},
+                    ],
+                  },
+                },
+              ],
+            }),
+            200);
+      }));
+      tester.view.physicalSize = const Size(900, 3000);
+      tester.view.devicePixelRatio = 1;
+      addTearDown(tester.view.reset);
+      await tester.pumpWidget(MaterialApp(home: ItemForm(library: library!, lookup: lookup)));
+      await tester.enterText(find.widgetWithText(TextFormField, 'ISBN'), englishIsbn);
+      await tester.runAsync(() => Future<void>.delayed(const Duration(milliseconds: 200)));
+      await tester.pump();
+      expect(find.textContaining('Non ha risposto: Google Books.'), findsOneWidget);
+
+      googleUp = true;
+      await tester.tap(find.widgetWithText(TextButton, 'Riprova'));
+      await tester.runAsync(() => Future<void>.delayed(const Duration(milliseconds: 200)));
+      await tester.pump();
+      expect(find.text('The Garden of Trials'), findsOneWidget);
+      expect(find.textContaining('Dati trovati su Google Books'), findsOneWidget);
+    });
+
+    testWidgets('dal sito SBN non si cerca, e per un libro italiano non trovato lo dice', (tester) async {
+      final library = await tester.runAsync(() => newLibrary('isbn-sito'));
+      final hosts = <String>{};
+      final lookup = BookLookup(
+        web: true,
+        client: MockClient((request) async {
+          hosts.add(request.url.host);
+          return http.Response('{}', 200);
+        }),
+      );
+      tester.view.physicalSize = const Size(900, 3000);
+      tester.view.devicePixelRatio = 1;
+      addTearDown(tester.view.reset);
+      await tester.pumpWidget(MaterialApp(home: ItemForm(library: library!, lookup: lookup)));
+      await tester.enterText(find.widgetWithText(TextFormField, 'ISBN'), italianIsbn);
+      await tester.runAsync(() => Future<void>.delayed(const Duration(milliseconds: 200)));
+      await tester.pump();
+      expect(hosts, isNot(contains('opac.sbn.it')));
+      expect(find.textContaining('Questo ISBN non è nei cataloghi online'), findsOneWidget);
+      expect(find.textContaining("l'app Android cerca anche lì"), findsOneWidget);
+
+      // Per un libro straniero SBN conta poco: niente avviso.
+      await tester.enterText(find.widgetWithText(TextFormField, 'ISBN'), englishIsbn);
+      await tester.runAsync(() => Future<void>.delayed(const Duration(milliseconds: 200)));
+      await tester.pump();
+      expect(find.textContaining("l'app Android cerca anche lì"), findsNothing);
     });
 
     test('il codice di una rivista riprende la testata da un numero già in biblioteca', () async {

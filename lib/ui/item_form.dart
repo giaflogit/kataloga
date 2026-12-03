@@ -548,9 +548,19 @@ class _LookupNotice extends StatelessWidget {
         lines.add(_line(context, Icons.cloud_off, scheme.error,
             t.catalogsOffline,
             action: TextButton(onPressed: onRetry, child: Text(t.tryAgain))));
+      } else if (r.unreachable.isNotEmpty) {
+        // Il libro potrebbe essere proprio nel catalogo che non ha risposto.
+        lines.add(_line(context, Icons.cloud_off, scheme.onSurfaceVariant,
+            t.isbnNotFoundSomeOffline(r.unreachable.length, t.joinAnd(r.unreachable.map((s) => s.label).toList())),
+            action: TextButton(onPressed: onRetry, child: Text(t.tryAgain))));
       } else {
         lines.add(_line(context, Icons.info_outline, scheme.onSurfaceVariant,
             t.isbnNotFound));
+      }
+      // Dal sito SBN non si può interrogare: per un libro italiano è il
+      // catalogo che più spesso lo conosce, quindi lo si dice.
+      if (!r.found && !r.offline && !r.searched.contains(CatalogSource.sbn) && isItalianIsbn(r.isbn)) {
+        lines.add(_line(context, Icons.phone_android, scheme.onSurfaceVariant, t.sbnOnlyInApp));
       }
     }
     if (lines.isEmpty) return const SizedBox.shrink();
