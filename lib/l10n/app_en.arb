@@ -87,6 +87,7 @@
   "consentDetails": "Read the privacy notice",
   "consentNo": "No, I'll fill it in by hand",
   "consentYes": "Turn on online search",
+  "consentNotice": "By pressing \"{button}\" you consent to the processing of data described in the privacy notice.",
   "backupWhere": "Where to save the backup",
   "backupSaved": "Backup saved: {count, plural, =1{1 item} other{{count} items}}. Keep a copy outside this device too.",
   "backupFailed": "Backup failed: {error}",

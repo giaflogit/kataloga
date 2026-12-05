@@ -347,6 +347,11 @@ class AppLocalizationsEn extends AppLocalizations {
   String get consentYes => 'Turn on online search';
 
   @override
+  String consentNotice(String button) {
+    return 'By pressing \"$button\" you consent to the processing of data described in the privacy notice.';
+  }
+
+  @override
   String get backupWhere => 'Where to save the backup';
 
   @override

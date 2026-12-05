@@ -51,6 +51,13 @@ Future<bool> askOnlineLookup(BuildContext context, Library library) async {
                 icon: const Icon(Icons.privacy_tip_outlined),
                 label: Text(t.consentDetails),
               ),
+              const SizedBox(height: 8),
+              // Detto in modo esplicito, subito sopra i pulsanti: premere
+              // «Attiva» vale come consenso (art. 4.11 e 7 GDPR).
+              Text(
+                t.consentNotice(t.consentYes),
+                style: Theme.of(context).textTheme.bodyMedium?.copyWith(fontWeight: FontWeight.w600),
+              ),
             ],
           ),
         ),

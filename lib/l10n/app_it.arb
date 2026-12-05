@@ -227,6 +227,15 @@
   "consentDetails": "Leggi l'informativa privacy",
   "consentNo": "No, compilo a mano",
   "consentYes": "Attiva la ricerca online",
+  "consentNotice": "Premendo «{button}» acconsenti al trattamento dei dati descritto nell'informativa privacy.",
+  "@consentNotice": {
+    "description": "Sopra i pulsanti della domanda sul consenso: premere «Attiva» vale come consenso",
+    "placeholders": {
+      "button": {
+        "type": "String"
+      }
+    }
+  },
   "backupWhere": "Dove salvare il backup",
   "backupSaved": "Backup salvato: {count, plural, =1{1 volume} other{{count} volumi}}. Tienine una copia anche fuori da questo dispositivo.",
   "@backupSaved": {
