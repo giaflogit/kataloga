@@ -24,6 +24,11 @@
 //   Android fa direttamente al catalogo, le inoltra e restituisce la risposta
 //   con quel permesso.
 //
+// - Copertine, dal sito. Per la stessa ragione il browser non lascia al sito
+//   scaricare le immagini di Google Books: il ponte le scarica e le passa,
+//   solo immagini e solo dagli indirizzi delle copertine di Google Books e
+//   Open Library. L'app Android le scarica da sola.
+//
 // - Google Books, dall'app e dal sito, con la chiave di Katáloga. Senza chiave
 //   Google Books divide un limite giornaliero con tutte le app del mondo che
 //   non ne hanno una, e spesso risponde "troppe richieste". La chiave non sta
@@ -31,8 +36,8 @@
 //   GOOGLE_BOOKS_KEY (Settings › Variables and Secrets). Senza il segreto il
 //   ponte chiede a Google Books senza chiave.
 //
-// Inoltra solo la ricerca per ISBN (e la scheda completa SBN), risponde solo
-// all'app e al sito di Katáloga e non salva né registra niente.
+// Inoltra solo la ricerca per ISBN (e la scheda completa SBN) e le copertine,
+// risponde solo all'app e al sito di Katáloga e non salva né registra niente.
 
 // Le pagine che possono usare il ponte: il sito e le prove sul computer.
 const SITE = 'https://giaflogit.github.io';
@@ -67,6 +72,61 @@ const ROUTES = {
     target: (q, key) => google({ q, key }),
   },
 };
+
+// Le copertine si scaricano solo da qui, e solo immagini fino a questa misura.
+const COVER_MAX_BYTES = 5 * 1024 * 1024;
+const GOOGLE_COVER_PARAMS = new Set(['id', 'printsec', 'img', 'zoom', 'source', 'edge']);
+
+// L'indirizzo di una copertina, se è di Google Books o di Open Library.
+function coverTarget(value) {
+  let url;
+  try {
+    url = new URL(value);
+  } catch {
+    return null;
+  }
+  if (url.protocol !== 'https:' || url.username || url.password || url.port || url.hash) return null;
+  if (
+    url.hostname === 'books.google.com' &&
+    /^\/books(\/publisher)?\/content$/.test(url.pathname) &&
+    url.searchParams.has('id') &&
+    [...url.searchParams.keys()].every((k) => GOOGLE_COVER_PARAMS.has(k))
+  ) {
+    return url;
+  }
+  if (
+    url.hostname === 'covers.openlibrary.org' &&
+    /^\/b\/(id|isbn|olid)\/[A-Za-z0-9-]{1,40}-[SML]\.jpg$/.test(url.pathname) &&
+    url.search === ''
+  ) {
+    return url;
+  }
+  return null;
+}
+
+async function cover(target, cors) {
+  const fail = (status, text) => new Response(text, { status, headers: cors });
+  let upstream;
+  try {
+    upstream = await fetch(target, {
+      headers: { 'User-Agent': USER_AGENT, Accept: 'image/*' },
+      cf: { cacheTtlByStatus: { '200-299': 86400, '300-599': 0 }, cacheEverything: true },
+    });
+  } catch {
+    return fail(502, 'Katáloga: la copertina non arriva');
+  }
+  const type = upstream.headers.get('Content-Type') || '';
+  if (!upstream.ok || !type.startsWith('image/')) {
+    await upstream.body?.cancel();
+    return fail(upstream.ok ? 415 : upstream.status, 'Katáloga: copertina non disponibile');
+  }
+  const bytes = await upstream.arrayBuffer();
+  if (bytes.byteLength > COVER_MAX_BYTES) return fail(413, 'Katáloga: copertina troppo grande');
+  const headers = new Headers(cors);
+  headers.set('Content-Type', type);
+  headers.set('Cache-Control', 'public, max-age=86400');
+  return new Response(bytes, { status: 200, headers });
+}
 
 function sbn(path, query) {
   const url = new URL(path, 'https://opac.sbn.it');
@@ -119,6 +179,13 @@ export default {
       return reply(200, `Ponte di Katáloga attivo. Chiave Google Books: ${key ? 'presente' : 'assente'}.`);
     }
     if (!allowed) return reply(403, 'Questo ponte serve solo a Katáloga: https://giaflogit.github.io/kataloga/');
+
+    // Le copertine solo per il sito: l'app le scarica da sola.
+    if (url.pathname === '/cover') {
+      const target = [...url.searchParams.keys()].length === 1 ? coverTarget(url.searchParams.get('url')) : null;
+      if (app || !target) return reply(400, 'Katáloga: richiesta non prevista');
+      return cover(target, cors);
+    }
 
     const route = ROUTES[url.pathname];
     const value = route ? url.searchParams.get(route.param) : null;

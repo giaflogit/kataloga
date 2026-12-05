@@ -134,6 +134,7 @@ class BookLookup {
     bool web = kIsWeb,
     String bridge = catalogBridge,
   })  : _client = client ?? http.Client(),
+        _web = web,
         bridge = bridge.isEmpty ? null : Uri.parse(bridge),
         sbn = !web
             ? Uri.https('opac.sbn.it')
@@ -143,6 +144,7 @@ class BookLookup {
 
   final http.Client _client;
   final Duration timeout;
+  final bool _web;
 
   /// Il ponte, o null se non c'è.
   final Uri? bridge;
@@ -214,8 +216,20 @@ class BookLookup {
   }
 
   Future<Uint8List?> _downloadCover(String url) async {
+    // Dal sito il browser non lascia scaricare le immagini da altri indirizzi
+    // (Google Books non dà il permesso): le copertine passano dal ponte. Se il
+    // ponte non le dà, si prova comunque direttamente.
+    final bridge = this.bridge;
+    if (_web && bridge != null) {
+      final cover = await _fetchCover(bridge.replace(path: '/cover', queryParameters: {'url': url}));
+      if (cover != null) return cover;
+    }
+    return _fetchCover(Uri.parse(url));
+  }
+
+  Future<Uint8List?> _fetchCover(Uri url) async {
     try {
-      final response = await _client.get(Uri.parse(url), headers: _headers).timeout(timeout);
+      final response = await _client.get(url, headers: _headers).timeout(timeout);
       if (response.statusCode != 200) return null;
       return await prepareCover(response.bodyBytes);
     } catch (e) {

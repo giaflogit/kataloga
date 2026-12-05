@@ -387,6 +387,49 @@ void main() {
       expect(asked.single.queryParameters.containsKey('key'), isFalse);
     });
 
+    test('dal sito le copertine passano dal ponte, dal telefono no', () async {
+      const coverUrl = 'https://covers.openlibrary.org/b/id/1-L.jpg';
+      final asked = <Uri>[];
+      BookLookup lookupWith({required bool web, bool bridgeGivesCover = true}) => BookLookup(
+            web: web,
+            bridge: 'https://ponte.example.org',
+            client: MockClient((request) async {
+              final url = request.url;
+              if (url.path == '/api/books') {
+                return http.Response(
+                    jsonEncode({
+                      'ISBN:$englishIsbn': {
+                        'title': 'Un libro di prova',
+                        'cover': {'large': coverUrl},
+                      },
+                    }),
+                    200);
+              }
+              if (url.path == '/cover' || url.host == 'covers.openlibrary.org') {
+                asked.add(url);
+                if (url.path == '/cover' && !bridgeGivesCover) return http.Response('', 502);
+                return http.Response.bytes(pngCover(200, 300), 200);
+              }
+              return http.Response('{}', 200);
+            }),
+          );
+
+      final site = await lookupWith(web: true).lookup(englishIsbn);
+      expect(site.cover, isNotNull);
+      expect(asked.single.host, 'ponte.example.org');
+      expect(asked.single.queryParameters, {'url': coverUrl});
+
+      asked.clear();
+      final bridgeDown = await lookupWith(web: true, bridgeGivesCover: false).lookup(englishIsbn);
+      expect(bridgeDown.cover, isNotNull);
+      expect(asked.map((u) => u.host), ['ponte.example.org', 'covers.openlibrary.org']);
+
+      asked.clear();
+      final phone = await lookupWith(web: false).lookup(englishIsbn);
+      expect(phone.cover, isNotNull);
+      expect(asked.single.toString(), coverUrl);
+    });
+
     test('dal sito SBN passa dal ponte, e senza ponte non si cerca', () async {
       expect(BookLookup(web: false, bridge: '').sbn, Uri.https('opac.sbn.it'));
       expect(BookLookup(web: false, bridge: 'https://ponte.example.org').sbn, Uri.https('opac.sbn.it'));

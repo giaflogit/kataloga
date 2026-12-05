@@ -1,19 +1,23 @@
 # Ponte di Katáloga verso i cataloghi
 
 `worker.js` è un piccolo servizio per Cloudflare Workers che fa da ponte tra
-Katáloga e due cataloghi:
+Katáloga e i cataloghi:
 
 - **Catalogo SBN, dal sito.** Il browser non può leggere opac.sbn.it da
   un'altra pagina: il catalogo non dà il permesso (il cosiddetto CORS). L'app
   Android invece lo legge direttamente e non usa il ponte per SBN.
+- **Copertine, dal sito.** Per la stessa ragione il browser non lascia
+  scaricare le immagini di Google Books: il ponte le scarica e le passa, solo
+  immagini (fino a 5 MB) e solo dagli indirizzi delle copertine di Google
+  Books e Open Library. L'app Android le scarica da sola.
 - **Google Books, dall'app e dal sito.** Senza una chiave Google Books divide
   un limite giornaliero con tutte le app del mondo che non ne hanno una, e
   spesso risponde "troppe richieste". La chiave di Katáloga sta solo qui, come
   segreto del Worker, e non nel codice pubblico.
 
-Il ponte inoltra solo la ricerca per ISBN (e la scheda completa SBN), risponde
-solo al sito di Katáloga e all'app (che si presenta come `Kataloga/…`), non
-salva e non registra niente. Il piano gratuito di Cloudflare arriva a 100.000
+Il ponte inoltra solo la ricerca per ISBN, la scheda completa SBN e le
+copertine, risponde solo al sito di Katáloga e all'app (che si presenta come
+`Kataloga/…`), non salva e non registra niente. Il piano gratuito di Cloudflare arriva a 100.000
 richieste al giorno; oltre, il ponte smette di rispondere fino al giorno dopo
 e l'app chiede a Google Books direttamente, senza chiave. Non costa nulla.
 
@@ -43,13 +47,13 @@ Se `worker.js` cambia, ripeti il punto 4: il segreto resta.
 # Katáloga's bridge to the catalogues
 
 `worker.js` is a small Cloudflare Worker that sits between Katáloga and two
-catalogues: the SBN catalogue from the website (the browser cannot read
-opac.sbn.it from another site because of CORS; the Android app reads it
-directly), and Google Books from the app and the website, with Katáloga's key
+catalogues: the SBN catalogue and cover images from the website (the browser
+cannot read opac.sbn.it or download Google Books images from another site
+because of CORS; the Android app reads them directly), and Google Books from the app and the website, with Katáloga's key
 kept here as the Worker secret `GOOGLE_BOOKS_KEY` instead of in the public
 code (without a key Google Books shares one daily limit with every keyless app
-and often answers "too many requests"). It forwards only ISBN searches (and
-the full SBN record), answers only Katáloga's website and app, and stores or
+and often answers "too many requests"). It forwards only ISBN searches (the
+full SBN record and covers), answers only Katáloga's website and app, and stores or
 logs nothing.
 
 To set it up: create a Worker from the Hello World template, replace its code
