@@ -343,7 +343,7 @@ void main() {
       expect(result.unreachable, isEmpty);
     });
 
-    test('Google Books passa dal ponte, e se il ponte non risponde si chiede direttamente', () async {
+    test('Google Books passa dal ponte, e se il ponte non risponde non si chiede direttamente', () async {
       final asked = <Uri>[];
       BookLookup lookupWith({required bool bridgeUp, String bridge = 'https://ponte.example.org'}) => BookLookup(
             web: false,
@@ -377,9 +377,9 @@ void main() {
 
       asked.clear();
       final bridgeDown = await lookupWith(bridgeUp: false).lookup(englishIsbn);
-      expect(bridgeDown.book!.title, 'Un libro di prova');
-      expect(bridgeDown.unreachable, isEmpty);
-      expect(asked.map((u) => u.host), ['ponte.example.org', 'www.googleapis.com']);
+      expect(bridgeDown.book, isNull);
+      expect(bridgeDown.unreachable, [CatalogSource.google], reason: 'si dice che Google Books non ha risposto');
+      expect(asked.map((u) => u.host), ['ponte.example.org'], reason: 'Google non deve vedere l\'IP di chi cerca');
 
       asked.clear();
       await lookupWith(bridgeUp: true, bridge: '').lookup(englishIsbn);
@@ -387,7 +387,7 @@ void main() {
       expect(asked.single.queryParameters.containsKey('key'), isFalse);
     });
 
-    test('dal sito le copertine passano dal ponte, dal telefono no', () async {
+    test('dal sito le copertine passano solo dal ponte, dal telefono no', () async {
       const coverUrl = 'https://covers.openlibrary.org/b/id/1-L.jpg';
       final asked = <Uri>[];
       BookLookup lookupWith({required bool web, bool bridgeGivesCover = true}) => BookLookup(
@@ -421,8 +421,9 @@ void main() {
 
       asked.clear();
       final bridgeDown = await lookupWith(web: true, bridgeGivesCover: false).lookup(englishIsbn);
-      expect(bridgeDown.cover, isNotNull);
-      expect(asked.map((u) => u.host), ['ponte.example.org', 'covers.openlibrary.org']);
+      expect(bridgeDown.book!.title, 'Un libro di prova');
+      expect(bridgeDown.cover, isNull);
+      expect(asked.map((u) => u.host), ['ponte.example.org'], reason: 'niente copertina diretta dal sito');
 
       asked.clear();
       final phone = await lookupWith(web: false).lookup(englishIsbn);
