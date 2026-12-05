@@ -28,16 +28,22 @@ import 'cover_image.dart';
 import 'isbn.dart';
 import 'languages.dart';
 
+/// Il "ponte" di Katáloga verso i cataloghi: un piccolo servizio su
+/// Cloudflare che inoltra le ricerche per ISBN e basta (il suo codice è in
+/// tools/catalog-bridge/). Serve a due cose:
+/// - dal sito, a leggere il catalogo SBN: i browser non lasciano leggere
+///   opac.sbn.it da una pagina che sta a un altro indirizzo (il catalogo non
+///   dà il permesso, detto CORS). L'app Android va sempre diretta al catalogo;
+/// - dall'app e dal sito, a cercare in Google Books con la chiave di
+///   Katáloga, che sta solo nel ponte e non in questo codice pubblico. Senza
+///   chiave Google Books divide un limite giornaliero con tutte le app del
+///   mondo che non ne hanno una, e spesso risponde "troppe richieste".
+/// Vuoto finché il ponte non c'è: allora dal sito SBN si salta e Google Books
+/// si interroga direttamente, senza chiave.
+const catalogBridge = '';
+
 /// I cataloghi online in cui si cerca un ISBN. Sono tutti gratuiti e
 /// consultabili senza registrazione: ricevono solo il codice ISBN.
-/// Il "ponte" per il catalogo SBN dal sito. I browser non lasciano leggere
-/// opac.sbn.it da una pagina che sta a un altro indirizzo (il catalogo non dà
-/// il permesso, detto CORS), quindi dal sito le ricerche SBN passano da un
-/// piccolo servizio che le inoltra e basta (il suo codice è in
-/// tools/sbn-bridge/). Vuoto finché il ponte non c'è: allora dal sito SBN non
-/// si interroga. L'app Android va sempre diretta al catalogo.
-const sbnWebBridge = '';
-
 enum CatalogSource {
   sbn,
   google,
@@ -120,23 +126,31 @@ class LookupResult {
 
 /// Cerca un libro per ISBN nei cataloghi online e mette insieme i dati.
 class BookLookup {
-  /// [web] dice se l'app gira nel browser (nelle prove si può simulare).
-  BookLookup({http.Client? client, this.timeout = const Duration(seconds: 12), Uri? sbn, bool web = kIsWeb})
-      : _client = client ?? http.Client(),
-        sbn = sbn ?? defaultSbnBase(web: web);
+  /// [web] dice se l'app gira nel browser e [bridge] è l'indirizzo del
+  /// ponte (vuoto: nessun ponte); nelle prove si possono simulare.
+  BookLookup({
+    http.Client? client,
+    this.timeout = const Duration(seconds: 12),
+    bool web = kIsWeb,
+    String bridge = catalogBridge,
+  })  : _client = client ?? http.Client(),
+        bridge = bridge.isEmpty ? null : Uri.parse(bridge),
+        sbn = !web
+            ? Uri.https('opac.sbn.it')
+            : bridge.isEmpty
+                ? null
+                : Uri.parse(bridge);
 
   final http.Client _client;
   final Duration timeout;
+
+  /// Il ponte, o null se non c'è.
+  final Uri? bridge;
 
   /// Dove si interroga il catalogo SBN: il catalogo stesso, oppure dal sito
   /// il ponte. Null se dal sito il ponte non c'è: allora SBN si salta.
   final Uri? sbn;
 
-  @visibleForTesting
-  static Uri? defaultSbnBase({bool web = kIsWeb, String bridge = sbnWebBridge}) {
-    if (!web) return Uri.https('opac.sbn.it');
-    return bridge.isEmpty ? null : Uri.parse(bridge);
-  }
   final _cache = <String, LookupResult>{};
 
   /// Sul telefono l'app si presenta ai cataloghi, come chiede Open Library.
@@ -242,8 +256,21 @@ class BookLookup {
   // ------------------------------------------------------------ Google Books
 
   Future<BookRecord?> _google(String isbn13) async {
+    final query = 'isbn:$isbn13';
+    final bridge = this.bridge;
+    if (bridge != null) {
+      // Dal ponte, con la chiave di Katáloga. I campi da restituire li
+      // sceglie il ponte, che accetta solo la ricerca per ISBN.
+      try {
+        final json = await _getJson(bridge.replace(path: '/books/v1/volumes', queryParameters: {'q': query}));
+        return parseGoogle(json, isbn13);
+      } catch (e) {
+        // Ponte spento o irraggiungibile: si chiede direttamente, senza chiave.
+        debugPrint('Google Books dal ponte non ha risposto ($e): provo direttamente');
+      }
+    }
     final json = await _getJson(Uri.https('www.googleapis.com', '/books/v1/volumes', {
-      'q': 'isbn:$isbn13',
+      'q': query,
       'maxResults': '5',
       'fields': 'items(volumeInfo(title,subtitle,authors,publisher,publishedDate,description,'
           'pageCount,language,imageLinks,industryIdentifiers,dimensions))',

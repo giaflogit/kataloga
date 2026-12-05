@@ -47,6 +47,18 @@ dati personali. Per l'uso che questi servizi fanno delle richieste valgono le
 loro informative, ad esempio quella di Google:
 <https://policies.google.com/privacy>.
 
+Le ricerche in Google Books (dall'app e dal sito) e, dal sito, quelle nel
+catalogo SBN passano da un piccolo "ponte" di Katáloga su Cloudflare
+(indirizzo che finisce con workers.dev). Il ponte riceve lo stesso codice
+ISBN, lo inoltra al catalogo e restituisce la risposta, senza salvare né
+registrare niente. Serve perché il browser non lascia leggere il catalogo SBN
+direttamente, e perché Google Books risponde in modo affidabile solo a chi usa
+una chiave: la chiave di Katáloga sta nel ponte, non nell'app, e identifica
+Katáloga, non chi la usa. Così Google Books riceve la ricerca dal ponte, non
+dalla tua connessione. Il codice del ponte è pubblico, in
+`tools/catalog-bridge/`. Per Cloudflare vale la sua informativa:
+<https://www.cloudflare.com/privacypolicy/>.
+
 La ricerca parte solo quando lo chiedi tu (leggendo un codice a barre,
 scrivendo un ISBN in un libro nuovo o premendo il pulsante di ricerca).
 
@@ -104,6 +116,18 @@ from the Android app, the app's name and version (as Open Library asks). No
 other data is sent: neither the contents of your library nor any personal
 data. How these services use the requests is covered by their own privacy
 policies, for example Google's: <https://policies.google.com/privacy>.
+
+Searches in Google Books (from the app and the website) and, from the
+website, searches in the SBN catalogue go through a small Katáloga "bridge" on
+Cloudflare (an address ending in workers.dev). The bridge receives the same
+ISBN, forwards it to the catalogue and returns the answer, without storing or
+logging anything. It is needed because the browser does not let the site read
+the SBN catalogue directly, and because Google Books only answers reliably to
+those who use a key: Katáloga's key is kept in the bridge, not in the app, and
+it identifies Katáloga, not the person using it. So Google Books receives the
+search from the bridge, not from your connection. The bridge's code is public,
+in `tools/catalog-bridge/`. Cloudflare's privacy policy applies:
+<https://www.cloudflare.com/privacypolicy/>.
 
 A search only starts when you ask for it (by scanning a barcode, typing an
 ISBN in a new book or pressing the search button).

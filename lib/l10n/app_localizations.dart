@@ -760,7 +760,7 @@ abstract class AppLocalizations {
   /// No description provided for @privacyIsbn.
   ///
   /// In it, this message translates to:
-  /// **'Quando cerchi un libro, Katáloga invia soltanto il codice ISBN a questi cataloghi pubblici, per avere titolo, autori, editore e copertina:\n• catalogo SBN delle biblioteche italiane (ICCU, opac.sbn.it)\n• Google Books (Google)\n• Open Library (Internet Archive)\nLe copertine si scaricano da Open Library e da Google Books. Come per ogni sito, questi servizi vedono l\'indirizzo internet della connessione; nessun altro dato tuo viene inviato.'**
+  /// **'Quando cerchi un libro, Katáloga invia soltanto il codice ISBN a questi cataloghi pubblici, per avere titolo, autori, editore e copertina:\n• catalogo SBN delle biblioteche italiane (ICCU, opac.sbn.it)\n• Google Books (Google)\n• Open Library (Internet Archive)\nLe copertine si scaricano da Open Library e da Google Books. Come per ogni sito, questi servizi vedono l\'indirizzo internet della connessione; nessun altro dato tuo viene inviato.\nLe ricerche in Google Books e, dal sito, quelle nel catalogo SBN passano da un piccolo ponte di Katáloga su Cloudflare, che le inoltra senza salvare né registrare niente.'**
   String get privacyIsbn;
 
   /// No description provided for @privacyCameraTitle.
