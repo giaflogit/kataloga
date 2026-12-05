@@ -123,7 +123,10 @@ sul trattamento dei dati (<https://www.cloudflare.com/cloudflare-customer-dpa/>)
 e la sua informativa (<https://www.cloudflare.com/privacypolicy/>).
 Cloudflare può trattare dati tecnici delle connessioni per far funzionare e
 proteggere la sua rete, anche fuori dall'Unione europea, compresi gli Stati
-Uniti, dove aderisce all'EU-U.S. Data Privacy Framework.
+Uniti, dove aderisce all'EU-U.S. Data Privacy Framework. I cataloghi
+interrogati dal ponte (SBN, Google Books e, per le copertine dal sito, Open
+Library) ricevono solo l'ISBN, o l'indirizzo della copertina, e non
+l'indirizzo IP di chi cerca: per loro la richiesta arriva dal ponte.
 
 ### Il sito e i download
 
@@ -295,7 +298,10 @@ author's behalf as a processor, under its data processing addendum
 (<https://www.cloudflare.com/privacypolicy/>). Cloudflare may process
 technical connection data to run and protect its network, also outside the
 European Union, including the United States, where it takes part in the
-EU-U.S. Data Privacy Framework.
+EU-U.S. Data Privacy Framework. The catalogues the bridge queries (SBN,
+Google Books and, for covers on the website, Open Library) receive only the
+ISBN, or the cover's address, and not the IP address of whoever searches: to
+them the request comes from the bridge.
 
 ### The website and downloads
 
