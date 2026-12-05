@@ -305,7 +305,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get addPrivacyNote =>
-      'To search, I only send the ISBN to the SBN catalogue, Google Books and Open Library.';
+      'In the request to the catalogues (SBN, Google Books, Open Library) I only put the ISBN, never your library. Who also sees your IP address is explained in';
 
   @override
   String get onlineLookupSwitch => 'Online search in the catalogues';
@@ -488,7 +488,21 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get privacyIsbn =>
-      'The ISBN search is optional: you can turn it off with the switch above and type in the details by hand. When you look up a book, Katáloga sends only the ISBN to these public catalogues, to get the title, authors, publisher and cover:\n• SBN catalogue of Italian libraries (ICCU, opac.sbn.it)\n• Google Books (Google)\n• Open Library (Internet Archive)\nPart of every search goes through the Katáloga proxy (see below): for that part the catalogue does not see your IP address. The rest goes straight from your device, and the catalogue also sees the IP address: from the Android app the SBN catalogue, Open Library and covers (so also Google, if the cover comes from Google Books); from the website only Open Library. Each catalogue processes the requests as an independent controller, under its own privacy policy; Google and the Internet Archive are based in the United States. No other data of yours is sent. The search only starts when you ask for it.';
+      'The ISBN search is optional: you can turn it off with the switch above and type in the details by hand. When you look up a book, Katáloga searches for it in these public catalogues, to get the title, authors, publisher and cover:\n• SBN catalogue of Italian libraries (ICCU, opac.sbn.it)\n• Google Books (Google)\n• Open Library (Internet Archive)\nThe search only starts when you ask for it.';
+
+  @override
+  String get privacyCatalogDataTitle => 'What the catalogues receive';
+
+  @override
+  String get privacyCatalogData =>
+      'In the request Katáloga puts only the ISBN of the book you look up, never the contents of your library.\nWhen the request goes **straight from your device**, the catalogue also sees, as with any website, your **IP address** and some technical data about the connection: the type of browser or the name and version of the app. When it goes **through the proxy** (see below) instead, the catalogue only sees the proxy, not you.\n\n**Search from the Android app**\n• SBN catalogue: ISBN and your IP\n• Google Books: only the ISBN (through the proxy)\n• Open Library: ISBN and your IP\n• cover: your IP (to whoever hosts it: Google or Open Library)\n\n**Search from the website**\n• SBN catalogue: only the ISBN (through the proxy)\n• Google Books: only the ISBN (through the proxy)\n• Open Library: ISBN and your IP\n• cover: nothing of yours (through the proxy)\n\nWhere \"your IP\" appears, the catalogue also receives some technical data about the connection: the type of browser, or the name and version of the app.';
+
+  @override
+  String get privacyCatalogUseTitle => 'How they process this data';
+
+  @override
+  String get privacyCatalogUse =>
+      'Each catalogue uses the requests it receives as an independent controller, under its own privacy policy (for example Google\'s: policies.google.com/privacy). The SBN catalogue is run in Italy. Google and the Internet Archive (Open Library) are based in the United States and may process the data there too: the author does not control these transfers.';
 
   @override
   String get privacyCameraTitle => 'Camera';

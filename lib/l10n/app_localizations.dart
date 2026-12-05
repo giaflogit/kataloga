@@ -568,7 +568,7 @@ abstract class AppLocalizations {
   /// No description provided for @addPrivacyNote.
   ///
   /// In it, this message translates to:
-  /// **'Per la ricerca invio solo il codice ISBN al catalogo SBN, a Google Books e a Open Library.'**
+  /// **'Nella richiesta ai cataloghi (SBN, Google Books, Open Library) metto solo il codice ISBN, mai la tua biblioteca. Chi vede anche il tuo indirizzo IP è spiegato in'**
   String get addPrivacyNote;
 
   /// No description provided for @onlineLookupSwitch.
@@ -802,8 +802,32 @@ abstract class AppLocalizations {
   /// No description provided for @privacyIsbn.
   ///
   /// In it, this message translates to:
-  /// **'La ricerca per ISBN è facoltativa: puoi spegnerla con l\'interruttore qui sopra e scrivere i dati a mano. Quando cerchi un libro, Katáloga invia soltanto il codice ISBN a questi cataloghi pubblici, per avere titolo, autori, editore e copertina:\n• catalogo SBN delle biblioteche italiane (ICCU, opac.sbn.it)\n• Google Books (Google)\n• Open Library (Internet Archive)\nUna parte di ogni ricerca passa dal proxy di Katáloga (vedi sotto): per quella parte il catalogo non vede il tuo indirizzo IP. Il resto parte dal tuo dispositivo, e il catalogo vede anche l\'indirizzo IP: dall\'app Android il catalogo SBN, Open Library e le copertine (quindi anche Google, se la copertina è di Google Books); dal sito solo Open Library. Ogni catalogo tratta le richieste come titolare autonomo, secondo la propria informativa; Google e Internet Archive hanno sede negli Stati Uniti. Nessun altro dato tuo viene inviato. La ricerca parte solo quando la chiedi tu.'**
+  /// **'La ricerca per ISBN è facoltativa: puoi spegnerla con l\'interruttore qui sopra e scrivere i dati a mano. Quando cerchi un libro, Katáloga lo cerca in questi cataloghi pubblici, per avere titolo, autori, editore e copertina:\n• catalogo SBN delle biblioteche italiane (ICCU, opac.sbn.it)\n• Google Books (Google)\n• Open Library (Internet Archive)\nLa ricerca parte solo quando la chiedi tu.'**
   String get privacyIsbn;
+
+  /// No description provided for @privacyCatalogDataTitle.
+  ///
+  /// In it, this message translates to:
+  /// **'Cosa ricevono i cataloghi'**
+  String get privacyCatalogDataTitle;
+
+  /// No description provided for @privacyCatalogData.
+  ///
+  /// In it, this message translates to:
+  /// **'Nella richiesta Katáloga mette solo il codice ISBN del libro cercato, mai il contenuto della tua biblioteca.\nQuando la richiesta parte **direttamente dal tuo dispositivo**, il catalogo vede anche, come succede con qualsiasi sito, il tuo **indirizzo IP** e alcuni dati tecnici della connessione: il tipo di browser oppure il nome e la versione dell\'app. Quando invece passa **dal proxy** (vedi sotto), il catalogo vede solo il proxy e non te.\n\n**Ricerca dall\'app Android**\n• catalogo SBN: ISBN e il tuo IP\n• Google Books: solo l\'ISBN (tramite proxy)\n• Open Library: ISBN e il tuo IP\n• copertina: il tuo IP (a chi la ospita: Google o Open Library)\n\n**Ricerca dal sito web**\n• catalogo SBN: solo l\'ISBN (tramite proxy)\n• Google Books: solo l\'ISBN (tramite proxy)\n• Open Library: ISBN e il tuo IP\n• copertina: niente di tuo (tramite proxy)\n\nDove compare «il tuo IP», il catalogo riceve anche alcuni dati tecnici della connessione: il tipo di browser, oppure il nome e la versione dell\'app.'**
+  String get privacyCatalogData;
+
+  /// No description provided for @privacyCatalogUseTitle.
+  ///
+  /// In it, this message translates to:
+  /// **'Come trattano questi dati'**
+  String get privacyCatalogUseTitle;
+
+  /// No description provided for @privacyCatalogUse.
+  ///
+  /// In it, this message translates to:
+  /// **'Ogni catalogo usa le richieste che riceve come titolare autonomo del trattamento, secondo la propria informativa (per esempio quella di Google: policies.google.com/privacy). Il catalogo SBN è gestito in Italia. Google e Internet Archive (Open Library) hanno sede negli Stati Uniti e possono trattare i dati anche lì: l\'autore non controlla questi trasferimenti.'**
+  String get privacyCatalogUse;
 
   /// No description provided for @privacyCameraTitle.
   ///
