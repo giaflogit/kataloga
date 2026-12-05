@@ -49,7 +49,7 @@ loro informative, ad esempio quella di Google:
 
 Le ricerche in Google Books (dall'app e dal sito) e, dal sito, quelle nel
 catalogo SBN passano da un piccolo "ponte" di Katáloga su Cloudflare
-(indirizzo che finisce con workers.dev). Il ponte riceve lo stesso codice
+(kataloga-ponte.giaflogit.workers.dev). Il ponte riceve lo stesso codice
 ISBN, lo inoltra al catalogo e restituisce la risposta, senza salvare né
 registrare niente. Serve perché il browser non lascia leggere il catalogo SBN
 direttamente, e perché Google Books risponde in modo affidabile solo a chi usa
@@ -119,7 +119,7 @@ policies, for example Google's: <https://policies.google.com/privacy>.
 
 Searches in Google Books (from the app and the website) and, from the
 website, searches in the SBN catalogue go through a small Katáloga "bridge" on
-Cloudflare (an address ending in workers.dev). The bridge receives the same
+Cloudflare (kataloga-ponte.giaflogit.workers.dev). The bridge receives the same
 ISBN, forwards it to the catalogue and returns the answer, without storing or
 logging anything. It is needed because the browser does not let the site read
 the SBN catalogue directly, and because Google Books only answers reliably to

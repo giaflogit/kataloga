@@ -40,7 +40,7 @@ import 'languages.dart';
 ///   mondo che non ne hanno una, e spesso risponde "troppe richieste".
 /// Vuoto finché il ponte non c'è: allora dal sito SBN si salta e Google Books
 /// si interroga direttamente, senza chiave.
-const catalogBridge = '';
+const catalogBridge = 'https://kataloga-ponte.giaflogit.workers.dev';
 
 /// I cataloghi online in cui si cerca un ISBN. Sono tutti gratuiti e
 /// consultabili senza registrazione: ricevono solo il codice ISBN.
