@@ -9,8 +9,8 @@ Ultimo aggiornamento: 5 dicembre 2026.
 Katáloga è un'app libera (GPLv3) per catalogare i libri e le riviste di casa.
 Non ha account, pubblicità né statistiche d'uso. L'autore non conserva i dati
 di chi la usa e non li usa per profilare nessuno: l'unico trattamento da parte
-sua è il transito tecnico delle ricerche per ISBN attraverso il «ponte»,
-descritto sotto.
+sua è il transito tecnico delle ricerche per ISBN attraverso il «proxy» (un
+intermediario tra l'app e i cataloghi), descritto sotto.
 
 ### Titolare del trattamento
 
@@ -49,7 +49,7 @@ usare i propri cookie, secondo l'informativa di Google.
 
 La ricerca per ISBN è facoltativa: puoi usare Katáloga senza, scrivendo a mano
 i dati del libro. Se non la usi, nessun dato parte verso i cataloghi o verso
-il ponte.
+il proxy.
 
 Quando aggiungi un libro con il codice a barre o scrivendo l'ISBN, Katáloga
 cerca i dati del libro (titolo, autori, editore, anno, pagine, lingua,
@@ -63,24 +63,24 @@ collana, descrizione e copertina) in questi cataloghi pubblici e gratuiti:
 
 Ogni ricerca interroga tutti e tre i cataloghi insieme, e poi scarica la
 copertina dal primo che ne ha una. Una parte della ricerca passa sempre dal
-ponte di Katáloga (descritto sotto), il resto parte direttamente dal tuo
+proxy di Katáloga (descritto sotto), il resto parte direttamente dal tuo
 dispositivo:
 
 | | App Android | Sito |
 |---|---|---|
-| Catalogo SBN | direttamente | attraverso il ponte |
-| Google Books | attraverso il ponte | attraverso il ponte |
+| Catalogo SBN | direttamente | attraverso il proxy |
+| Google Books | attraverso il proxy | attraverso il proxy |
 | Open Library | direttamente | direttamente |
-| Copertina (da Google Books o Open Library) | direttamente | attraverso il ponte |
+| Copertina (da Google Books o Open Library) | direttamente | attraverso il proxy |
 
-Se il ponte non risponde, quella parte della ricerca non dà risultati e l'app
+Se il proxy non risponde, quella parte della ricerca non dà risultati e l'app
 lo dice: non prova a chiedere direttamente ai cataloghi.
 
 Ai cataloghi viene inviato **soltanto il codice ISBN** del libro cercato (e,
 per le copertine, l'indirizzo dell'immagine). Chi riceve anche il tuo
 indirizzo IP dipende da come parte la richiesta:
 
-- quando passa dal ponte, il catalogo riceve la richiesta dal ponte e non vede
+- quando passa dal proxy, il catalogo riceve la richiesta dal proxy e non vede
   il tuo indirizzo IP;
 - quando parte direttamente dal tuo dispositivo, il catalogo riceve anche
   l'indirizzo IP della connessione e, dall'app Android, il nome e la versione
@@ -102,7 +102,7 @@ premendo il pulsante di ricerca accanto all'ISBN, oppure con «Cerca le misure
 nei cataloghi» nella modifica in blocco, che fa una ricerca per ogni libro
 scelto. Non ci sono altre ricerche online.
 
-### Il ponte di Katáloga
+### Il proxy di Katáloga
 
 **Che cos'è.** Un piccolo servizio su Cloudflare Workers, all'indirizzo
 kataloga-ponte.giaflogit.workers.dev, gestito dall'autore. Il codice sorgente
@@ -116,7 +116,7 @@ SBN e su Google Books e per scaricare la copertina (vedi la tabella sopra).
 **Perché.** Il browser non lascia al sito leggere il catalogo SBN né scaricare
 le immagini di Google Books direttamente. Inoltre Google Books risponde in
 modo affidabile solo a chi usa una chiave: la chiave di Katáloga sta nel
-ponte, non nell'app, e identifica Katáloga, non chi la usa.
+proxy, non nell'app, e identifica Katáloga, non chi la usa.
 
 **Quali dati ci passano.** L'ISBN ricercato (e, a seconda del caso, il
 codice della scheda SBN trovata o l'indirizzo della copertina, che ne
@@ -126,7 +126,7 @@ che è sempre lo stesso. Nient'altro: né la tua biblioteca, né account.
 
 **Base giuridica.** Il legittimo interesse dell'autore (art. 6, par. 1,
 lett. f del Regolamento UE 2016/679, GDPR) a far funzionare la ricerca per
-ISBN che chiedi e a proteggere il ponte e la chiave di Katáloga da abusi. Il
+ISBN che chiedi e a proteggere il proxy e la chiave di Katáloga da abusi. Il
 trattamento è ridotto al minimo: avviene solo quando cerchi un libro, riguarda
 solo i dati necessari a inoltrare la richiesta e a restituirti la risposta, e
 i dati non vengono conservati. L'autore non usa questi dati per altri scopi:
@@ -135,7 +135,7 @@ niente profili, statistiche o pubblicità. Puoi opporti in qualsiasi momento
 all'autore.
 
 **Quanto restano.** Solo il tempo di inoltrare la richiesta e restituire la
-risposta: i dati **non vengono salvati** dal ponte. Il codice del ponte non
+risposta: i dati **non vengono salvati** dal proxy. Il codice del proxy non
 contiene istruzioni per registrare le richieste, l'autore non conserva né
 consulta registri delle richieste, e i registri del servizio di Cloudflare
 (Workers Logs) sono disattivati. Cloudflare mostra all'autore solo statistiche
@@ -146,7 +146,7 @@ sicurezza della sua rete (vedi sotto).
 
 **Chi altro li tratta.** Cloudflare, Inc. ha due ruoli distinti:
 
-- per far funzionare il ponte tratta i dati per conto dell'autore, come
+- per far funzionare il proxy tratta i dati per conto dell'autore, come
   responsabile del trattamento, secondo il suo accordo sul trattamento dei
   dati (<https://www.cloudflare.com/cloudflare-customer-dpa/>): li usa solo
   per fornire il servizio, non per il marketing;
@@ -159,10 +159,10 @@ Stati Uniti. Cloudflare dichiara di aderire all'EU-U.S. Data Privacy
 Framework; l'adesione si può controllare nell'elenco ufficiale
 (<https://www.dataprivacyframework.gov/>).
 
-I cataloghi interrogati dal ponte (SBN, Google Books e, per le copertine dal
+I cataloghi interrogati dal proxy (SBN, Google Books e, per le copertine dal
 sito, Open Library) ricevono solo l'ISBN, o l'indirizzo della copertina, e
-non l'indirizzo IP di chi cerca: per loro la richiesta arriva dal ponte. Se il
-ponte non risponde, l'app non li interroga direttamente.
+non l'indirizzo IP di chi cerca: per loro la richiesta arriva dal proxy. Se il
+proxy non risponde, l'app non li interroga direttamente.
 
 ### Il sito e i download
 
@@ -195,10 +195,10 @@ browser); le immagini non vengono salvate né inviate a nessuno.
 
 ### Sicurezza
 
-- Tutti i collegamenti (sito, ponte, cataloghi, Google Drive) usano HTTPS.
-- La chiave di Google Books sta solo nel ponte, come dato segreto su
+- Tutti i collegamenti (sito, proxy, cataloghi, Google Drive) usano HTTPS.
+- La chiave di Google Books sta solo nel proxy, come dato segreto su
   Cloudflare, e non nell'app né nel codice pubblico.
-- Il ponte accetta solo i tipi di ricerca che servono a Katáloga e rifiuta le
+- Il proxy accetta solo i tipi di ricerca che servono a Katáloga e rifiuta le
   richieste che arrivano da altri siti.
 - Katáloga non ha account né password, e per il Drive chiede il permesso più
   ristretto.
@@ -215,16 +215,16 @@ scegli, nel tuo Google Drive): li gestisci tu, e puoi consultarli,
 modificarli, esportarli o cancellarli in qualsiasi momento dall'app. L'autore
 non riceve né conserva questi dati.
 
-L'unico servizio dell'autore da cui possono transitare dati è il ponte, che
+L'unico servizio dell'autore da cui possono transitare dati è il proxy, che
 si usa **a ogni ricerca tramite ISBN, e solo per quella**:
 
 - dall'app Android, per la parte di ricerca su Google Books;
 - dal sito, per le ricerche nel catalogo SBN e su Google Books e per
   scaricare la copertina.
 
-In ogni ricerca vengono inviati al ponte solo l'ISBN ricercato, l'indirizzo IP
+In ogni ricerca vengono inviati al proxy solo l'ISBN ricercato, l'indirizzo IP
 e il tipo di browser o app. I dati transitano nell'istanza Cloudflare creata a
-questo fine dall'autore ma **non vengono salvati** dal ponte (per i dati che
+questo fine dall'autore ma **non vengono salvati** dal proxy (per i dati che
 Cloudflare tratta per conto proprio vedi «Chi altro li tratta»).
 
 Puoi chiedere l'accesso ai tuoi dati, la rettifica, la cancellazione, la
@@ -234,7 +234,7 @@ scrivendo a <giaflogit@gmail.com>. L'autore risponde senza ritardo e comunque
 entro un mese; solo per richieste complesse il termine può allungarsi di altri
 due mesi, e in quel caso te lo dice entro il primo mese (articolo 12).
 
-Poiché i dati che passano dal ponte non vengono conservati, l'autore potrebbe
+Poiché i dati che passano dal proxy non vengono conservati, l'autore potrebbe
 non essere in grado di identificarti tra chi ha fatto una ricerca. In quel
 caso, come prevede l'articolo 11 del GDPR, i diritti degli articoli 15-20 non
 si applicano, salvo che tu fornisca informazioni aggiuntive che permettano di
@@ -271,7 +271,8 @@ Katáloga is a free (GPLv3) app for cataloguing the books and magazines you
 have at home. It has no accounts, ads or usage statistics. The author does
 not keep any data about the people who use it and does not use it to profile
 anyone: the author's only processing is the technical transit of ISBN
-searches through the "bridge", described below.
+searches through the "proxy" (an
+intermediary between the app and the catalogues), described below.
 
 ### Data controller
 
@@ -310,7 +311,7 @@ cookies, under Google's privacy policy.
 
 The ISBN search is optional: you can use Katáloga without it, typing in the
 book's details by hand. If you don't use it, no data is sent to the
-catalogues or to the bridge.
+catalogues or to the proxy.
 
 When you add a book by scanning its barcode or typing its ISBN, Katáloga
 looks up the book's details (title, authors, publisher, year, pages,
@@ -324,25 +325,25 @@ language, series, description and cover) in these free public catalogues:
 
 Every search queries all three catalogues together, then downloads the cover
 from the first one that has it. Part of the search always goes through
-Katáloga's bridge (described below), the rest goes straight from your
+Katáloga's proxy (described below), the rest goes straight from your
 device:
 
 | | Android app | Website |
 |---|---|---|
-| SBN catalogue | directly | through the bridge |
-| Google Books | through the bridge | through the bridge |
+| SBN catalogue | directly | through the proxy |
+| Google Books | through the proxy | through the proxy |
 | Open Library | directly | directly |
-| Cover (from Google Books or Open Library) | directly | through the bridge |
+| Cover (from Google Books or Open Library) | directly | through the proxy |
 
-If the bridge does not answer, that part of the search gives no results and
+If the proxy does not answer, that part of the search gives no results and
 the app says so: it does not try to ask the catalogues directly.
 
 The catalogues receive **only the ISBN** of the book you look up (and, for
 covers, the image address). Whether they also receive your IP address depends
 on how the request is made:
 
-- when it goes through the bridge, the catalogue receives the request from
-  the bridge and does not see your IP address;
+- when it goes through the proxy, the catalogue receives the request from
+  the proxy and does not see your IP address;
 - when it goes straight from your device, the catalogue also receives the IP
   address of the connection and, from the Android app, the app's name and
   version (as Open Library asks). This happens from the Android app with the
@@ -363,7 +364,7 @@ button next to the ISBN, or with "Look up sizes in the catalogues" in bulk
 edit, which runs one search per selected book. There are no other online
 searches.
 
-### Katáloga's bridge
+### Katáloga's proxy
 
 **What it is.** A small service on Cloudflare Workers, at
 kataloga-ponte.giaflogit.workers.dev, run by the author. Its source code is
@@ -377,7 +378,7 @@ above).
 
 **Why.** The browser does not let the website read the SBN catalogue or
 download Google Books images directly. Also, Google Books only answers
-reliably to those who use a key: Katáloga's key is kept in the bridge, not in
+reliably to those who use a key: Katáloga's key is kept in the proxy, not in
 the app, and it identifies Katáloga, not the person using it.
 
 **What data passes through it.** The ISBN you look up (and, depending on the
@@ -388,7 +389,7 @@ which is always the same. Nothing else: not your library, and no account.
 
 **Legal basis.** The author's legitimate interest (Article 6(1)(f) of
 Regulation (EU) 2016/679, GDPR) in making the ISBN search you ask for work and
-in protecting the bridge and Katáloga's key from abuse. The processing is
+in protecting the proxy and Katáloga's key from abuse. The processing is
 kept to a minimum: it only happens when you look up a book, it only covers
 the data needed to pass on the request and return the answer to you, and the
 data is not kept. The author does not use this data for any other purpose:
@@ -396,7 +397,7 @@ no profiles, statistics or advertising. You can object at any time
 (Article 21 GDPR): simply don't use the ISBN search, or write to the author.
 
 **How long it is kept.** Only as long as it takes to forward the request and
-return the answer: the data **is not stored** by the bridge. The bridge's
+return the answer: the data **is not stored** by the proxy. The proxy's
 code contains no instructions to log requests, the author does not keep or
 look at request logs, and the logs of Cloudflare's service (Workers Logs) are
 turned off. Cloudflare only shows the author statistics that, according to
@@ -407,7 +408,7 @@ below).
 
 **Who else processes it.** Cloudflare, Inc. has two separate roles:
 
-- to run the bridge, it processes the data on the author's behalf, as a
+- to run the proxy, it processes the data on the author's behalf, as a
   processor, under its data processing addendum
   (<https://www.cloudflare.com/cloudflare-customer-dpa/>): it uses it only to
   provide the service, not for marketing;
@@ -420,10 +421,10 @@ United States. Cloudflare states that it takes part in the EU-U.S. Data
 Privacy Framework; this can be checked in the official list
 (<https://www.dataprivacyframework.gov/>).
 
-The catalogues the bridge queries (SBN, Google Books and, for covers on the
+The catalogues the proxy queries (SBN, Google Books and, for covers on the
 website, Open Library) receive only the ISBN, or the cover's address, and not
 the IP address of whoever searches: to them the request comes from the
-bridge. If the bridge does not answer, the app does not query them directly.
+proxy. If the proxy does not answer, the app does not query them directly.
 
 ### The website and downloads
 
@@ -456,10 +457,10 @@ not saved or sent to anyone.
 
 ### Security
 
-- All connections (website, bridge, catalogues, Google Drive) use HTTPS.
-- The Google Books key is kept only in the bridge, as a secret on
+- All connections (website, proxy, catalogues, Google Drive) use HTTPS.
+- The Google Books key is kept only in the proxy, as a secret on
   Cloudflare, and not in the app or in the public code.
-- The bridge accepts only the kinds of search Katáloga needs and refuses
+- The proxy accepts only the kinds of search Katáloga needs and refuses
   requests coming from other websites.
 - Katáloga has no accounts or passwords, and for Drive it asks for the
   narrowest permission.
@@ -475,7 +476,7 @@ The data you enter in Katáloga stays on your device (and, if you choose, in
 your Google Drive): you manage it, and you can view, change, export or delete
 it at any time from the app. The author does not receive or keep this data.
 
-The only service of the author's that data can pass through is the bridge,
+The only service of the author's that data can pass through is the proxy,
 which is used **for every ISBN search, and only for that**:
 
 - from the Android app, for the Google Books part of the search;
@@ -483,9 +484,9 @@ which is used **for every ISBN search, and only for that**:
   to download the cover.
 
 In every search only the ISBN you looked up, the IP address and the type of
-browser or app are sent to the bridge. The data passes through the Cloudflare
+browser or app are sent to the proxy. The data passes through the Cloudflare
 instance the author created for this purpose but **is not stored** by the
-bridge (for the data Cloudflare processes on its own account, see "Who else
+proxy (for the data Cloudflare processes on its own account, see "Who else
 processes it").
 
 You can ask for access to your data, rectification, erasure, restriction of
@@ -495,7 +496,7 @@ processing (Article 21), or ask privacy questions, by writing to
 within one month; only for complex requests can this be extended by two more
 months, and in that case you are told within the first month (Article 12).
 
-Since the data passing through the bridge is not kept, the author may not be
+Since the data passing through the proxy is not kept, the author may not be
 able to identify you among the people who searched. In that case, as
 Article 11 GDPR provides, the rights of Articles 15-20 do not apply, unless
 you provide additional information that allows you to be identified; the

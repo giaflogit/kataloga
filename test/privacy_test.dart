@@ -35,7 +35,7 @@ void main() {
     ));
     await tester.tap(find.text('Apri'));
     await tester.pumpAndSettle();
-    expect(find.text('Il ponte di Katáloga'), findsOneWidget);
+    expect(find.text('Il proxy di Katáloga'), findsOneWidget);
     expect(find.text('Titolare e diritti'), findsOneWidget);
     expect(find.text('Memoria del browser e cookie'), findsOneWidget);
     expect(find.text('Sicurezza, minori e modifiche'), findsOneWidget);
