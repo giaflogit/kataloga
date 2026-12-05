@@ -149,8 +149,13 @@ void main() {
     });
 
     testWidgets('le misure mancanti si cercano nei cataloghi per tutti i libri scelti', (tester) async {
+      addTearDown(() {
+        onlineLookup.value = false;
+        onlineLookupAsked.value = false;
+      });
       final library = (await tester.runAsync(() async {
         final library = await newLibrary('misure');
+        await library.setOnlineLookup(true);
         await library.save(Item(title: 'Il giardino delle prove', isbn: italianIsbn));
         await library.save(Item(title: 'Senza codice'));
         return library;
@@ -195,6 +200,8 @@ void main() {
     testWidgets('con la ricerca online spenta le misure non si cercano', (tester) async {
       final library = (await tester.runAsync(() async {
         final library = await newLibrary('misure-spente');
+        // L'utente ha già detto di no alla ricerca online.
+        await library.setOnlineLookup(false);
         await library.save(Item(title: 'Il giardino delle prove', isbn: italianIsbn));
         return library;
       }))!;
@@ -205,8 +212,7 @@ void main() {
           return http.Response('{}', 200);
         }),
       );
-      onlineLookup.value = false;
-      addTearDown(() => onlineLookup.value = true);
+      addTearDown(() => onlineLookupAsked.value = false);
       String? message;
       await tester.pumpWidget(
         MaterialApp(

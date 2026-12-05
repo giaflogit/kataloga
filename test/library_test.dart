@@ -215,27 +215,54 @@ void main() {
     expect(side.shelves.length, 3);
   });
 
-  test('la ricerca online spenta resta spenta alla riapertura, solo su questo dispositivo', () async {
-    addTearDown(() => onlineLookup.value = true);
+  test('la ricerca online è spenta finché non si dà il consenso, che resta salvato solo qui', () async {
+    addTearDown(() {
+      onlineLookup.value = false;
+      onlineLookupAsked.value = false;
+    });
     final db = await newDatabaseFactoryMemory().openDatabase('ricerca-online');
     final library = Library(db);
     await library.load();
-    expect(onlineLookup.value, isTrue);
-    await library.setOnlineLookup(false);
     expect(onlineLookup.value, isFalse);
+    expect(onlineLookupAsked.value, isFalse);
+    expect(library.onlineLookupConsent, isNull);
 
+    final before = DateTime.now().toUtc().subtract(const Duration(seconds: 1));
+    await library.setOnlineLookup(true, via: 'dialog');
+    expect(onlineLookup.value, isTrue);
+    expect(onlineLookupAsked.value, isTrue);
+
+    // Riaprendo l'app (stesso database) il consenso c'è, con data, informativa,
+    // versione dell'app e da dove è stato dato.
+    onlineLookup.value = false;
+    final reopened = Library(db);
+    await reopened.load();
+    expect(onlineLookup.value, isTrue);
+    final consent = reopened.onlineLookupConsent!;
+    expect(consent.granted, isTrue);
+    expect(consent.via, 'dialog');
+    expect(consent.notice, privacyNoticeVersion);
+    expect(consent.app, isNotEmpty);
+    expect(consent.at.isAfter(before), isTrue);
+
+    // Revocato con l'interruttore: spento anche alla riapertura, e non si
+    // richiede più.
+    await reopened.setOnlineLookup(false);
     onlineLookup.value = true;
     await Library(db).load();
     expect(onlineLookup.value, isFalse);
+    expect(onlineLookupAsked.value, isTrue);
 
-    await library.setOnlineLookup(true);
-    onlineLookup.value = false;
-    await Library(db).load();
-    expect(onlineLookup.value, isTrue);
+    // La vecchia impostazione (accesa di serie) non vale come consenso.
+    final old = await newDatabaseFactoryMemory().openDatabase('vecchia');
+    await StoreRef<String, String>('meta').record('onlineLookup').put(old, 'on');
+    await Library(old).load();
+    expect(onlineLookup.value, isFalse);
+    expect(onlineLookupAsked.value, isFalse);
 
-    // Un'altra biblioteca (un altro dispositivo) parte accesa.
-    onlineLookup.value = false;
+    // Un'altra biblioteca (un altro dispositivo) parte spenta e chiede.
     await newLibrary('altro-dispositivo');
-    expect(onlineLookup.value, isTrue);
+    expect(onlineLookup.value, isFalse);
+    expect(onlineLookupAsked.value, isFalse);
   });
 }

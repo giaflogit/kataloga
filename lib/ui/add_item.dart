@@ -39,7 +39,9 @@ Future<AddMode?> pickAddMode(BuildContext context, Library library) {
       final t = context.l10n;
       final text = Theme.of(context).textTheme;
       final scheme = Theme.of(context).colorScheme;
-      final online = onlineLookup.value;
+      // Finché l'utente non ha scelto, la domanda arriva alla prima ricerca:
+      // qui si descrive la ricerca normale.
+      final online = onlineLookup.value || !onlineLookupAsked.value;
       return SafeArea(
         child: Column(
           mainAxisSize: MainAxisSize.min,

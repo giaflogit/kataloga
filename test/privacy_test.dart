@@ -24,7 +24,10 @@ import 'package:material_ui/material_ui.dart';
 import 'package:sembast/sembast_memory.dart';
 
 void main() {
-  tearDown(() => onlineLookup.value = true);
+  tearDown(() {
+    onlineLookup.value = false;
+    onlineLookupAsked.value = false;
+  });
 
   Future<void> open(WidgetTester tester, Library library) async {
     tester.view.physicalSize = const Size(900, 4000);
@@ -69,28 +72,39 @@ void main() {
     expect(find.textContaining('**', findRichText: true), findsNothing);
   });
 
-  testWidgets('in cima alla privacy si spegne la ricerca online, e resta spenta', (tester) async {
+  testWidgets('in cima alla privacy la ricerca online si accende e si spegne, e la scelta resta', (tester) async {
     final db = await tester.runAsync(() => newDatabaseFactoryMemory().openDatabase('interruttore'));
     final library = Library(db!);
     await tester.runAsync(library.load);
     await open(tester, library);
     final toggle = find.widgetWithText(SwitchListTile, 'Ricerca online nei cataloghi');
-    expect(tester.widget<SwitchListTile>(toggle).value, isTrue);
-    expect(find.textContaining('Accesa:'), findsOneWidget);
-
-    await tester.runAsync(() async {
-      await tester.tap(toggle);
-      await Future<void>.delayed(const Duration(milliseconds: 50));
-    });
-    await tester.pump();
-    expect(onlineLookup.value, isFalse);
+    // Spenta finché non si dà il consenso.
     expect(tester.widget<SwitchListTile>(toggle).value, isFalse);
+    expect(find.textContaining('Accendendola dai il consenso'), findsOneWidget);
+
+    Future<void> tapToggle() async {
+      await tester.runAsync(() async {
+        await tester.tap(toggle);
+        await Future<void>.delayed(const Duration(milliseconds: 50));
+      });
+      await tester.pump();
+    }
+
+    await tapToggle();
+    expect(onlineLookup.value, isTrue);
+    expect(library.onlineLookupConsent!.via, 'switch');
+    expect(find.textContaining('Spegnendola revochi il consenso'), findsOneWidget);
+
+    await tapToggle();
+    expect(onlineLookup.value, isFalse);
+    expect(library.onlineLookupConsent!.granted, isFalse);
     expect(find.textContaining('Spenta: Katáloga non contatta né il proxy né i cataloghi'), findsOneWidget);
 
-    // Riaprendo l'app (stesso database) è ancora spenta.
+    // Riaprendo l'app (stesso database) è ancora spenta, e non si richiede.
     onlineLookup.value = true;
     await tester.runAsync(Library(db).load);
     expect(onlineLookup.value, isFalse);
+    expect(onlineLookupAsked.value, isTrue);
   });
 
   test('in ogni lingua gli asterischi del grassetto sono a coppie', () async {

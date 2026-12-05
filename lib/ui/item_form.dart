@@ -25,11 +25,13 @@ import '../l10n/l10n.dart';
 import '../lookup/book_lookup.dart';
 import '../lookup/cover_image.dart';
 import '../lookup/isbn.dart';
+import '../lookup/online_lookup.dart';
 import '../models/book_size.dart';
 import '../models/duplicate.dart';
 import '../models/item.dart';
 import 'bookcase_view.dart';
 import 'item_cover.dart';
+import 'online_consent.dart';
 import 'place_picker.dart';
 import 'scan_code.dart';
 import 'spine_style.dart';
@@ -207,6 +209,12 @@ class _ItemFormState extends State<ItemForm> {
       _searching = true;
       _searchedIsbn = isbn;
     });
+    // La prima volta si chiede il consenso; se l'utente dice di no, la
+    // ricerca non parte e il modulo lo dice.
+    if (!onlineLookup.value) {
+      await askOnlineLookup(context, widget.library);
+      if (!mounted || isbn != _searchedIsbn) return;
+    }
     final result = await (widget.lookup ?? bookLookup).lookup(isbn);
     if (!mounted || isbn != _searchedIsbn) return;
     setState(() {
@@ -428,7 +436,11 @@ class _ItemFormState extends State<ItemForm> {
               keyboard: TextInputType.number,
               focus: _isbnFocus,
               error: _isbnError,
-              helper: _isNew ? t.isbnHelper : null,
+              helper: !_isNew
+                  ? null
+                  : onlineLookup.value || !onlineLookupAsked.value
+                      ? t.isbnHelper
+                      : t.isbnHelperOff,
               suffix: Row(mainAxisSize: MainAxisSize.min, children: [
                 IconButton(
                   tooltip: t.scanBarcode,
