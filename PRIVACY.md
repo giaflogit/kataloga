@@ -113,7 +113,9 @@ li usa per altro: niente profili, statistiche o pubblicità.
 
 **Quanto restano.** Solo il tempo di inoltrare la richiesta e restituire la
 risposta: i dati **non vengono salvati**. Il ponte non registra niente, e i
-registri del servizio di Cloudflare (Workers Logs) sono spenti.
+registri del servizio di Cloudflare (Workers Logs) sono spenti. Cloudflare
+conserva statistiche aggregate e anonime (numero di richieste e zona
+geografica approssimativa), che non permettono di identificare nessuno.
 
 **Chi altro li tratta.** Cloudflare, Inc., che fa funzionare il ponte per
 conto dell'autore, come responsabile del trattamento, secondo il suo accordo
@@ -283,7 +285,9 @@ not: no profiles, statistics or advertising.
 
 **How long it is kept.** Only as long as it takes to forward the request and
 return the answer: the data **is not stored**. The bridge logs nothing, and
-the logs of Cloudflare's service (Workers Logs) are turned off.
+the logs of Cloudflare's service (Workers Logs) are turned off. Cloudflare
+keeps aggregate, anonymous statistics (number of requests and approximate
+geographic area), which do not allow anyone to be identified.
 
 **Who else processes it.** Cloudflare, Inc., which runs the bridge on the
 author's behalf as a processor, under its data processing addendum
