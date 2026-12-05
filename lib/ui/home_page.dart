@@ -32,6 +32,7 @@ import 'item_cover.dart';
 import 'item_detail.dart';
 import 'language.dart';
 import 'legal.dart';
+import 'linked_text.dart';
 import 'privacy.dart';
 import 'shelves_page.dart';
 import 'sync_page.dart';
@@ -366,7 +367,9 @@ class _LibraryTabState extends State<LibraryTab> {
                           applicationName: 'Katáloga',
                           applicationIcon: Image.asset('assets/logo/marchio.png', height: 48),
                           applicationVersion: t.aboutVersion(appVersionLabelIn(t)),
-                          applicationLegalese: t.aboutLegalese,
+                          // Al posto di applicationLegalese, che sarebbe testo semplice:
+                          // così l'email e l'indirizzo del codice si possono toccare.
+                          children: [LinkedText(t.aboutLegalese, style: Theme.of(context).textTheme.bodySmall)],
                         ),
                         'privacy' => showPrivacy(context),
                         'legal' => showLegalNotes(context),

@@ -18,51 +18,45 @@
 import 'package:material_ui/material_ui.dart';
 
 import '../l10n/l10n.dart';
+import 'linked_text.dart';
 
 /// Un testo con le parti tra due asterischi (**così**) in grassetto.
-@visibleForTesting
-Widget withBold(String text) {
-  final parts = text.split('**');
-  return Text.rich(TextSpan(children: [
-    for (var i = 0; i < parts.length; i++)
-      if (parts[i].isNotEmpty)
-        TextSpan(text: parts[i], style: i.isOdd ? const TextStyle(fontWeight: FontWeight.bold) : null),
-  ]));
-}
-
-/// L'informativa privacy, in breve. La versione completa è in PRIVACY.md.
 Future<void> showPrivacy(BuildContext context) {
   final t = context.l10n;
   final text = Theme.of(context).textTheme;
   Widget heading(String s) => Padding(
-        padding: const EdgeInsets.only(top: 14, bottom: 4),
-        child: Text(s, style: text.titleSmall),
-      );
+    padding: const EdgeInsets.only(top: 14, bottom: 4),
+    child: Text(s, style: text.titleSmall),
+  );
   return showDialog<void>(
     context: context,
     builder: (context) => AlertDialog(
       title: Text(t.privacy),
       content: ConstrainedBox(
         constraints: const BoxConstraints(maxWidth: 520),
+        // Come nelle note legali: il testo si può selezionare e copiare, e i
+        // link si aprono con un tocco.
         child: SingleChildScrollView(
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            mainAxisSize: MainAxisSize.min,
-            children: [
-              Text(t.privacyIntro),
-              heading('Google Drive'),
-              Text(t.privacyDrive),
-              heading(t.privacyIsbnTitle),
-              Text(t.privacyIsbn),
-              heading(t.privacyBridgeTitle),
-              withBold(t.privacyBridge),
-              heading(t.privacyCameraTitle),
-              Text(t.privacyCamera),
-              heading(t.privacyHostingTitle),
-              Text(t.privacyHosting),
-              heading(t.privacyRightsTitle),
-              Text(t.privacyRights),
-            ],
+          child: SelectionArea(
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              mainAxisSize: MainAxisSize.min,
+              children: [
+                LinkedText(t.privacyIntro),
+                heading('Google Drive'),
+                LinkedText(t.privacyDrive),
+                heading(t.privacyIsbnTitle),
+                LinkedText(t.privacyIsbn),
+                heading(t.privacyBridgeTitle),
+                LinkedText(t.privacyBridge),
+                heading(t.privacyCameraTitle),
+                LinkedText(t.privacyCamera),
+                heading(t.privacyHostingTitle),
+                LinkedText(t.privacyHosting),
+                heading(t.privacyRightsTitle),
+                LinkedText(t.privacyRights),
+              ],
+            ),
           ),
         ),
       ),

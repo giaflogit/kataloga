@@ -20,6 +20,7 @@ import 'package:material_ui/material_ui.dart';
 import '../data/library.dart';
 import '../l10n/l10n.dart';
 import 'language.dart';
+import 'linked_text.dart';
 
 /// Versione delle note legali. Se il testo cambia nella sostanza, si aumenta
 /// e l'app le mostra di nuovo a tutti, da accettare.
@@ -43,21 +44,21 @@ class LegalNotesText extends StatelessWidget {
       crossAxisAlignment: CrossAxisAlignment.start,
       mainAxisSize: MainAxisSize.min,
       children: [
-        Text(t.legalIntro),
+        LinkedText(t.legalIntro),
         heading(t.legalNoWarrantyTitle),
-        Text(t.legalNoWarranty),
+        LinkedText(t.legalNoWarranty),
         heading(t.legalDataTitle),
-        Text(t.legalData),
+        LinkedText(t.legalData),
         heading(t.legalDriveTitle),
-        Text(t.legalDrive),
+        LinkedText(t.legalDrive),
         heading(t.legalOthersTitle),
-        Text(t.legalOthers),
+        LinkedText(t.legalOthers),
         heading(t.legalLiabilityTitle),
-        Text(t.legalLiability),
+        LinkedText(t.legalLiability),
         heading(t.legalLicenseTitle),
-        Text(t.legalLicense),
+        LinkedText(t.legalLicense),
         heading(t.legalContactTitle),
-        Text(t.legalContact),
+        LinkedText(t.legalContact),
       ],
     );
   }
@@ -75,7 +76,8 @@ Widget _dialog(BuildContext context, {required String title, Widget? trailing, r
             ),
       content: ConstrainedBox(
         constraints: const BoxConstraints(maxWidth: 520),
-        // Il testo si può selezionare, ad esempio per copiare l'indirizzo email.
+        // Il testo si può selezionare, ad esempio per copiare l'indirizzo email,
+        // e i link si aprono con un tocco.
         child: const SingleChildScrollView(child: SelectionArea(child: LegalNotesText())),
       ),
       actions: actions,

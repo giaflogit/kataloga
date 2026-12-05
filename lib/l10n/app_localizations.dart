@@ -133,6 +133,12 @@ abstract class AppLocalizations {
   /// **'Chiudi'**
   String get close;
 
+  /// Il link non si apre (es. email senza programma di posta): l'indirizzo è copiato
+  ///
+  /// In it, this message translates to:
+  /// **'Non riesco ad aprire il link: ho copiato {address}'**
+  String linkCopied(String address);
+
   /// No description provided for @delete.
   ///
   /// In it, this message translates to:

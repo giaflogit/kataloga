@@ -36,6 +36,11 @@ class AppLocalizationsEn extends AppLocalizations {
   String get close => 'Close';
 
   @override
+  String linkCopied(String address) {
+    return 'Can\'t open the link: $address copied';
+  }
+
+  @override
   String get delete => 'Delete';
 
   @override

@@ -3,6 +3,7 @@
   "cancel": "Cancel",
   "save": "Save",
   "close": "Close",
+  "linkCopied": "Can't open the link: {address} copied",
   "delete": "Delete",
   "edit": "Edit",
   "rename": "Rename",
