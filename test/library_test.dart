@@ -17,6 +17,7 @@
 
 import 'package:flutter_test/flutter_test.dart';
 import 'package:kataloga/data/library.dart';
+import 'package:kataloga/lookup/online_lookup.dart';
 import 'package:kataloga/models/item.dart';
 import 'package:kataloga/models/location.dart';
 import 'package:sembast/sembast_memory.dart';
@@ -212,5 +213,29 @@ void main() {
     expect(ShelfSpec.fromMap(top.toMap()).autoHeight, isTrue);
     expect(ShelfSpec.fromMap(mid.toMap()).autoHeight, isFalse);
     expect(side.shelves.length, 3);
+  });
+
+  test('la ricerca online spenta resta spenta alla riapertura, solo su questo dispositivo', () async {
+    addTearDown(() => onlineLookup.value = true);
+    final db = await newDatabaseFactoryMemory().openDatabase('ricerca-online');
+    final library = Library(db);
+    await library.load();
+    expect(onlineLookup.value, isTrue);
+    await library.setOnlineLookup(false);
+    expect(onlineLookup.value, isFalse);
+
+    onlineLookup.value = true;
+    await Library(db).load();
+    expect(onlineLookup.value, isFalse);
+
+    await library.setOnlineLookup(true);
+    onlineLookup.value = false;
+    await Library(db).load();
+    expect(onlineLookup.value, isTrue);
+
+    // Un'altra biblioteca (un altro dispositivo) parte accesa.
+    onlineLookup.value = false;
+    await newLibrary('altro-dispositivo');
+    expect(onlineLookup.value, isTrue);
   });
 }

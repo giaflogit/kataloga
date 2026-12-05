@@ -17,11 +17,14 @@
 
 import 'package:material_ui/material_ui.dart';
 
+import '../data/library.dart';
 import '../l10n/l10n.dart';
+import '../lookup/online_lookup.dart';
 import 'linked_text.dart';
 
-/// Un testo con le parti tra due asterischi (**così**) in grassetto.
-Future<void> showPrivacy(BuildContext context) {
+/// L'informativa privacy (⋮ › Privacy), con in cima l'interruttore della
+/// ricerca online nei cataloghi.
+Future<void> showPrivacy(BuildContext context, Library library) {
   final t = context.l10n;
   final text = Theme.of(context).textTheme;
   Widget heading(String s) => Padding(
@@ -42,6 +45,19 @@ Future<void> showPrivacy(BuildContext context) {
               crossAxisAlignment: CrossAxisAlignment.start,
               mainAxisSize: MainAxisSize.min,
               children: [
+                // Il modo pratico di opporsi alla ricerca online: spegnerla.
+                Card(
+                  margin: const EdgeInsets.only(bottom: 12),
+                  child: ValueListenableBuilder<bool>(
+                    valueListenable: onlineLookup,
+                    builder: (context, on, _) => SwitchListTile(
+                      title: Text(t.onlineLookupSwitch),
+                      subtitle: Text(on ? t.onlineLookupOnHint : t.onlineLookupOffHint),
+                      value: on,
+                      onChanged: library.setOnlineLookup,
+                    ),
+                  ),
+                ),
                 LinkedText(t.privacyIntro),
                 heading('Google Drive'),
                 LinkedText(t.privacyDrive),

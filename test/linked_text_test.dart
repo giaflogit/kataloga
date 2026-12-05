@@ -17,12 +17,14 @@
 
 import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:kataloga/data/library.dart';
 import 'package:kataloga/l10n/app_localizations.dart';
 import 'package:kataloga/ui/legal.dart';
 import 'package:kataloga/ui/linked_text.dart';
 import 'package:kataloga/ui/privacy.dart';
 import 'package:kataloga/ui/theme.dart';
 import 'package:material_ui/material_ui.dart';
+import 'package:sembast/sembast_memory.dart';
 
 void main() {
   final opened = <Uri>[];
@@ -106,7 +108,13 @@ void main() {
   }
 
   testWidgets('nella privacy i link si aprono con un tocco', (tester) async {
-    await open(tester, showPrivacy);
+    final db = await tester.runAsync(() => newDatabaseFactoryMemory().openDatabase('link'));
+    final library = Library(db!);
+    await tester.runAsync(library.load);
+    await open(tester, (context) => showPrivacy(context, library));
+    // L'interruttore in cima allunga la pagina: si scorre fino ai diritti.
+    await tester.ensureVisible(find.textContaining('garanteprivacy.it', findRichText: true));
+    await tester.pumpAndSettle();
     await tester.tapOnText(find.textRange.ofSubstring('garanteprivacy.it'));
     await tester.tapOnText(find.textRange.ofSubstring('github.com/giaflogit/kataloga/blob/main/PRIVACY.md'));
     expect(opened, [

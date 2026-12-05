@@ -308,6 +308,29 @@ class AppLocalizationsIt extends AppLocalizations {
       'Per la ricerca invio solo il codice ISBN al catalogo SBN, a Google Books e a Open Library.';
 
   @override
+  String get onlineLookupSwitch => 'Ricerca online nei cataloghi';
+
+  @override
+  String get onlineLookupOnHint =>
+      'Accesa: con l\'ISBN cerco i dati del libro nei cataloghi, anche attraverso il proxy di Katáloga.';
+
+  @override
+  String get onlineLookupOffHint =>
+      'Spenta: Katáloga non contatta né il proxy né i cataloghi. Il codice a barre riempie solo l\'ISBN, il resto lo scrivi tu.';
+
+  @override
+  String get onlineLookupOffNotice =>
+      'La ricerca online nei cataloghi è spenta (⋮ › Privacy): compila i campi a mano.';
+
+  @override
+  String get scanBarcodeSubtitleOff =>
+      'Con la fotocamera: legge solo l\'ISBN, perché la ricerca online è spenta';
+
+  @override
+  String get addPrivacyNoteOff =>
+      'La ricerca online nei cataloghi è spenta. Per riaccenderla:';
+
+  @override
   String get backupWhere => 'Dove salvare il backup';
 
   @override
@@ -459,14 +482,14 @@ class AppLocalizationsIt extends AppLocalizations {
 
   @override
   String get privacyDrive =>
-      'Se colleghi Google Drive, la biblioteca viene copiata nel tuo Drive, in una cartella «Katáloga». Katáloga può vedere solo i file che crea lei, non gli altri tuoi file. I tuoi libri stanno nel servizio di Google, secondo i suoi termini e la sua informativa: l\'autore e altri soggetti diversi da Google non vi hanno accesso. Puoi scollegare il Drive quando vuoi. Sul sito, lo script di accesso di Google si scarica solo se usi la sincronizzazione, e può usare i propri cookie secondo l\'informativa di Google.';
+      'Se colleghi Google Drive, la biblioteca viene copiata nel tuo Drive, in una cartella «Katáloga». Katáloga può vedere solo i file che crea lei, non gli altri tuoi file. I tuoi libri stanno nel servizio di Google, secondo i suoi termini e la sua informativa: l\'autore non li riceve né li vede, e Katáloga non li invia a nessun altro. Puoi scollegare il Drive quando vuoi. Sul sito, lo script di accesso di Google si scarica solo se usi la sincronizzazione, e può usare i propri cookie secondo l\'informativa di Google.';
 
   @override
   String get privacyIsbnTitle => 'Ricerca per ISBN';
 
   @override
   String get privacyIsbn =>
-      'La ricerca per ISBN è facoltativa: puoi usare Katáloga anche scrivendo i dati a mano. Quando cerchi un libro, Katáloga invia soltanto il codice ISBN a questi cataloghi pubblici, per avere titolo, autori, editore e copertina:\n• catalogo SBN delle biblioteche italiane (ICCU, opac.sbn.it)\n• Google Books (Google)\n• Open Library (Internet Archive)\nUna parte di ogni ricerca passa dal proxy di Katáloga (vedi sotto), e quel catalogo non vede il tuo indirizzo IP. Il resto parte dal tuo dispositivo, e il catalogo vede anche l\'indirizzo IP: dall\'app Android il catalogo SBN, Open Library e le copertine (da Google Books o da Open Library); dal sito solo Open Library. Ogni catalogo tratta le richieste come titolare autonomo, secondo la propria informativa; Google e Internet Archive hanno sede negli Stati Uniti. Nessun altro dato tuo viene inviato. La ricerca parte solo quando la chiedi tu.';
+      'La ricerca per ISBN è facoltativa: puoi spegnerla con l\'interruttore qui sopra e scrivere i dati a mano. Quando cerchi un libro, Katáloga invia soltanto il codice ISBN a questi cataloghi pubblici, per avere titolo, autori, editore e copertina:\n• catalogo SBN delle biblioteche italiane (ICCU, opac.sbn.it)\n• Google Books (Google)\n• Open Library (Internet Archive)\nUna parte di ogni ricerca passa dal proxy di Katáloga (vedi sotto): per quella parte il catalogo non vede il tuo indirizzo IP. Il resto parte dal tuo dispositivo, e il catalogo vede anche l\'indirizzo IP: dall\'app Android il catalogo SBN, Open Library e le copertine (quindi anche Google, se la copertina è di Google Books); dal sito solo Open Library. Ogni catalogo tratta le richieste come titolare autonomo, secondo la propria informativa; Google e Internet Archive hanno sede negli Stati Uniti. Nessun altro dato tuo viene inviato. La ricerca parte solo quando la chiedi tu.';
 
   @override
   String get privacyCameraTitle => 'Fotocamera';
@@ -480,7 +503,7 @@ class AppLocalizationsIt extends AppLocalizations {
 
   @override
   String get privacyBridge =>
-      'Il proxy è un piccolo servizio su Cloudflare (kataloga-ponte.giaflogit.workers.dev) e si usa **a ogni ricerca tramite ISBN, e solo per quella**: dall\'app Android per la parte di ricerca su Google Books; dal sito per le ricerche nel catalogo SBN e su Google Books e per scaricare la copertina. Se il proxy non risponde, quella parte della ricerca non dà risultati: l\'app non la chiede direttamente ai cataloghi. In ogni ricerca vengono inviati al proxy solo l\'ISBN ricercato, l\'indirizzo IP e il tipo di browser o app. I dati transitano nell\'istanza Cloudflare creata a questo fine dall\'autore ma **non vengono salvati** dal proxy: l\'autore non conserva né consulta registri delle richieste, e i Workers Logs di Cloudflare sono disattivati. Base giuridica: legittimo interesse dell\'autore a far funzionare la ricerca che chiedi e a proteggere il proxy e la sua chiave da abusi (art. 6.1.f GDPR); i dati non sono usati per altri scopi. Cloudflare li tratta per conto dell\'autore, come responsabile del trattamento; per proteggere la propria rete agisce invece come titolare autonomo e può conservare dati tecnici, anche fuori dall\'Unione europea, secondo la sua informativa (cloudflare.com/privacypolicy). Secondo quanto dichiarato da Cloudflare, le statistiche che mostra all\'autore sono aggregate (numero di richieste e zona geografica approssimativa). I cataloghi interrogati dal proxy (SBN, Google Books e, per le copertine dal sito, Open Library) ricevono solo l\'ISBN, o l\'indirizzo della copertina, e non l\'indirizzo IP di chi cerca: per loro la richiesta arriva dal proxy. Il codice sorgente del proxy è pubblicato su GitHub.';
+      'Il proxy è un piccolo servizio su Cloudflare (kataloga-ponte.giaflogit.workers.dev) e si usa **a ogni ricerca tramite ISBN, e solo per quella**: dall\'app Android per la parte di ricerca su Google Books; dal sito per le ricerche nel catalogo SBN e su Google Books e per scaricare la copertina. Se il proxy non risponde, quella parte della ricerca non dà risultati: l\'app non la chiede direttamente ai cataloghi. In ogni ricerca vengono inviati al proxy solo l\'ISBN ricercato, l\'indirizzo IP e il tipo di browser o app. I dati transitano nell\'istanza Cloudflare creata a questo fine dall\'autore ma **non vengono salvati** dal proxy: l\'autore non conserva né consulta registri delle richieste, e i Workers Logs di Cloudflare sono disattivati. Base giuridica: per il transito dei dati, la ricerca che chiedi, prevista dalle condizioni d\'uso di Katáloga, cioè le Note legali (art. 6.1.b GDPR); per la sicurezza del proxy e della sua chiave, il legittimo interesse dell\'autore (art. 6.1.f), a cui puoi opporti. I dati non sono usati per altri scopi. Puoi fermare tutto spegnendo la ricerca online qui sopra, o scrivere all\'autore. Cloudflare li tratta per conto dell\'autore, come responsabile del trattamento; per proteggere la propria rete agisce invece come titolare autonomo e può conservare dati tecnici, anche fuori dall\'Unione europea, secondo la sua informativa (cloudflare.com/privacypolicy). Secondo quanto dichiarato da Cloudflare, le statistiche che mostra all\'autore sono aggregate (numero di richieste e zona geografica approssimativa). I cataloghi interrogati dal proxy (SBN, Google Books e, per le copertine dal sito, Open Library) ricevono solo l\'ISBN, o l\'indirizzo della copertina, e non l\'indirizzo IP di chi cerca: per loro la richiesta arriva dal proxy. Il codice sorgente del proxy è pubblicato su GitHub.';
 
   @override
   String get privacyHostingTitle => 'Sito e download';
@@ -501,14 +524,14 @@ class AppLocalizationsIt extends AppLocalizations {
 
   @override
   String get privacySecurity =>
-      'Tutti i collegamenti usano HTTPS. La chiave di Google Books sta solo nel proxy, mai nell\'app, e il proxy accetta solo le ricerche che servono a Katáloga. Non ci sono account, e per il Drive Katáloga chiede il permesso più ristretto. Katáloga non è rivolta ai minori di 14 anni. Oggi l\'autore non conserva dati personali; se in futuro ne conservasse e ci fosse una violazione, avviserebbe il Garante e, quando previsto, le persone interessate. Questa informativa può cambiare: la data dell\'ultimo aggiornamento è nell\'informativa completa, e le versioni precedenti sono su github.com/giaflogit/kataloga/commits/main/PRIVACY.md';
+      'Tutti i collegamenti usano HTTPS. La chiave di Google Books sta solo nel proxy, mai nell\'app, e il proxy è configurato per accettare solo le ricerche che servono a Katáloga. Non ci sono account, e per il Drive Katáloga chiede il permesso più ristretto. Katáloga non è rivolta ai minori di 14 anni. Oggi l\'autore non conserva dati personali; se in futuro dovesse conservarne, aggiornerà prima questa informativa e lo comunicherà nell\'app. In caso di violazione dei dati avviserebbe il Garante entro 72 ore e, se il rischio è elevato, anche le persone interessate. Questa informativa può cambiare: la data dell\'ultimo aggiornamento è nell\'informativa completa, e le versioni precedenti sono su github.com/giaflogit/kataloga/commits/main/PRIVACY.md';
 
   @override
   String get privacyRightsTitle => 'Titolare e diritti';
 
   @override
   String get privacyRights =>
-      'Titolare del trattamento: Gianmarco Florio, autore di Katáloga. I dati che inserisci in Katáloga restano sul tuo dispositivo (e, se lo scegli, nel tuo Google Drive): li gestisci tu, e puoi consultarli, modificarli, esportarli o cancellarli in qualsiasi momento dall\'app. L\'autore non riceve né conserva questi dati. Per esercitare i diritti previsti dal GDPR (articoli 15-21, compreso il diritto di opporti al trattamento) o per domande sulla privacy, scrivi a giaflogit@gmail.com: l\'autore risponde entro un mese. Poiché i dati del proxy non sono conservati, l\'autore potrebbe non essere in grado di identificarti: in quel caso i diritti degli articoli 15-20 non si applicano, salvo che tu fornisca informazioni che permettano di identificarti (art. 11). Puoi inoltre proporre reclamo al Garante per la protezione dei dati personali (garanteprivacy.it) o all\'autorità di controllo del paese in cui vivi. Informativa completa: github.com/giaflogit/kataloga/blob/main/PRIVACY.md';
+      'Titolare del trattamento: Gianmarco Florio, autore di Katáloga. I dati che inserisci in Katáloga restano sul tuo dispositivo (e, se lo scegli, nel tuo Google Drive): li gestisci tu, e puoi consultarli, modificarli, esportarli o cancellarli in qualsiasi momento dall\'app. L\'autore non riceve né conserva questi dati. Per esercitare i diritti previsti dal GDPR (articoli 15-21, compreso il diritto di opporti alla parte basata sul legittimo interesse) o per domande sulla privacy, scrivi a giaflogit@gmail.com: l\'autore risponde entro un mese (prorogabile nei casi previsti dalla legge). Poiché i dati del proxy non sono conservati, l\'autore potrebbe non essere in grado di identificarti: in quel caso i diritti degli articoli 15-20 non si applicano, salvo che tu fornisca informazioni che permettano di identificarti (art. 11). Puoi inoltre proporre reclamo al Garante per la protezione dei dati personali (garanteprivacy.it) o all\'autorità di controllo del paese in cui vivi. Informativa completa: github.com/giaflogit/kataloga/blob/main/PRIVACY.md';
 
   @override
   String get notFound => 'Non trovato';
@@ -1160,7 +1183,7 @@ class AppLocalizationsIt extends AppLocalizations {
 
   @override
   String get syncIntro =>
-      'Tieni la stessa biblioteca su telefono, tablet e computer, al sicuro nel tuo Google Drive. I dati vanno solo nel tuo Drive, in una cartella «Katáloga»: Katáloga non vede gli altri tuoi file, e a parte Google, che custodisce il Drive, nessuno ha accesso ai tuoi libri, nemmeno l\'autore.';
+      'Tieni la stessa biblioteca su tutti i tuoi dispositivi (smartphone, tablet, computer…), al sicuro nel tuo Google Drive. I dati vanno solo nel tuo Drive, in una cartella «Katáloga»: Katáloga non vede gli altri tuoi file, e l\'autore non riceve né vede i tuoi libri.';
 
   @override
   String get syncNotAvailable =>

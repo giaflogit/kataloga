@@ -27,6 +27,7 @@ import 'package:kataloga/lookup/book_lookup.dart';
 import 'package:kataloga/lookup/cover_image.dart';
 import 'package:kataloga/lookup/isbn.dart';
 import 'package:kataloga/lookup/languages.dart';
+import 'package:kataloga/lookup/online_lookup.dart';
 import 'package:kataloga/models/item.dart';
 import 'package:kataloga/ui/add_item.dart';
 import 'package:kataloga/ui/item_form.dart';
@@ -66,6 +67,8 @@ const sbnFull = {
 };
 
 void main() {
+  tearDown(() => onlineLookup.value = true);
+
   group('ISBN e ISSN', () {
     test('ISBN-10 e ISBN-13 si convertono e si controllano', () {
       expect(toIsbn13('0-306-40615-2'), '9780306406157');
@@ -324,6 +327,26 @@ void main() {
       final r2 = await unknown.lookup(englishIsbn);
       expect(r2.found, isFalse);
       expect(r2.offline, isFalse);
+    });
+
+    test('con la ricerca online spenta non parte nessuna richiesta', () async {
+      var requests = 0;
+      final lookup = BookLookup(client: MockClient((_) async {
+        requests++;
+        return http.Response('{}', 200);
+      }));
+      onlineLookup.value = false;
+      final result = await lookup.lookup(italianIsbn);
+      expect(requests, 0);
+      expect(result.disabled, isTrue);
+      expect(result.found, isFalse);
+      // Non è un problema di rete: l'app non dice «sei offline».
+      expect(result.offline, isFalse);
+
+      // Riaccesa, si cerca di nuovo (niente risultato «spento» in memoria).
+      onlineLookup.value = true;
+      expect((await lookup.lookup(italianIsbn)).disabled, isFalse);
+      expect(requests, greaterThan(0));
     });
 
     test('se SBN risponde con un altro libro, non lo prende', () async {
@@ -614,6 +637,26 @@ void main() {
       await tester.runAsync(() => Future<void>.delayed(const Duration(milliseconds: 200)));
       await tester.pump();
       expect(find.textContaining("l'app Android cerca anche lì"), findsNothing);
+    });
+
+    testWidgets('con la ricerca online spenta il modulo lo dice e non cerca', (tester) async {
+      final library = await tester.runAsync(() => newLibrary('isbn-spenta'));
+      var requests = 0;
+      final lookup = BookLookup(client: MockClient((_) async {
+        requests++;
+        return http.Response('{}', 200);
+      }));
+      onlineLookup.value = false;
+      tester.view.physicalSize = const Size(900, 3000);
+      tester.view.devicePixelRatio = 1;
+      addTearDown(tester.view.reset);
+      await tester.pumpWidget(MaterialApp(home: ItemForm(library: library!, lookup: lookup)));
+      await tester.enterText(find.widgetWithText(TextFormField, 'ISBN'), italianIsbn);
+      await tester.runAsync(() => Future<void>.delayed(const Duration(milliseconds: 200)));
+      await tester.pump();
+      expect(requests, 0);
+      expect(find.textContaining('La ricerca online nei cataloghi è spenta'), findsOneWidget);
+      expect(find.textContaining('Non riesco a raggiungere i cataloghi'), findsNothing);
     });
 
     test('il codice di una rivista riprende la testata da un numero già in biblioteca', () async {

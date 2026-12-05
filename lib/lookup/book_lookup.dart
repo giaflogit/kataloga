@@ -27,6 +27,7 @@ import '../version.dart';
 import 'cover_image.dart';
 import 'isbn.dart';
 import 'languages.dart';
+import 'online_lookup.dart';
 
 /// Il "ponte" di Katáloga verso i cataloghi: un piccolo servizio su
 /// Cloudflare che inoltra le ricerche per ISBN e basta (il suo codice è in
@@ -107,6 +108,7 @@ class LookupResult {
     this.cover,
     this.unreachable = const [],
     this.searched = CatalogSource.values,
+    this.disabled = false,
   });
 
   final String isbn;
@@ -121,10 +123,13 @@ class LookupResult {
   /// I cataloghi interrogati (dal sito, senza ponte, SBN no).
   final List<CatalogSource> searched;
 
+  /// La ricerca online è spenta (⋮ › Privacy): non si è chiesto niente a nessuno.
+  final bool disabled;
+
   bool get found => book != null;
 
   /// Vero se non ha risposto nessun catalogo: probabilmente manca la rete.
-  bool get offline => !found && searched.every(unreachable.contains);
+  bool get offline => !disabled && !found && searched.every(unreachable.contains);
 }
 
 /// Cerca un libro per ISBN nei cataloghi online e mette insieme i dati.
@@ -166,6 +171,8 @@ class BookLookup {
   Future<LookupResult> lookup(String isbn) async {
     final isbn13 = toIsbn13(isbn);
     if (isbn13 == null) throw ArgumentError.value(isbn, 'isbn', 'ISBN non valido');
+    // Ricerca online spenta: nessuna richiesta, né al proxy né ai cataloghi.
+    if (!onlineLookup.value) return LookupResult(isbn: isbn13, searched: const [], disabled: true);
     final cached = _cache[isbn13];
     if (cached != null) return cached;
 

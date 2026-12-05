@@ -20,6 +20,7 @@ import 'package:material_ui/material_ui.dart';
 import '../data/library.dart';
 import '../l10n/l10n.dart';
 import '../lookup/isbn.dart';
+import '../lookup/online_lookup.dart';
 import '../models/item.dart';
 import 'item_form.dart';
 import 'privacy.dart';
@@ -30,7 +31,7 @@ enum AddMode { scan, isbn, manual }
 
 /// Chiede come aggiungere un volume: leggendo il codice a barre, scrivendo
 /// l'ISBN o compilando a mano.
-Future<AddMode?> pickAddMode(BuildContext context) {
+Future<AddMode?> pickAddMode(BuildContext context, Library library) {
   return showModalBottomSheet<AddMode>(
     context: context,
     showDragHandle: true,
@@ -38,6 +39,7 @@ Future<AddMode?> pickAddMode(BuildContext context) {
       final t = context.l10n;
       final text = Theme.of(context).textTheme;
       final scheme = Theme.of(context).colorScheme;
+      final online = onlineLookup.value;
       return SafeArea(
         child: Column(
           mainAxisSize: MainAxisSize.min,
@@ -50,7 +52,7 @@ Future<AddMode?> pickAddMode(BuildContext context) {
             ListTile(
               leading: Icon(Icons.barcode_reader, color: scheme.primary),
               title: Text(t.scanBarcode),
-              subtitle: Text(t.scanBarcodeSubtitle),
+              subtitle: Text(online ? t.scanBarcodeSubtitle : t.scanBarcodeSubtitleOff),
               onTap: () => Navigator.pop(context, AddMode.scan),
             ),
             ListTile(
@@ -68,12 +70,12 @@ Future<AddMode?> pickAddMode(BuildContext context) {
               padding: const EdgeInsets.fromLTRB(24, 4, 24, 12),
               child: Text.rich(
                 TextSpan(children: [
-                  TextSpan(text: '${t.addPrivacyNote} '),
+                  TextSpan(text: '${online ? t.addPrivacyNote : t.addPrivacyNoteOff} '),
                   WidgetSpan(
                     alignment: PlaceholderAlignment.baseline,
                     baseline: TextBaseline.alphabetic,
                     child: InkWell(
-                      onTap: () => showPrivacy(context),
+                      onTap: () => showPrivacy(context, library),
                       child: Text(
                         t.privacy,
                         style: text.bodySmall?.copyWith(

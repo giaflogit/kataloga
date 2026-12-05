@@ -18,8 +18,9 @@ Gianmarco Florio, autore di Katáloga: <giaflogit@gmail.com>.
 
 ### Dove stanno i tuoi dati
 
-La biblioteca (volumi, copertine, scaffali) resta sul dispositivo: nel
-telefono per l'app Android, nella memoria del browser per l'app web. Esce dal
+La biblioteca (volumi, copertine, scaffali) resta sul tuo dispositivo: nella
+memoria dell'app, se usi l'app Android (su smartphone, tablet o altro
+dispositivo), o nella memoria del browser, se usi il sito. Esce dal
 dispositivo solo:
 
 - nei file di backup che salvi tu, dove scegli tu;
@@ -36,8 +37,8 @@ può vedere e modificare solo i file che crea lei, non gli altri tuoi file. I
 dati vanno direttamente dal dispositivo al tuo Drive, senza passare da server
 dell'autore. I tuoi libri stanno così nel servizio di Google, secondo i
 termini e l'informativa di Google (<https://policies.google.com/privacy>):
-l'autore e altri soggetti diversi da Google non vi hanno accesso. Puoi
-scollegare il Drive quando vuoi, dall'app o dalle impostazioni del tuo account
+l'autore non li riceve né li vede, e Katáloga non li invia a nessun altro.
+Puoi scollegare il Drive quando vuoi, dall'app o dalle impostazioni del tuo account
 Google.
 
 Sul sito, lo script di accesso di Google (accounts.google.com) si scarica solo
@@ -48,8 +49,11 @@ usare i propri cookie, secondo l'informativa di Google.
 ### Ricerca per ISBN (facoltativa)
 
 La ricerca per ISBN è facoltativa: puoi usare Katáloga senza, scrivendo a mano
-i dati del libro. Se non la usi, nessun dato parte verso i cataloghi o verso
-il proxy.
+i dati del libro. Puoi spegnerla in ogni momento con l'interruttore «Ricerca
+online nei cataloghi», in cima a ⋮ › Privacy: da spenta, Katáloga non contatta
+né il proxy né i cataloghi, e il codice a barre riempie solo il campo ISBN.
+L'interruttore vale per il dispositivo su cui lo usi. Se non usi la ricerca,
+nessun dato parte verso i cataloghi o verso il proxy.
 
 Quando aggiungi un libro con il codice a barre o scrivendo l'ISBN, Katáloga
 cerca i dati del libro (titolo, autori, editore, anno, pagine, lingua,
@@ -73,8 +77,9 @@ dispositivo:
 | Open Library | direttamente | direttamente |
 | Copertina (da Google Books o Open Library) | direttamente | attraverso il proxy |
 
-Se il proxy non risponde, quella parte della ricerca non dà risultati e l'app
-lo dice: non prova a chiedere direttamente ai cataloghi.
+Se il proxy non risponde, quella parte della ricerca non dà risultati (per
+esempio manca la copertina): l'app non prova a chiedere direttamente ai
+cataloghi.
 
 Ai cataloghi viene inviato **soltanto il codice ISBN** del libro cercato (e,
 per le copertine, l'indirizzo dell'immagine). Chi riceve anche il tuo
@@ -124,15 +129,23 @@ derivano), l'indirizzo IP della tua connessione, il tipo di browser oppure il
 nome e la versione dell'app, e l'indirizzo del sito da cui parte la richiesta,
 che è sempre lo stesso. Nient'altro: né la tua biblioteca, né account.
 
-**Base giuridica.** Il legittimo interesse dell'autore (art. 6, par. 1,
-lett. f del Regolamento UE 2016/679, GDPR) a far funzionare la ricerca per
-ISBN che chiedi e a proteggere il proxy e la chiave di Katáloga da abusi. Il
-trattamento è ridotto al minimo: avviene solo quando cerchi un libro, riguarda
-solo i dati necessari a inoltrare la richiesta e a restituirti la risposta, e
-i dati non vengono conservati. L'autore non usa questi dati per altri scopi:
-niente profili, statistiche o pubblicità. Puoi opporti in qualsiasi momento
-(art. 21 GDPR): basta non usare la ricerca per ISBN, oppure scrivere
-all'autore.
+**Base giuridica.** Ci sono due basi, ciascuna per la sua parte:
+
+- il transito dei dati necessario a fare la ricerca che chiedi: è necessario
+  per darti il servizio previsto dalle condizioni d'uso di Katáloga (le Note
+  legali che accetti al primo avvio), art. 6, par. 1, lett. b del Regolamento
+  UE 2016/679 (GDPR);
+- la sicurezza del proxy e la protezione della chiave di Katáloga da abusi:
+  è un legittimo interesse dell'autore, art. 6, par. 1, lett. f del GDPR. A
+  questa parte puoi opporti in qualsiasi momento (art. 21 GDPR).
+
+Il trattamento è ridotto al minimo: avviene solo quando cerchi un libro,
+riguarda solo i dati necessari a inoltrare la richiesta e a restituirti la
+risposta, e i dati non vengono conservati. L'autore non usa questi dati per
+altri scopi: niente profili, statistiche o pubblicità. In ogni caso puoi
+fermare tutto spegnendo l'interruttore «Ricerca online nei cataloghi» in
+⋮ › Privacy: da quel momento il dispositivo non manda più nulla al proxy. Puoi
+anche scrivere all'autore.
 
 **Quanto restano.** Solo il tempo di inoltrare la richiesta e restituire la
 risposta: i dati **non vengono salvati** dal proxy. Il codice del proxy non
@@ -198,8 +211,8 @@ browser); le immagini non vengono salvate né inviate a nessuno.
 - Tutti i collegamenti (sito, proxy, cataloghi, Google Drive) usano HTTPS.
 - La chiave di Google Books sta solo nel proxy, come dato segreto su
   Cloudflare, e non nell'app né nel codice pubblico.
-- Il proxy accetta solo i tipi di ricerca che servono a Katáloga e rifiuta le
-  richieste che arrivano da altri siti.
+- Il proxy è configurato per accettare solo i tipi di ricerca che servono a
+  Katáloga, e solo le richieste del sito e dell'app di Katáloga.
 - Katáloga non ha account né password, e per il Drive chiede il permesso più
   ristretto.
 
@@ -229,7 +242,9 @@ Cloudflare tratta per conto proprio vedi «Chi altro li tratta»).
 
 Puoi chiedere l'accesso ai tuoi dati, la rettifica, la cancellazione, la
 limitazione del trattamento e la portabilità (articoli 15-20 del GDPR), e
-opporti al trattamento (articolo 21), oppure fare domande sulla privacy,
+opporti alla parte di trattamento basata sul legittimo interesse (articolo 21;
+per fermare del tutto la ricerca online basta spegnerla, vedi sopra), oppure
+fare domande sulla privacy,
 scrivendo a <giaflogit@gmail.com>. L'autore risponde senza ritardo e comunque
 entro un mese; solo per richieste complesse il termine può allungarsi di altri
 due mesi, e in quel caso te lo dice entro il primo mese (articolo 12).
@@ -244,12 +259,16 @@ Puoi inoltre proporre reclamo al Garante per la protezione dei dati personali
 (<https://www.garanteprivacy.it>) o all'autorità di controllo del paese in cui
 vivi.
 
-### Violazioni dei dati
+### Dati conservati in futuro e violazioni
 
 Oggi l'autore non conserva dati personali di chi usa Katáloga. Se in futuro
-ne conservasse e si verificasse una violazione, la notificherebbe al Garante
-e, quando previsto, la comunicherebbe alle persone interessate, come
-richiedono gli articoli 33 e 34 del GDPR.
+dovesse conservarne, aggiornerà prima questa informativa e lo comunicherà
+nell'app.
+
+In caso di violazione di dati personali, l'autore la notificherà al Garante
+entro 72 ore da quando ne viene a conoscenza, salvo che sia improbabile che
+presenti un rischio per le persone, e, se il rischio è elevato, la
+comunicherà anche alle persone interessate (articoli 33 e 34 del GDPR).
 
 ### Modifiche a questa informativa
 
@@ -280,8 +299,9 @@ Gianmarco Florio, author of Katáloga: <giaflogit@gmail.com>.
 
 ### Where your data is
 
-Your library (items, covers, shelves) stays on your device: on the phone for
-the Android app, in the browser's storage for the web app. It only leaves the
+Your library (items, covers, shelves) stays on your device: in the app's
+storage, if you use the Android app (on a smartphone, tablet or other device),
+or in the browser's storage, if you use the website. It only leaves the
 device:
 
 - in the backup files you save, wherever you choose;
@@ -298,8 +318,8 @@ several devices. Katáloga asks Google for the narrowest permission
 other files. Data goes straight from the device to your Drive, without
 passing through any server of the author's. Your books are therefore kept in
 Google's service, under Google's terms and privacy policy
-(<https://policies.google.com/privacy>): neither the author nor anyone other
-than Google has access to them. You can disconnect Drive whenever you like,
+(<https://policies.google.com/privacy>): the author neither receives nor sees
+them, and Katáloga does not send them to anyone else. You can disconnect Drive whenever you like,
 from the app or from your Google account settings.
 
 On the website, Google's sign-in script (accounts.google.com) is downloaded
@@ -310,8 +330,11 @@ cookies, under Google's privacy policy.
 ### ISBN search (optional)
 
 The ISBN search is optional: you can use Katáloga without it, typing in the
-book's details by hand. If you don't use it, no data is sent to the
-catalogues or to the proxy.
+book's details by hand. You can turn it off at any time with the "Online
+search in the catalogues" switch at the top of ⋮ › Privacy: when it is off,
+Katáloga contacts neither the proxy nor the catalogues, and the barcode only
+fills in the ISBN field. The switch applies to the device you use it on. If
+you don't use the search, no data is sent to the catalogues or to the proxy.
 
 When you add a book by scanning its barcode or typing its ISBN, Katáloga
 looks up the book's details (title, authors, publisher, year, pages,
@@ -325,7 +348,7 @@ language, series, description and cover) in these free public catalogues:
 
 Every search queries all three catalogues together, then downloads the cover
 from the first one that has it. Part of the search always goes through
-Katáloga's proxy (described below), the rest goes straight from your
+the Katáloga proxy (described below), the rest goes straight from your
 device:
 
 | | Android app | Website |
@@ -335,8 +358,9 @@ device:
 | Open Library | directly | directly |
 | Cover (from Google Books or Open Library) | directly | through the proxy |
 
-If the proxy does not answer, that part of the search gives no results and
-the app says so: it does not try to ask the catalogues directly.
+If the proxy does not answer, that part of the search gives no results (for
+example the cover is missing): the app does not try to ask the catalogues
+directly.
 
 The catalogues receive **only the ISBN** of the book you look up (and, for
 covers, the image address). Whether they also receive your IP address depends
@@ -364,7 +388,7 @@ button next to the ISBN, or with "Look up sizes in the catalogues" in bulk
 edit, which runs one search per selected book. There are no other online
 searches.
 
-### Katáloga's proxy
+### The Katáloga proxy
 
 **What it is.** A small service on Cloudflare Workers, at
 kataloga-ponte.giaflogit.workers.dev, run by the author. Its source code is
@@ -387,14 +411,23 @@ from it), the IP address of your connection, the browser type or the app's
 name and version, and the address of the website the request comes from,
 which is always the same. Nothing else: not your library, and no account.
 
-**Legal basis.** The author's legitimate interest (Article 6(1)(f) of
-Regulation (EU) 2016/679, GDPR) in making the ISBN search you ask for work and
-in protecting the proxy and Katáloga's key from abuse. The processing is
-kept to a minimum: it only happens when you look up a book, it only covers
-the data needed to pass on the request and return the answer to you, and the
-data is not kept. The author does not use this data for any other purpose:
-no profiles, statistics or advertising. You can object at any time
-(Article 21 GDPR): simply don't use the ISBN search, or write to the author.
+**Legal basis.** There are two, each for its own part:
+
+- the transit of data needed to run the search you ask for: it is necessary
+  to provide the service set out in Katáloga's terms of use (the Legal notice
+  you accept at first launch), Article 6(1)(b) of Regulation (EU) 2016/679
+  (GDPR);
+- the security of the proxy and the protection of Katáloga's key from abuse:
+  this is a legitimate interest of the author's, Article 6(1)(f) GDPR. You
+  can object to this part at any time (Article 21 GDPR).
+
+The processing is kept to a minimum: it only happens when you look up a book,
+it only covers the data needed to pass on the request and return the answer
+to you, and the data is not kept. The author does not use this data for any
+other purpose: no profiles, statistics or advertising. In any case you can
+stop everything by turning off the "Online search in the catalogues" switch
+in ⋮ › Privacy: from then on the device sends nothing to the proxy. You can
+also write to the author.
 
 **How long it is kept.** Only as long as it takes to forward the request and
 return the answer: the data **is not stored** by the proxy. The proxy's
@@ -460,8 +493,8 @@ not saved or sent to anyone.
 - All connections (website, proxy, catalogues, Google Drive) use HTTPS.
 - The Google Books key is kept only in the proxy, as a secret on
   Cloudflare, and not in the app or in the public code.
-- The proxy accepts only the kinds of search Katáloga needs and refuses
-  requests coming from other websites.
+- The proxy is configured to accept only the kinds of search Katáloga needs,
+  and only requests from Katáloga's website and app.
 - Katáloga has no accounts or passwords, and for Drive it asks for the
   narrowest permission.
 
@@ -490,8 +523,10 @@ proxy (for the data Cloudflare processes on its own account, see "Who else
 processes it").
 
 You can ask for access to your data, rectification, erasure, restriction of
-processing and portability (Articles 15-20 GDPR), and object to the
-processing (Article 21), or ask privacy questions, by writing to
+processing and portability (Articles 15-20 GDPR), and object to the part of
+the processing based on legitimate interest (Article 21; to stop the online
+search altogether, just turn it off, see above), or ask privacy questions, by
+writing to
 <giaflogit@gmail.com>. The author answers without delay and in any case
 within one month; only for complex requests can this be extended by two more
 months, and in that case you are told within the first month (Article 12).
@@ -507,12 +542,16 @@ the Garante per la protezione dei dati personali
 (<https://www.garanteprivacy.it>), or with the supervisory authority of the
 country where you live.
 
-### Data breaches
+### Data kept in the future and breaches
 
 Today the author keeps no personal data about the people who use Katáloga.
-If the author ever kept some and a breach occurred, the author would notify
-the Garante and, where required, the people concerned, as Articles 33 and 34
-GDPR require.
+If the author ever needed to keep some, this notice would be updated first
+and the app would say so.
+
+In case of a personal data breach, the author will notify the Garante within
+72 hours of becoming aware of it, unless it is unlikely to result in a risk
+to people, and, if the risk is high, will also tell the people concerned
+(Articles 33 and 34 GDPR).
 
 ### Changes to this notice
 

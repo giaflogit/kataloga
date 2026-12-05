@@ -21,6 +21,7 @@ import '../data/library.dart';
 import '../l10n/l10n.dart';
 import '../lookup/book_lookup.dart';
 import '../lookup/isbn.dart';
+import '../lookup/online_lookup.dart';
 import '../models/book_size.dart';
 import '../models/item.dart';
 import 'place_picker.dart';
@@ -108,6 +109,7 @@ Future<String?> bulkEdit(BuildContext context, Library library, List<Item> items
     case _Action.lookup:
       final books = items.where((i) => !i.isMagazine && i.heightCm == null && toIsbn13(i.isbn ?? '') != null).toList();
       if (books.isEmpty) return t.lookupSizesNone;
+      if (!onlineLookup.value) return t.onlineLookupOffNotice;
       final result = await showDialog<({int found, int total})>(
         context: context,
         barrierDismissible: false,
