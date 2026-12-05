@@ -107,7 +107,7 @@
   "privacyIntro": "Katáloga has no server of its own and collects no data: your library stays on this device, in the backup files you save and, if you connect it, in your Google Drive.",
   "privacyDrive": "If you connect Google Drive, your library is copied to your Drive, in a \"Katáloga\" folder. Katáloga can only see the files it creates, not your other files, and nobody else sees your books. You can disconnect Drive whenever you like.",
   "privacyIsbnTitle": "ISBN search",
-  "privacyIsbn": "When you look up a book, Katáloga sends only the ISBN to these public catalogues, to get the title, authors, publisher and cover:\n• SBN catalogue of Italian libraries (ICCU, opac.sbn.it)\n• Google Books (Google)\n• Open Library (Internet Archive)\nCovers are downloaded from Open Library and Google Books. As with any website, these services see the internet address of your connection; no other data of yours is sent.",
+  "privacyIsbn": "When you look up a book, Katáloga sends only the ISBN to these public catalogues, to get the title, authors, publisher and cover:\n• SBN catalogue of Italian libraries (ICCU, opac.sbn.it)\n• Google Books (Google)\n• Open Library (Internet Archive)\nCovers are downloaded from Open Library and Google Books. As with any website, these services see the internet address of your connection; no other data of yours is sent.\nSearches in Google Books and, from the website, in the SBN catalogue go through a small Katáloga bridge on Cloudflare, which forwards them without storing or logging anything.",
   "privacyCameraTitle": "Camera",
   "privacyCamera": "It is only used to read the barcode, right on the device. The images are not saved or sent to anyone.",
   "notFound": "Not found",

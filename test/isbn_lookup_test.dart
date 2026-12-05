@@ -343,15 +343,60 @@ void main() {
       expect(result.unreachable, isEmpty);
     });
 
+    test('Google Books passa dal ponte, e se il ponte non risponde si chiede direttamente', () async {
+      final asked = <Uri>[];
+      BookLookup lookupWith({required bool bridgeUp, String bridge = 'https://ponte.example.org'}) => BookLookup(
+            web: false,
+            bridge: bridge,
+            client: MockClient((request) async {
+              if (request.url.path != '/books/v1/volumes') return http.Response('{}', 200);
+              asked.add(request.url);
+              if (request.url.host == 'ponte.example.org' && !bridgeUp) throw http.ClientException('ponte spento');
+              return http.Response(
+                  jsonEncode({
+                    'items': [
+                      {
+                        'volumeInfo': {
+                          'title': 'Un libro di prova',
+                          'industryIdentifiers': [
+                            {'type': 'ISBN_13', 'identifier': englishIsbn},
+                          ],
+                        },
+                      },
+                    ],
+                  }),
+                  200);
+            }),
+          );
+
+      final viaBridge = await lookupWith(bridgeUp: true).lookup(englishIsbn);
+      expect(viaBridge.book!.title, 'Un libro di prova');
+      // Al ponte va solo la ricerca per ISBN: niente chiave, niente altro.
+      expect(asked.single.host, 'ponte.example.org');
+      expect(asked.single.queryParameters, {'q': 'isbn:$englishIsbn'});
+
+      asked.clear();
+      final bridgeDown = await lookupWith(bridgeUp: false).lookup(englishIsbn);
+      expect(bridgeDown.book!.title, 'Un libro di prova');
+      expect(bridgeDown.unreachable, isEmpty);
+      expect(asked.map((u) => u.host), ['ponte.example.org', 'www.googleapis.com']);
+
+      asked.clear();
+      await lookupWith(bridgeUp: true, bridge: '').lookup(englishIsbn);
+      expect(asked.single.host, 'www.googleapis.com');
+      expect(asked.single.queryParameters.containsKey('key'), isFalse);
+    });
+
     test('dal sito SBN passa dal ponte, e senza ponte non si cerca', () async {
-      expect(BookLookup.defaultSbnBase(web: false), Uri.https('opac.sbn.it'));
-      expect(BookLookup.defaultSbnBase(web: true, bridge: ''), isNull);
-      expect(BookLookup.defaultSbnBase(web: true, bridge: 'https://ponte.example.org'),
-          Uri.parse('https://ponte.example.org'));
+      expect(BookLookup(web: false, bridge: '').sbn, Uri.https('opac.sbn.it'));
+      expect(BookLookup(web: false, bridge: 'https://ponte.example.org').sbn, Uri.https('opac.sbn.it'));
+      expect(BookLookup(web: true, bridge: '').sbn, isNull);
+      expect(BookLookup(web: true, bridge: 'https://ponte.example.org').sbn, Uri.parse('https://ponte.example.org'));
 
       final requested = <Uri>[];
       final lookup = BookLookup(
-        sbn: Uri.https('ponte.example.org'),
+        web: true,
+        bridge: 'https://ponte.example.org',
         client: MockClient((request) async {
           requested.add(request.url);
           return switch (request.url.path) {
@@ -463,7 +508,7 @@ void main() {
     testWidgets('se un catalogo non risponde lo dice, e si può riprovare', (tester) async {
       final library = await tester.runAsync(() => newLibrary('isbn-parziale'));
       var googleUp = false;
-      final lookup = BookLookup(client: MockClient((request) async {
+      final lookup = BookLookup(bridge: '', client: MockClient((request) async {
         if (request.url.host != 'www.googleapis.com') return http.Response('{}', 200);
         if (!googleUp) return http.Response('', 503);
         return http.Response(
@@ -503,6 +548,7 @@ void main() {
       final hosts = <String>{};
       final lookup = BookLookup(
         web: true,
+        bridge: '',
         client: MockClient((request) async {
           hosts.add(request.url.host);
           return http.Response('{}', 200);
