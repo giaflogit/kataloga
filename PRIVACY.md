@@ -4,6 +4,8 @@
 
 ## Italiano
 
+**Per Katáloga la tua privacy è fondamentale!**
+
 Ultimo aggiornamento: 5 dicembre 2026.
 
 Katáloga è un'app libera (GPLv3) per catalogare i libri e le riviste di casa.
@@ -331,6 +333,8 @@ Per domande sulla privacy: <giaflogit@gmail.com>. Per altre segnalazioni:
 <https://github.com/giaflogit/kataloga/issues>.
 
 ## English
+
+**Your privacy is essential to Katáloga!**
 
 Last updated: 5 December 2026.
 

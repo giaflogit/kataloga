@@ -175,6 +175,23 @@ void main() {
     await tester.tap(find.text('Note legali'));
     await tester.pumpAndSettle();
     expect(find.text('Nessuna garanzia'), findsOneWidget);
+    // Le voci del menu citate nelle note si aprono con un tocco, sopra le note.
+    await tester.ensureVisible(find.textContaining('⋮ › Privacy', findRichText: true));
+    await tester.pumpAndSettle();
+    await tester.tapOnText(find.textRange.ofSubstring('⋮ › Privacy'));
+    await tester.pumpAndSettle();
+    expect(find.text('Per Katáloga la tua privacy è fondamentale!'), findsOneWidget);
+    await tester.tap(find.text('Chiudi').last);
+    await tester.pumpAndSettle();
+    expect(find.text('Per Katáloga la tua privacy è fondamentale!'), findsNothing);
+    await tester.ensureVisible(find.textContaining('⋮ › Informazioni e versione', findRichText: true));
+    await tester.pumpAndSettle();
+    await tester.tapOnText(find.textRange.ofSubstring('⋮ › Informazioni e versione'));
+    await tester.pumpAndSettle();
+    expect(find.textContaining('Versione '), findsOneWidget);
+    await tester.tap(find.text('Chiudi').last);
+    await tester.pumpAndSettle();
+    expect(find.text('Nessuna garanzia'), findsOneWidget);
     await tester.tap(find.text('Chiudi'));
     await tester.pumpAndSettle();
     // Anche i componenti Material parlano italiano.

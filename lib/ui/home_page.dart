@@ -69,6 +69,31 @@ enum ItemFilter {
 /// e la navigazione passa sul lato.
 const wideLayout = 840.0;
 
+/// Le voci del menu ⋮ che i testi dell'app citano (vedi [menuLinks]): si
+/// aprono dal menu o con un tocco sul loro nome.
+void openMenuItem(BuildContext context, Library library, String item) {
+  final t = context.l10n;
+  switch (item) {
+    case 'backup':
+      saveBackup(context, library);
+    case 'about':
+      showAboutDialog(
+        context: context,
+        applicationName: 'Katáloga',
+        applicationIcon: Image.asset('assets/logo/marchio.png', height: 48),
+        applicationVersion: t.aboutVersion(appVersionLabelIn(t)),
+        // Al posto di applicationLegalese, che sarebbe testo semplice:
+        // così l'email, l'indirizzo del codice e ⋮ › Note legali si possono
+        // toccare.
+        children: [LinkedText(t.aboutLegalese, style: Theme.of(context).textTheme.bodySmall)],
+      );
+    case 'privacy':
+      showPrivacy(context, library);
+    default:
+      showLegalNotes(context);
+  }
+}
+
 class HomePage extends StatefulWidget {
   const HomePage({super.key, required this.library, this.sync});
 
@@ -85,10 +110,20 @@ class _HomePageState extends State<HomePage> {
   @override
   void initState() {
     super.initState();
+    // Le voci del menu citate nelle informative si aprono con un tocco.
+    for (final item in const ['backup', 'about', 'privacy', 'legal']) {
+      menuLinks[item] = () => openMenuItem(context, widget.library, item);
+    }
     // Al primo avvio, appena l'app è sullo schermo: le note legali da accettare.
     WidgetsBinding.instance.addPostFrameCallback((_) {
       if (mounted) askToAcceptLegalNotes(context, widget.library);
     });
+  }
+
+  @override
+  void dispose() {
+    menuLinks.clear();
+    super.dispose();
   }
 
   @override
@@ -359,20 +394,9 @@ class _LibraryTabState extends State<LibraryTab> {
                       tooltip: t.more,
                       onSelected: (v) => switch (v) {
                         'sync' => openSyncPage(context, widget.sync!),
-                        'backup' => saveBackup(context, library),
                         'restore' => restoreBackup(context, library),
                         'language' => chooseLanguage(context, library),
-                        'about' => showAboutDialog(
-                          context: context,
-                          applicationName: 'Katáloga',
-                          applicationIcon: Image.asset('assets/logo/marchio.png', height: 48),
-                          applicationVersion: t.aboutVersion(appVersionLabelIn(t)),
-                          // Al posto di applicationLegalese, che sarebbe testo semplice:
-                          // così l'email e l'indirizzo del codice si possono toccare.
-                          children: [LinkedText(t.aboutLegalese, style: Theme.of(context).textTheme.bodySmall)],
-                        ),
-                        'privacy' => showPrivacy(context, library),
-                        'legal' => showLegalNotes(context),
+                        'backup' || 'about' || 'privacy' || 'legal' => openMenuItem(context, library, v),
                         _ => importBackup(context, library),
                       },
                       itemBuilder: (_) => [
