@@ -449,7 +449,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get privacyIntro =>
-      'Katáloga has no server of its own and collects no data: your library stays on this device, in the backup files you save and, if you connect it, in your Google Drive.';
+      'Katáloga has no accounts, ads or statistics, and the author does not collect or keep any data about the people who use it. Your library stays on this device, in the backup files you save and, if you connect it, in your Google Drive.';
 
   @override
   String get privacyDrive =>
@@ -460,7 +460,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get privacyIsbn =>
-      'When you look up a book, Katáloga sends only the ISBN to these public catalogues, to get the title, authors, publisher and cover:\n• SBN catalogue of Italian libraries (ICCU, opac.sbn.it)\n• Google Books (Google)\n• Open Library (Internet Archive)\nCovers are downloaded from Open Library and Google Books. As with any website, these services see the internet address of your connection; no other data of yours is sent.\nSearches in Google Books and, from the website, searches in the SBN catalogue and covers go through a small Katáloga bridge on Cloudflare, which forwards them without storing or logging anything.';
+      'When you look up a book, Katáloga sends only the ISBN to these public catalogues, to get the title, authors, publisher and cover:\n• SBN catalogue of Italian libraries (ICCU, opac.sbn.it)\n• Google Books (Google)\n• Open Library (Internet Archive)\nCovers are downloaded from Open Library and Google Books. Part of every search goes through Katáloga\'s bridge (see below); the rest goes straight from your device, and then the catalogue also sees the IP address of your connection. No other data of yours is sent. A search only starts when you ask for it.';
 
   @override
   String get privacyCameraTitle => 'Camera';
@@ -468,6 +468,27 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get privacyCamera =>
       'It is only used to read the barcode, right on the device. The images are not saved or sent to anyone.';
+
+  @override
+  String get privacyBridgeTitle => 'Katáloga\'s bridge';
+
+  @override
+  String get privacyBridge =>
+      'The bridge is a small service on Cloudflare (kataloga-ponte.giaflogit.workers.dev) and is used **for every ISBN search, and only for that**: from the Android app for the Google Books part of the search; from the website for searches in the SBN catalogue and in Google Books and to download the cover. In every search only the ISBN you looked up, the IP address and the type of browser or app are sent to the bridge. The data passes through the Cloudflare instance the author created for this purpose but **is not stored**. It is used only to answer the search you ask for (GDPR Art. 6(1)(b)) and not for anything else. Cloudflare processes it on the author\'s behalf, also outside the European Union, under its privacy policy (cloudflare.com/privacypolicy). The bridge\'s code is public.';
+
+  @override
+  String get privacyHostingTitle => 'Website and downloads';
+
+  @override
+  String get privacyHosting =>
+      'The website and the app files are hosted by GitHub, which like any hosting service sees the IP address of whoever opens them.';
+
+  @override
+  String get privacyRightsTitle => 'Controller and your rights';
+
+  @override
+  String get privacyRights =>
+      'Data controller: Gianmarco Florio, author of Katáloga. The data you enter in Katáloga stays on your device (and, if you choose, in your Google Drive): you manage it, and you can view, change, export or delete it at any time from the app. The author does not receive or keep this data. To exercise your rights under the GDPR (Articles 15-20) or for privacy questions, write to giaflogit@gmail.com. You can also lodge a complaint with the Italian data protection authority, the Garante per la protezione dei dati personali (garanteprivacy.it). Full privacy notice: github.com/giaflogit/kataloga/blob/main/PRIVACY.md';
 
   @override
   String get notFound => 'Not found';
@@ -1339,7 +1360,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get legalDrive =>
-      'If you turn on sync, Katáloga reads and writes in your Google Drive only its own \"Katáloga\" folder, with the library file and the covers, and cannot see your other files. The data goes directly from your device to your Drive: it is never sent to, collected or managed by the author, because Katáloga has no servers of its own. Google\'s terms and privacy policy apply to Google Drive. More details in ⋮ › Privacy.';
+      'If you turn on sync, Katáloga reads and writes in your Google Drive only its own \"Katáloga\" folder, with the library file and the covers, and cannot see your other files. The data goes directly from your device to your Drive: it is never sent to, collected or managed by the author, because it does not go through any server of the author\'s. Google\'s terms and privacy policy apply to Google Drive. More details in ⋮ › Privacy.';
 
   @override
   String get legalOthersTitle => 'Third-party services';

@@ -19,6 +19,17 @@ import 'package:material_ui/material_ui.dart';
 
 import '../l10n/l10n.dart';
 
+/// Un testo con le parti tra due asterischi (**così**) in grassetto.
+@visibleForTesting
+Widget withBold(String text) {
+  final parts = text.split('**');
+  return Text.rich(TextSpan(children: [
+    for (var i = 0; i < parts.length; i++)
+      if (parts[i].isNotEmpty)
+        TextSpan(text: parts[i], style: i.isOdd ? const TextStyle(fontWeight: FontWeight.bold) : null),
+  ]));
+}
+
 /// L'informativa privacy, in breve. La versione completa è in PRIVACY.md.
 Future<void> showPrivacy(BuildContext context) {
   final t = context.l10n;
@@ -43,8 +54,14 @@ Future<void> showPrivacy(BuildContext context) {
               Text(t.privacyDrive),
               heading(t.privacyIsbnTitle),
               Text(t.privacyIsbn),
+              heading(t.privacyBridgeTitle),
+              withBold(t.privacyBridge),
               heading(t.privacyCameraTitle),
               Text(t.privacyCamera),
+              heading(t.privacyHostingTitle),
+              Text(t.privacyHosting),
+              heading(t.privacyRightsTitle),
+              Text(t.privacyRights),
             ],
           ),
         ),

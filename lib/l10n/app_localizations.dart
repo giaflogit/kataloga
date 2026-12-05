@@ -742,7 +742,7 @@ abstract class AppLocalizations {
   /// No description provided for @privacyIntro.
   ///
   /// In it, this message translates to:
-  /// **'Katáloga non ha un server suo e non raccoglie dati: la tua biblioteca resta su questo dispositivo, nei file di backup che salvi tu e, se lo colleghi, nel tuo Google Drive.'**
+  /// **'Katáloga non ha account, pubblicità né statistiche, e l\'autore non raccoglie né conserva dati di chi la usa. La tua biblioteca resta su questo dispositivo, nei file di backup che salvi tu e, se lo colleghi, nel tuo Google Drive.'**
   String get privacyIntro;
 
   /// No description provided for @privacyDrive.
@@ -760,7 +760,7 @@ abstract class AppLocalizations {
   /// No description provided for @privacyIsbn.
   ///
   /// In it, this message translates to:
-  /// **'Quando cerchi un libro, Katáloga invia soltanto il codice ISBN a questi cataloghi pubblici, per avere titolo, autori, editore e copertina:\n• catalogo SBN delle biblioteche italiane (ICCU, opac.sbn.it)\n• Google Books (Google)\n• Open Library (Internet Archive)\nLe copertine si scaricano da Open Library e da Google Books. Come per ogni sito, questi servizi vedono l\'indirizzo internet della connessione; nessun altro dato tuo viene inviato.\nLe ricerche in Google Books e, dal sito, quelle nel catalogo SBN e le copertine passano da un piccolo ponte di Katáloga su Cloudflare, che le inoltra senza salvare né registrare niente.'**
+  /// **'Quando cerchi un libro, Katáloga invia soltanto il codice ISBN a questi cataloghi pubblici, per avere titolo, autori, editore e copertina:\n• catalogo SBN delle biblioteche italiane (ICCU, opac.sbn.it)\n• Google Books (Google)\n• Open Library (Internet Archive)\nLe copertine si scaricano da Open Library e da Google Books. Una parte di ogni ricerca passa dal ponte di Katáloga (vedi sotto); il resto parte dal tuo dispositivo, e allora il catalogo vede anche l\'indirizzo IP della connessione. Nessun altro dato tuo viene inviato. La ricerca parte solo quando la chiedi tu.'**
   String get privacyIsbn;
 
   /// No description provided for @privacyCameraTitle.
@@ -774,6 +774,42 @@ abstract class AppLocalizations {
   /// In it, this message translates to:
   /// **'Serve solo a leggere il codice a barre, direttamente sul dispositivo. Le immagini non vengono salvate né inviate a nessuno.'**
   String get privacyCamera;
+
+  /// No description provided for @privacyBridgeTitle.
+  ///
+  /// In it, this message translates to:
+  /// **'Il ponte di Katáloga'**
+  String get privacyBridgeTitle;
+
+  /// No description provided for @privacyBridge.
+  ///
+  /// In it, this message translates to:
+  /// **'Il ponte è un piccolo servizio su Cloudflare (kataloga-ponte.giaflogit.workers.dev) e si usa **a ogni ricerca tramite ISBN, e solo per quella**: dall\'app Android per la parte di ricerca su Google Books; dal sito per le ricerche nel catalogo SBN e su Google Books e per scaricare la copertina. In ogni ricerca vengono inviati al ponte solo l\'ISBN ricercato, l\'indirizzo IP e il tipo di browser o app. I dati transitano nell\'istanza Cloudflare creata a questo fine dall\'autore ma **non vengono salvati**. Servono solo a rispondere alla ricerca che chiedi (art. 6.1.b GDPR) e non sono usati per altro. Cloudflare li tratta per conto dell\'autore, anche fuori dall\'Unione europea, secondo la sua informativa (cloudflare.com/privacypolicy). Il codice del ponte è pubblico.'**
+  String get privacyBridge;
+
+  /// No description provided for @privacyHostingTitle.
+  ///
+  /// In it, this message translates to:
+  /// **'Sito e download'**
+  String get privacyHostingTitle;
+
+  /// No description provided for @privacyHosting.
+  ///
+  /// In it, this message translates to:
+  /// **'Il sito e i file dell\'app sono ospitati da GitHub, che come ogni servizio di hosting vede l\'indirizzo IP di chi li apre.'**
+  String get privacyHosting;
+
+  /// No description provided for @privacyRightsTitle.
+  ///
+  /// In it, this message translates to:
+  /// **'Titolare e diritti'**
+  String get privacyRightsTitle;
+
+  /// No description provided for @privacyRights.
+  ///
+  /// In it, this message translates to:
+  /// **'Titolare del trattamento: Gianmarco Florio, autore di Katáloga. I dati che inserisci in Katáloga restano sul tuo dispositivo (e, se lo scegli, nel tuo Google Drive): li gestisci tu, e puoi consultarli, modificarli, esportarli o cancellarli in qualsiasi momento dall\'app. L\'autore non riceve né conserva questi dati. Per esercitare i diritti previsti dal GDPR (articoli 15-20) o per domande sulla privacy, scrivi a giaflogit@gmail.com. Puoi inoltre proporre reclamo al Garante per la protezione dei dati personali (garanteprivacy.it). Informativa completa: github.com/giaflogit/kataloga/blob/main/PRIVACY.md'**
+  String get privacyRights;
 
   /// No description provided for @notFound.
   ///
@@ -2074,7 +2110,7 @@ abstract class AppLocalizations {
   /// No description provided for @legalDrive.
   ///
   /// In it, this message translates to:
-  /// **'Se attivi la sincronizzazione, Katáloga legge e scrive nel tuo Google Drive solo la sua cartella «Katáloga», con il file della biblioteca e le copertine, e non può vedere gli altri tuoi file. I dati passano direttamente dal tuo dispositivo al tuo Drive: l\'autore non li riceve, non li raccoglie e non li gestisce, perché Katáloga non ha server propri. Per Google Drive valgono le condizioni e l\'informativa privacy di Google. Altri dettagli in ⋮ › Privacy.'**
+  /// **'Se attivi la sincronizzazione, Katáloga legge e scrive nel tuo Google Drive solo la sua cartella «Katáloga», con il file della biblioteca e le copertine, e non può vedere gli altri tuoi file. I dati passano direttamente dal tuo dispositivo al tuo Drive: l\'autore non li riceve, non li raccoglie e non li gestisce, perché non passano da server dell\'autore. Per Google Drive valgono le condizioni e l\'informativa privacy di Google. Altri dettagli in ⋮ › Privacy.'**
   String get legalDrive;
 
   /// No description provided for @legalOthersTitle.

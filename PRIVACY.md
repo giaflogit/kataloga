@@ -4,9 +4,17 @@
 
 ## Italiano
 
+Ultimo aggiornamento: 5 dicembre 2026.
+
 Katáloga è un'app libera (GPLv3) per catalogare i libri e le riviste di casa.
-Non ha un server suo e non raccoglie dati: nessun account, nessuna
-pubblicità, nessuna statistica d'uso.
+Non ha account, pubblicità né statistiche d'uso, e l'autore non raccoglie né
+conserva dati di chi la usa. L'unico servizio gestito dall'autore è il
+«ponte» per la ricerca per ISBN, descritto sotto: fa passare alcune richieste
+ai cataloghi senza conservarle.
+
+### Titolare del trattamento
+
+Gianmarco Florio, autore di Katáloga: <giaflogit@gmail.com>.
 
 ### Dove stanno i tuoi dati
 
@@ -16,6 +24,8 @@ dispositivo solo:
 
 - nei file di backup che salvi tu, dove scegli tu;
 - nel tuo Google Drive, se colleghi la sincronizzazione.
+
+L'autore non riceve mai la tua biblioteca.
 
 ### Sincronizzazione con Google Drive (facoltativa)
 
@@ -37,32 +47,84 @@ collana, descrizione e copertina) in questi cataloghi pubblici e gratuiti:
 |---|---|---|
 | OPAC SBN, catalogo del Servizio Bibliotecario Nazionale | Istituto Centrale per il Catalogo Unico (ICCU), Ministero della Cultura | opac.sbn.it |
 | Google Books | Google | www.googleapis.com, books.google.com |
-| Open Library | Internet Archive | openlibrary.org, covers.openlibrary.org |
+| Open Library | Internet Archive | openlibrary.org, covers.openlibrary.org, archive.org |
 
-A questi servizi viene inviato **soltanto il codice ISBN** del libro cercato.
-Come per qualsiasi sito, ricevono anche l'indirizzo IP della connessione e,
-dall'app Android, il nome e la versione dell'app (come chiede Open Library).
-Nessun altro dato viene inviato: né il contenuto della tua biblioteca, né
-dati personali. Per l'uso che questi servizi fanno delle richieste valgono le
-loro informative, ad esempio quella di Google:
-<https://policies.google.com/privacy>.
+Ogni ricerca interroga tutti e tre i cataloghi insieme, e poi scarica la
+copertina dal primo che ne ha una. Una parte della ricerca passa sempre dal
+ponte di Katáloga (descritto sotto), il resto parte direttamente dal tuo
+dispositivo:
 
-Le ricerche in Google Books (dall'app e dal sito) e, dal sito, quelle nel
-catalogo SBN passano da un piccolo "ponte" di Katáloga su Cloudflare
-(kataloga-ponte.giaflogit.workers.dev). Il ponte riceve lo stesso codice
-ISBN, lo inoltra al catalogo e restituisce la risposta, senza salvare né
-registrare niente. Serve perché il browser non lascia leggere il catalogo SBN
-direttamente, e perché Google Books risponde in modo affidabile solo a chi usa
-una chiave: la chiave di Katáloga sta nel ponte, non nell'app, e identifica
-Katáloga, non chi la usa. Così Google Books riceve la ricerca dal ponte, non
-dalla tua connessione. Dal sito anche le copertine passano dal ponte, perché
-il browser non lascia scaricare le immagini di Google Books direttamente: il
-ponte le scarica e le passa, senza tenerle. Il codice del ponte è pubblico, in
-`tools/catalog-bridge/`. Per Cloudflare vale la sua informativa:
-<https://www.cloudflare.com/privacypolicy/>.
+| | App Android | Sito |
+|---|---|---|
+| Catalogo SBN | direttamente | attraverso il ponte |
+| Google Books | attraverso il ponte | attraverso il ponte |
+| Open Library | direttamente | direttamente |
+| Copertina | direttamente | attraverso il ponte |
 
-La ricerca parte solo quando lo chiedi tu (leggendo un codice a barre,
-scrivendo un ISBN in un libro nuovo o premendo il pulsante di ricerca).
+Se il ponte non risponde, l'app prova a chiedere direttamente, senza chiave.
+
+Ai cataloghi viene inviato **soltanto il codice ISBN** del libro cercato (e,
+per le copertine, l'indirizzo dell'immagine). Quando la richiesta parte
+direttamente dal tuo dispositivo, il catalogo riceve anche l'indirizzo IP
+della connessione e, dall'app Android, il nome e la versione dell'app (come
+chiede Open Library). Le richieste che passano dal ponte arrivano invece al
+catalogo dal ponte, non dalla tua connessione. Nessun altro dato viene
+inviato: né il contenuto della tua biblioteca, né altri dati personali. Per
+l'uso che i cataloghi fanno delle richieste valgono le loro informative, ad
+esempio quella di Google: <https://policies.google.com/privacy>.
+
+La ricerca parte solo quando lo chiedi tu: leggendo un codice a barre,
+scrivendo l'ISBN di un libro nuovo (anche in una copia fatta con «Duplica»),
+premendo il pulsante di ricerca accanto all'ISBN, oppure con «Cerca le misure
+nei cataloghi» nella modifica in blocco, che fa una ricerca per ogni libro
+scelto. Non ci sono altre ricerche online. Se non vuoi usarla, puoi compilare
+i campi a mano.
+
+### Il ponte di Katáloga
+
+**Che cos'è.** Un piccolo servizio su Cloudflare Workers, all'indirizzo
+kataloga-ponte.giaflogit.workers.dev, gestito dall'autore. Il suo codice è
+pubblico e verificabile, in `tools/catalog-bridge/`.
+
+**Quando si usa.** A ogni ricerca tramite ISBN, e solo per quella: dall'app
+Android per la parte su Google Books; dal sito per le ricerche nel catalogo
+SBN e su Google Books e per scaricare la copertina (vedi la tabella sopra).
+
+**Perché.** Il browser non lascia al sito leggere il catalogo SBN né scaricare
+le immagini di Google Books direttamente. Inoltre Google Books risponde in
+modo affidabile solo a chi usa una chiave: la chiave di Katáloga sta nel
+ponte, non nell'app, e identifica Katáloga, non chi la usa.
+
+**Quali dati ci passano.** L'ISBN ricercato (e, a seconda del caso, il
+codice della scheda SBN trovata o l'indirizzo della copertina, che ne
+derivano), l'indirizzo IP della tua connessione, il tipo di browser oppure il
+nome e la versione dell'app, e l'indirizzo del sito da cui parte la richiesta,
+che è sempre lo stesso. Nient'altro: né la tua biblioteca, né account.
+
+**Base giuridica.** Il trattamento è necessario per darti il servizio che
+chiedi tu, cioè la ricerca di quel libro (art. 6, par. 1, lett. b del
+Regolamento UE 2016/679, GDPR): l'indirizzo IP serve solo a farti arrivare la
+risposta. L'autore non ha alcun interesse a usare questi dati per altro, e non
+li usa per altro: niente profili, statistiche o pubblicità.
+
+**Quanto restano.** Solo il tempo di inoltrare la richiesta e restituire la
+risposta: i dati **non vengono salvati**. Il ponte non registra niente, e i
+registri del servizio di Cloudflare (Workers Logs) sono spenti.
+
+**Chi altro li tratta.** Cloudflare, Inc., che fa funzionare il ponte per
+conto dell'autore, come responsabile del trattamento, secondo il suo accordo
+sul trattamento dei dati (<https://www.cloudflare.com/cloudflare-customer-dpa/>)
+e la sua informativa (<https://www.cloudflare.com/privacypolicy/>).
+Cloudflare può trattare dati tecnici delle connessioni per far funzionare e
+proteggere la sua rete, anche fuori dall'Unione europea, compresi gli Stati
+Uniti, dove aderisce all'EU-U.S. Data Privacy Framework.
+
+### Il sito e i download
+
+Il sito (giaflogit.github.io/kataloga) e i file dell'app sono ospitati da
+GitHub. Come ogni servizio di hosting, GitHub riceve l'indirizzo IP di chi
+apre il sito o scarica l'app; vale l'informativa di GitHub:
+<https://docs.github.com/site-policy/privacy-policies/github-general-privacy-statement>.
 
 ### Fotocamera
 
@@ -70,15 +132,47 @@ L'app chiede di usare la fotocamera solo per leggere i codici a barre. La
 lettura avviene sul dispositivo (con la libreria libera zxing-cpp, anche nel
 browser); le immagini non vengono salvate né inviate a nessuno.
 
+### I tuoi diritti
+
+I dati che inserisci in Katáloga restano sul tuo dispositivo (e, se lo
+scegli, nel tuo Google Drive): li gestisci tu, e puoi consultarli,
+modificarli, esportarli o cancellarli in qualsiasi momento dall'app. L'autore
+non riceve né conserva questi dati.
+
+L'unico servizio dell'autore da cui possono transitare dati è il ponte, che
+si usa **a ogni ricerca tramite ISBN, e solo per quella**:
+
+- dall'app Android, per la parte di ricerca su Google Books;
+- dal sito, per le ricerche nel catalogo SBN e su Google Books e per
+  scaricare la copertina.
+
+In ogni ricerca vengono inviati al ponte solo l'ISBN ricercato, l'indirizzo IP
+e il tipo di browser o app. I dati transitano nell'istanza Cloudflare creata a
+questo fine dall'autore ma **non vengono salvati**.
+
+Per esercitare i diritti previsti dal GDPR (articoli 15-20) o per domande
+sulla privacy, scrivi a <giaflogit@gmail.com>. Puoi inoltre proporre reclamo
+al Garante per la protezione dei dati personali
+(<https://www.garanteprivacy.it>).
+
 ### Contatti
 
-Per domande o segnalazioni: <https://github.com/giaflogit/kataloga/issues>.
+Per domande sulla privacy: <giaflogit@gmail.com>. Per altre segnalazioni:
+<https://github.com/giaflogit/kataloga/issues>.
 
 ## English
 
+Last updated: 5 December 2026.
+
 Katáloga is a free (GPLv3) app for cataloguing the books and magazines you
-have at home. It has no server of its own and collects no data: no account,
-no ads, no usage statistics.
+have at home. It has no accounts, ads or usage statistics, and the author
+does not collect or keep any data about the people who use it. The only
+service run by the author is the "bridge" for the ISBN search, described
+below: it passes some requests on to the catalogues without keeping them.
+
+### Data controller
+
+Gianmarco Florio, author of Katáloga: <giaflogit@gmail.com>.
 
 ### Where your data is
 
@@ -88,6 +182,8 @@ device:
 
 - in the backup files you save, wherever you choose;
 - in your Google Drive, if you turn on sync.
+
+The author never receives your library.
 
 ### Sync with Google Drive (optional)
 
@@ -110,32 +206,84 @@ series, description and cover) in these free public catalogues:
 |---|---|---|
 | OPAC SBN, catalogue of the Italian National Library Service | Istituto Centrale per il Catalogo Unico (ICCU), Italian Ministry of Culture | opac.sbn.it |
 | Google Books | Google | www.googleapis.com, books.google.com |
-| Open Library | Internet Archive | openlibrary.org, covers.openlibrary.org |
+| Open Library | Internet Archive | openlibrary.org, covers.openlibrary.org, archive.org |
 
-These services receive **only the ISBN** of the book you are looking up. As
-with any website, they also receive the IP address of your connection and,
-from the Android app, the app's name and version (as Open Library asks). No
-other data is sent: neither the contents of your library nor any personal
-data. How these services use the requests is covered by their own privacy
-policies, for example Google's: <https://policies.google.com/privacy>.
+Each search queries all three catalogues at once, then downloads the cover
+from the first one that has it. Part of every search goes through Katáloga's
+bridge (described below), the rest goes straight from your device:
 
-Searches in Google Books (from the app and the website) and, from the
-website, searches in the SBN catalogue go through a small Katáloga "bridge" on
-Cloudflare (kataloga-ponte.giaflogit.workers.dev). The bridge receives the same
-ISBN, forwards it to the catalogue and returns the answer, without storing or
-logging anything. It is needed because the browser does not let the site read
-the SBN catalogue directly, and because Google Books only answers reliably to
-those who use a key: Katáloga's key is kept in the bridge, not in the app, and
-it identifies Katáloga, not the person using it. So Google Books receives the
-search from the bridge, not from your connection. From the website, covers
-also go through the bridge, because the browser does not let the site download
-Google Books images directly: the bridge downloads and passes them on without
-keeping them. The bridge's code is public, in `tools/catalog-bridge/`.
-Cloudflare's privacy policy applies:
-<https://www.cloudflare.com/privacypolicy/>.
+| | Android app | Website |
+|---|---|---|
+| SBN catalogue | directly | through the bridge |
+| Google Books | through the bridge | through the bridge |
+| Open Library | directly | directly |
+| Cover | directly | through the bridge |
 
-A search only starts when you ask for it (by scanning a barcode, typing an
-ISBN in a new book or pressing the search button).
+If the bridge does not answer, the app tries asking directly, without a key.
+
+The catalogues receive **only the ISBN** of the book you are looking up (and,
+for covers, the address of the image). When a request goes straight from your
+device, the catalogue also receives the IP address of your connection and,
+from the Android app, the app's name and version (as Open Library asks).
+Requests that go through the bridge reach the catalogue from the bridge
+instead, not from your connection. No other data is sent: neither the
+contents of your library nor any other personal data. How the catalogues use
+the requests is covered by their own privacy policies, for example Google's:
+<https://policies.google.com/privacy>.
+
+A search only starts when you ask for it: by scanning a barcode, typing the
+ISBN of a new book (also in a copy made with "Duplicate"), pressing the search
+button next to the ISBN, or with "Look up sizes in the catalogues" in bulk
+edit, which runs one search for each chosen book. There are no other online
+searches. If you don't want to use it, you can fill in the fields by hand.
+
+### Katáloga's bridge
+
+**What it is.** A small service on Cloudflare Workers, at
+kataloga-ponte.giaflogit.workers.dev, run by the author. Its code is public
+and can be checked, in `tools/catalog-bridge/`.
+
+**When it is used.** For every ISBN search, and only for that: from the
+Android app for the Google Books part; from the website for searches in the
+SBN catalogue and in Google Books and to download the cover (see the table
+above).
+
+**Why.** The browser does not let the website read the SBN catalogue or
+download Google Books images directly. Also, Google Books only answers
+reliably to those who use a key: Katáloga's key is kept in the bridge, not in
+the app, and it identifies Katáloga, not the person using it.
+
+**What data goes through it.** The ISBN you looked up (and, depending on the
+case, the code of the SBN record found or the address of the cover, which
+derive from it), the IP address of your connection, the type of browser or the
+app's name and version, and the address of the site the request comes from,
+which is always the same. Nothing else: neither your library nor any
+account.
+
+**Legal basis.** The processing is necessary to provide the service you ask
+for, that is, the search for that book (Article 6(1)(b) of Regulation (EU)
+2016/679, GDPR): the IP address is only used to get the answer back to you.
+The author has no interest in using this data for anything else, and does
+not: no profiles, statistics or advertising.
+
+**How long it is kept.** Only as long as it takes to forward the request and
+return the answer: the data **is not stored**. The bridge logs nothing, and
+the logs of Cloudflare's service (Workers Logs) are turned off.
+
+**Who else processes it.** Cloudflare, Inc., which runs the bridge on the
+author's behalf as a processor, under its data processing addendum
+(<https://www.cloudflare.com/cloudflare-customer-dpa/>) and its privacy policy
+(<https://www.cloudflare.com/privacypolicy/>). Cloudflare may process
+technical connection data to run and protect its network, also outside the
+European Union, including the United States, where it takes part in the
+EU-U.S. Data Privacy Framework.
+
+### The website and downloads
+
+The website (giaflogit.github.io/kataloga) and the app files are hosted by
+GitHub. Like any hosting service, GitHub receives the IP address of whoever
+opens the website or downloads the app; GitHub's privacy statement applies:
+<https://docs.github.com/site-policy/privacy-policies/github-general-privacy-statement>.
 
 ### Camera
 
@@ -143,6 +291,29 @@ The app asks to use the camera only to read barcodes. Reading happens on the
 device (with the free zxing-cpp library, in the browser too); the images are
 not saved or sent to anyone.
 
+### Your rights
+
+The data you enter in Katáloga stays on your device (and, if you choose, in
+your Google Drive): you manage it, and you can view, change, export or delete
+it at any time from the app. The author does not receive or keep this data.
+
+The only service of the author's that data can pass through is the bridge,
+which is used **for every ISBN search, and only for that**:
+
+- from the Android app, for the Google Books part of the search;
+- from the website, for searches in the SBN catalogue and in Google Books and
+  to download the cover.
+
+In every search only the ISBN you looked up, the IP address and the type of
+browser or app are sent to the bridge. The data passes through the Cloudflare instance the
+author created for this purpose but **is not stored**.
+
+To exercise your rights under the GDPR (Articles 15-20) or for privacy
+questions, write to <giaflogit@gmail.com>. You can also lodge a complaint with
+the Italian data protection authority, the Garante per la protezione dei dati
+personali (<https://www.garanteprivacy.it>).
+
 ### Contact
 
-For questions or reports: <https://github.com/giaflogit/kataloga/issues>.
+For privacy questions: <giaflogit@gmail.com>. For other reports:
+<https://github.com/giaflogit/kataloga/issues>.
