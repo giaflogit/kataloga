@@ -37,6 +37,10 @@ dati vanno direttamente dal dispositivo al tuo Drive, senza passare da altri
 server; nessun altro vede i tuoi libri. Puoi scollegare il Drive quando vuoi,
 dall'app o dalle impostazioni del tuo account Google.
 
+Sul sito, lo script di accesso di Google (accounts.google.com) si scarica solo
+quando apri la pagina della sincronizzazione o se la sincronizzazione è
+attiva: chi non la usa non contatta Google.
+
 ### Ricerca per ISBN
 
 Quando aggiungi un libro con il codice a barre o scrivendo l'ISBN, Katáloga
@@ -126,6 +130,12 @@ GitHub. Come ogni servizio di hosting, GitHub riceve l'indirizzo IP di chi
 apre il sito o scarica l'app; vale l'informativa di GitHub:
 <https://docs.github.com/site-policy/privacy-policies/github-general-privacy-statement>.
 
+Aprendo il sito, il browser contatta solo GitHub. Anche i caratteri sono nel
+sito stesso, compresi quelli di riserva per le emoji e per le altre scritture
+(cinese, arabo…): non vengono chiesti a Google Fonts. Gli altri servizi si
+contattano solo quando usi la ricerca per ISBN o la sincronizzazione, come
+descritto sopra.
+
 ### Fotocamera
 
 L'app chiede di usare la fotocamera solo per leggere i codici a barre. La
@@ -153,7 +163,8 @@ questo fine dall'autore ma **non vengono salvati**.
 Per esercitare i diritti previsti dal GDPR (articoli 15-20) o per domande
 sulla privacy, scrivi a <giaflogit@gmail.com>. Puoi inoltre proporre reclamo
 al Garante per la protezione dei dati personali
-(<https://www.garanteprivacy.it>).
+(<https://www.garanteprivacy.it>) o all'autorità di controllo del paese in cui
+vivi.
 
 ### Contatti
 
@@ -195,6 +206,10 @@ other files. Data goes straight from the device to your Drive, without
 passing through other servers; nobody else sees your books. You can
 disconnect Drive whenever you like, from the app or from your Google account
 settings.
+
+On the website, Google's sign-in script (accounts.google.com) is downloaded
+only when you open the sync page or if sync is turned on: if you don't use
+it, Google is not contacted.
 
 ### ISBN search
 
@@ -285,6 +300,12 @@ GitHub. Like any hosting service, GitHub receives the IP address of whoever
 opens the website or downloads the app; GitHub's privacy statement applies:
 <https://docs.github.com/site-policy/privacy-policies/github-general-privacy-statement>.
 
+When you open the website, the browser only contacts GitHub. The fonts are on
+the website itself too, including the fallback ones for emoji and other
+scripts (Chinese, Arabic…): they are not requested from Google Fonts. Other
+services are contacted only when you use the ISBN search or sync, as
+described above.
+
 ### Camera
 
 The app asks to use the camera only to read barcodes. Reading happens on the
@@ -305,13 +326,14 @@ which is used **for every ISBN search, and only for that**:
   to download the cover.
 
 In every search only the ISBN you looked up, the IP address and the type of
-browser or app are sent to the bridge. The data passes through the Cloudflare instance the
-author created for this purpose but **is not stored**.
+browser or app are sent to the bridge. The data passes through the Cloudflare
+instance the author created for this purpose but **is not stored**.
 
 To exercise your rights under the GDPR (Articles 15-20) or for privacy
 questions, write to <giaflogit@gmail.com>. You can also lodge a complaint with
 the Italian data protection authority, the Garante per la protezione dei dati
-personali (<https://www.garanteprivacy.it>).
+personali (<https://www.garanteprivacy.it>), or with the supervisory authority
+of the country where you live.
 
 ### Contact
 

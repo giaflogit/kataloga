@@ -23,6 +23,9 @@ dependencies:
   path: ^1.9.1
   typed_data: ^1.4.0
   google_sign_in: ^7.2.0
+  # Sul sito, lo script di Google si carica solo se si usa la sincronizzazione.
+  kataloga_sign_in_web:
+    path: packages/kataloga_sign_in_web
   http: ^1.6.0
   crypto: ^3.0.8
   flutter_zxing: ^4.0.0

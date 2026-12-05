@@ -32,8 +32,12 @@ String _when(BuildContext context, DateTime d) {
   return t.dateAt(context.formatDate(d), time);
 }
 
-Future<void> openSyncPage(BuildContext context, SyncController sync) =>
-    Navigator.of(context).push(MaterialPageRoute<void>(builder: (_) => SyncPage(sync: sync)));
+Future<void> openSyncPage(BuildContext context, SyncController sync) {
+  // Chi apre questa pagina sta per usare il Drive: lo script di Google si
+  // prepara adesso, non al tocco su «Collega».
+  sync.auth.warmUp();
+  return Navigator.of(context).push(MaterialPageRoute<void>(builder: (_) => SyncPage(sync: sync)));
+}
 
 /// Sincronizza adesso da un tocco e dice com'è andata.
 Future<void> syncFromTap(BuildContext context, SyncController sync) async {

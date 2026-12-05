@@ -748,7 +748,7 @@ abstract class AppLocalizations {
   /// No description provided for @privacyDrive.
   ///
   /// In it, this message translates to:
-  /// **'Se colleghi Google Drive, la biblioteca viene copiata nel tuo Drive, in una cartella «Katáloga». Katáloga può vedere solo i file che crea lei, non gli altri tuoi file, e nessun altro vede i tuoi libri. Puoi scollegare il Drive quando vuoi.'**
+  /// **'Se colleghi Google Drive, la biblioteca viene copiata nel tuo Drive, in una cartella «Katáloga». Katáloga può vedere solo i file che crea lei, non gli altri tuoi file, e nessun altro vede i tuoi libri. Puoi scollegare il Drive quando vuoi. Sul sito, lo script di accesso di Google si scarica solo se usi la sincronizzazione.'**
   String get privacyDrive;
 
   /// No description provided for @privacyIsbnTitle.
@@ -796,7 +796,7 @@ abstract class AppLocalizations {
   /// No description provided for @privacyHosting.
   ///
   /// In it, this message translates to:
-  /// **'Il sito e i file dell\'app sono ospitati da GitHub, che come ogni servizio di hosting vede l\'indirizzo IP di chi li apre.'**
+  /// **'Il sito e i file dell\'app sono ospitati da GitHub, che come ogni servizio di hosting vede l\'indirizzo IP di chi li apre. Anche i caratteri del sito, compresi quelli per le emoji e per le altre scritture, arrivano dal sito stesso e non da Google Fonts.'**
   String get privacyHosting;
 
   /// No description provided for @privacyRightsTitle.
@@ -808,7 +808,7 @@ abstract class AppLocalizations {
   /// No description provided for @privacyRights.
   ///
   /// In it, this message translates to:
-  /// **'Titolare del trattamento: Gianmarco Florio, autore di Katáloga. I dati che inserisci in Katáloga restano sul tuo dispositivo (e, se lo scegli, nel tuo Google Drive): li gestisci tu, e puoi consultarli, modificarli, esportarli o cancellarli in qualsiasi momento dall\'app. L\'autore non riceve né conserva questi dati. Per esercitare i diritti previsti dal GDPR (articoli 15-20) o per domande sulla privacy, scrivi a giaflogit@gmail.com. Puoi inoltre proporre reclamo al Garante per la protezione dei dati personali (garanteprivacy.it). Informativa completa: github.com/giaflogit/kataloga/blob/main/PRIVACY.md'**
+  /// **'Titolare del trattamento: Gianmarco Florio, autore di Katáloga. I dati che inserisci in Katáloga restano sul tuo dispositivo (e, se lo scegli, nel tuo Google Drive): li gestisci tu, e puoi consultarli, modificarli, esportarli o cancellarli in qualsiasi momento dall\'app. L\'autore non riceve né conserva questi dati. Per esercitare i diritti previsti dal GDPR (articoli 15-20) o per domande sulla privacy, scrivi a giaflogit@gmail.com. Puoi inoltre proporre reclamo al Garante per la protezione dei dati personali (garanteprivacy.it) o all\'autorità di controllo del paese in cui vivi. Informativa completa: github.com/giaflogit/kataloga/blob/main/PRIVACY.md'**
   String get privacyRights;
 
   /// No description provided for @notFound.

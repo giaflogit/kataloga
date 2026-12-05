@@ -30,9 +30,11 @@ import 'package:sembast/sembast_memory.dart';
 /// Accesso a Google finto: dà sempre un token, senza finestre.
 class FakeAuth implements GoogleDriveAuth {
   FakeAuth({this.configured = true});
-  var disconnected = false;
+  var disconnected = false, warmedUp = 0;
   @override
   final bool configured;
+  @override
+  void warmUp() => warmedUp++;
   @override
   bool get needsUserGesture => false;
   @override
@@ -99,6 +101,31 @@ void main() {
     await tester.pumpAndSettle();
     expect(find.text('Collega Google Drive'), findsOneWidget);
     expect(library.items, hasLength(2), reason: 'scollegando i libri restano');
+    sync.dispose();
+  });
+
+  testWidgets('l\'accesso a Google si prepara solo aprendo la pagina della sincronizzazione', (tester) async {
+    late Library library;
+    await tester.runAsync(() async {
+      library = Library(await newDatabaseFactoryMemory().openDatabase('mai'));
+      await library.load();
+    });
+    final auth = FakeAuth();
+    final sync = SyncController(library, store: MemoryCloudStore(), auth: auth);
+    await tester.runAsync(sync.start);
+    expect(auth.warmedUp, 0, reason: 'senza sincronizzazione attiva non si contatta Google');
+
+    await tester.pumpWidget(
+      MaterialApp(
+        home: Builder(
+          builder: (context) => TextButton(onPressed: () => openSyncPage(context, sync), child: const Text('apri')),
+        ),
+      ),
+    );
+    await tester.tap(find.text('apri'));
+    await tester.pumpAndSettle();
+    expect(find.text('Collega Google Drive'), findsOneWidget);
+    expect(auth.warmedUp, 1);
     sync.dispose();
   });
 

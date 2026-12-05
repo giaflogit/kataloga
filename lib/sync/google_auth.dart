@@ -50,10 +50,25 @@ class GoogleDriveAuth {
   String? _token;
   DateTime? _tokenTime;
 
-  Future<void> _initialize() => _init ??= GoogleSignIn.instance.initialize(
-    clientId: kIsWeb ? googleClientId : null,
-    serverClientId: kIsWeb ? null : googleClientId,
-  );
+  Future<void> _initialize() => _init ??= GoogleSignIn.instance
+      .initialize(
+        clientId: kIsWeb ? googleClientId : null,
+        serverClientId: kIsWeb ? null : googleClientId,
+      )
+      .catchError((Object e) {
+        // Per esempio senza rete: si riproverà alla prossima richiesta.
+        _init = null;
+        throw e;
+      });
+
+  /// Sul sito, prepara l'accesso a Google in anticipo, così la finestra di
+  /// Google si apre subito al tocco. Lo script di Google si scarica solo da
+  /// qui o alla prima richiesta di un token: chi non usa la sincronizzazione
+  /// non contatta mai Google (vedi packages/kataloga_sign_in_web).
+  void warmUp() {
+    if (!kIsWeb || !configured) return;
+    _initialize().ignore();
+  }
 
   /// True se c'è un token valido senza chiedere nulla all'utente (nel browser).
   Future<bool> hasFreshToken() async {
