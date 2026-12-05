@@ -104,6 +104,7 @@ class SyncController extends ChangeNotifier with WidgetsBindingObserver {
     library.addListener(_onLibraryChanged);
     WidgetsBinding.instance.addObserver(this);
     if (_enabled) {
+      auth.warmUp();
       _status = SyncStatus.idle;
       _periodic = Timer.periodic(_period, (_) => syncNow());
       unawaited(syncNow());

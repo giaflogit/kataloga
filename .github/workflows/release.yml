@@ -92,6 +92,8 @@ jobs:
           channel: stable
       - run: flutter pub get
       - run: flutter build web --release --no-web-resources-cdn --base-href /${{ github.event.repository.name }}/ --dart-define=KATALOGA_VERSION=0.2.${{ env.N }}
+      # I caratteri di riserva (emoji, cinese...) dentro il sito, così il browser non li chiede a Google.
+      - run: python3 tools/web-fonts/fetch_fallback_fonts.py build/web
       - uses: actions/upload-pages-artifact@v3
         with:
           path: build/web

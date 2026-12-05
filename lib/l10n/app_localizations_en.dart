@@ -453,7 +453,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get privacyDrive =>
-      'If you connect Google Drive, your library is copied to your Drive, in a \"Katáloga\" folder. Katáloga can only see the files it creates, not your other files, and nobody else sees your books. You can disconnect Drive whenever you like.';
+      'If you connect Google Drive, your library is copied to your Drive, in a \"Katáloga\" folder. Katáloga can only see the files it creates, not your other files, and nobody else sees your books. You can disconnect Drive whenever you like. On the website, Google\'s sign-in script is downloaded only if you use sync.';
 
   @override
   String get privacyIsbnTitle => 'ISBN search';
@@ -481,14 +481,14 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get privacyHosting =>
-      'The website and the app files are hosted by GitHub, which like any hosting service sees the IP address of whoever opens them.';
+      'The website and the app files are hosted by GitHub, which like any hosting service sees the IP address of whoever opens them. The website\'s fonts too, including those for emoji and other scripts, come from the website itself and not from Google Fonts.';
 
   @override
   String get privacyRightsTitle => 'Controller and your rights';
 
   @override
   String get privacyRights =>
-      'Data controller: Gianmarco Florio, author of Katáloga. The data you enter in Katáloga stays on your device (and, if you choose, in your Google Drive): you manage it, and you can view, change, export or delete it at any time from the app. The author does not receive or keep this data. To exercise your rights under the GDPR (Articles 15-20) or for privacy questions, write to giaflogit@gmail.com. You can also lodge a complaint with the Italian data protection authority, the Garante per la protezione dei dati personali (garanteprivacy.it). Full privacy notice: github.com/giaflogit/kataloga/blob/main/PRIVACY.md';
+      'Data controller: Gianmarco Florio, author of Katáloga. The data you enter in Katáloga stays on your device (and, if you choose, in your Google Drive): you manage it, and you can view, change, export or delete it at any time from the app. The author does not receive or keep this data. To exercise your rights under the GDPR (Articles 15-20) or for privacy questions, write to giaflogit@gmail.com. You can also lodge a complaint with the Italian data protection authority, the Garante per la protezione dei dati personali (garanteprivacy.it), or with the supervisory authority of the country where you live. Full privacy notice: github.com/giaflogit/kataloga/blob/main/PRIVACY.md';
 
   @override
   String get notFound => 'Not found';
