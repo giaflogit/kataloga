@@ -8,9 +8,10 @@ Ultimo aggiornamento: 5 dicembre 2026.
 
 Katáloga è un'app libera (GPLv3) per catalogare i libri e le riviste di casa.
 Non ha account, pubblicità né statistiche d'uso. L'autore non conserva i dati
-di chi la usa e non li usa per profilare nessuno: l'unico trattamento da parte
-sua è il transito tecnico delle ricerche per ISBN attraverso il «proxy» (un
-intermediario tra l'app e i cataloghi), descritto sotto.
+di chi la usa e non li usa per profilare nessuno. Da parte sua ci sono solo
+due trattamenti: il transito tecnico delle ricerche per ISBN attraverso il
+«proxy» (un intermediario tra l'app e i cataloghi), descritto sotto, e i
+messaggi che eventualmente gli scrivi (vedi «Se scrivi all'autore»).
 
 ### Titolare del trattamento
 
@@ -251,6 +252,19 @@ solo il consenso alla ricerca online: serve chi esercita la responsabilità
 genitoriale (art. 8 GDPR e art. 2-quinquies del Codice in materia di
 protezione dei dati personali).
 
+### Se scrivi all'autore
+
+Se scrivi all'autore (per esempio a <giaflogit@gmail.com>, per esercitare i
+tuoi diritti o per una domanda), riceve il tuo indirizzo email, il nome se lo
+indichi e il contenuto del messaggio. Li usa solo per risponderti e, se serve,
+per dimostrare di averti risposto; non li usa per altri scopi e non li passa a
+nessuno. Base giuridica: per le richieste sui tuoi diritti, l'obbligo di legge
+di rispondere (art. 6, par. 1, lett. c e articoli 12-22 GDPR); per le altre
+domande, il legittimo interesse a rispondere a chi scrive (art. 6, par. 1,
+lett. f). I messaggi restano nella casella Gmail dell'autore, quindi anche nei
+servizi di Google, secondo l'informativa di Google, e vengono **cancellati
+entro 2 anni** dalla chiusura della richiesta.
+
 ### I tuoi diritti
 
 I dati che inserisci in Katáloga restano sul tuo dispositivo (e, se lo
@@ -294,8 +308,9 @@ vivi.
 
 ### Dati conservati in futuro e violazioni
 
-Oggi l'autore non conserva dati personali di chi usa Katáloga. Se in futuro
-dovesse conservarne, aggiornerà prima questa informativa e lo comunicherà
+Oggi l'autore non conserva dati personali di chi usa Katáloga, a parte i
+messaggi che riceve (vedi «Se scrivi all'autore»). Se in futuro dovesse
+conservarne altri, aggiornerà prima questa informativa e lo comunicherà
 nell'app.
 
 In caso di violazione di dati personali, l'autore la notificherà al Garante
@@ -322,9 +337,10 @@ Last updated: 5 December 2026.
 Katáloga is a free (GPLv3) app for cataloguing the books and magazines you
 have at home. It has no accounts, ads or usage statistics. The author does
 not keep any data about the people who use it and does not use it to profile
-anyone: the author's only processing is the technical transit of ISBN
-searches through the "proxy" (an
-intermediary between the app and the catalogues), described below.
+anyone. On the author's side there are only two kinds of processing: the
+technical transit of ISBN searches through the "proxy" (an intermediary
+between the app and the catalogues), described below, and any messages you
+write to the author (see "If you write to the author").
 
 ### Data controller
 
@@ -568,6 +584,19 @@ the online search on their own: it takes the holder of parental
 responsibility (Article 8 GDPR and Article 2-quinquies of the Italian Personal
 Data Protection Code).
 
+### If you write to the author
+
+If you write to the author (for example at <giaflogit@gmail.com>, to exercise
+your rights or to ask a question), the author receives your email address,
+your name if you give it and the content of the message. They are used only
+to answer you and, if needed, to show that you were answered; they are not
+used for anything else and are not passed on to anyone. Legal basis: for
+requests about your rights, the legal obligation to answer (Article 6(1)(c)
+and Articles 12-22 GDPR); for other questions, the legitimate interest in
+answering whoever writes (Article 6(1)(f)). Messages stay in the author's
+Gmail inbox, and so also in Google's services, under Google's privacy policy,
+and are **deleted within 2 years** of the request being closed.
+
 ### Your rights
 
 The data you enter in Katáloga stays on your device (and, if you choose, in
@@ -612,8 +641,9 @@ country where you live.
 
 ### Data kept in the future and breaches
 
-Today the author keeps no personal data about the people who use Katáloga.
-If the author ever needed to keep some, this notice would be updated first
+Today the author keeps no personal data about the people who use Katáloga,
+apart from the messages received (see "If you write to the author"). If the
+author ever needed to keep any other data, this notice would be updated first
 and the app would say so.
 
 In case of a personal data breach, the author will notify the Garante within
