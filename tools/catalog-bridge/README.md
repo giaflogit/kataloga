@@ -37,7 +37,8 @@ e l'app chiede a Google Books direttamente, senza chiave. Non costa nulla.
    Logs** se è attivo, così Cloudflare non conserva nemmeno l'elenco delle
    richieste.
 7. Apri l'indirizzo del Worker (finisce con `.workers.dev`): deve comparire
-   «Ponte di Katáloga attivo. Chiave Google Books: presente.»
+   «Ponte di Katáloga attivo (versione 2). Chiave Google Books: presente.»
+   Il numero di versione è quello scritto in `VERSION` in `worker.js`.
 8. Scrivi quell'indirizzo in `catalogBridge` in `lib/lookup/book_lookup.dart`.
 
 Se `worker.js` cambia, ripeti il punto 4: il segreto resta.
@@ -60,5 +61,6 @@ To set it up: create a Worker from the Hello World template, replace its code
 with `worker.js` and deploy; under Settings › Variables and Secrets add the
 secret `GOOGLE_BOOKS_KEY` (a key restricted to the Books API); turn off
 Workers Logs under Settings › Observability; check that the Worker's address
-shows "Ponte di Katáloga attivo. Chiave Google Books: presente."; then put
-that address in `catalogBridge` in `lib/lookup/book_lookup.dart`.
+shows "Ponte di Katáloga attivo (versione N). Chiave Google Books: presente."
+(N = `VERSION` in `worker.js`); then put that address in `catalogBridge` in
+`lib/lookup/book_lookup.dart`.
