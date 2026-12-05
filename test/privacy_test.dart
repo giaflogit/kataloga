@@ -33,14 +33,16 @@ void main() {
     tester.view.physicalSize = const Size(900, 4000);
     tester.view.devicePixelRatio = 1;
     addTearDown(tester.view.reset);
-    await tester.pumpWidget(MaterialApp(
-      theme: buildTheme(Brightness.light),
-      home: Builder(
-        builder: (context) => Scaffold(
-          body: TextButton(onPressed: () => showPrivacy(context, library), child: const Text('Apri')),
+    await tester.pumpWidget(
+      MaterialApp(
+        theme: buildTheme(Brightness.light),
+        home: Builder(
+          builder: (context) => Scaffold(
+            body: TextButton(onPressed: () => showPrivacy(context, library), child: const Text('Apri')),
+          ),
         ),
       ),
-    ));
+    );
     await tester.tap(find.text('Apri'));
     await tester.pumpAndSettle();
   }
@@ -50,6 +52,13 @@ void main() {
     final library = Library(db!);
     await tester.runAsync(library.load);
     await open(tester, library);
+    // L'informativa si apre con questa frase, sopra l'interruttore.
+    final opening = find.text('Per Katáloga la tua privacy è fondamentale!');
+    expect(opening, findsOneWidget);
+    expect(
+      tester.getTopLeft(opening).dy,
+      lessThan(tester.getTopLeft(find.widgetWithText(SwitchListTile, 'Ricerca online nei cataloghi')).dy),
+    );
     expect(find.text('Il proxy di Katáloga'), findsOneWidget);
     expect(find.text('Cosa ricevono i cataloghi'), findsOneWidget);
     expect(find.text('Come trattano questi dati'), findsOneWidget);

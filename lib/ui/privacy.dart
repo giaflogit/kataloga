@@ -45,6 +45,10 @@ Future<void> showPrivacy(BuildContext context, Library library) {
               crossAxisAlignment: CrossAxisAlignment.start,
               mainAxisSize: MainAxisSize.min,
               children: [
+                Padding(
+                  padding: const EdgeInsets.only(bottom: 12),
+                  child: Text(t.privacyOpening, style: text.titleMedium?.copyWith(fontWeight: FontWeight.w600)),
+                ),
                 // Il modo pratico di opporsi alla ricerca online: spegnerla.
                 Card(
                   margin: const EdgeInsets.only(bottom: 12),

@@ -31,7 +31,7 @@ e non può vedere gli altri tuoi file. I dati passano direttamente dal tuo
 dispositivo al tuo Drive: l'autore non li riceve, non li raccoglie e non li
 gestisce, perché non passano da server dell'autore. Per Google Drive valgono le
 condizioni e l'informativa privacy di Google. Altri dettagli in ⋮ › Privacy e
-nell'[informativa privacy](PRIVACY.md).
+nell'[informativa privacy](PRIVACY.md#italiano).
 
 ### Servizi di altri
 
@@ -55,7 +55,7 @@ responsabilità (sezione 16) della licenza GPLv3, interpretate secondo la
 sezione 17. Il testo completo della licenza è nell'app, in ⋮ › Informazioni e
 versione, nell'elenco delle licenze alla voce «Katáloga», e nel file
 [LICENSE](LICENSE). Il codice sorgente, con la storia di tutte le modifiche, e
-queste note, anche in inglese, sono su github.com/giaflogit/kataloga.
+queste note, anche in inglese, sono su <https://github.com/giaflogit/kataloga>.
 
 ### Autore e contatti
 
@@ -117,7 +117,7 @@ The disclaimer of warranty (section 15) and the limitation of liability
 full license text is in the app, under ⋮ › About and version, in the list of
 licenses under "Katáloga", and in the [LICENSE](LICENSE) file. The source
 code, with the history of every change, and this notice are at
-github.com/giaflogit/kataloga.
+<https://github.com/giaflogit/kataloga>.
 
 ### Author and contact
 

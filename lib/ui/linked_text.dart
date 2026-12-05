@@ -52,13 +52,37 @@ List<TextLink> findLinks(String text) => [
       ),
 ];
 
+/// Le voci del menu ⋮ che i testi citano come «⋮ › Privacy»: con un tocco si
+/// aprono. Le registra la pagina principale, con le chiavi 'backup', 'about',
+/// 'privacy' e 'legal'; finché una voce non c'è, il suo nome resta testo
+/// semplice.
+final menuLinks = <String, VoidCallback>{};
+
+/// Le voci del menu che i testi possono citare, con il nome che hanno nella
+/// lingua dell'app.
+Map<String, String> menuLabels(AppLocalizations t) => {
+  t.saveBackup: 'backup',
+  t.aboutMenu: 'about',
+  t.privacy: 'privacy',
+  t.legalNotes: 'legal',
+};
+
+/// Dove [text] cita una voce del menu, come «⋮ › Note legali».
+Iterable<({int start, int end, String item})> findMenuLinks(String text, AppLocalizations t) {
+  final labels = menuLabels(t);
+  final names = labels.keys.toList()..sort((a, b) => b.length.compareTo(a.length));
+  final pattern = RegExp('⋮ › (${names.map(RegExp.escape).join('|')})');
+  return pattern.allMatches(text).map((m) => (start: m.start, end: m.end, item: labels[m[1]]!));
+}
+
 /// Apre un link: nel browser una nuova scheda, nell'app Android il browser o
 /// l'app della posta. Si può sostituire nei test.
 @visibleForTesting
 Future<bool> Function(Uri uri) openLink = (uri) => launchUrl(uri, mode: LaunchMode.externalApplication);
 
-/// Un testo in cui gli indirizzi web ed email si possono toccare, e le parti
-/// tra **due asterischi** sono in grassetto.
+/// Un testo in cui gli indirizzi web ed email e le voci del menu citate come
+/// «⋮ › Privacy» si possono toccare, e le parti tra **due asterischi** sono in
+/// grassetto.
 class LinkedText extends StatefulWidget {
   const LinkedText(this.text, {super.key, this.style});
 
@@ -114,19 +138,26 @@ class _LinkedTextState extends State<LinkedText> {
 
   TextSpan _build() {
     _clear();
+    final t = context.l10n;
     final link = TextStyle(color: Theme.of(context).colorScheme.primary, decoration: TextDecoration.underline);
     final parts = widget.text.split('**');
     final spans = <InlineSpan>[];
     for (var i = 0; i < parts.length; i++) {
       final part = parts[i];
       final bold = i.isOdd ? const TextStyle(fontWeight: FontWeight.bold) : null;
+      final targets = <({int start, int end, VoidCallback onTap})>[
+        for (final l in findLinks(part))
+          (start: l.start, end: l.end, onTap: () => _open(l.uri, part.substring(l.start, l.end))),
+        for (final m in findMenuLinks(part, t))
+          if (menuLinks[m.item] case final open?) (start: m.start, end: m.end, onTap: open),
+      ]..sort((a, b) => a.start.compareTo(b.start));
       var at = 0;
-      for (final l in findLinks(part)) {
+      for (final l in targets) {
+        if (l.start < at) continue;
         if (l.start > at) spans.add(TextSpan(text: part.substring(at, l.start), style: bold));
-        final shown = part.substring(l.start, l.end);
-        final recognizer = TapGestureRecognizer()..onTap = () => _open(l.uri, shown);
+        final recognizer = TapGestureRecognizer()..onTap = l.onTap;
         _recognizers.add(recognizer);
-        spans.add(TextSpan(text: shown, style: link.merge(bold), recognizer: recognizer));
+        spans.add(TextSpan(text: part.substring(l.start, l.end), style: link.merge(bold), recognizer: recognizer));
         at = l.end;
       }
       if (at < part.length) spans.add(TextSpan(text: part.substring(at), style: bold));

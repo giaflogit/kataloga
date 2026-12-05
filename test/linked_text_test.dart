@@ -76,6 +76,7 @@ void main() {
         t.legalLiability,
         t.legalLicense,
         t.legalContact,
+        t.consentText,
       ];
       final uris = {for (final s in texts) ...findLinks(s).map((l) => '${l.uri}')};
       expect(uris, {
@@ -88,7 +89,29 @@ void main() {
         'https://cloudflare.com/privacypolicy',
         'https://policies.google.com/privacy',
         'https://garanteprivacy.it',
+        'https://github.com/giaflogit/kataloga/tree/main/tools/catalog-bridge',
       }, reason: locale.toString());
+    }
+  });
+
+  test('ogni «⋮ › …» dei testi è una voce del menu che esiste, in ogni lingua', () async {
+    for (final locale in AppLocalizations.supportedLocales) {
+      final t = await AppLocalizations.delegate.load(locale);
+      final texts = [
+        t.aboutLegalese,
+        t.consentText,
+        t.legalData,
+        t.legalDrive,
+        t.legalLicense,
+        t.onlineLookupOffNotice,
+      ];
+      for (final s in texts) {
+        final cited = '⋮ › '.allMatches(s).length;
+        expect(cited, greaterThan(0), reason: s);
+        expect(findMenuLinks(s, t).length, cited, reason: '$locale: $s');
+      }
+      final items = {for (final s in texts) ...findMenuLinks(s, t).map((m) => m.item)};
+      expect(items, {'backup', 'about', 'privacy', 'legal'}, reason: locale.toString());
     }
   });
 
@@ -131,6 +154,20 @@ void main() {
     await tester.tapOnText(find.textRange.ofSubstring('giaflogit@gmail.com'));
     await tester.tapOnText(find.textRange.ofSubstring('github.com/giaflogit/kataloga'));
     expect(opened, [Uri.parse('mailto:giaflogit@gmail.com'), Uri.parse('https://github.com/giaflogit/kataloga')]);
+  });
+
+  testWidgets('nelle note legali le voci del menu citate si aprono con un tocco', (tester) async {
+    final tapped = <String>[];
+    for (final item in ['backup', 'about', 'privacy', 'legal']) {
+      menuLinks[item] = () => tapped.add(item);
+    }
+    addTearDown(menuLinks.clear);
+    await open(tester, showLegalNotes);
+    await tester.tapOnText(find.textRange.ofSubstring('⋮ › Salva un backup'));
+    await tester.tapOnText(find.textRange.ofSubstring('⋮ › Privacy'));
+    await tester.tapOnText(find.textRange.ofSubstring('⋮ › Informazioni e versione'));
+    expect(tapped, ['backup', 'privacy', 'about']);
+    expect(opened, isEmpty);
   });
 
   testWidgets('se il link non si apre, l\'indirizzo viene copiato', (tester) async {
