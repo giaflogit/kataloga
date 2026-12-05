@@ -6,20 +6,20 @@
 
 **Per Katáloga la tua privacy è fondamentale!**
 
-Ultimo aggiornamento: 5 dicembre 2026.
+Ultimo aggiornamento: 6 dicembre 2026.
 
 Katáloga è un'app libera (GPLv3) per catalogare i libri e le riviste di casa.
 Non richiede registrazione né account e non propone pubblicità né utilizza
-statistiche. L'autore non conserva i dati di chi la usa e non li usa per
-profilare nessuno. Da parte sua ci sono solo due trattamenti: il transito
-tecnico delle ricerche per ISBN attraverso il «proxy» (un intermediario tra
-l'app e i cataloghi), **e soltanto nel caso venissero attivate** (vedi «Il
-proxy di Katáloga»); e i messaggi che eventualmente gli scrivi (vedi «Se
-scrivi all'autore»).
+statistiche. Il titolare non conserva i dati di chi la usa e non li usa per
+profilare nessuno. Da parte sua ci sono solo due eventuali trattamenti: il
+transito tecnico delle ricerche per ISBN attraverso il «proxy» (un
+intermediario tra l'app e i cataloghi), **soltanto nel caso venissero
+attivate** (vedi «Il proxy di Katáloga»), e i messaggi che eventualmente gli
+scrivi (vedi «Se scrivi al titolare»).
 
 ### Titolare del trattamento
 
-Gianmarco Florio, autore di Katáloga: <giaflogit@gmail.com>.
+Gianmarco Florio, autore di Katáloga: <giaflogit@gmail.com>. In questa informativa, «il titolare» indica Gianmarco Florio.
 
 ### Dove stanno i tuoi dati
 
@@ -31,7 +31,7 @@ dispositivo solo:
 - nei file di backup che salvi tu, dove scegli tu;
 - nel tuo Google Drive, se colleghi la sincronizzazione.
 
-L'autore non riceve mai la tua biblioteca.
+Il titolare non riceve mai la tua biblioteca.
 
 ### Sincronizzazione con Google Drive (facoltativa)
 
@@ -40,17 +40,17 @@ nel tuo Drive, in una cartella «Katáloga», per averla uguale su più
 dispositivi. Katáloga chiede a Google il permesso più ristretto (`drive.file`):
 può vedere e modificare solo i file che crea lei, non gli altri tuoi file. I
 dati vanno direttamente dal dispositivo al tuo Drive, senza passare da server
-dell'autore. I tuoi libri stanno così nel servizio di Google, secondo i
+del titolare. I tuoi libri stanno così nel servizio di Google, secondo i
 termini e l'informativa di Google (<https://policies.google.com/privacy>):
-l'autore non li riceve né li vede, e Katáloga non li invia a nessun altro.
+il titolare non li riceve né li vede, e Katáloga non li invia a nessun altro.
 Puoi scollegare il Drive quando vuoi, dall'app o dalle impostazioni del tuo account
 Google.
 
-Sul sito, lo script di accesso di Google (accounts.google.com) si scarica solo
-quando apri la pagina della sincronizzazione, per poterti far accedere al tuo
-account, o quando la sincronizzazione è già attiva: chi non la usa non
-contatta Google. I cookie che lo script può usare servono all'accesso a
-Google che chiedi tu: sono strettamente necessari a un servizio che hai
+Sul sito, lo script di accesso di Google (<https://accounts.google.com>) si
+scarica solo quando apri la pagina della sincronizzazione, per poterti far
+accedere al tuo account, o quando la sincronizzazione è già attiva: chi non la
+usa non contatta Google. I cookie che lo script può usare servono all'accesso
+a Google che chiedi tu: sono strettamente necessari a un servizio che hai
 richiesto esplicitamente, e per questo non serve un consenso separato (art.
 122 del Codice in materia di protezione dei dati personali, che recepisce
 l'art. 5, par. 3 della direttiva ePrivacy). Li gestisce Google, secondo la
@@ -71,15 +71,16 @@ riempie solo il campo ISBN. La scelta vale per il dispositivo su cui la fai.
 Finché la ricerca è spenta, nessun dato parte verso i cataloghi o verso il
 proxy.
 
-Quando aggiungi un libro con il codice a barre o scrivendo l'ISBN, Katáloga
-cerca i dati del libro (titolo, autori, editore, anno, pagine, lingua,
-collana, descrizione e copertina) in questi cataloghi pubblici e gratuiti:
+Se la ricerca online è accesa e abilitata, quando aggiungi un libro – con il
+codice a barre o scrivendo l'ISBN – Katáloga cerca i dati del libro (titolo,
+autori, editore, anno, pagine, lingua, collana, descrizione e copertina) in
+questi cataloghi pubblici e gratuiti:
 
 | Servizio | Gestito da | Indirizzo |
 |---|---|---|
-| OPAC SBN, catalogo del Servizio Bibliotecario Nazionale | Istituto Centrale per il Catalogo Unico (ICCU), Ministero della Cultura | opac.sbn.it |
-| Google Books | Google | www.googleapis.com, books.google.com |
-| Open Library | Internet Archive | openlibrary.org, covers.openlibrary.org, archive.org |
+| OPAC SBN, catalogo del Servizio Bibliotecario Nazionale | Istituto Centrale per il Catalogo Unico (ICCU), Ministero della Cultura | <https://opac.sbn.it> |
+| Google Books | Google | `www.googleapis.com` (indirizzo tecnico), <https://books.google.com> |
+| Open Library | Internet Archive | <https://openlibrary.org>, <https://covers.openlibrary.org>, <https://archive.org> |
 
 Ogni ricerca interroga tutti e tre i cataloghi insieme, e poi scarica la
 copertina dal primo che ne ha una.
@@ -116,7 +117,7 @@ Ogni catalogo usa le richieste che riceve come titolare autonomo del
 trattamento, secondo la propria informativa (per esempio quella di Google:
 <https://policies.google.com/privacy>). Il catalogo SBN è gestito in Italia.
 Google e Internet Archive (Open Library) hanno sede negli Stati Uniti e
-possono trattare i dati anche lì: l'autore non controlla questi
+possono trattare i dati anche lì: il titolare non controlla questi
 trasferimenti.
 
 #### Quando parte la ricerca
@@ -130,8 +131,8 @@ scelto. Non ci sono altre ricerche online.
 ### Il proxy di Katáloga
 
 **Che cos'è.** Un piccolo servizio su Cloudflare Workers, all'indirizzo
-kataloga-ponte.giaflogit.workers.dev, gestito dall'autore. Il codice sorgente
-è pubblicato nel repository del progetto, in `tools/catalog-bridge/`
+<https://kataloga-ponte.giaflogit.workers.dev>, gestito dal titolare. Il codice
+sorgente è pubblicato nel repository del progetto, in `tools/catalog-bridge/`
 (<https://github.com/giaflogit/kataloga/tree/main/tools/catalog-bridge>).
 
 **Quando si usa.** A ogni ricerca tramite ISBN, e solo per quella: dall'app
@@ -139,10 +140,10 @@ Android per la parte su Google Books; dal sito per le ricerche nel catalogo
 SBN e su Google Books e per scaricare la copertina (vedi la tabella in «Cosa
 ricevono i cataloghi»).
 
-**Perché.** Il browser non lascia al sito leggere il catalogo SBN né scaricare
-le immagini di Google Books direttamente. Inoltre Google Books risponde in
-modo affidabile solo a chi usa una chiave: la chiave di Katáloga sta nel
-proxy, non nell'app, e identifica Katáloga, non chi la usa.
+**Perché.** Il browser non lascia leggere direttamente il catalogo SBN né
+scaricare le immagini di Google Books. Inoltre Google Books risponde in modo
+affidabile solo a chi usa una chiave: la chiave di Katáloga risiede nel proxy,
+non nell'app, e identifica Katáloga, non chi la usa.
 
 **Quali dati ci passano.** Questo è l'elenco completo, a cui rimandano le
 altre parti dell'informativa:
@@ -166,27 +167,37 @@ Nient'altro: né la tua biblioteca, né account.
   non rende illecite le ricerche fatte prima (art. 7, par. 3 GDPR);
 - la sicurezza del proxy e la protezione della chiave di Katáloga da abusi
   (per esempio accettare solo le richieste del sito e dell'app di Katáloga):
-  è un legittimo interesse dell'autore, art. 6, par. 1, lett. f del GDPR. A
+  è un legittimo interesse del titolare, art. 6, par. 1, lett. f del GDPR. A
   questa parte puoi opporti in qualsiasi momento (art. 21 GDPR).
 
-Per poter dimostrare il consenso (art. 7, par. 1 GDPR), Katáloga salva **solo
-sul tuo dispositivo** la tua scelta (sì o no), con data e ora, la data
-dell'informativa a cui si riferisce e la versione dell'app. Questa
-informazione non va nei backup, nel Drive né all'autore: se ti serve, la puoi
-mostrare tu.
+**Come si dimostra il consenso.** Il GDPR chiede al titolare di poter
+dimostrare il consenso (art. 7, par. 1). Il titolare però non identifica chi
+fa le ricerche, e la legge non lo obbliga a raccogliere dati al solo scopo di
+identificarlo (art. 11, par. 1); anche le linee guida dell'EDPB sul consenso
+(05/2020, par. 106) chiedono che dimostrarlo non porti a trattare più dati del
+necessario. Per questo il titolare non tiene un registro dei consensi, e il
+consenso è documentato in tre modi:
+- Katáloga salva **solo sul tuo dispositivo** la tua scelta (sì o no), con
+  data e ora, la data dell'informativa a cui si riferisce e la versione
+  dell'app; questa informazione non va nei backup, nel Drive né al titolare, e
+  se serve la puoi mostrare tu;
+- il codice dell'app, pubblico su GitHub, mostra che la ricerca online non
+  parte finché non la attivi;
+- il testo della domanda e di questa informativa, con tutte le versioni
+  precedenti, resta pubblico su GitHub.
 
-Il trattamento è ridotto al minimo: avviene solo quando cerchi un libro,
+**Il trattamento è ridotto al minimo**: avviene solo quando cerchi un libro,
 riguarda solo i dati necessari a inoltrare la richiesta e a restituirti la
-risposta, e i dati non vengono conservati. L'autore non usa questi dati per
+risposta, e i dati non vengono conservati. Il titolare non usa questi dati per
 altri scopi: niente profili, statistiche o pubblicità. Spegnendo
 l'interruttore «Ricerca online nei cataloghi» in ⋮ › Privacy il dispositivo
-non manda più nulla al proxy. Puoi anche scrivere all'autore.
+non manda più nulla al proxy.
 
 **Quanto restano.** Solo il tempo di inoltrare la richiesta e restituire la
 risposta: i dati **non vengono salvati** dal proxy. Il codice del proxy non
-contiene istruzioni per registrare le richieste, l'autore non conserva né
+contiene istruzioni per registrare le richieste, il titolare non conserva né
 consulta registri delle richieste, e i registri del servizio di Cloudflare
-(Workers Logs) sono disattivati. Cloudflare mostra all'autore solo statistiche
+(Workers Logs) sono disattivati. Cloudflare mostra al titolare solo statistiche
 che, secondo quanto dichiarato da Cloudflare, sono aggregate (numero di
 richieste e zona geografica approssimativa) e non permettono di identificare
 nessuno. Cloudflare può però conservare per conto proprio dati tecnici per la
@@ -194,7 +205,7 @@ sicurezza della sua rete (vedi «Chi altro li tratta»).
 
 **Chi altro li tratta.** Cloudflare, Inc. ha due ruoli distinti:
 
-- per far funzionare il proxy tratta i dati per conto dell'autore, come
+- per far funzionare il proxy tratta i dati per conto del titolare, come
   responsabile del trattamento, secondo il suo accordo sul trattamento dei
   dati (<https://www.cloudflare.com/cloudflare-customer-dpa/>): li usa solo
   per fornire il servizio, non per il marketing;
@@ -215,13 +226,13 @@ proxy non risponde, l'app non li interroga direttamente.
 
 ### Il sito e i download
 
-Il sito (giaflogit.github.io/kataloga) e i file dell'app sono ospitati da
-GitHub. Come ogni servizio di hosting, GitHub riceve l'indirizzo IP di chi
-apre il sito o scarica l'app; vale l'informativa di GitHub:
+Il sito (<https://giaflogit.github.io/kataloga/>) e i file dell'app sono
+ospitati da GitHub. Come ogni servizio di hosting, GitHub riceve l'indirizzo
+IP di chi apre il sito o scarica l'app; vale l'informativa di GitHub:
 <https://docs.github.com/site-policy/privacy-policies/github-general-privacy-statement>.
 
 Aprendo il sito, il browser contatta solo GitHub. Anche i caratteri sono nel
-sito stesso, compresi quelli di riserva per le emoji e per le altre scritture
+sito stesso, compresi quelli di riserva per le emoji e per gli altri alfabeti
 (cinese, arabo…): non vengono chiesti a Google Fonts. Gli altri servizi si
 contattano solo quando usi la ricerca per ISBN o la sincronizzazione, come
 descritto in «Ricerca per ISBN» e «Sincronizzazione con Google Drive».
@@ -254,22 +265,22 @@ browser); le immagini non vengono salvate né inviate a nessuno.
 
 ### Minori
 
-Katáloga non è rivolta ai minori di 14 anni, e l'autore non raccoglie
+Katáloga non è rivolta ai minori di 14 anni, e il titolare non raccoglie
 consapevolmente dati che li riguardano. Chi ha meno di 14 anni non può dare da
 solo il consenso alla ricerca online: serve chi esercita la responsabilità
 genitoriale (art. 8 GDPR e art. 2-quinquies del Codice in materia di
 protezione dei dati personali).
 
-### Se scrivi all'autore
+### Se scrivi al titolare
 
-Se scrivi all'autore (per esempio a <giaflogit@gmail.com>, per esercitare i
+Se scrivi al titolare (per esempio a <giaflogit@gmail.com>, per esercitare i
 tuoi diritti o per una domanda), riceve il tuo indirizzo email, il nome se lo
 indichi e il contenuto del messaggio. Li usa solo per risponderti e, se serve,
 per dimostrare di averti risposto; non li usa per altri scopi e non li passa a
 nessuno. Base giuridica: per le richieste sui tuoi diritti, l'obbligo di legge
 di rispondere (art. 6, par. 1, lett. c e articoli 12-22 GDPR); per le altre
 domande, il legittimo interesse a rispondere a chi scrive (art. 6, par. 1,
-lett. f). I messaggi restano nella casella Gmail dell'autore, quindi anche nei
+lett. f). I messaggi restano nella casella Gmail del titolare, quindi anche nei
 servizi di Google, secondo l'informativa di Google, e vengono **cancellati
 entro 2 anni** dalla chiusura della richiesta.
 
@@ -277,10 +288,10 @@ entro 2 anni** dalla chiusura della richiesta.
 
 I dati che inserisci in Katáloga restano sul tuo dispositivo (e, se lo
 scegli, nel tuo Google Drive): li gestisci tu, e puoi consultarli,
-modificarli, esportarli o cancellarli in qualsiasi momento dall'app. L'autore
+modificarli, esportarli o cancellarli in qualsiasi momento dall'app. Il titolare
 non riceve né conserva questi dati.
 
-L'unico servizio dell'autore da cui possono transitare dati è il proxy, che
+L'unico servizio del titolare da cui possono transitare dati è il proxy, che
 si usa **a ogni ricerca tramite ISBN, e solo per quella**:
 
 - dall'app Android, per la parte di ricerca su Google Books;
@@ -289,14 +300,14 @@ si usa **a ogni ricerca tramite ISBN, e solo per quella**:
 
 In ogni ricerca passano dal proxy solo i dati elencati sopra, in «Il proxy di
 Katáloga» › «Quali dati ci passano». I dati transitano nell'istanza Cloudflare creata a
-questo fine dall'autore ma **non vengono salvati** dal proxy (per i dati che
+questo fine dal titolare ma **non vengono salvati** dal proxy (per i dati che
 Cloudflare tratta per conto proprio vedi «Chi altro li tratta»).
 
 Puoi chiedere l'accesso ai tuoi dati, la rettifica, la cancellazione, la
 limitazione del trattamento e la portabilità (articoli 15-20 del GDPR), e
 opporti alla parte di trattamento basata sul legittimo interesse (articolo 21),
 oppure fare domande sulla privacy,
-scrivendo a <giaflogit@gmail.com>. L'autore risponde senza ritardo e comunque
+scrivendo a <giaflogit@gmail.com>. Il titolare risponde senza ritardo e comunque
 entro un mese; solo per richieste complesse il termine può allungarsi di altri
 due mesi, e in quel caso te lo dice entro il primo mese (articolo 12).
 
@@ -304,11 +315,11 @@ Il consenso alla ricerca online lo revochi da solo, in ogni momento,
 spegnendo l'interruttore «Ricerca online nei cataloghi» in ⋮ › Privacy
 (articolo 7, par. 3).
 
-Poiché i dati che passano dal proxy non vengono conservati, l'autore potrebbe
+Poiché i dati che passano dal proxy non vengono conservati, il titolare potrebbe
 non essere in grado di identificarti tra chi ha fatto una ricerca. In quel
 caso, come prevede l'articolo 11 del GDPR, i diritti degli articoli 15-20 non
 si applicano, salvo che tu fornisca informazioni aggiuntive che permettano di
-identificarti; l'autore te lo dirà nella risposta.
+identificarti; il titolare te lo dirà nella risposta.
 
 Puoi inoltre proporre reclamo al Garante per la protezione dei dati personali
 (<https://www.garanteprivacy.it>) o all'autorità di controllo del paese in cui
@@ -316,12 +327,12 @@ vivi.
 
 ### Dati conservati in futuro e violazioni
 
-Oggi l'autore non conserva dati personali di chi usa Katáloga, a parte i
-messaggi che riceve (vedi «Se scrivi all'autore»). Se in futuro dovesse
+Oggi il titolare non conserva dati personali di chi usa Katáloga, a parte i
+messaggi che riceve (vedi «Se scrivi al titolare»). Se in futuro dovesse
 conservarne altri, aggiornerà prima questa informativa e lo comunicherà
 nell'app.
 
-In caso di violazione di dati personali, l'autore la notificherà al Garante
+In caso di violazione di dati personali, il titolare la notificherà al Garante
 entro 72 ore da quando ne viene a conoscenza, salvo che sia improbabile che
 presenti un rischio per le persone, e, se il rischio è elevato, la
 comunicherà anche alle persone interessate (articoli 33 e 34 del GDPR).
@@ -342,20 +353,20 @@ Per domande sulla privacy: <giaflogit@gmail.com>. Per altre segnalazioni:
 
 **Your privacy is essential to Katáloga!**
 
-Last updated: 5 December 2026.
+Last updated: 6 December 2026.
 
 Katáloga is a free (GPLv3) app for cataloguing the books and magazines you
 have at home. It requires no registration or account, shows no ads and uses no
-statistics. The author does not keep any data about the people who use it and
-does not use it to profile anyone. On the author's side there are only two
-kinds of processing: the technical transit of ISBN searches through the
-"proxy" (an intermediary between the app and the catalogues), **and only if
-they are turned on** (see "The Katáloga proxy"); and any messages you write to
-the author (see "If you write to the author").
+statistics. The controller does not keep any data about the people who use it and
+does not use it to profile anyone. On the controller's side there are only two
+possible kinds of processing: the technical transit of ISBN searches through
+the "proxy" (an intermediary between the app and the catalogues), **only if
+they are turned on** (see "The Katáloga proxy"), and any messages you write to
+the controller (see "If you write to the controller").
 
 ### Data controller
 
-Gianmarco Florio, author of Katáloga: <giaflogit@gmail.com>.
+Gianmarco Florio, author of Katáloga: <giaflogit@gmail.com>. In this privacy notice, "the controller" means Gianmarco Florio.
 
 ### Where your data is
 
@@ -367,7 +378,7 @@ device:
 - in the backup files you save, wherever you choose;
 - in your Google Drive, if you turn on sync.
 
-The author never receives your library.
+The controller never receives your library.
 
 ### Sync with Google Drive (optional)
 
@@ -376,20 +387,20 @@ copied to your Drive, in a "Katáloga" folder, so that it is the same on
 several devices. Katáloga asks Google for the narrowest permission
 (`drive.file`): it can only see and change the files it creates, not your
 other files. Data goes straight from the device to your Drive, without
-passing through any server of the author's. Your books are therefore kept in
+passing through any server of the controller's. Your books are therefore kept in
 Google's service, under Google's terms and privacy policy
-(<https://policies.google.com/privacy>): the author neither receives nor sees
+(<https://policies.google.com/privacy>): the controller neither receives nor sees
 them, and Katáloga does not send them to anyone else. You can disconnect Drive whenever you like,
 from the app or from your Google account settings.
 
-On the website, Google's sign-in script (accounts.google.com) is downloaded
-only when you open the sync page, so that you can sign in to your account, or
-when sync is already turned on: if you don't use it, Google is not contacted.
-The cookies the script may use serve the Google sign-in you ask for: they are
-strictly necessary for a service you explicitly requested, so no separate
-consent is needed (Article 122 of the Italian Personal Data Protection Code,
-implementing Article 5(3) of the ePrivacy Directive). Google manages them
-under its own privacy policy; Katáloga does not read or use them.
+On the website, Google's sign-in script (<https://accounts.google.com>) is
+downloaded only when you open the sync page, so that you can sign in to your
+account, or when sync is already turned on: if you don't use it, Google is not
+contacted. The cookies the script may use serve the Google sign-in you ask
+for: they are strictly necessary for a service you explicitly requested, so no
+separate consent is needed (Article 122 of the Italian Personal Data
+Protection Code, implementing Article 5(3) of the ePrivacy Directive). Google
+manages them under its own privacy policy; Katáloga does not read or use them.
 
 ### ISBN search (optional)
 
@@ -406,15 +417,16 @@ fills in the ISBN field. The choice applies to the device you make it on. As
 long as the search is off, no data is sent to the catalogues or to the
 proxy.
 
-When you add a book by scanning its barcode or typing its ISBN, Katáloga
-looks up the book's details (title, authors, publisher, year, pages,
-language, series, description and cover) in these free public catalogues:
+If online search is on and enabled, when you add a book – by scanning its
+barcode or typing its ISBN – Katáloga looks up the book's details (title,
+authors, publisher, year, pages, language, series, description and cover) in
+these free public catalogues:
 
 | Service | Run by | Address |
 |---|---|---|
-| OPAC SBN, catalogue of the Italian National Library Service | Istituto Centrale per il Catalogo Unico (ICCU), Italian Ministry of Culture | opac.sbn.it |
-| Google Books | Google | www.googleapis.com, books.google.com |
-| Open Library | Internet Archive | openlibrary.org, covers.openlibrary.org, archive.org |
+| OPAC SBN, catalogue of the Italian National Library Service | Istituto Centrale per il Catalogo Unico (ICCU), Italian Ministry of Culture | <https://opac.sbn.it> |
+| Google Books | Google | `www.googleapis.com` (technical address), <https://books.google.com> |
+| Open Library | Internet Archive | <https://openlibrary.org>, <https://covers.openlibrary.org>, <https://archive.org> |
 
 Every search queries all three catalogues together, then downloads the cover
 from the first one that has it.
@@ -451,7 +463,7 @@ Each catalogue uses the requests it receives as an independent controller,
 under its own privacy policy (for example Google's:
 <https://policies.google.com/privacy>). The SBN catalogue is run in Italy.
 Google and the Internet Archive (Open Library) are based in the United States
-and may process the data there too: the author does not control these
+and may process the data there too: the controller has no control over these
 transfers.
 
 #### When the search starts
@@ -465,8 +477,8 @@ searches.
 ### The Katáloga proxy
 
 **What it is.** A small service on Cloudflare Workers, at
-kataloga-ponte.giaflogit.workers.dev, run by the author. Its source code is
-published in the project's repository, in `tools/catalog-bridge/`
+<https://kataloga-ponte.giaflogit.workers.dev>, run by the controller. Its source
+code is published in the project's repository, in `tools/catalog-bridge/`
 (<https://github.com/giaflogit/kataloga/tree/main/tools/catalog-bridge>).
 
 **When it is used.** For every ISBN search, and only for that: from the
@@ -474,10 +486,10 @@ Android app for the Google Books part; from the website for searches in the
 SBN catalogue and in Google Books and to download the cover (see the table in
 "What the catalogues receive").
 
-**Why.** The browser does not let the website read the SBN catalogue or
-download Google Books images directly. Also, Google Books only answers
-reliably to those who use a key: Katáloga's key is kept in the proxy, not in
-the app, and it identifies Katáloga, not the person using it.
+**Why.** The browser does not allow reading the SBN catalogue or downloading
+Google Books images directly. Also, Google Books only answers reliably to
+those who use a key: Katáloga's key resides in the proxy, not in the app, and
+it identifies Katáloga, not the person using it.
 
 **What data passes through it.** This is the complete list, which the other
 parts of this notice refer to:
@@ -502,27 +514,37 @@ Nothing else: not your library, and no account.
   searches made before unlawful (Article 7(3) GDPR);
 - the security of the proxy and the protection of Katáloga's key from abuse
   (for example, accepting only requests from Katáloga's website and app):
-  this is a legitimate interest of the author's, Article 6(1)(f) GDPR. You
+  this is a legitimate interest of the controller's, Article 6(1)(f) GDPR. You
   can object to this part at any time (Article 21 GDPR).
 
-To be able to demonstrate consent (Article 7(1) GDPR), Katáloga saves your
-choice (yes or no) **only on your device**, with date and time, the date of
-the privacy notice it refers to and the app version. This information does
-not go into backups, Drive or to the author: if you need it, you can show it
-yourself.
+**How consent is demonstrated.** The GDPR requires the controller to be able
+to demonstrate consent (Article 7(1)). However, the controller does not
+identify the people who search, and the law does not require collecting data
+for the sole purpose of identifying them (Article 11(1)); the EDPB guidelines
+on consent (05/2020, paragraph 106) also ask that demonstrating it should not
+lead to processing more data than necessary. For this reason the controller
+keeps no record of consents, and consent is documented in three ways:
+- Katáloga saves your choice (yes or no) **only on your device**, with date
+  and time, the date of the privacy notice it refers to and the app version;
+  this information does not go into backups, Drive or to the controller, and
+  if needed you can show it yourself;
+- the app's code, public on GitHub, shows that the online search does not
+  start until you turn it on;
+- the text of the question and of this privacy notice, with all previous
+  versions, stays public on GitHub.
 
-The processing is kept to a minimum: it only happens when you look up a book,
-it only covers the data needed to pass on the request and return the answer
-to you, and the data is not kept. The author does not use this data for any
-other purpose: no profiles, statistics or advertising. By turning off the
+**The processing is kept to a minimum**: it only happens when you look up a
+book, it only covers the data needed to pass on the request and return the
+answer to you, and the data is not kept. The controller does not use this data for
+any other purpose: no profiles, statistics or advertising. By turning off the
 "Online search in the catalogues" switch in ⋮ › Privacy, the device sends
-nothing more to the proxy. You can also write to the author.
+nothing more to the proxy.
 
 **How long it is kept.** Only as long as it takes to forward the request and
 return the answer: the data **is not stored** by the proxy. The proxy's code
-contains no instructions to log requests, the author does not keep or look at
+contains no instructions to log requests, the controller does not keep or look at
 request logs, and the logs of Cloudflare's service (Workers Logs) are turned
-off. Cloudflare only shows the author statistics that, according to
+off. Cloudflare only shows the controller statistics that, according to
 Cloudflare, are aggregate (number of requests and approximate geographic area)
 and do not allow anyone to be identified. Cloudflare may however keep
 technical data on its own account for the security of its network (see "Who
@@ -530,7 +552,7 @@ else processes it").
 
 **Who else processes it.** Cloudflare, Inc. has two separate roles:
 
-- to run the proxy, it processes the data on the author's behalf, as a
+- to run the proxy, it processes the data on the controller's behalf, as a
   processor, under its data processing addendum
   (<https://www.cloudflare.com/cloudflare-customer-dpa/>): it uses it only to
   provide the service, not for marketing;
@@ -551,14 +573,15 @@ proxy. If the proxy does not answer, the app does not query them directly.
 
 ### The website and downloads
 
-The website (giaflogit.github.io/kataloga) and the app files are hosted by
-GitHub. Like any hosting service, GitHub receives the IP address of whoever
-opens the website or downloads the app; GitHub's privacy statement applies:
+The website (<https://giaflogit.github.io/kataloga/>) and the app files are
+hosted by GitHub. Like any hosting service, GitHub receives the IP address of
+whoever opens the website or downloads the app; GitHub's privacy statement
+applies:
 <https://docs.github.com/site-policy/privacy-policies/github-general-privacy-statement>.
 
 When you open the website, the browser only contacts GitHub. The fonts are on
 the website itself too, including the fallback ones for emoji and other
-scripts (Chinese, Arabic…): they are not requested from Google Fonts. Other
+alphabets (Chinese, Arabic…): they are not requested from Google Fonts. Other
 services are contacted only when you use the ISBN search or sync, as described
 in "ISBN search" and "Sync with Google Drive".
 
@@ -590,22 +613,22 @@ not saved or sent to anyone.
 
 ### Children
 
-Katáloga is not meant for children under 14, and the author does not
+Katáloga is not meant for children under 14, and the controller does not
 knowingly collect data about them. Children under 14 cannot give consent to
 the online search on their own: it takes the holder of parental
 responsibility (Article 8 GDPR and Article 2-quinquies of the Italian Personal
 Data Protection Code).
 
-### If you write to the author
+### If you write to the controller
 
-If you write to the author (for example at <giaflogit@gmail.com>, to exercise
-your rights or to ask a question), the author receives your email address,
+If you write to the controller (for example at <giaflogit@gmail.com>, to exercise
+your rights or to ask a question), the controller receives your email address,
 your name if you give it and the content of the message. They are used only
 to answer you and, if needed, to show that you were answered; they are not
 used for anything else and are not passed on to anyone. Legal basis: for
 requests about your rights, the legal obligation to answer (Article 6(1)(c)
 and Articles 12-22 GDPR); for other questions, the legitimate interest in
-answering whoever writes (Article 6(1)(f)). Messages stay in the author's
+answering whoever writes (Article 6(1)(f)). Messages stay in the controller's
 Gmail inbox, and so also in Google's services, under Google's privacy policy,
 and are **deleted within 2 years** of the request being closed.
 
@@ -613,9 +636,9 @@ and are **deleted within 2 years** of the request being closed.
 
 The data you enter in Katáloga stays on your device (and, if you choose, in
 your Google Drive): you manage it, and you can view, change, export or delete
-it at any time from the app. The author does not receive or keep this data.
+it at any time from the app. The controller does not receive or keep this data.
 
-The only service of the author's that data can pass through is the proxy,
+The only service of the controller's that data can pass through is the proxy,
 which is used **for every ISBN search, and only for that**:
 
 - from the Android app, for the Google Books part of the search;
@@ -624,7 +647,7 @@ which is used **for every ISBN search, and only for that**:
 
 In every search only the data listed above, in "The Katáloga proxy" › "What
 data passes through it", goes through the proxy. The data passes through the Cloudflare
-instance the author created for this purpose but **is not stored** by the
+instance the controller created for this purpose but **is not stored** by the
 proxy (for the data Cloudflare processes on its own account, see "Who else
 processes it").
 
@@ -632,7 +655,7 @@ You can ask for access to your data, rectification, erasure, restriction of
 processing and portability (Articles 15-20 GDPR), and object to the part of
 the processing based on legitimate interest (Article 21), or ask privacy
 questions, by writing to
-<giaflogit@gmail.com>. The author answers without delay and in any case
+<giaflogit@gmail.com>. The controller answers without delay and in any case
 within one month; only for complex requests can this be extended by two more
 months, and in that case you are told within the first month (Article 12).
 
@@ -640,11 +663,11 @@ You withdraw your consent to the online search yourself, at any time, by
 turning off the "Online search in the catalogues" switch in ⋮ › Privacy
 (Article 7(3)).
 
-Since the data passing through the proxy is not kept, the author may not be
+Since the data passing through the proxy is not kept, the controller may not be
 able to identify you among the people who searched. In that case, as
 Article 11 GDPR provides, the rights of Articles 15-20 do not apply, unless
 you provide additional information that allows you to be identified; the
-author will tell you so in the answer.
+controller will tell you so in the answer.
 
 You can also lodge a complaint with the Italian data protection authority,
 the Garante per la protezione dei dati personali
@@ -653,12 +676,12 @@ country where you live.
 
 ### Data kept in the future and breaches
 
-Today the author keeps no personal data about the people who use Katáloga,
-apart from the messages received (see "If you write to the author"). If the
-author ever needed to keep any other data, this notice would be updated first
+Today the controller keeps no personal data about the people who use Katáloga,
+apart from the messages received (see "If you write to the controller"). If the
+controller ever needed to keep any other data, this notice would be updated first
 and the app would say so.
 
-In case of a personal data breach, the author will notify the Garante within
+In case of a personal data breach, the controller will notify the Garante within
 72 hours of becoming aware of it, unless it is unlikely to result in a risk
 to people, and, if the risk is high, will also tell the people concerned
 (Articles 33 and 34 GDPR).
