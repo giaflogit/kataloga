@@ -47,7 +47,7 @@ void main() {
       links('vedi https://www.gnu.org/licenses/.'),
       'https://www.gnu.org/licenses/ → https://www.gnu.org/licenses/',
     );
-    expect(links('art. 6.1.b GDPR, sezione 15, ⋮ › Note legali, Katáloga 0.2.13'), '');
+    expect(links('art. 6.1.f GDPR, Art. 6(1)(f), sezione 15, ⋮ › Note legali, Katáloga 0.2.13'), '');
   });
 
   test('tutti gli indirizzi dei testi dell\'app diventano link, in ogni lingua', () async {
@@ -61,6 +61,8 @@ void main() {
         t.privacyBridge,
         t.privacyCamera,
         t.privacyHosting,
+        t.privacyStorage,
+        t.privacySecurity,
         t.privacyRights,
         t.legalIntro,
         t.legalNoWarranty,
@@ -76,6 +78,7 @@ void main() {
         'mailto:giaflogit@gmail.com',
         'https://github.com/giaflogit/kataloga',
         'https://github.com/giaflogit/kataloga/blob/main/PRIVACY.md',
+        'https://github.com/giaflogit/kataloga/commits/main/PRIVACY.md',
         'https://opac.sbn.it',
         'https://kataloga-ponte.giaflogit.workers.dev',
         'https://cloudflare.com/privacypolicy',

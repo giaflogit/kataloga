@@ -38,8 +38,11 @@ import 'languages.dart';
 ///   Katáloga, che sta solo nel ponte e non in questo codice pubblico. Senza
 ///   chiave Google Books divide un limite giornaliero con tutte le app del
 ///   mondo che non ne hanno una, e spesso risponde "troppe richieste".
-/// Vuoto finché il ponte non c'è: allora dal sito SBN si salta e Google Books
-/// si interroga direttamente, senza chiave.
+/// Se il ponte non risponde, quella parte della ricerca non dà risultati:
+/// non si chiede mai direttamente, così i cataloghi raggiunti dal ponte non
+/// vedono l'indirizzo IP di chi cerca (lo promette l'informativa privacy).
+/// Vuoto solo nei test: allora dal sito SBN si salta e Google Books si
+/// interroga direttamente, senza chiave.
 const catalogBridge = 'https://kataloga-ponte.giaflogit.workers.dev';
 
 /// I cataloghi online in cui si cerca un ISBN. Sono tutti gratuiti e
@@ -217,12 +220,12 @@ class BookLookup {
 
   Future<Uint8List?> _downloadCover(String url) async {
     // Dal sito il browser non lascia scaricare le immagini da altri indirizzi
-    // (Google Books non dà il permesso): le copertine passano dal ponte. Se il
-    // ponte non le dà, si prova comunque direttamente.
+    // (Google Books non dà il permesso): le copertine passano dal ponte, e
+    // solo da lì. Se il ponte non le dà, niente copertina: chiederla
+    // direttamente farebbe vedere l'indirizzo IP a Google o a Open Library.
     final bridge = this.bridge;
     if (_web && bridge != null) {
-      final cover = await _fetchCover(bridge.replace(path: '/cover', queryParameters: {'url': url}));
-      if (cover != null) return cover;
+      return _fetchCover(bridge.replace(path: '/cover', queryParameters: {'url': url}));
     }
     return _fetchCover(Uri.parse(url));
   }
@@ -274,14 +277,12 @@ class BookLookup {
     final bridge = this.bridge;
     if (bridge != null) {
       // Dal ponte, con la chiave di Katáloga. I campi da restituire li
-      // sceglie il ponte, che accetta solo la ricerca per ISBN.
-      try {
-        final json = await _getJson(bridge.replace(path: '/books/v1/volumes', queryParameters: {'q': query}));
-        return parseGoogle(json, isbn13);
-      } catch (e) {
-        // Ponte spento o irraggiungibile: si chiede direttamente, senza chiave.
-        debugPrint('Google Books dal ponte non ha risposto ($e): provo direttamente');
-      }
+      // sceglie il ponte, che accetta solo la ricerca per ISBN. Se il ponte
+      // non risponde, Google Books risulta «non raggiungibile» (si può
+      // riprovare): non si chiede direttamente, perché Google vedrebbe
+      // l'indirizzo IP di chi cerca.
+      final json = await _getJson(bridge.replace(path: '/books/v1/volumes', queryParameters: {'q': query}));
+      return parseGoogle(json, isbn13);
     }
     final json = await _getJson(Uri.https('www.googleapis.com', '/books/v1/volumes', {
       'q': query,

@@ -19,7 +19,9 @@ Il ponte inoltra solo la ricerca per ISBN, la scheda completa SBN e le
 copertine, risponde solo al sito di Katáloga e all'app (che si presenta come
 `Kataloga/…`), non salva e non registra niente. Il piano gratuito di Cloudflare arriva a 100.000
 richieste al giorno; oltre, il ponte smette di rispondere fino al giorno dopo
-e l'app chiede a Google Books direttamente, senza chiave. Non costa nulla.
+e le ricerche che passano da qui non danno risultati: l'app non chiede mai
+direttamente ai cataloghi, perché vedrebbero l'indirizzo IP di chi cerca. Non
+costa nulla.
 
 ## Come si mette in funzione
 
