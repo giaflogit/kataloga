@@ -66,40 +66,41 @@ collana, descrizione e copertina) in questi cataloghi pubblici e gratuiti:
 | Open Library | Internet Archive | openlibrary.org, covers.openlibrary.org, archive.org |
 
 Ogni ricerca interroga tutti e tre i cataloghi insieme, e poi scarica la
-copertina dal primo che ne ha una. Una parte della ricerca passa sempre dal
-proxy di Katáloga (descritto sotto), il resto parte direttamente dal tuo
-dispositivo:
+copertina dal primo che ne ha una.
 
-| | App Android | Sito |
-|---|---|---|
-| Catalogo SBN | direttamente | attraverso il proxy |
-| Google Books | attraverso il proxy | attraverso il proxy |
-| Open Library | direttamente | direttamente |
-| Copertina (da Google Books o Open Library) | direttamente | attraverso il proxy |
+#### Cosa ricevono i cataloghi
+
+Nella richiesta Katáloga mette solo il codice ISBN del libro cercato, mai il
+contenuto della tua biblioteca.
+
+Quando la richiesta parte **direttamente dal tuo dispositivo**, il catalogo
+vede anche, come succede con qualsiasi sito, il tuo **indirizzo IP** e alcuni
+dati tecnici della connessione: il tipo di browser oppure il nome e la
+versione dell'app. Quando invece passa **dal proxy** (descritto sotto), il
+catalogo vede solo il proxy e non te.
+
+| | Catalogo SBN | Google Books | Open Library | Copertina |
+|---|---|---|---|---|
+| **Ricerca dall'app Android** | ISBN e il tuo IP | solo l'ISBN (tramite proxy) | ISBN e il tuo IP | il tuo IP (a chi la ospita: Google o Open Library) |
+| **Ricerca dal sito web** | solo l'ISBN (tramite proxy) | solo l'ISBN (tramite proxy) | ISBN e il tuo IP | niente di tuo (tramite proxy) |
+
+Dove compare «il tuo IP», il catalogo riceve anche alcuni dati tecnici della
+connessione: il tipo di browser, oppure il nome e la versione dell'app.
 
 Se il proxy non risponde, quella parte della ricerca non dà risultati (per
 esempio manca la copertina): l'app non prova a chiedere direttamente ai
 cataloghi.
 
-Ai cataloghi viene inviato **soltanto il codice ISBN** del libro cercato (e,
-per le copertine, l'indirizzo dell'immagine). Chi riceve anche il tuo
-indirizzo IP dipende da come parte la richiesta:
+#### Come trattano questi dati
 
-- quando passa dal proxy, il catalogo riceve la richiesta dal proxy e non vede
-  il tuo indirizzo IP;
-- quando parte direttamente dal tuo dispositivo, il catalogo riceve anche
-  l'indirizzo IP della connessione e, dall'app Android, il nome e la versione
-  dell'app (come chiede Open Library). Succede dall'app Android con il
-  catalogo SBN, con Open Library e per le copertine (quindi anche con Google,
-  se la copertina è di Google Books); dal sito, solo con Open Library.
+Ogni catalogo usa le richieste che riceve come titolare autonomo del
+trattamento, secondo la propria informativa (per esempio quella di Google:
+<https://policies.google.com/privacy>). Il catalogo SBN è gestito in Italia.
+Google e Internet Archive (Open Library) hanno sede negli Stati Uniti e
+possono trattare i dati anche lì: l'autore non controlla questi
+trasferimenti.
 
-Nessun altro dato viene inviato: né il contenuto della tua biblioteca, né
-altri dati personali. Ciascun catalogo tratta le richieste che riceve come
-titolare autonomo, secondo la propria informativa, ad esempio quella di
-Google: <https://policies.google.com/privacy>. Google e Internet Archive sono
-organizzazioni con sede negli Stati Uniti e possono trattare questi dati anche
-lì; l'autore non gestisce questi trasferimenti e non può garantire su quale
-base avvengano. Il catalogo SBN è gestito in Italia.
+#### Quando parte la ricerca
 
 La ricerca parte solo quando lo chiedi tu: leggendo un codice a barre,
 scrivendo l'ISBN di un libro nuovo (anche in una copia fatta con «Duplica»),
@@ -347,40 +348,41 @@ language, series, description and cover) in these free public catalogues:
 | Open Library | Internet Archive | openlibrary.org, covers.openlibrary.org, archive.org |
 
 Every search queries all three catalogues together, then downloads the cover
-from the first one that has it. Part of the search always goes through
-the Katáloga proxy (described below), the rest goes straight from your
-device:
+from the first one that has it.
 
-| | Android app | Website |
-|---|---|---|
-| SBN catalogue | directly | through the proxy |
-| Google Books | through the proxy | through the proxy |
-| Open Library | directly | directly |
-| Cover (from Google Books or Open Library) | directly | through the proxy |
+#### What the catalogues receive
+
+In the request Katáloga puts only the ISBN of the book you look up, never the
+contents of your library.
+
+When the request goes **straight from your device**, the catalogue also sees,
+as with any website, your **IP address** and some technical data about the
+connection: the type of browser or the name and version of the app. When it
+goes **through the proxy** (described below) instead, the catalogue only sees
+the proxy, not you.
+
+| | SBN catalogue | Google Books | Open Library | Cover |
+|---|---|---|---|---|
+| **Search from the Android app** | ISBN and your IP | only the ISBN (through the proxy) | ISBN and your IP | your IP (to whoever hosts it: Google or Open Library) |
+| **Search from the website** | only the ISBN (through the proxy) | only the ISBN (through the proxy) | ISBN and your IP | nothing of yours (through the proxy) |
+
+Where "your IP" appears, the catalogue also receives some technical data about
+the connection: the type of browser, or the name and version of the app.
 
 If the proxy does not answer, that part of the search gives no results (for
 example the cover is missing): the app does not try to ask the catalogues
 directly.
 
-The catalogues receive **only the ISBN** of the book you look up (and, for
-covers, the image address). Whether they also receive your IP address depends
-on how the request is made:
+#### How they process this data
 
-- when it goes through the proxy, the catalogue receives the request from
-  the proxy and does not see your IP address;
-- when it goes straight from your device, the catalogue also receives the IP
-  address of the connection and, from the Android app, the app's name and
-  version (as Open Library asks). This happens from the Android app with the
-  SBN catalogue, with Open Library and for covers (so also with Google, if the
-  cover comes from Google Books); from the website, only with Open Library.
+Each catalogue uses the requests it receives as an independent controller,
+under its own privacy policy (for example Google's:
+<https://policies.google.com/privacy>). The SBN catalogue is run in Italy.
+Google and the Internet Archive (Open Library) are based in the United States
+and may process the data there too: the author does not control these
+transfers.
 
-No other data is sent: neither the contents of your library nor any other
-personal data. Each catalogue processes the requests it receives as an
-independent controller, under its own privacy policy, for example Google's:
-<https://policies.google.com/privacy>. Google and the Internet Archive are
-organisations based in the United States and may process this data there
-too; the author does not manage these transfers and cannot guarantee on what
-basis they happen. The SBN catalogue is run in Italy.
+#### When the search starts
 
 The search only starts when you ask for it: by scanning a barcode, typing the
 ISBN of a new book (also in a copy made with "Duplicate"), pressing the search

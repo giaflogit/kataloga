@@ -60,6 +60,8 @@ void main() {
         t.privacyIntro,
         t.privacyDrive,
         t.privacyIsbn,
+        t.privacyCatalogData,
+        t.privacyCatalogUse,
         t.privacyBridge,
         t.privacyCamera,
         t.privacyHosting,
@@ -84,6 +86,7 @@ void main() {
         'https://opac.sbn.it',
         'https://kataloga-ponte.giaflogit.workers.dev',
         'https://cloudflare.com/privacypolicy',
+        'https://policies.google.com/privacy',
         'https://garanteprivacy.it',
       }, reason: locale.toString());
     }

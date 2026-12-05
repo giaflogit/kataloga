@@ -48,6 +48,11 @@ void main() {
     await tester.runAsync(library.load);
     await open(tester, library);
     expect(find.text('Il proxy di Katáloga'), findsOneWidget);
+    expect(find.text('Cosa ricevono i cataloghi'), findsOneWidget);
+    expect(find.text('Come trattano questi dati'), findsOneWidget);
+    // Per ogni tipo di ricerca, chi vede l'indirizzo IP.
+    expect(find.textContaining('Ricerca dall\'app Android', findRichText: true), findsOneWidget);
+    expect(find.textContaining('Ricerca dal sito web', findRichText: true), findsOneWidget);
     expect(find.text('Titolare e diritti'), findsOneWidget);
     expect(find.text('Memoria del browser e cookie'), findsOneWidget);
     expect(find.text('Sicurezza, minori e modifiche'), findsOneWidget);
