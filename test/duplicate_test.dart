@@ -22,6 +22,7 @@ import 'package:http/http.dart' as http;
 import 'package:http/testing.dart';
 import 'package:kataloga/data/library.dart';
 import 'package:kataloga/lookup/book_lookup.dart';
+import 'package:kataloga/lookup/online_lookup.dart';
 import 'package:kataloga/main.dart';
 import 'package:kataloga/models/duplicate.dart';
 import 'package:kataloga/models/item.dart';
@@ -179,6 +180,12 @@ void main() {
     testWidgets('parte dai dati in comune e l\'ISBN del nuovo volume completa il resto', (tester) async {
       final (library, top, _) = (await tester.runAsync(() => twoShelves('copia-modulo')))!;
       final original = (await tester.runAsync(() => firstVolume(library, top)))!;
+      // L'utente ha già dato il consenso alla ricerca online.
+      await tester.runAsync(() => library.setOnlineLookup(true));
+      addTearDown(() {
+        onlineLookup.value = false;
+        onlineLookupAsked.value = false;
+      });
       final lookup = BookLookup(client: MockClient((request) async {
         if (request.url.host == 'opac.sbn.it' && request.url.path.endsWith('search.json')) {
           return http.Response(jsonEncode({'briefRecords': [sbnBrief(italianIsbn)]}), 200);

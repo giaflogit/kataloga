@@ -26,6 +26,7 @@ import '../lookup/online_lookup.dart';
 import '../models/book_size.dart';
 import '../models/item.dart';
 import '../models/location.dart';
+import '../version.dart';
 import 'uid.dart';
 
 /// Biblioteca locale: tiene libri, riviste e luoghi in memoria e li salva
@@ -78,7 +79,12 @@ class Library extends ChangeNotifier {
     _locations = [for (final r in locs) Location.fromMap(r.value, id: r.key)];
     await _assignMissingUids();
     language.value = await _meta.record('language').get(_db);
-    onlineLookup.value = await _meta.record('onlineLookup').get(_db) != 'off';
+    // La ricerca online è accesa solo con il consenso dato con la nuova
+    // domanda (o con l'interruttore). La vecchia impostazione 'onlineLookup',
+    // accesa di serie, non vale come consenso e si ignora.
+    _onlineLookupConsent = OnlineLookupConsent.decode(await _meta.record('onlineLookupConsent').get(_db));
+    onlineLookup.value = _onlineLookupConsent?.granted ?? false;
+    onlineLookupAsked.value = _onlineLookupConsent != null;
     _sort();
     // Librerie salvate in un formato precedente: si allineano i loro ripiani.
     for (final b in _locations.where((l) => l.isBookcase).toList()) {
@@ -672,14 +678,26 @@ class Library extends ChangeNotifier {
 
   // ------------------------------------------------- ricerca online nei cataloghi
 
-  /// Accende o spegne la ricerca online nei cataloghi su questo dispositivo
-  /// (vedi [onlineLookup]). Non si sincronizza e non va nei backup.
-  Future<void> setOnlineLookup(bool on) async {
-    if (on) {
-      await _meta.record('onlineLookup').delete(_db);
-    } else {
-      await _meta.record('onlineLookup').put(_db, 'off');
-    }
+  OnlineLookupConsent? _onlineLookupConsent;
+
+  /// L'ultima scelta sulla ricerca online, o null se non è mai stata chiesta.
+  OnlineLookupConsent? get onlineLookupConsent => _onlineLookupConsent;
+
+  /// Dà ([on] vero) o revoca il consenso alla ricerca online nei cataloghi su
+  /// questo dispositivo (vedi [onlineLookup]), salvando la scelta con data e
+  /// ora, versione dell'informativa e dell'app ([via]: 'dialog' o 'switch').
+  /// Resta solo qui: non si sincronizza e non va nei backup.
+  Future<void> setOnlineLookup(bool on, {String via = 'switch'}) async {
+    final consent = OnlineLookupConsent(
+      granted: on,
+      at: DateTime.now().toUtc(),
+      notice: privacyNoticeVersion,
+      app: appVersion,
+      via: via,
+    );
+    await _meta.record('onlineLookupConsent').put(_db, consent.encode());
+    _onlineLookupConsent = consent;
+    onlineLookupAsked.value = true;
     onlineLookup.value = on;
   }
 }

@@ -23,6 +23,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:http/http.dart' as http;
 import 'package:http/testing.dart';
 import 'package:image/image.dart' as img;
+import 'package:kataloga/data/library.dart';
 import 'package:kataloga/lookup/book_lookup.dart';
 import 'package:kataloga/lookup/cover_image.dart';
 import 'package:kataloga/lookup/isbn.dart';
@@ -67,7 +68,12 @@ const sbnFull = {
 };
 
 void main() {
-  tearDown(() => onlineLookup.value = true);
+  // Le ricerche delle prove partono come se l'utente avesse dato il consenso.
+  setUp(() => onlineLookup.value = true);
+  tearDown(() {
+    onlineLookup.value = false;
+    onlineLookupAsked.value = false;
+  });
 
   group('ISBN e ISSN', () {
     test('ISBN-10 e ISBN-13 si convertono e si controllano', () {
@@ -531,6 +537,7 @@ void main() {
   group('modulo', () {
     testWidgets('scrivendo un ISBN in un libro nuovo i campi si compilano da soli', (tester) async {
       final library = await tester.runAsync(() => newLibrary('isbn-form'));
+      await tester.runAsync(() => library!.setOnlineLookup(true));
       await tester.runAsync(() => library!.save(Item(title: 'Il giardino delle prove', isbn: italianIsbn)));
       final lookup = BookLookup(client: MockClient((request) async {
         if (request.url.host == 'opac.sbn.it' && request.url.path.endsWith('search.json')) {
@@ -574,6 +581,7 @@ void main() {
 
     testWidgets('se un catalogo non risponde lo dice, e si può riprovare', (tester) async {
       final library = await tester.runAsync(() => newLibrary('isbn-parziale'));
+      await tester.runAsync(() => library!.setOnlineLookup(true));
       var googleUp = false;
       final lookup = BookLookup(bridge: '', client: MockClient((request) async {
         if (request.url.host != 'www.googleapis.com') return http.Response('{}', 200);
@@ -612,6 +620,7 @@ void main() {
 
     testWidgets('dal sito SBN non si cerca, e per un libro italiano non trovato lo dice', (tester) async {
       final library = await tester.runAsync(() => newLibrary('isbn-sito'));
+      await tester.runAsync(() => library!.setOnlineLookup(true));
       final hosts = <String>{};
       final lookup = BookLookup(
         web: true,
@@ -641,12 +650,13 @@ void main() {
 
     testWidgets('con la ricerca online spenta il modulo lo dice e non cerca', (tester) async {
       final library = await tester.runAsync(() => newLibrary('isbn-spenta'));
+      // L'utente ha già detto di no: niente domanda, niente ricerca.
+      await tester.runAsync(() => library!.setOnlineLookup(false));
       var requests = 0;
       final lookup = BookLookup(client: MockClient((_) async {
         requests++;
         return http.Response('{}', 200);
       }));
-      onlineLookup.value = false;
       tester.view.physicalSize = const Size(900, 3000);
       tester.view.devicePixelRatio = 1;
       addTearDown(tester.view.reset);
@@ -657,6 +667,83 @@ void main() {
       expect(requests, 0);
       expect(find.textContaining('La ricerca online nei cataloghi è spenta'), findsOneWidget);
       expect(find.textContaining('Non riesco a raggiungere i cataloghi'), findsNothing);
+      expect(find.text('Cercare i dati del libro online?'), findsNothing);
+    });
+
+    Future<(Library, BookLookup, List<Uri>)> consentForm(WidgetTester tester, String name) async {
+      final library = (await tester.runAsync(() => newLibrary(name)))!;
+      final requests = <Uri>[];
+      final lookup = BookLookup(client: MockClient((request) async {
+        requests.add(request.url);
+        if (request.url.host == 'opac.sbn.it' && request.url.path.endsWith('search.json')) {
+          return http.Response(jsonEncode({'briefRecords': [sbnBrief(italianIsbn)]}), 200);
+        }
+        if (request.url.host == 'opac.sbn.it') return http.Response(jsonEncode(sbnFull), 200);
+        return http.Response('{}', 200);
+      }));
+      tester.view.physicalSize = const Size(900, 3000);
+      tester.view.devicePixelRatio = 1;
+      addTearDown(tester.view.reset);
+      await tester.pumpWidget(MaterialApp(home: ItemForm(library: library, lookup: lookup)));
+      await tester.enterText(find.widgetWithText(TextFormField, 'ISBN'), italianIsbn);
+      await tester.pump();
+      return (library, lookup, requests);
+    }
+
+    testWidgets('alla prima ricerca si chiede il consenso; con un sì la ricerca parte', (tester) async {
+      final (library, _, requests) = await consentForm(tester, 'consenso-si');
+      expect(find.text('Cercare i dati del libro online?'), findsOneWidget);
+      expect(requests, isEmpty);
+      // Le due risposte hanno lo stesso aspetto.
+      expect(find.widgetWithText(TextButton, 'No, compilo a mano'), findsOneWidget);
+      expect(find.widgetWithText(TextButton, 'Attiva la ricerca online'), findsOneWidget);
+
+      await tester.runAsync(() async {
+        await tester.tap(find.text('Attiva la ricerca online'));
+        await Future<void>.delayed(const Duration(milliseconds: 200));
+      });
+      await tester.pump();
+      await tester.runAsync(() => Future<void>.delayed(const Duration(milliseconds: 200)));
+      await tester.pump();
+      expect(onlineLookup.value, isTrue);
+      expect(library.onlineLookupConsent!.via, 'dialog');
+      expect(requests, isNotEmpty);
+      expect(find.text('Anna Verdi'), findsOneWidget);
+    });
+
+    testWidgets('con un no la ricerca non parte e non si richiede più', (tester) async {
+      final (library, _, requests) = await consentForm(tester, 'consenso-no');
+      await tester.runAsync(() async {
+        await tester.tap(find.text('No, compilo a mano'));
+        await Future<void>.delayed(const Duration(milliseconds: 200));
+      });
+      await tester.pump();
+      await tester.runAsync(() => Future<void>.delayed(const Duration(milliseconds: 200)));
+      await tester.pump();
+      expect(onlineLookup.value, isFalse);
+      expect(library.onlineLookupConsent!.granted, isFalse);
+      expect(requests, isEmpty);
+      expect(find.textContaining('La ricerca online nei cataloghi è spenta'), findsOneWidget);
+
+      // Un altro ISBN: nessuna nuova domanda.
+      await tester.enterText(find.widgetWithText(TextFormField, 'ISBN'), englishIsbn);
+      await tester.pump();
+      await tester.runAsync(() => Future<void>.delayed(const Duration(milliseconds: 100)));
+      await tester.pump();
+      expect(find.text('Cercare i dati del libro online?'), findsNothing);
+      expect(requests, isEmpty);
+    });
+
+    testWidgets('chiudendo la domanda senza scegliere non si salva niente', (tester) async {
+      final (library, _, requests) = await consentForm(tester, 'consenso-chiusa');
+      await tester.tapAt(const Offset(5, 5));
+      await tester.pump();
+      await tester.runAsync(() => Future<void>.delayed(const Duration(milliseconds: 100)));
+      await tester.pump();
+      expect(find.text('Cercare i dati del libro online?'), findsNothing);
+      expect(library.onlineLookupConsent, isNull);
+      expect(onlineLookupAsked.value, isFalse);
+      expect(requests, isEmpty);
     });
 
     test('il codice di una rivista riprende la testata da un numero già in biblioteca', () async {
