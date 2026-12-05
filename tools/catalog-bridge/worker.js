@@ -145,6 +145,10 @@ function google({ q, key }) {
 
 const USER_AGENT = 'Kataloga-bridge (+https://github.com/giaflogit/kataloga)';
 
+// Cresce a ogni cambiamento del ponte: la pagina principale lo mostra, così si
+// vede se su Cloudflare c'è il codice nuovo.
+const VERSION = 2;
+
 async function ask(target) {
   return fetch(target, {
     headers: { 'User-Agent': USER_AGENT, Accept: 'application/json' },
@@ -176,7 +180,7 @@ export default {
     // La pagina principale dice solo se il ponte funziona e se ha la chiave,
     // senza mostrarla: serve a controllarlo dopo averlo messo in funzione.
     if (url.pathname === '/' && url.search === '') {
-      return reply(200, `Ponte di Katáloga attivo. Chiave Google Books: ${key ? 'presente' : 'assente'}.`);
+      return reply(200, `Ponte di Katáloga attivo (versione ${VERSION}). Chiave Google Books: ${key ? 'presente' : 'assente'}.`);
     }
     if (!allowed) return reply(403, 'Questo ponte serve solo a Katáloga: https://giaflogit.github.io/kataloga/');
 
