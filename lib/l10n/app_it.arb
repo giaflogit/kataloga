@@ -3,6 +3,15 @@
   "cancel": "Annulla",
   "save": "Salva",
   "close": "Chiudi",
+  "linkCopied": "Non riesco ad aprire il link: ho copiato {address}",
+  "@linkCopied": {
+    "description": "Il link non si apre (es. email senza programma di posta): l'indirizzo è copiato",
+    "placeholders": {
+      "address": {
+        "type": "String"
+      }
+    }
+  },
   "delete": "Elimina",
   "edit": "Modifica",
   "rename": "Rinomina",
