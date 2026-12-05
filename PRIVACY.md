@@ -9,11 +9,13 @@
 Ultimo aggiornamento: 5 dicembre 2026.
 
 Katáloga è un'app libera (GPLv3) per catalogare i libri e le riviste di casa.
-Non ha account, pubblicità né statistiche d'uso. L'autore non conserva i dati
-di chi la usa e non li usa per profilare nessuno. Da parte sua ci sono solo
-due trattamenti: il transito tecnico delle ricerche per ISBN attraverso il
-«proxy» (un intermediario tra l'app e i cataloghi), descritto sotto, e i
-messaggi che eventualmente gli scrivi (vedi «Se scrivi all'autore»).
+Non richiede registrazione né account e non propone pubblicità né utilizza
+statistiche. L'autore non conserva i dati di chi la usa e non li usa per
+profilare nessuno. Da parte sua ci sono solo due trattamenti: il transito
+tecnico delle ricerche per ISBN attraverso il «proxy» (un intermediario tra
+l'app e i cataloghi), **e soltanto nel caso venissero attivate** (vedi «Il
+proxy di Katáloga»); e i messaggi che eventualmente gli scrivi (vedi «Se
+scrivi all'autore»).
 
 ### Titolare del trattamento
 
@@ -91,15 +93,18 @@ Quando la richiesta parte **direttamente dal tuo dispositivo**, il catalogo
 vede anche, come succede con qualsiasi sito, il tuo **indirizzo IP** e i dati
 tecnici della richiesta: dall'app Android il nome e la versione dell'app; dal
 sito il tipo di browser, la lingua preferita (che ogni browser aggiunge da sé)
-e l'indirizzo del sito da cui parte la richiesta, che è sempre lo stesso. Quando invece passa **dal proxy** (descritto sotto), il
-catalogo vede solo il proxy e non te.
+e l'indirizzo del sito da cui parte la richiesta, che è sempre lo stesso.
+Quando invece passa **dal proxy** (vedi «Il proxy di Katáloga»), il catalogo
+vede solo il proxy e non te.
 
 | | Catalogo SBN | Google Books | Open Library | Copertina |
 |---|---|---|---|---|
 | **Ricerca dall'app Android** | ISBN e il tuo IP | solo l'ISBN (tramite proxy) | ISBN e il tuo IP | il tuo IP (a chi la ospita: Google o Open Library) |
 | **Ricerca dal sito web** | solo l'ISBN (tramite proxy) | solo l'ISBN (tramite proxy) | ISBN e il tuo IP | niente di tuo (tramite proxy) |
 
-Dove compare «il tuo IP», il catalogo riceve anche questi dati tecnici.
+Dove compare «il tuo IP», il catalogo riceve anche i dati tecnici della
+richiesta: dall'app Android il nome e la versione dell'app; dal sito il tipo
+di browser, la lingua preferita e l'indirizzo del sito.
 
 Se il proxy non risponde, quella parte della ricerca non dà risultati (per
 esempio manca la copertina): l'app non prova a chiedere direttamente ai
@@ -131,7 +136,8 @@ kataloga-ponte.giaflogit.workers.dev, gestito dall'autore. Il codice sorgente
 
 **Quando si usa.** A ogni ricerca tramite ISBN, e solo per quella: dall'app
 Android per la parte su Google Books; dal sito per le ricerche nel catalogo
-SBN e su Google Books e per scaricare la copertina (vedi la tabella sopra).
+SBN e su Google Books e per scaricare la copertina (vedi la tabella in «Cosa
+ricevono i cataloghi»).
 
 **Perché.** Il browser non lascia al sito leggere il catalogo SBN né scaricare
 le immagini di Google Books direttamente. Inoltre Google Books risponde in
@@ -184,7 +190,7 @@ consulta registri delle richieste, e i registri del servizio di Cloudflare
 che, secondo quanto dichiarato da Cloudflare, sono aggregate (numero di
 richieste e zona geografica approssimativa) e non permettono di identificare
 nessuno. Cloudflare può però conservare per conto proprio dati tecnici per la
-sicurezza della sua rete (vedi sotto).
+sicurezza della sua rete (vedi «Chi altro li tratta»).
 
 **Chi altro li tratta.** Cloudflare, Inc. ha due ruoli distinti:
 
@@ -218,17 +224,17 @@ Aprendo il sito, il browser contatta solo GitHub. Anche i caratteri sono nel
 sito stesso, compresi quelli di riserva per le emoji e per le altre scritture
 (cinese, arabo…): non vengono chiesti a Google Fonts. Gli altri servizi si
 contattano solo quando usi la ricerca per ISBN o la sincronizzazione, come
-descritto sopra.
+descritto in «Ricerca per ISBN» e «Sincronizzazione con Google Drive».
 
 ### Memoria del browser e cookie
 
 L'app web usa la memoria del browser solo per funzionare: per tenere la tua
 biblioteca, le impostazioni, l'accesso al Drive se lo usi, e una copia del
-sito per aprirlo anche senza rete. Katáloga non usa cookie propri né
-strumenti di tracciamento. Gli unici cookie possono essere quelli dello script
-di accesso di Google, necessari all'accesso, e solo se usi la sincronizzazione
-(vedi sopra). Puoi cancellare tutto dalle impostazioni del browser; prima
-salva un backup, se vuoi tenere la biblioteca.
+sito per aprirlo anche senza rete. Katáloga non usa cookie propri né strumenti
+di tracciamento. Gli unici cookie possono essere quelli dello script di
+accesso di Google, necessari all'accesso, e solo se usi la sincronizzazione
+(vedi «Sincronizzazione con Google Drive»). Puoi cancellare tutto dalle
+impostazioni del browser; prima salva un backup, se vuoi tenere la biblioteca.
 
 ### Fotocamera
 
@@ -339,12 +345,13 @@ Per domande sulla privacy: <giaflogit@gmail.com>. Per altre segnalazioni:
 Last updated: 5 December 2026.
 
 Katáloga is a free (GPLv3) app for cataloguing the books and magazines you
-have at home. It has no accounts, ads or usage statistics. The author does
-not keep any data about the people who use it and does not use it to profile
-anyone. On the author's side there are only two kinds of processing: the
-technical transit of ISBN searches through the "proxy" (an intermediary
-between the app and the catalogues), described below, and any messages you
-write to the author (see "If you write to the author").
+have at home. It requires no registration or account, shows no ads and uses no
+statistics. The author does not keep any data about the people who use it and
+does not use it to profile anyone. On the author's side there are only two
+kinds of processing: the technical transit of ISBN searches through the
+"proxy" (an intermediary between the app and the catalogues), **and only if
+they are turned on** (see "The Katáloga proxy"); and any messages you write to
+the author (see "If you write to the author").
 
 ### Data controller
 
@@ -421,17 +428,18 @@ When the request goes **straight from your device**, the catalogue also sees,
 as with any website, your **IP address** and the technical data of the
 request: from the Android app, the app's name and version; from the website,
 the type of browser, the preferred language (which every browser adds by
-itself) and the address of the website the request comes from, which is
-always the same. When it
-goes **through the proxy** (described below) instead, the catalogue only sees
-the proxy, not you.
+itself) and the address of the website the request comes from, which is always
+the same. When it goes **through the proxy** (see "The Katáloga proxy")
+instead, the catalogue only sees the proxy, not you.
 
 | | SBN catalogue | Google Books | Open Library | Cover |
 |---|---|---|---|---|
 | **Search from the Android app** | ISBN and your IP | only the ISBN (through the proxy) | ISBN and your IP | your IP (to whoever hosts it: Google or Open Library) |
 | **Search from the website** | only the ISBN (through the proxy) | only the ISBN (through the proxy) | ISBN and your IP | nothing of yours (through the proxy) |
 
-Where "your IP" appears, the catalogue also receives this technical data.
+Where "your IP" appears, the catalogue also receives the technical data of the
+request: from the Android app, the app's name and version; from the website,
+the type of browser, the preferred language and the website's address.
 
 If the proxy does not answer, that part of the search gives no results (for
 example the cover is missing): the app does not try to ask the catalogues
@@ -463,8 +471,8 @@ published in the project's repository, in `tools/catalog-bridge/`
 
 **When it is used.** For every ISBN search, and only for that: from the
 Android app for the Google Books part; from the website for searches in the
-SBN catalogue and in Google Books and to download the cover (see the table
-above).
+SBN catalogue and in Google Books and to download the cover (see the table in
+"What the catalogues receive").
 
 **Why.** The browser does not let the website read the SBN catalogue or
 download Google Books images directly. Also, Google Books only answers
@@ -511,14 +519,14 @@ other purpose: no profiles, statistics or advertising. By turning off the
 nothing more to the proxy. You can also write to the author.
 
 **How long it is kept.** Only as long as it takes to forward the request and
-return the answer: the data **is not stored** by the proxy. The proxy's
-code contains no instructions to log requests, the author does not keep or
-look at request logs, and the logs of Cloudflare's service (Workers Logs) are
-turned off. Cloudflare only shows the author statistics that, according to
-Cloudflare, are aggregate (number of requests and approximate geographic
-area) and do not allow anyone to be identified. Cloudflare may however keep
-technical data on its own account for the security of its network (see
-below).
+return the answer: the data **is not stored** by the proxy. The proxy's code
+contains no instructions to log requests, the author does not keep or look at
+request logs, and the logs of Cloudflare's service (Workers Logs) are turned
+off. Cloudflare only shows the author statistics that, according to
+Cloudflare, are aggregate (number of requests and approximate geographic area)
+and do not allow anyone to be identified. Cloudflare may however keep
+technical data on its own account for the security of its network (see "Who
+else processes it").
 
 **Who else processes it.** Cloudflare, Inc. has two separate roles:
 
@@ -551,8 +559,8 @@ opens the website or downloads the app; GitHub's privacy statement applies:
 When you open the website, the browser only contacts GitHub. The fonts are on
 the website itself too, including the fallback ones for emoji and other
 scripts (Chinese, Arabic…): they are not requested from Google Fonts. Other
-services are contacted only when you use the ISBN search or sync, as
-described above.
+services are contacted only when you use the ISBN search or sync, as described
+in "ISBN search" and "Sync with Google Drive".
 
 ### Browser storage and cookies
 
@@ -560,9 +568,9 @@ The web app uses the browser's storage only to work: to keep your library,
 your settings, your Drive access if you use it, and a copy of the website so
 it opens without a connection too. Katáloga uses no cookies of its own and no
 tracking tools. The only cookies may be those of Google's sign-in script,
-needed for signing in, and only if you use sync (see above). You
-can delete everything from your browser settings; save a backup first if you
-want to keep your library.
+needed for signing in, and only if you use sync (see "Sync with Google
+Drive"). You can delete everything from your browser settings; save a backup
+first if you want to keep your library.
 
 ### Camera
 
