@@ -637,6 +637,12 @@ abstract class AppLocalizations {
   /// **'Attiva la ricerca online'**
   String get consentYes;
 
+  /// Sopra i pulsanti della domanda sul consenso: premere «Attiva» vale come consenso
+  ///
+  /// In it, this message translates to:
+  /// **'Premendo «{button}» acconsenti al trattamento dei dati descritto nell\'informativa privacy.'**
+  String consentNotice(String button);
+
   /// No description provided for @backupWhere.
   ///
   /// In it, this message translates to:

@@ -697,6 +697,11 @@ void main() {
       // Le due risposte hanno lo stesso aspetto.
       expect(find.widgetWithText(TextButton, 'No, compilo a mano'), findsOneWidget);
       expect(find.widgetWithText(TextButton, 'Attiva la ricerca online'), findsOneWidget);
+      // Subito sopra i pulsanti si dice che premere «Attiva» vale come consenso.
+      expect(
+        find.text("Premendo «Attiva la ricerca online» acconsenti al trattamento dei dati descritto nell'informativa privacy."),
+        findsOneWidget,
+      );
 
       await tester.runAsync(() async {
         await tester.tap(find.text('Attiva la ricerca online'));
