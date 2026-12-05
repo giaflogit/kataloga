@@ -23,6 +23,7 @@ import 'package:http/http.dart' as http;
 import 'package:http/testing.dart';
 import 'package:kataloga/data/library.dart';
 import 'package:kataloga/lookup/book_lookup.dart';
+import 'package:kataloga/lookup/online_lookup.dart';
 import 'package:kataloga/main.dart';
 import 'package:kataloga/models/item.dart';
 import 'package:kataloga/models/location.dart';
@@ -189,6 +190,42 @@ void main() {
       await tester.pumpAndSettle();
       expect(library.items.firstWhere((i) => i.isbn != null).heightCm, 21);
       expect(message, 'Misure trovate per 1 libro (cercati: 1).');
+    });
+
+    testWidgets('con la ricerca online spenta le misure non si cercano', (tester) async {
+      final library = (await tester.runAsync(() async {
+        final library = await newLibrary('misure-spente');
+        await library.save(Item(title: 'Il giardino delle prove', isbn: italianIsbn));
+        return library;
+      }))!;
+      var requests = 0;
+      final lookup = BookLookup(
+        client: MockClient((_) async {
+          requests++;
+          return http.Response('{}', 200);
+        }),
+      );
+      onlineLookup.value = false;
+      addTearDown(() => onlineLookup.value = true);
+      String? message;
+      await tester.pumpWidget(
+        MaterialApp(
+          home: Builder(
+            builder: (context) => Scaffold(
+              body: TextButton(
+                onPressed: () async => message = await bulkEdit(context, library, library.items, lookup: lookup),
+                child: const Text('via'),
+              ),
+            ),
+          ),
+        ),
+      );
+      await tester.tap(find.text('via'));
+      await tester.pumpAndSettle();
+      await tester.tap(find.text('Cerca le misure nei cataloghi'));
+      await tester.pumpAndSettle();
+      expect(requests, 0);
+      expect(message, 'La ricerca online nei cataloghi è spenta (⋮ › Privacy): compila i campi a mano.');
     });
   });
 

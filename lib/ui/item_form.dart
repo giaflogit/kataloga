@@ -214,7 +214,9 @@ class _ItemFormState extends State<ItemForm> {
       _result = result;
       _filled = _apply(result);
     });
-    if (!_isNew && result.found) {
+    if (!_isNew && result.disabled) {
+      _snack(context.l10n.onlineLookupOffNotice);
+    } else if (!_isNew && result.found) {
       _snack(_filled == 0 ? context.l10n.catalogsNothingToAdd : context.l10n.filledFields(_filled));
     }
   }
@@ -603,7 +605,9 @@ class _LookupNotice extends StatelessWidget {
     if (searching) {
       lines.add(_line(context, Icons.travel_explore, scheme.primary, t.searchingCatalogs));
     } else if (r != null && isNew) {
-      if (r.found) {
+      if (r.disabled) {
+        lines.add(_line(context, Icons.public_off, scheme.onSurfaceVariant, t.onlineLookupOffNotice));
+      } else if (r.found) {
         lines.add(_line(
           context,
           Icons.check_circle_outline,
@@ -625,7 +629,7 @@ class _LookupNotice extends StatelessWidget {
       }
       // Dal sito SBN non si può interrogare: per un libro italiano è il
       // catalogo che più spesso lo conosce, quindi lo si dice.
-      if (!r.found && !r.offline && !r.searched.contains(CatalogSource.sbn) && isItalianIsbn(r.isbn)) {
+      if (!r.disabled && !r.found && !r.offline && !r.searched.contains(CatalogSource.sbn) && isItalianIsbn(r.isbn)) {
         lines.add(_line(context, Icons.phone_android, scheme.onSurfaceVariant, t.sbnOnlyInApp));
       }
     }

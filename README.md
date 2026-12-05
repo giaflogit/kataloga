@@ -7,7 +7,7 @@
 App libera e gratuita per catalogare i libri e le riviste di casa e sapere sempre **dove si trovano**:
 stanza, mobile, ripiano e posizione sul ripiano.
 
-Funziona su Android (telefono, tablet, Chromebook) e sul web, in italiano e in inglese.
+Funziona su Android (smartphone, tablet, Chromebook e altri dispositivi) e sul web, in italiano e in inglese.
 I dati restano sul dispositivo, con sincronizzazione facoltativa nel cloud personale dell'utente.
 Importa i dati da altre app di catalogazione.
 
@@ -44,7 +44,7 @@ Il logo e l'icona (`assets/logo/marchio.svg`) sono disegnati per Katáloga.
 A free app for cataloguing the books and magazines you have at home and always knowing **where they are**:
 room, piece of furniture, shelf and position on the shelf.
 
-It runs on Android (phone, tablet, Chromebook) and on the web, in English and Italian.
+It runs on Android (smartphones, tablets, Chromebooks and other devices) and on the web, in English and Italian.
 Your data stays on your device, with optional sync to your own personal cloud.
 It imports data from other cataloguing apps.
 

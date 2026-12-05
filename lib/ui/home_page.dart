@@ -200,7 +200,7 @@ class _LibraryTabState extends State<LibraryTab> {
 
   Future<void> _add() async {
     ScaffoldMessenger.of(context).hideCurrentSnackBar();
-    final mode = await pickAddMode(context);
+    final mode = await pickAddMode(context, library);
     if (mode != null && mounted) await _addWith(mode);
   }
 
@@ -371,7 +371,7 @@ class _LibraryTabState extends State<LibraryTab> {
                           // così l'email e l'indirizzo del codice si possono toccare.
                           children: [LinkedText(t.aboutLegalese, style: Theme.of(context).textTheme.bodySmall)],
                         ),
-                        'privacy' => showPrivacy(context),
+                        'privacy' => showPrivacy(context, library),
                         'legal' => showLegalNotes(context),
                         _ => importBackup(context, library),
                       },

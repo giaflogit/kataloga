@@ -22,6 +22,7 @@ import 'package:flutter/foundation.dart';
 import 'package:sembast/sembast.dart';
 
 import '../l10n/l10n.dart';
+import '../lookup/online_lookup.dart';
 import '../models/book_size.dart';
 import '../models/item.dart';
 import '../models/location.dart';
@@ -77,6 +78,7 @@ class Library extends ChangeNotifier {
     _locations = [for (final r in locs) Location.fromMap(r.value, id: r.key)];
     await _assignMissingUids();
     language.value = await _meta.record('language').get(_db);
+    onlineLookup.value = await _meta.record('onlineLookup').get(_db) != 'off';
     _sort();
     // Librerie salvate in un formato precedente: si allineano i loro ripiani.
     for (final b in _locations.where((l) => l.isBookcase).toList()) {
@@ -666,6 +668,19 @@ class Library extends ChangeNotifier {
       await _meta.record('language').put(_db, code);
     }
     language.value = code;
+  }
+
+  // ------------------------------------------------- ricerca online nei cataloghi
+
+  /// Accende o spegne la ricerca online nei cataloghi su questo dispositivo
+  /// (vedi [onlineLookup]). Non si sincronizza e non va nei backup.
+  Future<void> setOnlineLookup(bool on) async {
+    if (on) {
+      await _meta.record('onlineLookup').delete(_db);
+    } else {
+      await _meta.record('onlineLookup').put(_db, 'off');
+    }
+    onlineLookup.value = on;
   }
 }
 

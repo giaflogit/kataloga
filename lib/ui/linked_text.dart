@@ -52,7 +52,7 @@ List<TextLink> findLinks(String text) => [
       ),
 ];
 
-/// Apre un link: nel browser una nuova scheda, sul telefono il browser o
+/// Apre un link: nel browser una nuova scheda, nell'app Android il browser o
 /// l'app della posta. Si può sostituire nei test.
 @visibleForTesting
 Future<bool> Function(Uri uri) openLink = (uri) => launchUrl(uri, mode: LaunchMode.externalApplication);
