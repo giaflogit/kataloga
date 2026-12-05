@@ -55,7 +55,9 @@ registrare niente. Serve perché il browser non lascia leggere il catalogo SBN
 direttamente, e perché Google Books risponde in modo affidabile solo a chi usa
 una chiave: la chiave di Katáloga sta nel ponte, non nell'app, e identifica
 Katáloga, non chi la usa. Così Google Books riceve la ricerca dal ponte, non
-dalla tua connessione. Il codice del ponte è pubblico, in
+dalla tua connessione. Dal sito anche le copertine passano dal ponte, perché
+il browser non lascia scaricare le immagini di Google Books direttamente: il
+ponte le scarica e le passa, senza tenerle. Il codice del ponte è pubblico, in
 `tools/catalog-bridge/`. Per Cloudflare vale la sua informativa:
 <https://www.cloudflare.com/privacypolicy/>.
 
@@ -125,8 +127,11 @@ logging anything. It is needed because the browser does not let the site read
 the SBN catalogue directly, and because Google Books only answers reliably to
 those who use a key: Katáloga's key is kept in the bridge, not in the app, and
 it identifies Katáloga, not the person using it. So Google Books receives the
-search from the bridge, not from your connection. The bridge's code is public,
-in `tools/catalog-bridge/`. Cloudflare's privacy policy applies:
+search from the bridge, not from your connection. From the website, covers
+also go through the bridge, because the browser does not let the site download
+Google Books images directly: the bridge downloads and passes them on without
+keeping them. The bridge's code is public, in `tools/catalog-bridge/`.
+Cloudflare's privacy policy applies:
 <https://www.cloudflare.com/privacypolicy/>.
 
 A search only starts when you ask for it (by scanning a barcode, typing an

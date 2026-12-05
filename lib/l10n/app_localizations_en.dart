@@ -460,7 +460,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get privacyIsbn =>
-      'When you look up a book, Katáloga sends only the ISBN to these public catalogues, to get the title, authors, publisher and cover:\n• SBN catalogue of Italian libraries (ICCU, opac.sbn.it)\n• Google Books (Google)\n• Open Library (Internet Archive)\nCovers are downloaded from Open Library and Google Books. As with any website, these services see the internet address of your connection; no other data of yours is sent.\nSearches in Google Books and, from the website, in the SBN catalogue go through a small Katáloga bridge on Cloudflare, which forwards them without storing or logging anything.';
+      'When you look up a book, Katáloga sends only the ISBN to these public catalogues, to get the title, authors, publisher and cover:\n• SBN catalogue of Italian libraries (ICCU, opac.sbn.it)\n• Google Books (Google)\n• Open Library (Internet Archive)\nCovers are downloaded from Open Library and Google Books. As with any website, these services see the internet address of your connection; no other data of yours is sent.\nSearches in Google Books and, from the website, searches in the SBN catalogue and covers go through a small Katáloga bridge on Cloudflare, which forwards them without storing or logging anything.';
 
   @override
   String get privacyCameraTitle => 'Camera';
