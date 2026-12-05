@@ -17,7 +17,7 @@ In sviluppo: la prima versione pubblica è in preparazione.
 
 ### Privacy
 
-Nessun server e nessuna raccolta di dati. Per compilare un libro dal codice ISBN l'app invia solo l'ISBN a tre cataloghi pubblici (SBN, Google Books, Open Library): vedi l'[informativa privacy](PRIVACY.md#italiano).
+L'autore non raccoglie dati di chi usa l'app. Per compilare un libro dal codice ISBN l'app invia solo l'ISBN a tre cataloghi pubblici (SBN, Google Books, Open Library), in parte attraverso un piccolo ponte che non conserva niente: vedi l'[informativa privacy](PRIVACY.md#italiano).
 
 ### Nessuna garanzia
 
@@ -54,7 +54,7 @@ In development: the first public release is being prepared.
 
 ### Privacy
 
-No server and no data collection. To fill in a book from its ISBN, the app sends only the ISBN to three public catalogues (SBN, Google Books, Open Library): see the [privacy notice](PRIVACY.md#english).
+The author collects no data about the people who use the app. To fill in a book from its ISBN, the app sends only the ISBN to three public catalogues (SBN, Google Books, Open Library), partly through a small bridge that keeps nothing: see the [privacy notice](PRIVACY.md#english).
 
 ### No warranty
 

@@ -29,7 +29,7 @@ Se attivi la sincronizzazione, Katáloga legge e scrive nel tuo Google Drive
 solo la sua cartella «Katáloga», con il file della biblioteca e le copertine,
 e non può vedere gli altri tuoi file. I dati passano direttamente dal tuo
 dispositivo al tuo Drive: l'autore non li riceve, non li raccoglie e non li
-gestisce, perché Katáloga non ha server propri. Per Google Drive valgono le
+gestisce, perché non passano da server dell'autore. Per Google Drive valgono le
 condizioni e l'informativa privacy di Google. Altri dettagli in ⋮ › Privacy e
 nell'[informativa privacy](PRIVACY.md).
 
@@ -89,8 +89,9 @@ copy outside the device.
 If you turn on sync, Katáloga reads and writes in your Google Drive only its
 own "Katáloga" folder, with the library file and the covers, and cannot see
 your other files. The data goes directly from your device to your Drive: it is
-never sent to, collected or managed by the author, because Katáloga has no
-servers of its own. Google's terms and privacy policy apply to Google Drive.
+never sent to, collected or managed by the author, because it does not go
+through any server of the author's. Google's terms and privacy policy apply to
+Google Drive.
 More details in ⋮ › Privacy and in the [privacy notice](PRIVACY.md#english).
 
 ### Third-party services
