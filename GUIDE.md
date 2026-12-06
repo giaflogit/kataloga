@@ -1,0 +1,439 @@
+# Katáloga: Guida · Guide
+
+[Italiano](#italiano) · [English](#english)
+
+## Italiano
+
+Katáloga ti aiuta a catalogare i libri e le riviste di casa e a sapere sempre dove si trovano: stanza, mobile, ripiano e posto sul ripiano.
+
+Lo stesso testo è nell'app, nella sezione «Guida».
+
+### Per cominciare
+
+Katáloga ha tre sezioni, in basso (sugli schermi larghi a sinistra):
+- «Biblioteca»: l'elenco di tutti i tuoi libri e riviste, con la ricerca e i filtri;
+- «Scaffali»: le stanze, i mobili e i ripiani della tua casa, con le librerie disegnate in scala e i libri sopra;
+- «Guida»: questa guida.
+
+In alto nella Biblioteca ci sono le bandierine per cambiare lingua e il menu ⋮, con il backup, la sincronizzazione, l'importazione da altre app, la privacy e le informazioni sulla versione. Se attivi la sincronizzazione, accanto compare anche una nuvola che ne mostra lo stato.
+
+Puoi cominciare dai libri o dagli scaffali: i luoghi che mancano si possono creare anche mentre aggiungi un libro.
+
+I dati restano su questo dispositivo: salva spesso un backup (vedi «Backup e ripristino»).
+
+### Aggiungere un libro o una rivista
+
+Nella Biblioteca tocca «Aggiungi», in basso a destra, e scegli come:
+- «Leggi il codice a barre»: inquadra con la fotocamera il codice a barre, di solito sul retro;
+- «Scrivi il codice ISBN»: scrivi le cifre che trovi sotto il codice a barre o nelle prime pagine (13, o 10 nei libri più vecchi);
+- «Compila a mano»: scrivi tu i dati.
+
+Con l'ISBN, se la ricerca online è accesa, Katáloga cerca il libro nei cataloghi appena l'ISBN è completo e compila da sola titolo, autori, editore, anno, copertina e, quando le trova, le misure (vedi «La ricerca online nei cataloghi»). Controlla i dati e premi «Salva»: l'unico campo obbligatorio è il titolo.
+
+Dopo un libro letto con la fotocamera, tocca «Leggi un altro» per passare subito al successivo: così catalogare una pila di libri è più veloce.
+
+Se hai già lo stesso libro, Katáloga te lo segnala prima del salvataggio; se vuoi, puoi comunque registrare un'altra copia.
+
+### La ricerca online nei cataloghi
+
+Per compilare un libro dal suo ISBN, Katáloga lo cerca nel catalogo SBN delle biblioteche italiane, in Google Books e in Open Library. Nella richiesta mette solo il codice ISBN, mai la tua biblioteca. Quali richieste passano dal proxy di Katáloga, e chi vede il tuo indirizzo IP, è spiegato in ⋮ › Privacy.
+
+La ricerca online resta spenta finché non dai il consenso: la prima volta che servirebbe, Katáloga te lo chiede. Se rispondi «No, compilo a mano», il codice a barre riempie solo l'ISBN e il resto lo scrivi tu. Puoi accenderla o spegnerla quando vuoi con l'interruttore «Ricerca online nei cataloghi», in cima a ⋮ › Privacy.
+
+Se un catalogo non risponde, Katáloga te lo dice: puoi toccare «Riprova» o compilare a mano. In un volume già salvato, la lente accanto all'ISBN cerca di nuovo e compila solo i campi rimasti vuoti, senza toccare quelli che hai già scritto.
+
+### Cercare le copertine mancanti
+
+Se hai volumi senza copertina, per esempio inseriti a mano o importati da un'altra app, scegli ⋮ › Cerca le copertine mancanti: Katáloga cerca online la copertina di ognuno, usando il suo ISBN.
+- Cerca solo per i volumi che non hanno ancora una copertina e hanno un ISBN valido: le copertine che hai già non vengono mai cambiate. Ai volumi senza ISBN la copertina si aggiunge a mano dalla scheda (vedi «Modificare i dati di un volume»).
+- Cerca un libro alla volta, prima in Open Library e poi, se serve, in Google Books. Serve la ricerca online accesa (vedi «La ricerca online nei cataloghi»).
+- Con tanti libri ci vuole qualche minuto: tieni Katáloga aperta. Puoi toccare «Interrompi» quando vuoi.
+- Alla fine vedi le copertine trovate: tocca quelle sbagliate per scartarle, poi tocca «Salva». Sugli scaffali, il dorso prende il colore della nuova copertina, se non ne hai scelto uno tu.
+
+I cataloghi si arricchiscono col tempo: se oggi una copertina non c'è, puoi riprovare più avanti.
+
+### Le riviste
+
+Per una rivista scegli «Rivista» in cima alla scheda: i campi diventano testata, numero, data di uscita, ISSN, titolo di copertina o tema, editore.
+
+Se leggi con la fotocamera il codice a barre di una rivista (comincia con 977), Katáloga capisce da sola che è una rivista. Se hai già un altro numero della stessa testata, ne riprende testata, editore, lingua, formato e genere: a te resta da scrivere il numero e la data di uscita. Per le riviste non c'è ricerca nei cataloghi.
+
+Per aggiungere il numero successivo di una rivista che hai già, usa «Duplica» (vedi «Duplicare un volume, per le collane»).
+
+### La scheda di un volume
+
+Tocca un libro o una rivista nell'elenco per aprirne la scheda (sugli schermi larghi si apre accanto all'elenco). Qui puoi:
+- dare un voto da 1 a 5 stelle (tocca di nuovo la stessa stella per toglierlo);
+- segnare se l'hai letto, toccando «Da leggere» o «Letto»;
+- metterlo nella «Lista desideri», se è un libro che vorresti avere;
+- vedere dove si trova: il percorso stanza › mobile › ripiano, il posto contando da sinistra, il disegno della libreria con il volume evidenziato e i dorsi del suo ripiano. Tocca un altro dorso per aprire quel volume;
+- cambiargli posto con «Sposta» (o «Indica», se il posto non c'è ancora).
+
+Voto, lettura e lista desideri si salvano subito. In fondo alla scheda ci sono «Modifica», «Duplica» ed «Elimina».
+
+### Modificare i dati di un volume
+
+Tocca «Modifica» nella scheda di un volume. Oltre a titolo, autori, editore e agli altri dati del libro, puoi indicare:
+- «Collana o serie» e «Genere»;
+- i tag, cioè etichette libere come «da regalare» o «autografato»: scrivi il tag e premi Invio; Katáloga ti propone quelli che hai già usato;
+- «Dove si trova»: tocca «Scegli» e scendi stanza › mobile › ripiano; se un luogo non c'è ancora, puoi crearlo lì;
+- «Posto sul ripiano», contando da sinistra: se lo lasci vuoto, il volume va in fondo;
+- altezza, spessore e colore del dorso (vedi «Dorsi, misure e colori»);
+- «Prestato a»: il nome di chi ha il libro in prestito, che compare nell'elenco e nel filtro «In prestito»;
+- descrizione, note e copertina: con «Aggiungi copertina» scegli un'immagine dal dispositivo.
+
+Premi «Salva» in alto per confermare, o la X per uscire senza salvare.
+
+### Duplicare un volume, per le collane
+
+Per inserire in fretta i volumi di una collana o di un'opera in più volumi, apri la scheda di un volume e tocca «Duplica». Si apre un nuovo volume già compilato con i dati in comune: titolo, autori, editore, anno, lingua, formato, collana, genere, tag, posto, misure e colore del dorso. Sullo scaffale va subito a destra dell'originale.
+
+Se nel titolo o nella collana c'è un numero di volume, come «vol. 3», «n. 12» o «tomo II», o un numero in fondo alla collana dopo una virgola («Classici, 12»), passa da solo al successivo; in una rivista passa al successivo il numero.
+
+Restano vuoti ISBN, sottotitolo, copertina, pagine, descrizione, note, voto, lettura, prestito e, per le riviste, la data di uscita. Scrivi o leggi l'ISBN del nuovo volume: con la ricerca online accesa, titolo, autori e anno arrivano dal catalogo. Dopo il salvataggio, «Duplica ancora» prepara subito il volume successivo.
+
+### Cercare e filtrare
+
+Nella casella di ricerca, in cima alla Biblioteca, scrivi una o più parole: Katáloga cerca in titolo, sottotitolo, numero, autori, editore, ISBN, ISSN, collana, genere, tag e note, e mostra i volumi che contengono tutte le parole. La X svuota la casella.
+
+Sotto la ricerca ci sono i filtri:
+- «Tutti»: tutti i volumi, tranne quelli della lista desideri;
+- «Libri» e «Riviste»;
+- «Da leggere»: quelli non ancora segnati come letti;
+- «In prestito»: quelli prestati a qualcuno;
+- «Desideri»: la lista desideri.
+
+Se usi i tag, il pulsante «Tag» mostra solo i volumi con il tag che scegli; tocca la X sul tag per togliere il filtro. Ricerca, filtri e tag si possono usare insieme.
+
+### Modificare più volumi insieme
+
+Nella Biblioteca tocca «Seleziona», oppure tieni premuto un volume, e tocca i volumi da scegliere. «Seleziona tutti» sceglie tutti quelli che vedi nell'elenco: puoi prima cercare o filtrare. Poi tocca «Modifica» in basso e scegli cosa fare:
+- «Sposta in un ripiano o luogo»: i volumi vanno in fondo a destra, nell'ordine in cui li hai scelti;
+- «Colore del dorso» e «Altezza e spessore»;
+- «Cerca le misure nei cataloghi», per i libri con ISBN di cui manca l'altezza;
+- «Aggiungi un tag» o «Togli un tag»;
+- «Segna come letti» o «Segna come da leggere»;
+- «Elimina», che non si può annullare.
+
+Per uscire dalla selezione tocca la X in alto (o premi Esc).
+
+### Descrivere la casa: stanze, mobili e ripiani
+
+Nella sezione «Scaffali» si scende di livello: stanza › mobile › ripiano. Il pulsante in basso a destra aggiunge quello che serve dove ti trovi: all'inizio le stanze («Aggiungi stanza»), poi in ogni stanza i mobili.
+
+Quando aggiungi un mobile, scegli che cos'è:
+- «Libreria»: un mobile con colonne e ripiani; indica quante colonne e quanti ripiani ha, e le misure di massima;
+- «Mensole»: mensole appese a una parete, senza un mobile intorno;
+- «Altro»: una scatola, un armadio o un altro luogo, senza disegno.
+
+Per librerie e mensole si apre subito la schermata delle misure: per ogni ripiano la larghezza, l'altezza libera sopra il piano e la posizione (da sinistra o da destra, e da terra), in centimetri. Il ripiano su cui stai scrivendo è evidenziato nel disegno. Puoi aggiungere o togliere ripiani e, per una libreria ad angolo, «Aggiungi un lato ad angolo». Le misure si cambiano quando vuoi con «Misure e posizione dei ripiani».
+
+Il menu ⋮ accanto al nome di un luogo serve a rinominarlo, a cambiarne le misure (o a disegnarlo come libreria, se è un «Altro») e a eliminarlo. Eliminando un luogo si eliminano anche quelli che contiene; i volumi che c'erano passano al luogo di sopra, o restano senza posizione se elimini una stanza. Il percorso sotto il titolo ti riporta ai livelli di sopra.
+
+### La libreria disegnata e il ripiano da vicino
+
+Aprendo una libreria o un gruppo di mensole vedi il disegno in scala, con i dorsi dei volumi sui ripiani. In una libreria ad angolo puoi passare dalla vista dell'angolo com'è a quella con i lati aperti, uno accanto all'altro. Tocca un dorso per aprire il volume, oppure un ripiano per vederlo da vicino.
+
+Nel ripiano da vicino ci sono i dorsi in fila, le impostazioni del ripiano e l'elenco «Da sinistra a destra». Le impostazioni sono:
+- «Ripiano pieno»: accendilo se i libri registrati occupano davvero tutta la larghezza del ripiano. Nel disegno i dorsi si allargano fino a riempirlo, e Katáloga impara quanto sono spessi i tuoi libri: la taratura vale poi per il disegno di tutti i ripiani;
+- «Libri allineati»: a sinistra, al centro o a destra.
+
+### Spostare i libri trascinandoli
+
+Puoi cambiare l'ordine dei libri, e spostarli da un ripiano all'altro, trascinandoli: col dito tieni premuto il libro un attimo e poi muovilo, col mouse prendilo e spostalo.
+- Sullo stesso ripiano: nel ripiano da vicino trascina un dorso, o una riga dell'elenco «Da sinistra a destra», nel punto in cui deve stare. Dai puntini a destra della riga si trascina subito, anche col dito.
+- Su un altro ripiano: nel disegno della libreria trascina il dorso sul nuovo ripiano; dal ripiano da vicino, trascinalo sul disegno in alto.
+
+Quando un libro cambia ripiano compare «Annulla», per rimetterlo dov'era. Per spostare molti libri insieme vedi «Modificare più volumi insieme»; per portarne uno in un altro mobile o in un'altra stanza usa «Sposta» nella sua scheda.
+
+### Dorsi, misure e colori
+
+Nei disegni ogni dorso è alto e spesso come il libro vero. Se le misure non si conoscono, Katáloga le stima: l'altezza è uguale per tutti i libri (21 cm, 28 per le riviste) e lo spessore dipende dal numero di pagine, se lo conosci. Le misure puoi scriverle tu in «Modifica» (altezza e spessore in centimetri), oppure arrivano dai cataloghi con la ricerca per ISBN. Per i libri che hai già, usa «Cerca le misure nei cataloghi» (vedi «Modificare più volumi insieme»).
+
+Se c'è la copertina, il colore del dorso è preso da lì («Automatico»). Puoi sceglierne un altro in «Modifica», alla voce «Colore del dorso», oppure per più volumi insieme.
+
+### Backup e ripristino
+
+I tuoi dati stanno su questo dispositivo. Per non perderli salva spesso un backup con ⋮ › Salva un backup: è un file .zip con tutti i libri, le riviste, i luoghi e le copertine. Scegli dove salvarlo (dal sito, il browser lo scarica) e tienine una copia anche fuori dal dispositivo, per esempio su una chiavetta o nel cloud. Quando ci sono modifiche non ancora salvate in un backup, in cima alla Biblioteca compare un promemoria con il pulsante «Salva backup».
+
+Per tornare a un backup usa ⋮ › Ripristina da un backup e scegli il file .zip. Katáloga ti mostra cosa contiene e chiede conferma, perché il ripristino sostituisce tutto quello che c'è ora nell'app.
+
+Con un backup puoi anche portare la biblioteca su un altro dispositivo, o dal sito all'app Android e viceversa.
+
+### Sincronizzazione con Google Drive
+
+Per avere la stessa biblioteca su tutti i tuoi dispositivi, apri ⋮ › Sincronizzazione nel cloud e tocca «Collega Google Drive»: scegli il tuo account Google e consenti l'accesso ai file creati da Katáloga. La biblioteca viene copiata nel tuo Drive, in una cartella «Katáloga»; Katáloga non vede gli altri tuoi file.
+
+Da quel momento si sincronizza da sola: all'apertura, pochi secondi dopo ogni modifica e quando torni nell'app. La nuvola in alto nella Biblioteca mostra se è tutto sincronizzato; toccandola apri la pagina della sincronizzazione. Nel browser Google chiede conferma una volta ogni ora: quando serve, la nuvola si colora e basta toccarla.
+
+Sugli altri dispositivi collega lo stesso account Google. Se lì c'è già una biblioteca diversa, Katáloga ti chiede se unire le due (consigliato), usare quella del Drive o quella del dispositivo. Se cambi lo stesso libro su due dispositivi, le modifiche si uniscono. Se nel Drive mancano molti volumi che sul dispositivo ci sono, Katáloga ti chiede cosa fare prima di toglierli.
+
+Puoi scollegare il Drive quando vuoi, dalla stessa pagina: i libri restano sia sul dispositivo sia nel Drive.
+
+### Importare da un'altra app
+
+Se prima usavi un'altra app per catalogare i libri, esporta da lì i tuoi dati, poi in Katáloga scegli ⋮ › Importa da un'altra app (o il pulsante che compare quando la biblioteca è vuota) e indica il file. Se Katáloga ne conosce il formato, aggiunge i libri e, se ci sono, le loro copertine e i posti in cui si trovano; se no, te lo dice. I libri che hai già non vengono aggiunti una seconda volta.
+
+Oggi Katáloga sa leggere:
+- il backup di Bibliophilia (file .zip o .sqlite) e i suoi dati recuperati (.json);
+- l'esportazione in CSV di HandyLib (file .csv): vedi «Importare da HandyLib».
+
+Alcuni backup si possono importare solo dall'app Android e non dal sito: in quel caso Katáloga te lo dice.
+
+Per un backup di Katáloga usa invece ⋮ › Ripristina da un backup.
+
+### Importare da HandyLib
+
+Da HandyLib puoi portare in Katáloga tutti i tuoi libri. In HandyLib esporta la biblioteca in formato CSV (il backup di HandyLib, invece, Katáloga non lo sa leggere); poi in Katáloga scegli ⋮ › Importa da un'altra app e indica il file .csv. Prima di importare, Katáloga ti dice quanti libri ha trovato e ti ricorda come li tratta:
+- Ogni riga del file diventa un libro. Titolo, sottotitolo, editore, formato, pagine, lingua, ISBN, trama e genere vanno nei campi con lo stesso nome.
+- Autori: HandyLib li scrive «Cognome, Nome», separati da «;». Katáloga li scrive «Nome Cognome»: «Rossi, Anna; Bianchi, Marco» diventano due autori, «Anna Rossi» e «Marco Bianchi».
+- Collana e volume diventano una sola collana, con il numero dopo la virgola, per esempio «Collana, 12». Così «Duplica» sa passare al volume successivo.
+- Data di pubblicazione: una data completa diventa anno-mese-giorno, per esempio «2019-05-02»; un anno da solo resta com'è.
+- Le altre date (aggiunta, lettura, prestito) vengono lette nel formato scelto in HandyLib, che è scritto nel file stesso (per esempio mese/giorno/anno).
+- Valutazione: HandyLib usa i decimali, Katáloga le stelle intere, quindi il voto si arrotonda: 4,1 diventa 4 stelle, 4,5 diventa 5.
+- Etichette: «#saggistica #giardini» diventano le etichette «saggistica» e «giardini», senza il «#».
+- Letto: il libro risulta letto se in HandyLib è segnato come letto o ha una data di fine lettura, che diventa la data di lettura.
+- Posizione: il luogo (colonna «Location») e lo scaffale (colonna «BookShelf») diventano luoghi in «Scaffali», uno dentro l'altro, per esempio «Studio › Ripiano A»; se ce n'è solo uno, diventa un luogo a sé. Poi puoi spostarli dentro la stanza o il mobile giusto.
+- Prestiti: un libro che avevi prestato risulta prestato, alla stessa persona e con la stessa data di restituzione; un libro che avevi preso in prestito lo trovi scritto nelle note.
+- Quello che in Katáloga non ha un campo apposito finisce nelle note del libro, una cosa per riga: commenti, pagina a cui eri arrivato, inizio della lettura, preferito, prezzo, edizione, collaboratori, classificazione Dewey, codice interno.
+- Non si importano le copertine (nel file ci sono solo i link ai siti da cui HandyLib le aveva prese, e le foto restano nel dispositivo), i link ai negozi online e le impostazioni di HandyLib. Le copertine puoi cercarle dopo con ⋮ › Cerca le copertine mancanti.
+- I libri che hai già (stesso ISBN, oppure stesso titolo e autori) non vengono aggiunti una seconda volta: puoi importare di nuovo lo stesso file senza creare doppioni.
+
+### Lingua
+
+Katáloga è in italiano e in inglese, e di solito segue la lingua del dispositivo. Per cambiarla tocca una delle bandierine in alto nella Biblioteca, oppure apri ⋮ › Lingua, dove puoi anche tornare a «Come il dispositivo». La scelta vale solo per il dispositivo su cui la fai.
+
+### Sito, app Android e computer
+
+Katáloga funziona come app Android e come sito, https://giaflogit.github.io/kataloga/, con le stesse funzioni. Dal menu del browser puoi aggiungere il sito alla schermata Home o installarlo come un'app. Sul sito i dati stanno nella memoria del browser: se la cancelli, la biblioteca sparisce, quindi anche lì salva spesso un backup.
+
+Ogni dispositivo, e ogni browser, ha la sua biblioteca: per avere la stessa dappertutto usa la sincronizzazione con Google Drive, oppure un backup e un ripristino.
+
+Sugli schermi larghi (tablet, Chromebook, computer) l'elenco e la scheda del volume stanno affiancati e le sezioni sono a sinistra. Con il mouse i libri si trascinano subito, senza tenere premuto. Dalla tastiera: Ctrl+F per cercare, Ctrl+N per aggiungere un volume, Esc per uscire dalla selezione.
+
+### Privacy, note legali e contatti
+
+Nel menu ⋮ della Biblioteca trovi anche:
+- ⋮ › Privacy: quali dati usa Katáloga e chi li vede, con l'interruttore della ricerca online;
+- ⋮ › Note legali: l'esclusione di garanzia e i limiti di responsabilità;
+- ⋮ › Informazioni e versione: il numero di versione (utile se segnali un problema), il codice sorgente e le licenze.
+
+Per suggerimenti e segnalazioni scrivi a giaflogit@gmail.com.
+
+## English
+
+Katáloga helps you catalogue the books and magazines you have at home and always know where they are: room, piece of furniture, shelf and position on the shelf.
+
+The same text is in the app, in the “Guide” section.
+
+### Getting started
+
+Katáloga has three sections, at the bottom (on wide screens, on the left):
+- “Library”: the list of all your books and magazines, with search and filters;
+- “Shelves”: the rooms, furniture and shelves of your home, with the bookcases drawn to scale and the books on them;
+- “Guide”: this guide.
+
+At the top of the Library there are the flags to change language and the ⋮ menu, with backup, sync, import from other apps, privacy and version information. If you turn on sync, a cloud next to them shows its status.
+
+You can start from the books or from the shelves: missing places can also be created while you add a book.
+
+Your data stays on this device: save a backup often (see “Backup and restore”).
+
+### Adding a book or magazine
+
+In the Library tap “Add”, at the bottom right, and choose how:
+- “Scan the barcode”: point the camera at the barcode, usually on the back;
+- “Type the ISBN”: type the digits printed under the barcode or in the first pages (13, or 10 in older books);
+- “Fill in by hand”: type the details yourself.
+
+With the ISBN, if online search is on, Katáloga looks the book up in the catalogues as soon as the ISBN is complete and fills in title, authors, publisher, year, cover and, when it finds them, the sizes (see “Online search in the catalogues”). Check the details and press “Save”: the only required field is the title.
+
+After a book scanned with the camera, tap “Scan another” to go straight to the next one: that way cataloguing a stack of books is quicker.
+
+If you already have the same book, Katáloga tells you before you save; you can still add another copy if you want.
+
+### Online search in the catalogues
+
+To fill in a book from its ISBN, Katáloga looks it up in the SBN catalogue of Italian libraries, in Google Books and in Open Library. It puts only the ISBN in the request, never your library. Which requests go through the Katáloga proxy, and who sees your IP address, is explained in ⋮ › Privacy.
+
+Online search stays off until you give your consent: the first time it would be needed, Katáloga asks you. If you answer “No, I'll fill it in by hand”, the barcode only fills in the ISBN and you type the rest. You can turn it on or off at any time with the “Online search in the catalogues” switch at the top of ⋮ › Privacy.
+
+If a catalogue doesn't answer, Katáloga tells you: you can tap “Try again” or fill in the details by hand. In an item you have already saved, the magnifying glass next to the ISBN searches again and fills in only the empty fields, without touching the ones you have written.
+
+### Finding missing covers
+
+If you have items without a cover, for example typed in by hand or imported from another app, choose ⋮ › Find missing covers: Katáloga looks online for the cover of each one, using its ISBN.
+- It only looks for items that don't have a cover yet and have a valid ISBN: the covers you already have are never changed. For items without an ISBN, add the cover by hand from the item (see “Editing an item”).
+- It looks up one book at a time, first in Open Library and then, if needed, in Google Books. Online search must be on (see “Online search in the catalogues”).
+- With many books it takes a few minutes: keep Katáloga open. You can tap “Stop” whenever you like.
+- At the end you see the covers found: tap any wrong ones to leave them out, then tap “Save”. On the shelves, the spine takes the colour of the new cover, unless you chose one yourself.
+
+Catalogues grow over time: if a cover isn't there today, you can try again later on.
+
+### Magazines
+
+For a magazine choose “Magazine” at the top of the form: the fields become magazine name, issue number, issue date, ISSN, cover title or theme, and publisher.
+
+If you scan a magazine's barcode with the camera (it starts with 977), Katáloga recognises it as a magazine. If you already have another issue of the same magazine, it copies its name, publisher, language, format and genre: you only need to add the issue number and date. There is no catalogue search for magazines.
+
+To add the next issue of a magazine you already have, use “Duplicate” (see “Duplicating an item, for series”).
+
+### An item's page
+
+Tap a book or magazine in the list to open its page (on wide screens it opens next to the list). Here you can:
+- rate it from 1 to 5 stars (tap the same star again to remove the rating);
+- mark whether you have read it, by tapping “To read” or “Read”;
+- put it on the “Wishlist”, if it's a book you would like to have;
+- see where it is: the room › furniture › shelf path, the position counting from the left, the drawing of the bookcase with the item highlighted and the spines on its shelf. Tap another spine to open that item;
+- change its place with “Move” (or “Set”, if it has no place yet).
+
+Rating, read and wishlist are saved immediately. At the bottom of the page there are “Edit”, “Duplicate” and “Delete”.
+
+### Editing an item
+
+Tap “Edit” on an item's page. Besides title, authors, publisher and the other details of the book, you can set:
+- “Series” and “Genre”;
+- tags, free labels like “to give away” or “signed”: type the tag and press Enter; Katáloga suggests the ones you have already used;
+- “Where it is”: tap “Choose” and go down room › furniture › shelf; if a place doesn't exist yet, you can create it there;
+- “Position on the shelf”, counting from the left: if you leave it empty, the item goes at the end;
+- height, thickness and spine colour (see “Spines, sizes and colours”);
+- “Lent to”: the name of the person who has borrowed the book, shown in the list and in the “On loan” filter;
+- description, notes and cover: with “Add cover” you choose a picture from your device.
+
+Press “Save” at the top to confirm, or the X to leave without saving.
+
+### Duplicating an item, for series
+
+To quickly add the volumes of a series or of a work in several volumes, open the page of one volume and tap “Duplicate”. A new item opens, already filled in with the shared details: title, authors, publisher, year, language, format, series, genre, tags, place, sizes and spine colour. On the shelf it goes right after the original.
+
+If the title or the series contains a volume number, like “vol. 3”, “no. 12” or “Book II”, or a number after a comma at the end of the series (“Classics, 12”), it moves on to the next one by itself; in a magazine the issue number moves on.
+
+ISBN, subtitle, cover, pages, description, notes, rating, read, loan and, for magazines, the issue date are left empty. Type or scan the ISBN of the new volume: with online search on, title, authors and year come from the catalogue. After saving, “Duplicate again” prepares the next volume straight away.
+
+### Searching and filtering
+
+In the search box at the top of the Library, type one or more words: Katáloga searches title, subtitle, issue number, authors, publisher, ISBN, ISSN, series, genre, tags and notes, and shows the items that contain all the words. The X clears the box.
+
+Below the search box there are the filters:
+- “All”: all items except those on the wishlist;
+- “Books” and “Magazines”;
+- “To read”: those not yet marked as read;
+- “On loan”: those lent to someone;
+- “Wishlist”: the wishlist.
+
+If you use tags, the “Tags” button shows only the items with the tag you choose; tap the X on the tag to remove the filter. Search, filters and tags can be used together.
+
+### Editing several items at once
+
+In the Library tap “Select”, or press and hold an item, then tap the items you want. “Select all” picks all those you see in the list, so you can search or filter first. Then tap “Edit” at the bottom and choose what to do:
+- “Move to a shelf or place”: the items go at the right end, in the order you picked them;
+- “Spine colour” and “Height and thickness”;
+- “Look up sizes in the catalogues”, for books with an ISBN but no height;
+- “Add a tag” or “Remove a tag”;
+- “Mark as read” or “Mark as to read”;
+- “Delete”, which cannot be undone.
+
+To stop selecting, tap the X at the top (or press Esc).
+
+### Describing your home: rooms, furniture and shelves
+
+In the “Shelves” section you go down level by level: room › furniture › shelf. The button at the bottom right adds what fits where you are: rooms first (“Add room”), then the furniture in each room.
+
+When you add a piece of furniture, choose what it is:
+- “Bookcase”: a piece of furniture with columns and shelves; set how many columns and shelves it has, and its rough measurements;
+- “Wall shelves”: shelves hung on a wall, with no furniture around them;
+- “Other”: a box, a wardrobe or another place, with no drawing.
+
+For bookcases and wall shelves the measurements screen opens straight away: for each shelf its width, the clear height above it and its position (from the left or from the right, and from the floor), in centimetres. The shelf you are typing in is highlighted in the drawing. You can add or remove shelves and, for a corner bookcase, “Add a corner side”. You can change the measurements whenever you like with “Shelf measurements and positions”.
+
+The ⋮ menu next to a place's name lets you rename it, change its measurements (or draw it as a bookcase, if it's an “Other”) and delete it. Deleting a place also deletes the places inside it; the items that were there move to the place above, or are left without a place if you delete a room. The path under the title takes you back to the levels above.
+
+### The bookcase drawing and the shelf close-up
+
+When you open a bookcase or a set of wall shelves you see its drawing to scale, with the spines of the items on the shelves. In a corner bookcase you can switch between the corner as it is and the sides opened out, next to each other. Tap a spine to open the item, or a shelf to see it up close.
+
+The shelf close-up shows the spines in a row, the shelf settings and the “From left to right” list. The settings are:
+- “Full shelf”: turn it on if the books you have recorded really take up the whole width of the shelf. In the drawing the spines widen to fill it, and Katáloga learns how thick your books are: the calibration is then used in the drawing of every shelf;
+- “Books aligned”: left, centre or right.
+
+### Moving books by dragging
+
+You can change the order of the books, and move them from one shelf to another, by dragging them: with a finger, press and hold the book for a moment and then move it; with a mouse, just grab it and move it.
+- On the same shelf: in the shelf close-up, drag a spine, or a row of the “From left to right” list, to where it should go. From the dots on the right of a row you can drag straight away, with a finger too.
+- To another shelf: in the bookcase drawing, drag the spine onto the new shelf; from the shelf close-up, drag it onto the drawing at the top.
+
+When a book changes shelf, “Undo” appears, to put it back where it was. To move many books together, see “Editing several items at once”; to take one to another piece of furniture or another room, use “Move” on its page.
+
+### Spines, sizes and colours
+
+In the drawings each spine is as tall and as thick as the real book. If the sizes are unknown, Katáloga estimates them: the height is the same for all books (21 cm, 28 for magazines) and the thickness depends on the number of pages, if you know it. You can type the sizes yourself under “Edit” (height and thickness in centimetres), or they come from the catalogues with the ISBN search. For books you already have, use “Look up sizes in the catalogues” (see “Editing several items at once”).
+
+If there is a cover, the spine colour is taken from it (“Automatic”). You can choose another one under “Edit”, in “Spine colour”, or for several items at once.
+
+### Backup and restore
+
+Your data is stored on this device. To avoid losing it, save a backup often with ⋮ › Save a backup: it's a .zip file with all the books, magazines, places and covers. Choose where to save it (on the website, the browser downloads it) and keep a copy off the device too, for example on a USB stick or in the cloud. When there are changes not yet saved in a backup, a reminder with a “Save backup” button appears at the top of the Library.
+
+To go back to a backup use ⋮ › Restore from a backup and choose the .zip file. Katáloga shows you what it contains and asks you to confirm, because restoring replaces everything currently in the app.
+
+With a backup you can also move your library to another device, or from the website to the Android app and back.
+
+### Sync with Google Drive
+
+To have the same library on all your devices, open ⋮ › Cloud sync and tap “Connect Google Drive”: choose your Google account and allow access to the files created by Katáloga. The library is copied to your Drive, in a “Katáloga” folder; Katáloga can't see your other files.
+
+From then on it syncs by itself: when it opens, a few seconds after each change and when you come back to the app. The cloud at the top of the Library shows whether everything is synced; tapping it opens the sync page. In the browser Google asks for confirmation once an hour: when needed, the cloud changes colour and you just tap it.
+
+On your other devices connect the same Google account. If there is already a different library there, Katáloga asks whether to merge the two (recommended), use the one in your Drive or the one on the device. If you change the same book on two devices, the changes are merged. If many items that are on the device are missing from the Drive, Katáloga asks you what to do before removing them.
+
+You can disconnect Drive whenever you like, from the same page: the books stay both on the device and in your Drive.
+
+### Importing from another app
+
+If you used another app to catalogue your books, export your data from it, then in Katáloga choose ⋮ › Import from another app (or the button shown when the library is empty) and pick the file. If Katáloga knows the format, it adds the books and, where available, their covers and the places where they are; if not, it tells you. Books you already have are not added a second time.
+
+Today Katáloga can read:
+- the Bibliophilia backup (.zip or .sqlite file) and its recovered data (.json);
+- the CSV export of HandyLib (.csv file): see “Importing from HandyLib”.
+
+Some backups can only be imported from the Android app and not from the website: in that case Katáloga tells you.
+
+For a Katáloga backup use ⋮ › Restore from a backup instead.
+
+### Importing from HandyLib
+
+You can bring all your books from HandyLib into Katáloga. In HandyLib, export your library as a CSV file (Katáloga cannot read HandyLib's own backup); then in Katáloga choose ⋮ › Import from another app and pick the .csv file. Before importing, Katáloga tells you how many books it found and reminds you how it handles them:
+- Each row of the file becomes a book. Title, subtitle, publisher, format, pages, language, ISBN, summary and genre go into the fields with the same name.
+- Authors: HandyLib writes them as "Last, First", separated by ";". Katáloga writes them as "First Last": "Rossi, Anna; Bianchi, Marco" become two authors, "Anna Rossi" and "Marco Bianchi".
+- Series and volume become a single series, with the number after a comma, for example "Series, 12". This way "Duplicate" can move on to the next volume.
+- Publication date: a full date becomes year-month-day, for example "2019-05-02"; a year on its own stays as it is.
+- The other dates (added, read, loans) are read in the format chosen in HandyLib, which is written in the file itself (for example month/day/year).
+- Rating: HandyLib uses decimals, Katáloga whole stars, so the rating is rounded: 4.1 becomes 4 stars, 4.5 becomes 5.
+- Tags: "#essays #gardens" become the tags "essays" and "gardens", without the "#".
+- Read: the book is marked as read if HandyLib marks it as read or it has a date when you finished reading it, which becomes the read date.
+- Position: the location ("Location" column) and the shelf ("BookShelf" column) become places in “Shelves”, one inside the other, for example "Study › Shelf A"; if there is only one, it becomes a place of its own. You can then move them into the right room or piece of furniture.
+- Loans: a book you had lent is marked as lent, to the same person and with the same return date; a book you had borrowed is written in the notes.
+- Anything without a field of its own in Katáloga goes into the book's notes, one item per line: comments, the page you had reached, when you started reading, favourite, price, edition, contributors, Dewey classification, internal barcode.
+- Not imported: covers (the file only has links to the sites HandyLib took them from, and the photos stay on the device), links to online shops and HandyLib's settings. You can look for the covers afterwards with ⋮ › Find missing covers.
+- Books you already have (same ISBN, or same title and authors) are not added a second time: you can import the same file again without creating duplicates.
+
+### Language
+
+Katáloga is in Italian and English, and usually follows your device's language. To change it, tap one of the flags at the top of the Library, or open ⋮ › Language, where you can also go back to “Same as the device”. The choice applies only to the device you make it on.
+
+### Website, Android app and computer
+
+Katáloga works as an Android app and as a website, https://giaflogit.github.io/kataloga/, with the same features. From the browser menu you can add the website to your home screen or install it as an app. On the website your data is stored in the browser's memory: if you clear it, the library disappears, so save a backup often there too.
+
+Each device, and each browser, has its own library: to have the same one everywhere use sync with Google Drive, or a backup and a restore.
+
+On wide screens (tablets, Chromebooks, computers) the list and the item's page sit side by side and the sections are on the left. With a mouse, books can be dragged straight away, without holding. From the keyboard: Ctrl+F to search, Ctrl+N to add an item, Esc to stop selecting.
+
+### Privacy, legal notice and contacts
+
+In the Library's ⋮ menu you will also find:
+- ⋮ › Privacy: what data Katáloga uses and who sees it, with the online search switch;
+- ⋮ › Legal notice: the disclaimer of warranty and the limits of liability;
+- ⋮ › About and version: the version number (useful if you report a problem), the source code and the licences.
+
+For suggestions and reports write to giaflogit@gmail.com.

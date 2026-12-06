@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 220">
+  <!-- Marchio di Katáloga: un libro aperto la cui pagina diventa un arco,
+       come la porta di una biblioteca. Colori: verde e oro della palette "Biblioteca". -->
+  <g fill="none" stroke="#2F5D50" stroke-linejoin="round">
+    <!-- arco esterno -->
+    <path d="M126 204 V96 A50 50 0 0 1 226 96 V204" stroke-width="11"/>
+    <!-- base -->
+    <path d="M112 206 H236" stroke-width="10" stroke-linecap="round"/>
+    <!-- pagine sotto -->
+    <path d="M14 58 V204 H118" stroke-width="9"/>
+    <path d="M32 50 V188 C62 186 92 192 116 204" stroke-width="7"/>
+  </g>
+  <!-- pagina che si alza -->
+  <path d="M48 36 C78 34 104 42 120 52 V206 C100 188 74 178 48 176 Z" fill="#2F5D50"/>
+  <!-- arco interno dorato -->
+  <path d="M146 204 V122 A30 30 0 0 1 206 122 V204 H186 V124 A12 12 0 0 0 166 124 V204 Z" fill="#B8893A"/>
+</svg>

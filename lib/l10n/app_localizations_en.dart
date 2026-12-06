@@ -1,0 +1,2213 @@
+// Copyright (C) 2026 Gianmarco Florio
+// SPDX-License-Identifier: GPL-3.0-or-later
+//
+// This file is part of Katáloga.
+//
+// Katáloga is free software: you can redistribute it and/or modify it under
+// the terms of the GNU General Public License as published by the Free Software
+// Foundation, either version 3 of the License, or (at your option) any later
+// version.
+//
+// Katáloga is distributed in the hope that it will be useful, but WITHOUT ANY
+// WARRANTY; without even the implied warranty of MERCHANTABILITY or FITNESS FOR
+// A PARTICULAR PURPOSE. See the GNU General Public License for more details.
+//
+// You should have received a copy of the GNU General Public License along with
+// Katáloga. If not, see <https://www.gnu.org/licenses/>.
+
+// ignore: unused_import
+import 'package:intl/intl.dart' as intl;
+
+import 'app_localizations.dart';
+
+// ignore_for_file: type=lint
+
+/// The translations for English (`en`).
+class AppLocalizationsEn extends AppLocalizations {
+  AppLocalizationsEn([String locale = 'en']) : super(locale);
+
+  @override
+  String get cancel => 'Cancel';
+
+  @override
+  String get save => 'Save';
+
+  @override
+  String get close => 'Close';
+
+  @override
+  String linkCopied(String address) {
+    return 'Can\'t open the link: $address copied';
+  }
+
+  @override
+  String get delete => 'Delete';
+
+  @override
+  String get edit => 'Edit';
+
+  @override
+  String get rename => 'Rename';
+
+  @override
+  String get more => 'More';
+
+  @override
+  String get back => 'Back';
+
+  @override
+  String get tryAgain => 'Try again';
+
+  @override
+  String get next => 'Next';
+
+  @override
+  String get add => 'Add';
+
+  @override
+  String get choose => 'Choose';
+
+  @override
+  String get change => 'Change';
+
+  @override
+  String get name => 'Name';
+
+  @override
+  String get book => 'Book';
+
+  @override
+  String get magazine => 'Magazine';
+
+  @override
+  String get read => 'Read';
+
+  @override
+  String get toRead => 'To read';
+
+  @override
+  String get wishlist => 'Wishlist';
+
+  @override
+  String volumes(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count items',
+      one: '1 item',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String places(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count places',
+      one: '1 place',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String lentTo(String name) {
+    return 'Lent to $name';
+  }
+
+  @override
+  String fromLeft(String position) {
+    return '$position from the left';
+  }
+
+  @override
+  String positionTitle(String position, String title) {
+    return '$position from the left: $title';
+  }
+
+  @override
+  String listAnd(String first, String last) {
+    return '$first and $last';
+  }
+
+  @override
+  String get requiredField => 'Required field';
+
+  @override
+  String rangeError(String min, String max) {
+    return 'From $min to $max';
+  }
+
+  @override
+  String get whereItIs => 'Where it is';
+
+  @override
+  String get scanBarcode => 'Scan the barcode';
+
+  @override
+  String get addBookOrMagazine => 'Add a book or a magazine';
+
+  @override
+  String get importFromOtherApp => 'Import from another app';
+
+  @override
+  String get findMissingCovers => 'Find missing covers';
+
+  @override
+  String get privacy => 'Privacy';
+
+  @override
+  String get syncTitle => 'Cloud sync';
+
+  @override
+  String get saveBackup => 'Save a backup';
+
+  @override
+  String get restoreBackup => 'Restore from a backup';
+
+  @override
+  String get libraryTab => 'Library';
+
+  @override
+  String get shelvesTab => 'Shelves';
+
+  @override
+  String issueTitle(String title, String number) {
+    return '$title no. $number';
+  }
+
+  @override
+  String shelfName(String index) {
+    return 'Shelf $index';
+  }
+
+  @override
+  String sideShelfName(String side, String index) {
+    return 'Side $side, shelf $index';
+  }
+
+  @override
+  String get untitled => '(untitled)';
+
+  @override
+  String get filterAll => 'All';
+
+  @override
+  String get filterBooks => 'Books';
+
+  @override
+  String get filterMagazines => 'Magazines';
+
+  @override
+  String get filterLoaned => 'On loan';
+
+  @override
+  String get filterWishlist => 'Wishlist';
+
+  @override
+  String addedToLibrary(String title) {
+    return '\"$title\" is in your library';
+  }
+
+  @override
+  String get scanAnother => 'Scan another';
+
+  @override
+  String get tagFilterTitle => 'Show only items with the tag';
+
+  @override
+  String get addTooltip => 'Add (Ctrl+N)';
+
+  @override
+  String get selectItem => 'Select a book or a magazine';
+
+  @override
+  String get myLibrary => 'My library';
+
+  @override
+  String aboutVersion(String version) {
+    return 'Version $version';
+  }
+
+  @override
+  String get versionDevelopment => 'development';
+
+  @override
+  String get versionTestChannel => 'test';
+
+  @override
+  String get aboutLegalese =>
+      'A project by Gianmarco Florio.\nSuggestions and reports: giaflogit@gmail.com\n\nCopyright © 2026 Gianmarco Florio.\nFree software, GNU GPL version 3 license, provided without any warranty: see ⋮ › Legal notice.\nSource code: github.com/giaflogit/kataloga';
+
+  @override
+  String get aboutMenu => 'About and version';
+
+  @override
+  String get languageMenu => 'Language';
+
+  @override
+  String itemsAndVersion(int count, String version) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count items',
+      one: '1 item',
+    );
+    return '$_temp0 · version $version';
+  }
+
+  @override
+  String get searchHint => 'Search title, author, ISBN (Ctrl+F)';
+
+  @override
+  String get clear => 'Clear';
+
+  @override
+  String get removeFilter => 'Remove filter';
+
+  @override
+  String get tags => 'Tags';
+
+  @override
+  String get noResults => 'No results';
+
+  @override
+  String get noLocation => 'No location set';
+
+  @override
+  String get emptyLibraryTitle => 'Your library is empty';
+
+  @override
+  String get emptyLibraryText =>
+      'Add a book or a magazine, or import your data from another app.';
+
+  @override
+  String get languageTitle => 'App language';
+
+  @override
+  String get languageDevice => 'Same as the device';
+
+  @override
+  String languageDeviceNow(String language) {
+    return 'Now: $language';
+  }
+
+  @override
+  String get scanBarcodeSubtitle =>
+      'With the camera: I\'ll look up the details in online catalogues';
+
+  @override
+  String get typeIsbn => 'Type the ISBN';
+
+  @override
+  String get typeIsbnSubtitle =>
+      'The digits under the barcode, or on the first pages';
+
+  @override
+  String get fillByHand => 'Fill in by hand';
+
+  @override
+  String get addPrivacyNote =>
+      'In the request to the catalogues (SBN, Google Books, Open Library) I only put the ISBN, never your library, and I send it through the Katáloga proxy, so the catalogues do not see your IP address. Details in';
+
+  @override
+  String get onlineLookupSwitch => 'Online search in the catalogues';
+
+  @override
+  String get onlineLookupOnHint =>
+      'On: with the ISBN I look up the book\'s details in the catalogues, through the Katáloga proxy. Turning it off withdraws your consent.';
+
+  @override
+  String get onlineLookupOffHint =>
+      'Off: Katáloga contacts neither the proxy nor the catalogues. The barcode only fills in the ISBN, you type the rest. Turning it on gives your consent to the online search described below.';
+
+  @override
+  String get onlineLookupOffNotice =>
+      'The online search in the catalogues is off (⋮ › Privacy): fill in the fields by hand.';
+
+  @override
+  String get scanBarcodeSubtitleOff =>
+      'With the camera: reads only the ISBN, because the online search is off';
+
+  @override
+  String get addPrivacyNoteOff =>
+      'The online search in the catalogues is off. To turn it on:';
+
+  @override
+  String get consentTitle => 'Look up the book\'s details online?';
+
+  @override
+  String get consentText =>
+      'With the online search Katáloga fills in the record for you, by looking up the book in the SBN catalogue, Google Books and Open Library, through the Katáloga proxy.\n• In the request it puts only the ISBN, never your library.\n• The catalogues only see the proxy, not your IP address.\n• The proxy does not store the requests.\nThe search stays off until you turn it on. You can change your mind at any time with the switch in ⋮ › Privacy.';
+
+  @override
+  String get consentDetails => 'Read the privacy notice';
+
+  @override
+  String get consentNo => 'No, I\'ll fill it in by hand';
+
+  @override
+  String get consentYes => 'Turn on online search';
+
+  @override
+  String consentNotice(String button) {
+    return 'By pressing \"$button\" you consent to the processing of data described in the privacy notice.';
+  }
+
+  @override
+  String get backupWhere => 'Where to save the backup';
+
+  @override
+  String backupSaved(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count items',
+      one: '1 item',
+    );
+    return 'Backup saved: $_temp0. Keep a copy outside this device too.';
+  }
+
+  @override
+  String backupFailed(String error) {
+    return 'Backup failed: $error';
+  }
+
+  @override
+  String get restoreChoose => 'Choose a Katáloga backup';
+
+  @override
+  String get restoreTitle => 'Restore this backup?';
+
+  @override
+  String restoreContains(String items, String places) {
+    return 'The backup contains $items and $places.';
+  }
+
+  @override
+  String restoreContainsDated(String date, String items, String places) {
+    return 'The backup from $date contains $items and $places.';
+  }
+
+  @override
+  String restoreReplaces(String items) {
+    return 'What is in Katáloga now ($items) will be replaced.';
+  }
+
+  @override
+  String get restore => 'Restore';
+
+  @override
+  String restored(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Restored $count items.',
+      one: 'Restored 1 item.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String restoreFailed(String error) {
+    return 'Restore failed: $error';
+  }
+
+  @override
+  String get backupNever => 'You haven\'t saved a backup yet.';
+
+  @override
+  String get backupWebOnly =>
+      'On the website, even if you install it as an app, your library is kept only in this browser\'s storage: if you clear your browsing data, use a private window or switch browser or computer, it won\'t be there.';
+
+  @override
+  String backupLast(String date) {
+    return 'Last backup on $date: there are new changes.';
+  }
+
+  @override
+  String get saveBackupShort => 'Save backup';
+
+  @override
+  String get backupNotKataloga => 'This file is not a Katáloga backup.';
+
+  @override
+  String get backupDamaged => 'The backup is damaged and cannot be read.';
+
+  @override
+  String get backupTooNew =>
+      'This backup comes from a newer version of Katáloga: update the app and try again.';
+
+  @override
+  String get importChoose => 'Choose the file to import';
+
+  @override
+  String get importRunning => 'Importing…';
+
+  @override
+  String get importIsBackup =>
+      'This is a Katáloga backup: use \"Restore from a backup\".';
+
+  @override
+  String importDone(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Imported $count items.',
+      one: 'Imported 1 item.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String importDoneSkipped(int count, int skipped) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Imported $count items',
+      one: 'Imported 1 item',
+    );
+    String _temp1 = intl.Intl.pluralLogic(
+      skipped,
+      locale: localeName,
+      other: '$skipped were already there',
+      one: '1 was already there',
+    );
+    return '$_temp0 ($_temp1).';
+  }
+
+  @override
+  String importFailed(String error) {
+    return 'Import failed: $error';
+  }
+
+  @override
+  String get importNoDatabase => 'The .zip file has no database to import.';
+
+  @override
+  String get importUnknownDatabase =>
+      'This database is not a backup that Katáloga can read.';
+
+  @override
+  String get importWebUnsupported =>
+      'This backup is in a format the web version cannot read. Import it from the Android app.';
+
+  @override
+  String importDatabaseError(String error) {
+    return 'Cannot read the database: $error';
+  }
+
+  @override
+  String get importJsonInvalid => 'The JSON file is not valid.';
+
+  @override
+  String get importJsonEmpty => 'The JSON file has no books in it.';
+
+  @override
+  String get importCsvUnknown =>
+      'This CSV file is not an export that Katáloga can read. For now Katáloga reads CSV files exported from HandyLib.';
+
+  @override
+  String get importCsvEmpty => 'The CSV file has no books in it.';
+
+  @override
+  String handylibConfirmTitle(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Import $count books from HandyLib?',
+      one: 'Import 1 book from HandyLib?',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get handylibConfirmIntro =>
+      'This is how Katáloga handles HandyLib data. You will also find these explanations in the Guide, under “Importing from HandyLib”.';
+
+  @override
+  String get handylibRules =>
+      '• Each row of the file becomes a book. Title, subtitle, publisher, format, pages, language, ISBN, summary and genre go into the fields with the same name.\n• Authors: HandyLib writes them as \"Last, First\", separated by \";\". Katáloga writes them as \"First Last\": \"Rossi, Anna; Bianchi, Marco\" become two authors, \"Anna Rossi\" and \"Marco Bianchi\".\n• Series and volume become a single series, with the number after a comma, for example \"Series, 12\". This way \"Duplicate\" can move on to the next volume.\n• Publication date: a full date becomes year-month-day, for example \"2019-05-02\"; a year on its own stays as it is.\n• The other dates (added, read, loans) are read in the format chosen in HandyLib, which is written in the file itself (for example month/day/year).\n• Rating: HandyLib uses decimals, Katáloga whole stars, so the rating is rounded: 4.1 becomes 4 stars, 4.5 becomes 5.\n• Tags: \"#essays #gardens\" become the tags \"essays\" and \"gardens\", without the \"#\".\n• Read: the book is marked as read if HandyLib marks it as read or it has a date when you finished reading it, which becomes the read date.\n• Position: the location (\"Location\" column) and the shelf (\"BookShelf\" column) become places in “Shelves”, one inside the other, for example \"Study › Shelf A\"; if there is only one, it becomes a place of its own. You can then move them into the right room or piece of furniture.\n• Loans: a book you had lent is marked as lent, to the same person and with the same return date; a book you had borrowed is written in the notes.\n• Anything without a field of its own in Katáloga goes into the book\'s notes, one item per line: comments, the page you had reached, when you started reading, favourite, price, edition, contributors, Dewey classification, internal barcode.\n• Not imported: covers (the file only has links to the sites HandyLib took them from, and the photos stay on the device), links to online shops and HandyLib\'s settings. You can look for the covers afterwards with ⋮ › Find missing covers.\n• Books you already have (same ISBN, or same title and authors) are not added a second time: you can import the same file again without creating duplicates.';
+
+  @override
+  String get importConfirm => 'Import';
+
+  @override
+  String handylibVolume(String number) {
+    return 'Volume $number';
+  }
+
+  @override
+  String handylibPageRead(int page) {
+    return 'Read up to page $page';
+  }
+
+  @override
+  String handylibStarted(DateTime date) {
+    final intl.DateFormat dateDateFormat = intl.DateFormat.yMd(localeName);
+    final String dateString = dateDateFormat.format(date);
+
+    return 'Started reading on $dateString';
+  }
+
+  @override
+  String get handylibFavorite => 'Favourite';
+
+  @override
+  String handylibPrice(String price) {
+    return 'Price: $price';
+  }
+
+  @override
+  String handylibEdition(String edition) {
+    return 'Edition: $edition';
+  }
+
+  @override
+  String handylibContributors(String names) {
+    return 'Contributors: $names';
+  }
+
+  @override
+  String handylibDdc(String code) {
+    return 'Dewey classification: $code';
+  }
+
+  @override
+  String handylibBarcode(String code) {
+    return 'Internal barcode: $code';
+  }
+
+  @override
+  String handylibBorrowedFrom(String person) {
+    return 'Borrowed from $person';
+  }
+
+  @override
+  String handylibReturnBy(DateTime date) {
+    final intl.DateFormat dateDateFormat = intl.DateFormat.yMd(localeName);
+    final String dateString = dateDateFormat.format(date);
+
+    return 'To be returned by $dateString';
+  }
+
+  @override
+  String get privacyOpening => 'Your privacy is essential to Katáloga!';
+
+  @override
+  String get privacyCommitment =>
+      'The controller has worked to offer a service designed from the start to protect your privacy (\"privacy by design\" and \"by default\") and to process only the data that is strictly necessary (data minimisation): no account is needed; your library stays on your device; online search stays off until you turn it on; searches go through the Katáloga proxy, which is needed for technical reasons and has been set up not to keep the requests and not to show your IP address to the catalogues; Google Drive is used only if you connect it; and the code of Katáloga and of its proxy is public, so anyone can check how it works.';
+
+  @override
+  String get privacyIntro =>
+      'Katáloga requires no registration or account, shows no ads and uses no statistics. The data controller (Gianmarco Florio, author of Katáloga) does not keep any data about the people who use it and does not use it to profile anyone. On the controller\'s side there are only two possible kinds of processing: the technical transit of ISBN searches through the proxy, **only if they are turned on** (see \"The Katáloga proxy\"), and any messages you write to the controller. Your library stays on this device, in the backup files you save and, if you connect it, in your Google Drive.';
+
+  @override
+  String get privacyDrive =>
+      'If you connect Google Drive, your library is copied to your Drive, in a \"Katáloga\" folder. Katáloga can only see the files it creates, not your other files. Your books are kept in Google\'s service, under its terms and privacy policy: the controller neither receives nor sees them, and Katáloga does not send them to anyone else. You can disconnect Drive whenever you like. On the website, Google\'s sign-in script is downloaded only when you open the sync page or if sync is turned on. The cookies it may use serve the Google sign-in you ask for: they are strictly necessary for that service, so no separate consent is needed. Google manages them under its own privacy policy; Katáloga does not read or use them.';
+
+  @override
+  String get privacyIsbnTitle => 'ISBN search';
+
+  @override
+  String get privacyIsbn =>
+      'The ISBN search is optional and stays off until you give your consent: the first time it would be needed, Katáloga asks you, and you can turn it on or off at any time with the switch at the top of this page. When it is off, you type in the book\'s details. When you look up a book, Katáloga searches for it in these public catalogues, to get the title, authors, publisher and cover:\n• SBN catalogue of Italian libraries (ICCU, opac.sbn.it)\n• Google Books (Google)\n• Open Library (Internet Archive)\nThe search only starts when you ask for it.';
+
+  @override
+  String get privacyCatalogDataTitle => 'What the catalogues receive';
+
+  @override
+  String get privacyCatalogData =>
+      'In the request Katáloga puts only the ISBN of the book you look up, never the contents of your library.\nFrom the Android app and from the website, **every request to the catalogues goes through the proxy** (see \"The Katáloga proxy\"), including those to download the cover. The catalogues, and whoever hosts the covers (Google, Open Library and the Internet Archive), therefore receive only the search: they see the request coming from the proxy and **do not see your IP address** or the technical data of your request (from the Android app, the app\'s name and version; from the website, the type and version of the browser and operating system, the preferred language and the website\'s address).\nIf the proxy does not answer, the search (or part of it, for example the cover) gives no results: the app does not try to ask the catalogues directly.';
+
+  @override
+  String get privacyCatalogUseTitle => 'How they process this data';
+
+  @override
+  String get privacyCatalogUse =>
+      'Each catalogue processes the requests it receives under its own privacy policy (for example Google\'s: policies.google.com/privacy). Since the requests come from the proxy, the catalogues receive only the search, not your IP address or any other data that could identify you. The SBN catalogue is run in Italy; Google and the Internet Archive (Open Library) are based in the United States.';
+
+  @override
+  String get privacyCameraTitle => 'Camera';
+
+  @override
+  String get privacyCamera =>
+      'It is only used to read the barcode, right on the device. The images are not saved or sent to anyone.';
+
+  @override
+  String get privacyBridgeTitle => 'The Katáloga proxy';
+
+  @override
+  String get privacyBridge =>
+      'The proxy is a small service on Cloudflare (kataloga-ponte.giaflogit.workers.dev) and is used **for every ISBN search, and only for that**: from the Android app and from the website, every request to the catalogues goes through it, including those to download the cover. If the proxy does not answer, the search (or part of it, for example the cover) gives no results: the app does not ask the catalogues directly. Only this reaches the proxy: the search (the ISBN or, depending on the case, the SBN record code or the cover address, both derived from it), the IP address and the technical data of the request (from the Android app, the app\'s name and version; from the website, the type and version of the browser and operating system, the preferred language and the website\'s address). The data passes through the Cloudflare instance the controller created for this purpose but **is not stored** by the proxy: the controller does not keep or look at request logs, and Cloudflare\'s Workers Logs are turned off. Legal basis: for the transit of data, your consent (GDPR Art. 6(1)(a)), which you give by turning on the online search and can withdraw at any time by turning off the switch at the top of this page, without affecting the searches made before (Art. 7(3)); for the security of the proxy and its key, the controller\'s legitimate interest (Art. 6(1)(f)), which you can object to (Art. 21): since these protections are part of how the proxy works, in practice objecting means not using the online search, leaving it off and filling in by hand. Your choice is saved only on your device, with date and time, and you can change it whenever you like in ⋮ › Privacy. The data is not used for any other purpose. Cloudflare processes it on the controller\'s behalf, as a processor; to protect its own network it acts instead as an independent controller and may keep technical data, also outside the European Union, under its privacy policy (cloudflare.com/privacypolicy). According to Cloudflare, the statistics it shows the controller are aggregate (number of requests and approximate geographic area). The catalogues the proxy queries (SBN, Google Books and Open Library, covers included) receive only the search, and not the IP address or the other technical data of whoever searches: to them the request comes from the proxy. The proxy\'s source code is published on GitHub: github.com/giaflogit/kataloga/tree/main/tools/catalog-bridge';
+
+  @override
+  String get privacyHostingTitle => 'Website and downloads';
+
+  @override
+  String get privacyHosting =>
+      'The website and the app files are hosted by GitHub, which like any hosting service sees the IP address of whoever opens them and logs it for the security of its own service, as an independent controller. The website\'s fonts too, including those for emoji and other alphabets, come from the website itself and not from Google Fonts.';
+
+  @override
+  String get privacyStorageTitle => 'Browser storage and cookies';
+
+  @override
+  String get privacyStorage =>
+      'On the website, Katáloga uses the browser\'s storage only to work: your library, your settings and your Drive access if you use it. This storage is strictly necessary for the service you ask for, so no consent is needed (Article 122 of the Italian Privacy Code). It uses no cookies of its own and no tracking tools; the only cookies may be those of the Google sign-in, and only if you use sync.';
+
+  @override
+  String get privacySecurityTitle => 'Security, children and changes';
+
+  @override
+  String get privacySecurity =>
+      'All connections use HTTPS. The Google Books key is kept only in the proxy, never in the app, and the proxy is configured to accept only the searches Katáloga needs. There are no accounts, and for Drive Katáloga asks for the narrowest permission. Katáloga is not meant for children under 14, and children under 14 cannot give consent to the online search on their own. Today the controller keeps no personal data, apart from the messages received; if the controller ever needed to keep any other data, this notice would be updated first and the app would say so. In case of a data breach the controller would notify the Garante within 72 hours and, if the risk is high, the people concerned too. This notice may change: the date of the last update is in the full notice, and earlier versions are at github.com/giaflogit/kataloga/commits/main/PRIVACY.md';
+
+  @override
+  String get privacyRightsTitle => 'Controller and your rights';
+
+  @override
+  String get privacyRights =>
+      'Data controller: Gianmarco Florio, author of Katáloga. The data you enter in Katáloga stays on your device (and, if you choose, in your Google Drive): you manage it, and you can view, change, export or delete it at any time from the app. The controller does not receive or keep this data, so cannot look at, change or delete it for you: the controller can only handle the messages received. To exercise your rights under the GDPR (Articles 15-21, including the right to object to the part based on legitimate interest; you withdraw your consent to the online search yourself, with the switch at the top of this page) or for privacy questions, write to giaflogit@gmail.com: the controller answers within one month (extendable in the cases provided by law). Since the proxy\'s data is not kept, the controller may not be able to identify you: in that case the rights of Articles 15-20 do not apply, unless you provide information that allows you to be identified (Art. 11). If you write to the controller, your email address and message are used only to answer you; giving your name is optional, your email address is enough. Messages go through Gmail and stay in the controller\'s inbox: Google processes them as the email service provider. They are deleted within 2 years of the request being closed, to be able to show that you were answered in case of disputes. You can ask for a copy of the messages you have exchanged; if the controller has reasonable doubts about your identity, you may be asked to confirm it. You can also lodge a complaint with the Italian data protection authority, the Garante per la protezione dei dati personali (garanteprivacy.it), or with the supervisory authority of the country where you live. Full privacy notice: github.com/giaflogit/kataloga/blob/main/PRIVACY.md';
+
+  @override
+  String get notFound => 'Not found';
+
+  @override
+  String get fieldIssue => 'Issue';
+
+  @override
+  String get fieldPublisher => 'Publisher';
+
+  @override
+  String get fieldIssueDateShort => 'Issue date';
+
+  @override
+  String get fieldPublishedShort => 'Published';
+
+  @override
+  String get fieldPages => 'Pages';
+
+  @override
+  String get fieldLanguage => 'Language';
+
+  @override
+  String get fieldFormat => 'Format';
+
+  @override
+  String get fieldSeries => 'Series';
+
+  @override
+  String get fieldGenre => 'Genre';
+
+  @override
+  String get fieldReadOn => 'Read on';
+
+  @override
+  String get fieldAddedOn => 'Added on';
+
+  @override
+  String get fieldDescription => 'Description';
+
+  @override
+  String get fieldNotes => 'Notes';
+
+  @override
+  String get deleteItemTitle => 'Delete?';
+
+  @override
+  String deleteItemText(String title) {
+    return '\"$title\" will be removed from your library.';
+  }
+
+  @override
+  String get placeSet => 'Set';
+
+  @override
+  String get placeMove => 'Move';
+
+  @override
+  String get noLocationYet => 'No location set yet.';
+
+  @override
+  String ratingOf(int n) {
+    return '$n out of 5';
+  }
+
+  @override
+  String removeTag(String tag) {
+    return 'Remove \"$tag\"';
+  }
+
+  @override
+  String get addTag => 'Add a tag';
+
+  @override
+  String get addTagHelper =>
+      'E.g. \"to give away\", \"cooking\", \"signed\". Press Enter to confirm';
+
+  @override
+  String get newMagazine => 'New magazine';
+
+  @override
+  String get newBook => 'New book';
+
+  @override
+  String get editMagazine => 'Edit magazine';
+
+  @override
+  String get editBook => 'Edit book';
+
+  @override
+  String get fieldMagazineTitle => 'Magazine name';
+
+  @override
+  String get fieldIssueNumber => 'Issue number';
+
+  @override
+  String get fieldIssueDate => 'Issue date';
+
+  @override
+  String get fieldCoverTitle => 'Cover title or theme';
+
+  @override
+  String get isbnHelper =>
+      'Type it or scan the barcode: I\'ll look up the details in online catalogues';
+
+  @override
+  String get isbnHelperOff =>
+      'Type it or scan the barcode (the online search is off)';
+
+  @override
+  String get searchCatalogsTooltip =>
+      'Search the online catalogues and fill in the empty fields';
+
+  @override
+  String get fieldTitle => 'Title';
+
+  @override
+  String get fieldSubtitle => 'Subtitle';
+
+  @override
+  String get fieldAuthors => 'Authors';
+
+  @override
+  String get authorsHelper => 'Separate several authors with commas';
+
+  @override
+  String get fieldYear => 'Year published';
+
+  @override
+  String get placeNotSet => 'Not set';
+
+  @override
+  String get placeNotSetHint =>
+      'Choose the room, the piece of furniture and the shelf, or create them here';
+
+  @override
+  String get fieldPosition => 'Position on the shelf';
+
+  @override
+  String get positionHelper =>
+      'Counting from the left; leave it empty to put it at the end';
+
+  @override
+  String get fieldLentTo => 'Lent to';
+
+  @override
+  String get changeCover => 'Change cover';
+
+  @override
+  String get addCover => 'Add cover';
+
+  @override
+  String get isbnIsMagazine =>
+      'This is a magazine code: choose \"Magazine\" above';
+
+  @override
+  String get isbnInvalidDigits => 'Invalid code: check the digits';
+
+  @override
+  String get isbnInvalid =>
+      'The ISBN is not valid: check the digits (there are 13, or 10 in older books).';
+
+  @override
+  String get catalogsNothingToAdd => 'The catalogues have nothing to add';
+
+  @override
+  String filledFields(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Filled in $count empty fields',
+      one: 'Filled in 1 empty field',
+    );
+    return '$_temp0: check and save';
+  }
+
+  @override
+  String get notAnImage => 'This file doesn\'t look like an image';
+
+  @override
+  String alreadyHaveBook(String title) {
+    return 'You already have this book: \"$title\".';
+  }
+
+  @override
+  String alreadyHaveCopies(int count) {
+    return 'You already have $count copies of this book.';
+  }
+
+  @override
+  String get searchingCatalogs => 'Searching the online catalogues…';
+
+  @override
+  String dataFoundIn(String sources) {
+    return 'Details found in $sources. Check them and press Save.';
+  }
+
+  @override
+  String get catalogsOffline =>
+      'I can\'t reach the online catalogues: are you offline? You can try again or fill in by hand.';
+
+  @override
+  String get isbnNotFound =>
+      'This ISBN is not in the online catalogues: please fill in the fields yourself.';
+
+  @override
+  String isbnNotFoundSomeOffline(int count, String catalogs) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'These didn\'t answer',
+      one: 'This one didn\'t answer',
+    );
+    return 'I didn\'t find it in the other catalogues. $_temp0: $catalogs. You can try again or fill in the fields yourself.';
+  }
+
+  @override
+  String get catalogSbn => 'the SBN catalogue of Italian libraries';
+
+  @override
+  String get sbnOnlyInApp =>
+      'From the website I can\'t search the SBN catalogue of Italian libraries: the Android app searches it too.';
+
+  @override
+  String get scanHintBook => 'Point the camera at the book\'s barcode';
+
+  @override
+  String get scanHintMagazine => 'Point the camera at the magazine\'s barcode';
+
+  @override
+  String get scanMagazineCodeTitle => 'This is a magazine code';
+
+  @override
+  String get scanMagazineCodeText =>
+      'A book needs its ISBN code, which starts with 978 or 979.';
+
+  @override
+  String get scanBookCodeTitle => 'This is a book code';
+
+  @override
+  String get scanBookCodeText =>
+      'A magazine needs the code that starts with 977.';
+
+  @override
+  String get scanNotIsbnTitle => 'This is not an ISBN code';
+
+  @override
+  String get scanNotIsbnText =>
+      'Look for the barcode with \"ISBN\" written above it, usually on the back.';
+
+  @override
+  String get home => 'Home';
+
+  @override
+  String get tapShelfWhere => 'Tap the shelf where it is.';
+
+  @override
+  String putIn(String name) {
+    return 'Put in \"$name\"';
+  }
+
+  @override
+  String newPlaceLevel(String level) {
+    String _temp0 = intl.Intl.selectLogic(level, {
+      'room': 'New room',
+      'furniture': 'New piece of furniture',
+      'shelf': 'New shelf',
+      'other': 'New place',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String addPlaceLevel(String level) {
+    String _temp0 = intl.Intl.selectLogic(level, {
+      'room': 'Add room',
+      'furniture': 'Add furniture',
+      'shelf': 'Add shelf',
+      'other': 'Add place',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String placeNameHint(String level) {
+    String _temp0 = intl.Intl.selectLogic(level, {
+      'room': 'E.g. Living room',
+      'furniture': 'E.g. Big bookcase',
+      'shelf': 'E.g. Shelf 3',
+      'other': 'E.g. Blue box',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String get newFurnitureHint =>
+      'For example a bookcase, with its measurements';
+
+  @override
+  String get noPosition => 'No location';
+
+  @override
+  String get enterName => 'Enter a name';
+
+  @override
+  String get kindBookcase => 'Bookcase';
+
+  @override
+  String get kindWall => 'Wall shelves';
+
+  @override
+  String get kindOther => 'Other';
+
+  @override
+  String get columns => 'Columns';
+
+  @override
+  String get shelvesCountField => 'Shelves';
+
+  @override
+  String get wallShelvesCountField => 'Shelves';
+
+  @override
+  String get width => 'Width';
+
+  @override
+  String get height => 'Height';
+
+  @override
+  String get bookcaseRoughHelp =>
+      'Rough measurements of the bookcase. Right after, you can give each shelf its own width, height and position, and add a corner side.';
+
+  @override
+  String get wallRoughHelp =>
+      'Shelves hung on a wall, with no furniture around them. Right after, you can give each one its own width and position.';
+
+  @override
+  String get plainPlaceHelp =>
+      'A piece of furniture, a box or another place, without a drawing.';
+
+  @override
+  String deletePlaceTitle(String name) {
+    return 'Delete \"$name\"?';
+  }
+
+  @override
+  String get deletePlaceChildren => 'The places inside it will be deleted too.';
+
+  @override
+  String deletePlaceItemsNoPlace(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'The $count items here will be left without a location.',
+      one: 'The item here will be left without a location.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String deletePlaceItemsMove(int count, String parent) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'The $count items here will move to \"$parent\".',
+      one: 'The item here will move to \"$parent\".',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get bookcaseMeasures => 'Bookcase measurements';
+
+  @override
+  String get drawAsBookcase => 'Draw as a bookcase';
+
+  @override
+  String get describeHomeTitle => 'Describe your home';
+
+  @override
+  String get describeHomeText =>
+      'Add the rooms, then the furniture in each room and the shelves in each piece of furniture. That way you will know exactly where every book is.';
+
+  @override
+  String get tapShelfCloseUp => 'Tap a shelf to see it up close.';
+
+  @override
+  String get shelfMeasuresButton => 'Shelf measurements and positions';
+
+  @override
+  String get leftToRight => 'From left to right';
+
+  @override
+  String get reorderHelp =>
+      'To change the order, drag a book where you want it: with a finger, press and hold it for a moment; with a mouse, grab it and move it.';
+
+  @override
+  String get reorderHandleHelp =>
+      'Drag a book by the dots on the right to change its place';
+
+  @override
+  String get dragToMove => 'Drag to change its place';
+
+  @override
+  String get dragSpineHint => 'Press and hold, then drag to move it';
+
+  @override
+  String get positionNotSet => 'Position not set';
+
+  @override
+  String placesInside(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count places inside',
+      one: '1 place inside',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get shelvesSubtitle => 'Rooms, furniture and shelves in your home';
+
+  @override
+  String get emptyShelf => 'Empty shelf';
+
+  @override
+  String shelvesCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count shelves',
+      one: '1 shelf',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String cornerSides(int count) {
+    return '$count corner sides';
+  }
+
+  @override
+  String get sidesOpenNote =>
+      'sides shown next to each other, as if the corner were opened out';
+
+  @override
+  String get viewSidesOpen => 'Show the sides opened out, next to each other';
+
+  @override
+  String get viewCorner => 'Show the corner as it is';
+
+  @override
+  String shelfFull(int percent) {
+    return '$percent percent full';
+  }
+
+  @override
+  String get removeShelvesTitle => 'Remove some shelves?';
+
+  @override
+  String removeShelvesText(String items) {
+    return 'The shelves you removed hold $items: they will stay in the bookcase, but without a specific shelf.';
+  }
+
+  @override
+  String get continueAction => 'Continue';
+
+  @override
+  String get freeHeight => 'Clear height';
+
+  @override
+  String freeHeightAuto(String value) {
+    return 'Optional · now $value';
+  }
+
+  @override
+  String get freeHeightHelp => 'Space above the books';
+
+  @override
+  String get freeHeightError => 'From 5 to 300, or empty';
+
+  @override
+  String wallShelfName(String index) {
+    return 'Shelf $index';
+  }
+
+  @override
+  String removeShelf(String index) {
+    return 'Remove shelf $index';
+  }
+
+  @override
+  String removeWallShelf(String index) {
+    return 'Remove shelf $index';
+  }
+
+  @override
+  String get fromLeftField => 'From left';
+
+  @override
+  String get fromRightField => 'From right';
+
+  @override
+  String get fromFloorField => 'From floor';
+
+  @override
+  String sideName(String index) {
+    return 'Side $index';
+  }
+
+  @override
+  String get overallMeasures => 'Overall measurements';
+
+  @override
+  String removeSide(String index) {
+    return 'Remove side $index';
+  }
+
+  @override
+  String get kindWallLong => 'Wall shelves';
+
+  @override
+  String get bookcaseWidth => 'Bookcase width';
+
+  @override
+  String get wallWidth => 'Wall width';
+
+  @override
+  String get bookcaseHeight => 'Bookcase height';
+
+  @override
+  String get wallHeight => 'Wall height';
+
+  @override
+  String get addShelf => 'Add a shelf';
+
+  @override
+  String get addWallShelf => 'Add a wall shelf';
+
+  @override
+  String measuresOf(String name) {
+    return 'Measurements of \"$name\"';
+  }
+
+  @override
+  String get bookcaseEditorHelp =>
+      'Each shelf has its own measurements, in centimetres: the width, the clear height above it and the position (from the left or from the right, and from the floor). The shelf you are editing is highlighted in the drawing.';
+
+  @override
+  String get addCornerSide => 'Add a corner side';
+
+  @override
+  String get cornerHelp =>
+      'For a corner bookcase or corner shelves: each side has its own measurements and shelves, and in the drawing the sides appear next to each other.';
+
+  @override
+  String todayAt(String time) {
+    return 'today at $time';
+  }
+
+  @override
+  String yesterdayAt(String time) {
+    return 'yesterday at $time';
+  }
+
+  @override
+  String dateAt(String date, String time) {
+    return 'on $date at $time';
+  }
+
+  @override
+  String get syncing => 'Syncing…';
+
+  @override
+  String get syncTapToSync => 'Tap to sync with Google Drive';
+
+  @override
+  String get syncOfflineStatus =>
+      'Offline: I\'ll sync as soon as you\'re back online';
+
+  @override
+  String get syncFailed => 'Sync failed';
+
+  @override
+  String get syncPending => 'Changes waiting to sync';
+
+  @override
+  String get syncDone => 'Synced with Google Drive';
+
+  @override
+  String get firstSyncTitle => 'There is already a library in your Drive';
+
+  @override
+  String firstSyncCounts(int remote, int local) {
+    String _temp0 = intl.Intl.pluralLogic(
+      remote,
+      locale: localeName,
+      other: 'Your Drive has $remote items',
+      one: 'Your Drive has 1 item',
+    );
+    return '$_temp0, this device has $local. What would you like to do?';
+  }
+
+  @override
+  String get firstSyncMerge => 'Merge the two (recommended)';
+
+  @override
+  String get firstSyncMergeText =>
+      'A book that is in both is kept only once. Where they differ, the Drive wins.';
+
+  @override
+  String get firstSyncUseRemote => 'Use the one in your Drive';
+
+  @override
+  String firstSyncUseRemoteText(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other:
+          'The $count items on this device are replaced by the ones in your Drive.',
+      one: 'The item on this device is replaced by the ones in your Drive.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get firstSyncUseLocal => 'Use the one on this device';
+
+  @override
+  String firstSyncUseLocalText(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'The $count items in your Drive are replaced by the ones here.',
+      one: 'The item in your Drive is replaced by the ones here.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get driveConnected =>
+      'Google Drive connected: your library now syncs by itself.';
+
+  @override
+  String get disconnectTitle => 'Disconnect Google Drive?';
+
+  @override
+  String get disconnectText =>
+      'Your library stops syncing. Your books stay on this device and in your Drive too, in the \"Katáloga\" folder.';
+
+  @override
+  String get disconnect => 'Disconnect';
+
+  @override
+  String get syncIntro =>
+      'Keep the same library on all your devices (smartphone, tablet, computer…), safe in your Google Drive. Your data only goes to your Drive, in a \"Katáloga\" folder: Katáloga does not see your other files, and the author neither receives nor sees your books.';
+
+  @override
+  String get syncNotAvailable =>
+      'Sync with Google Drive is not active yet in this version. It will come with an update.';
+
+  @override
+  String get connectDrive => 'Connect Google Drive';
+
+  @override
+  String get connectHelp =>
+      'A Google window opens: choose your account and allow access to the files created by Katáloga.';
+
+  @override
+  String get connectedAccount => 'Connected account';
+
+  @override
+  String lastSync(String when) {
+    return 'Last synced $when';
+  }
+
+  @override
+  String get notSyncedYet => 'Not synced yet';
+
+  @override
+  String get syncKeepOpen => 'Keep Katáloga open until it has finished.';
+
+  @override
+  String get syncNow => 'Sync now';
+
+  @override
+  String get syncAutoHelp =>
+      'It syncs by itself: when the app opens, a few seconds after every change and when you come back to the app. If you change the same book on two devices, the changes are merged.';
+
+  @override
+  String get syncBrowserHelp =>
+      'In the browser, Google asks for confirmation once an hour: when needed, a cloud icon appears at the top for you to tap.';
+
+  @override
+  String massDeleteTitle(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count items on this device are missing from your Drive.',
+      one: '1 item on this device is missing from your Drive.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get massDeleteText =>
+      'Maybe they were deleted on another device, or someone deleted the folder in your Drive. Before removing them here too, you decide.';
+
+  @override
+  String get massDeleteKeep => 'Keep them and put them back in your Drive';
+
+  @override
+  String get massDeleteDelete => 'Delete them here too';
+
+  @override
+  String syncMassDelete(int count) {
+    return 'The cloud would delete $count items from this device: your confirmation is needed.';
+  }
+
+  @override
+  String get syncCancelled => 'Sync cancelled.';
+
+  @override
+  String syncNewCount(int count) {
+    return '$count new';
+  }
+
+  @override
+  String syncUpdatedCount(int count) {
+    return '$count updated';
+  }
+
+  @override
+  String syncRemovedCount(int count) {
+    return '$count removed';
+  }
+
+  @override
+  String get syncUploaded => 'Changes saved to the cloud.';
+
+  @override
+  String get syncUpToDate => 'Everything is already up to date.';
+
+  @override
+  String syncFromCloud(String changes) {
+    return 'From the cloud: $changes.';
+  }
+
+  @override
+  String get progressPreparing => 'Preparing the data on this device…';
+
+  @override
+  String progressReading(String service) {
+    return 'Reading the library in $service…';
+  }
+
+  @override
+  String progressDownloadingCovers(int done, int total) {
+    return 'Downloading covers: $done of $total';
+  }
+
+  @override
+  String get progressUpdatingLocal => 'Updating the library on this device…';
+
+  @override
+  String progressUploadingCovers(String service, int done, int total) {
+    return 'Uploading covers to $service: $done of $total';
+  }
+
+  @override
+  String progressSaving(String service) {
+    return 'Saving the library to $service…';
+  }
+
+  @override
+  String get syncChooseFirst =>
+      'There is already a library in the cloud: open cloud sync to choose what to do.';
+
+  @override
+  String syncConnectFailed(String error) {
+    return 'Connection failed: $error';
+  }
+
+  @override
+  String syncFailedError(String error) {
+    return 'Sync failed: $error';
+  }
+
+  @override
+  String get authNotActive =>
+      'Sync with Google Drive is not active in this version.';
+
+  @override
+  String get authCancelled => 'Google sign-in cancelled.';
+
+  @override
+  String authFailed(String error) {
+    return 'Google sign-in failed: $error';
+  }
+
+  @override
+  String get authTapToSync => 'Tap to sync with Google Drive.';
+
+  @override
+  String get driveOffline =>
+      'No Internet connection: I\'ll sync as soon as it\'s back.';
+
+  @override
+  String get driveAuthAgain =>
+      'Google is asking again for permission to use your Drive.';
+
+  @override
+  String get driveFull =>
+      'Your Google Drive is full: free up some space and try again.';
+
+  @override
+  String get driveNotEnabled =>
+      'Google Drive is not enabled yet for Katáloga in the Google Cloud project.';
+
+  @override
+  String driveError(int code) {
+    return 'Google Drive replied with an error ($code). Try again later.';
+  }
+
+  @override
+  String get driveFileMissing =>
+      'A Katáloga file in your Drive can no longer be found: try again.';
+
+  @override
+  String get driveCoversFolder => 'covers';
+
+  @override
+  String get cloudDamaged => 'The library file in the cloud is damaged.';
+
+  @override
+  String get cloudNotKataloga =>
+      'The file in the cloud is not a Katáloga library.';
+
+  @override
+  String get cloudTooNew =>
+      'The library in the cloud comes from a newer version of Katáloga: update the app and try again.';
+
+  @override
+  String get legalNotes => 'Legal notice';
+
+  @override
+  String get legalFirstTitle => 'Before you start';
+
+  @override
+  String get legalAccept => 'I have read and accept';
+
+  @override
+  String get legalIntro =>
+      'Katáloga is free software, distributed free of charge under the GNU GPL version 3.';
+
+  @override
+  String get legalNoWarrantyTitle => 'No warranty';
+
+  @override
+  String get legalNoWarranty =>
+      'The app is provided \"as is\", without warranty of any kind, express or implied: there is no guarantee that it works without errors or interruptions, or that it is fit for a particular purpose. It may contain errors and malfunctions.';
+
+  @override
+  String get legalDataTitle => 'Your data';
+
+  @override
+  String get legalData =>
+      'Your data stays on your device and you are responsible for keeping it. It can be lost or damaged, for example because of an error in the app, an update, clearing the browser\'s data, uninstalling the app, a fault or loss of the device, or a sync problem. Save a backup often (⋮ › Save a backup) and keep a copy outside the device.';
+
+  @override
+  String get legalDriveTitle => 'Google Drive';
+
+  @override
+  String get legalDrive =>
+      'If you turn on sync, Katáloga reads and writes in your Google Drive only its own \"Katáloga\" folder, with the library file and the covers, and cannot see your other files. The data goes directly from your device to your Drive: it is never sent to, collected or managed by the author, because it does not go through any server of the author\'s. Google\'s terms and privacy policy apply to Google Drive. More details in ⋮ › Privacy.';
+
+  @override
+  String get legalOthersTitle => 'Third-party services';
+
+  @override
+  String get legalOthers =>
+      'Book details found through the ISBN search come from public catalogues run by third parties and may be incomplete or wrong: check them before saving. These catalogues and Google Drive do not depend on Katáloga and may change, stop or be discontinued at any time.';
+
+  @override
+  String get legalLiabilityTitle => 'Limitation of liability';
+
+  @override
+  String get legalLiability =>
+      'To the maximum extent permitted by applicable law, the author and the contributors of Katáloga shall not be liable for any damage, direct or indirect, arising from the use of the app or the inability to use it, including loss of or damage to data, inaccurate data and malfunctions. This does not exclude or limit any liability that cannot be excluded or limited under applicable law.';
+
+  @override
+  String get legalLicenseTitle => 'License';
+
+  @override
+  String get legalLicense =>
+      'The disclaimer of warranty (section 15) and the limitation of liability (section 16) of the GPLv3 also apply, interpreted according to section 17. The full license text is in the app, under ⋮ › About and version, in the list of licenses under \"Katáloga\". The source code, with the history of every change, and this notice are at github.com/giaflogit/kataloga.';
+
+  @override
+  String get legalContactTitle => 'Author and contact';
+
+  @override
+  String get legalContact =>
+      'Katáloga is a project by Gianmarco Florio. For suggestions and reports, write to giaflogit@gmail.com.';
+
+  @override
+  String get shelfFullSwitch => 'Full shelf';
+
+  @override
+  String get shelfFullHelp =>
+      'The recorded books take up the whole width: the drawing widens the spines to fill it, and the app learns how thick your books are.';
+
+  @override
+  String get shelfAlignLabel => 'Books aligned';
+
+  @override
+  String get alignLeft => 'Left';
+
+  @override
+  String get alignCenter => 'Centre';
+
+  @override
+  String get alignRight => 'Right';
+
+  @override
+  String calibrationThicker(int percent) {
+    return 'Calibrated from full shelves: your books are on average $percent% thicker than estimated, and the drawing takes this into account on every shelf.';
+  }
+
+  @override
+  String calibrationThinner(int percent) {
+    return 'Calibrated from full shelves: your books are on average $percent% thinner than estimated, and the drawing takes this into account on every shelf.';
+  }
+
+  @override
+  String get calibrationExact =>
+      'Calibrated from full shelves: your books match the estimate.';
+
+  @override
+  String get shelfNotCalibrated =>
+      'This shelf is left out of the calibration: for its width, the recorded books seem too few or too many.';
+
+  @override
+  String get onTheShelf => 'On the shelf';
+
+  @override
+  String get fieldHeightCm => 'Height (cm)';
+
+  @override
+  String get fieldThicknessCm => 'Thickness (cm)';
+
+  @override
+  String get sizeHelper => 'Optional: without them, the app uses an estimate';
+
+  @override
+  String get invalidCm => 'Enter centimetres, for example 21 or 2.5';
+
+  @override
+  String get spineColorLabel => 'Spine colour';
+
+  @override
+  String get spineColorAuto => 'Automatic';
+
+  @override
+  String get spineColorAutoHint =>
+      'Automatic: taken from the cover, if there is one';
+
+  @override
+  String get fieldSize => 'Size';
+
+  @override
+  String sizeHeight(String cm) {
+    return '$cm cm high';
+  }
+
+  @override
+  String sizeThickness(String cm) {
+    return '$cm cm thick';
+  }
+
+  @override
+  String get colorWhite => 'White';
+
+  @override
+  String get colorCream => 'Cream';
+
+  @override
+  String get colorSand => 'Sand';
+
+  @override
+  String get colorYellow => 'Yellow';
+
+  @override
+  String get colorOrange => 'Orange';
+
+  @override
+  String get colorRed => 'Red';
+
+  @override
+  String get colorBurgundy => 'Burgundy';
+
+  @override
+  String get colorPink => 'Pink';
+
+  @override
+  String get colorPurple => 'Purple';
+
+  @override
+  String get colorNavy => 'Navy blue';
+
+  @override
+  String get colorBlue => 'Blue';
+
+  @override
+  String get colorLightBlue => 'Light blue';
+
+  @override
+  String get colorTeal => 'Teal';
+
+  @override
+  String get colorGreen => 'Green';
+
+  @override
+  String get colorDarkGreen => 'Dark green';
+
+  @override
+  String get colorOlive => 'Olive green';
+
+  @override
+  String get colorBrown => 'Brown';
+
+  @override
+  String get colorGrey => 'Grey';
+
+  @override
+  String get colorCharcoal => 'Charcoal';
+
+  @override
+  String get colorBlack => 'Black';
+
+  @override
+  String get selectItems => 'Select';
+
+  @override
+  String selectedCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count selected',
+      one: '1 selected',
+      zero: 'None selected',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get selectAll => 'Select all';
+
+  @override
+  String get deselectAll => 'Deselect all';
+
+  @override
+  String get exitSelection => 'Stop selecting';
+
+  @override
+  String get selectionHint => 'Tap the items you want, then “Edit”.';
+
+  @override
+  String get bulkEdit => 'Edit';
+
+  @override
+  String bulkTitle(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'these $count items',
+      one: 'this item',
+    );
+    return 'What do you want to do with $_temp0?';
+  }
+
+  @override
+  String get bulkMove => 'Move to a shelf or place';
+
+  @override
+  String get bulkMoveHint =>
+      'They go at the right-hand end, in the order you chose them';
+
+  @override
+  String get bulkSize => 'Height and thickness';
+
+  @override
+  String get bulkLookupSizes => 'Look up sizes in the catalogues';
+
+  @override
+  String get bulkLookupSizesHint =>
+      'For books with an ISBN whose height is missing';
+
+  @override
+  String get bulkAddTag => 'Add a tag';
+
+  @override
+  String get bulkRemoveTag => 'Remove a tag';
+
+  @override
+  String get bulkMarkRead => 'Mark as read';
+
+  @override
+  String get bulkMarkUnread => 'Mark as to read';
+
+  @override
+  String bulkDeleteTitle(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'these $count items',
+      one: 'this item',
+    );
+    return 'Delete $_temp0?';
+  }
+
+  @override
+  String get bulkDeleteText =>
+      'They are removed from the library with their covers. This cannot be undone.';
+
+  @override
+  String bulkDone(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count items changed',
+      one: '1 item changed',
+    );
+    return 'Done: $_temp0';
+  }
+
+  @override
+  String bulkMoved(int count, String place) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count items moved',
+      one: '1 item moved',
+    );
+    return '$_temp0 to $place';
+  }
+
+  @override
+  String bulkDeleted(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count items deleted',
+      one: '1 item deleted',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get bulkSizeHelp =>
+      'Only the sizes you fill in change: leave empty what you don\'t want to touch.';
+
+  @override
+  String get bulkSizeClear => 'Remove the sizes (back to the estimate)';
+
+  @override
+  String get apply => 'Apply';
+
+  @override
+  String get stop => 'Stop';
+
+  @override
+  String lookupSizesProgress(int done, int total) {
+    return 'Looking up sizes: $done of $total';
+  }
+
+  @override
+  String lookupSizesResult(int found, int total) {
+    String _temp0 = intl.Intl.pluralLogic(
+      found,
+      locale: localeName,
+      other: 'Sizes found for $found books',
+      one: 'Sizes found for 1 book',
+      zero: 'No sizes found',
+    );
+    return '$_temp0 (searched: $total).';
+  }
+
+  @override
+  String get lookupSizesNone =>
+      'None of the chosen items is a book with an ISBN and no height.';
+
+  @override
+  String get coversAllPresent => 'All items already have a cover.';
+
+  @override
+  String coversNoIsbn(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count items have no cover',
+      one: '1 item has no cover',
+    );
+    return '$_temp0, but none has a valid ISBN, which is needed to look for it online. You can add it by hand: open the item, tap “Edit” and then “Add cover”.';
+  }
+
+  @override
+  String get coversOffNotice =>
+      'Online search in the catalogues is off: to look for covers, turn it on with the switch in ⋮ › Privacy.';
+
+  @override
+  String get coversConfirmTitle => 'Look for missing covers?';
+
+  @override
+  String coversConfirmText(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count books with an ISBN have no cover',
+      one: '1 book with an ISBN has no cover',
+    );
+    return '$_temp0: Katáloga will look for it online, one book at a time, first in Open Library and then, if needed, in Google Books.';
+  }
+
+  @override
+  String coversConfirmSkipped(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count more items without a cover have',
+      one: 'One more item without a cover has',
+    );
+    return '$_temp0 no valid ISBN: for those, add the cover by hand from the item.';
+  }
+
+  @override
+  String coversConfirmRules(int minutes) {
+    String _temp0 = intl.Intl.pluralLogic(
+      minutes,
+      locale: localeName,
+      other: 'about $minutes minutes',
+      one: 'about a minute',
+    );
+    return '• The covers you already have are never changed.\n• At the end you see the covers found and choose which ones to save.\n• It will take $_temp0: keep Katáloga open. You can stop whenever you like.';
+  }
+
+  @override
+  String get coversStart => 'Look for covers';
+
+  @override
+  String get coversProgressTitle => 'Looking for covers';
+
+  @override
+  String coversProgress(int done, int total) {
+    return 'Searched: $done of $total';
+  }
+
+  @override
+  String coversFoundSoFar(int found) {
+    return 'Covers found: $found';
+  }
+
+  @override
+  String get coversStopping => 'Stopping after this book…';
+
+  @override
+  String coversResultTitle(int found) {
+    String _temp0 = intl.Intl.pluralLogic(
+      found,
+      locale: localeName,
+      other: '$found covers found',
+      one: '1 cover found',
+      zero: 'No covers found',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String coversSearched(int searched, int total) {
+    String _temp0 = intl.Intl.pluralLogic(
+      searched,
+      locale: localeName,
+      other: 'Searched $searched books',
+      one: 'Searched 1 book',
+    );
+    return '$_temp0 out of $total.';
+  }
+
+  @override
+  String coversNotFound(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'For $count books the catalogues have no cover yet',
+      one: 'For 1 book the catalogues have no cover yet',
+    );
+    return '$_temp0: you can try again later on.';
+  }
+
+  @override
+  String coversUnreachable(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'For $count books a catalogue didn\'t answer',
+      one: 'For 1 book a catalogue didn\'t answer',
+    );
+    return '$_temp0: try again later.';
+  }
+
+  @override
+  String get coversOffline =>
+      'The search stopped because the network or the Katáloga proxy isn\'t answering. Try again later.';
+
+  @override
+  String get coversReviewHint =>
+      'Tap any wrong covers to leave them out: only the ticked ones are saved.';
+
+  @override
+  String coversSave(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Save $count covers',
+      one: 'Save 1 cover',
+      zero: 'Save',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get coversDiscard => 'Don\'t save';
+
+  @override
+  String coversSaved(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count covers saved.',
+      one: '1 cover saved.',
+      zero: 'No covers saved.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get tagToRemove => 'Which tag should be removed?';
+
+  @override
+  String get dragToOtherShelfHelp =>
+      'To move it to another shelf, drag it onto the drawing above.';
+
+  @override
+  String get dragBetweenShelvesHelp =>
+      'To move a book to another shelf, drag it there: with a finger press and hold it for a moment, with a mouse just grab it.';
+
+  @override
+  String movedToShelf(String title, String place) {
+    return '“$title” moved to $place';
+  }
+
+  @override
+  String get undo => 'Undo';
+
+  @override
+  String get duplicate => 'Duplicate';
+
+  @override
+  String get duplicateTooltip =>
+      'Add another volume with the same details, for example from the same series';
+
+  @override
+  String get duplicateAgain => 'Duplicate again';
+
+  @override
+  String copyNoticeBook(String title) {
+    return 'Copy of \"$title\": the shared details are already filled in. Add the new volume\'s ISBN (I\'ll look it up in the catalogs) and check the title and number.';
+  }
+
+  @override
+  String copyNoticeMagazine(String title) {
+    return 'Copy of \"$title\": the magazine\'s details are already filled in. Check the issue number and add the release date.';
+  }
+
+  @override
+  String get guideTab => 'Guide';
+
+  @override
+  String get guideIntro =>
+      'Katáloga helps you catalogue the books and magazines you have at home and always know where they are: room, piece of furniture, shelf and position on the shelf.';
+
+  @override
+  String get guideIntroHint => 'Tap a topic to read how it works.';
+
+  @override
+  String get guideStartTitle => 'Getting started';
+
+  @override
+  String get guideStart =>
+      'Katáloga has three sections, at the bottom (on wide screens, on the left):\n• “Library”: the list of all your books and magazines, with search and filters;\n• “Shelves”: the rooms, furniture and shelves of your home, with the bookcases drawn to scale and the books on them;\n• “Guide”: this guide.\n\nAt the top of the Library there are the flags to change language and the ⋮ menu, with backup, sync, import from other apps, privacy and version information. If you turn on sync, a cloud next to them shows its status.\n\nYou can start from the books or from the shelves: missing places can also be created while you add a book.\n\nYour data stays on this device: save a backup often (see “Backup and restore”).';
+
+  @override
+  String get guideAddTitle => 'Adding a book or magazine';
+
+  @override
+  String get guideAdd =>
+      'In the Library tap “Add”, at the bottom right, and choose how:\n• “Scan the barcode”: point the camera at the barcode, usually on the back;\n• “Type the ISBN”: type the digits printed under the barcode or in the first pages (13, or 10 in older books);\n• “Fill in by hand”: type the details yourself.\n\nWith the ISBN, if online search is on, Katáloga looks the book up in the catalogues as soon as the ISBN is complete and fills in title, authors, publisher, year, cover and, when it finds them, the sizes (see “Online search in the catalogues”). Check the details and press “Save”: the only required field is the title.\n\nAfter a book scanned with the camera, tap “Scan another” to go straight to the next one: that way cataloguing a stack of books is quicker.\n\nIf you already have the same book, Katáloga tells you before you save; you can still add another copy if you want.';
+
+  @override
+  String get guideOnlineTitle => 'Online search in the catalogues';
+
+  @override
+  String get guideOnline =>
+      'To fill in a book from its ISBN, Katáloga looks it up in the SBN catalogue of Italian libraries, in Google Books and in Open Library. It puts only the ISBN in the request, never your library. Which requests go through the Katáloga proxy, and who sees your IP address, is explained in ⋮ › Privacy.\n\nOnline search stays off until you give your consent: the first time it would be needed, Katáloga asks you. If you answer “No, I\'ll fill it in by hand”, the barcode only fills in the ISBN and you type the rest. You can turn it on or off at any time with the “Online search in the catalogues” switch at the top of ⋮ › Privacy.\n\nIf a catalogue doesn\'t answer, Katáloga tells you: you can tap “Try again” or fill in the details by hand. In an item you have already saved, the magnifying glass next to the ISBN searches again and fills in only the empty fields, without touching the ones you have written.';
+
+  @override
+  String get guideCoversTitle => 'Finding missing covers';
+
+  @override
+  String get guideCovers =>
+      'If you have items without a cover, for example typed in by hand or imported from another app, choose ⋮ › Find missing covers: Katáloga looks online for the cover of each one, using its ISBN.\n• It only looks for items that don\'t have a cover yet and have a valid ISBN: the covers you already have are never changed. For items without an ISBN, add the cover by hand from the item (see “Editing an item”).\n• It looks up one book at a time, first in Open Library and then, if needed, in Google Books. Online search must be on (see “Online search in the catalogues”).\n• With many books it takes a few minutes: keep Katáloga open. You can tap “Stop” whenever you like.\n• At the end you see the covers found: tap any wrong ones to leave them out, then tap “Save”. On the shelves, the spine takes the colour of the new cover, unless you chose one yourself.\n\nCatalogues grow over time: if a cover isn\'t there today, you can try again later on.';
+
+  @override
+  String get guideMagazinesTitle => 'Magazines';
+
+  @override
+  String get guideMagazines =>
+      'For a magazine choose “Magazine” at the top of the form: the fields become magazine name, issue number, issue date, ISSN, cover title or theme, and publisher.\n\nIf you scan a magazine\'s barcode with the camera (it starts with 977), Katáloga recognises it as a magazine. If you already have another issue of the same magazine, it copies its name, publisher, language, format and genre: you only need to add the issue number and date. There is no catalogue search for magazines.\n\nTo add the next issue of a magazine you already have, use “Duplicate” (see “Duplicating an item, for series”).';
+
+  @override
+  String get guideItemTitle => 'An item\'s page';
+
+  @override
+  String get guideItem =>
+      'Tap a book or magazine in the list to open its page (on wide screens it opens next to the list). Here you can:\n• rate it from 1 to 5 stars (tap the same star again to remove the rating);\n• mark whether you have read it, by tapping “To read” or “Read”;\n• put it on the “Wishlist”, if it\'s a book you would like to have;\n• see where it is: the room › furniture › shelf path, the position counting from the left, the drawing of the bookcase with the item highlighted and the spines on its shelf. Tap another spine to open that item;\n• change its place with “Move” (or “Set”, if it has no place yet).\n\nRating, read and wishlist are saved immediately. At the bottom of the page there are “Edit”, “Duplicate” and “Delete”.';
+
+  @override
+  String get guideEditTitle => 'Editing an item';
+
+  @override
+  String get guideEdit =>
+      'Tap “Edit” on an item\'s page. Besides title, authors, publisher and the other details of the book, you can set:\n• “Series” and “Genre”;\n• tags, free labels like “to give away” or “signed”: type the tag and press Enter; Katáloga suggests the ones you have already used;\n• “Where it is”: tap “Choose” and go down room › furniture › shelf; if a place doesn\'t exist yet, you can create it there;\n• “Position on the shelf”, counting from the left: if you leave it empty, the item goes at the end;\n• height, thickness and spine colour (see “Spines, sizes and colours”);\n• “Lent to”: the name of the person who has borrowed the book, shown in the list and in the “On loan” filter;\n• description, notes and cover: with “Add cover” you choose a picture from your device.\n\nPress “Save” at the top to confirm, or the X to leave without saving.';
+
+  @override
+  String get guideDuplicateTitle => 'Duplicating an item, for series';
+
+  @override
+  String get guideDuplicate =>
+      'To quickly add the volumes of a series or of a work in several volumes, open the page of one volume and tap “Duplicate”. A new item opens, already filled in with the shared details: title, authors, publisher, year, language, format, series, genre, tags, place, sizes and spine colour. On the shelf it goes right after the original.\n\nIf the title or the series contains a volume number, like “vol. 3”, “no. 12” or “Book II”, or a number after a comma at the end of the series (“Classics, 12”), it moves on to the next one by itself; in a magazine the issue number moves on.\n\nISBN, subtitle, cover, pages, description, notes, rating, read, loan and, for magazines, the issue date are left empty. Type or scan the ISBN of the new volume: with online search on, title, authors and year come from the catalogue. After saving, “Duplicate again” prepares the next volume straight away.';
+
+  @override
+  String get guideSearchTitle => 'Searching and filtering';
+
+  @override
+  String get guideSearch =>
+      'In the search box at the top of the Library, type one or more words: Katáloga searches title, subtitle, issue number, authors, publisher, ISBN, ISSN, series, genre, tags and notes, and shows the items that contain all the words. The X clears the box.\n\nBelow the search box there are the filters:\n• “All”: all items except those on the wishlist;\n• “Books” and “Magazines”;\n• “To read”: those not yet marked as read;\n• “On loan”: those lent to someone;\n• “Wishlist”: the wishlist.\n\nIf you use tags, the “Tags” button shows only the items with the tag you choose; tap the X on the tag to remove the filter. Search, filters and tags can be used together.';
+
+  @override
+  String get guideBulkTitle => 'Editing several items at once';
+
+  @override
+  String get guideBulk =>
+      'In the Library tap “Select”, or press and hold an item, then tap the items you want. “Select all” picks all those you see in the list, so you can search or filter first. Then tap “Edit” at the bottom and choose what to do:\n• “Move to a shelf or place”: the items go at the right end, in the order you picked them;\n• “Spine colour” and “Height and thickness”;\n• “Look up sizes in the catalogues”, for books with an ISBN but no height;\n• “Add a tag” or “Remove a tag”;\n• “Mark as read” or “Mark as to read”;\n• “Delete”, which cannot be undone.\n\nTo stop selecting, tap the X at the top (or press Esc).';
+
+  @override
+  String get guidePlacesTitle =>
+      'Describing your home: rooms, furniture and shelves';
+
+  @override
+  String get guidePlaces =>
+      'In the “Shelves” section you go down level by level: room › furniture › shelf. The button at the bottom right adds what fits where you are: rooms first (“Add room”), then the furniture in each room.\n\nWhen you add a piece of furniture, choose what it is:\n• “Bookcase”: a piece of furniture with columns and shelves; set how many columns and shelves it has, and its rough measurements;\n• “Wall shelves”: shelves hung on a wall, with no furniture around them;\n• “Other”: a box, a wardrobe or another place, with no drawing.\n\nFor bookcases and wall shelves the measurements screen opens straight away: for each shelf its width, the clear height above it and its position (from the left or from the right, and from the floor), in centimetres. The shelf you are typing in is highlighted in the drawing. You can add or remove shelves and, for a corner bookcase, “Add a corner side”. You can change the measurements whenever you like with “Shelf measurements and positions”.\n\nThe ⋮ menu next to a place\'s name lets you rename it, change its measurements (or draw it as a bookcase, if it\'s an “Other”) and delete it. Deleting a place also deletes the places inside it; the items that were there move to the place above, or are left without a place if you delete a room. The path under the title takes you back to the levels above.';
+
+  @override
+  String get guideBookcaseTitle =>
+      'The bookcase drawing and the shelf close-up';
+
+  @override
+  String get guideBookcase =>
+      'When you open a bookcase or a set of wall shelves you see its drawing to scale, with the spines of the items on the shelves. In a corner bookcase you can switch between the corner as it is and the sides opened out, next to each other. Tap a spine to open the item, or a shelf to see it up close.\n\nThe shelf close-up shows the spines in a row, the shelf settings and the “From left to right” list. The settings are:\n• “Full shelf”: turn it on if the books you have recorded really take up the whole width of the shelf. In the drawing the spines widen to fill it, and Katáloga learns how thick your books are: the calibration is then used in the drawing of every shelf;\n• “Books aligned”: left, centre or right.';
+
+  @override
+  String get guideMoveTitle => 'Moving books by dragging';
+
+  @override
+  String get guideMove =>
+      'You can change the order of the books, and move them from one shelf to another, by dragging them: with a finger, press and hold the book for a moment and then move it; with a mouse, just grab it and move it.\n• On the same shelf: in the shelf close-up, drag a spine, or a row of the “From left to right” list, to where it should go. From the dots on the right of a row you can drag straight away, with a finger too.\n• To another shelf: in the bookcase drawing, drag the spine onto the new shelf; from the shelf close-up, drag it onto the drawing at the top.\n\nWhen a book changes shelf, “Undo” appears, to put it back where it was. To move many books together, see “Editing several items at once”; to take one to another piece of furniture or another room, use “Move” on its page.';
+
+  @override
+  String get guideSpinesTitle => 'Spines, sizes and colours';
+
+  @override
+  String get guideSpines =>
+      'In the drawings each spine is as tall and as thick as the real book. If the sizes are unknown, Katáloga estimates them: the height is the same for all books (21 cm, 28 for magazines) and the thickness depends on the number of pages, if you know it. You can type the sizes yourself under “Edit” (height and thickness in centimetres), or they come from the catalogues with the ISBN search. For books you already have, use “Look up sizes in the catalogues” (see “Editing several items at once”).\n\nIf there is a cover, the spine colour is taken from it (“Automatic”). You can choose another one under “Edit”, in “Spine colour”, or for several items at once.';
+
+  @override
+  String get guideBackupTitle => 'Backup and restore';
+
+  @override
+  String get guideBackup =>
+      'Your data is stored on this device. To avoid losing it, save a backup often with ⋮ › Save a backup: it\'s a .zip file with all the books, magazines, places and covers. Choose where to save it (on the website, the browser downloads it) and keep a copy off the device too, for example on a USB stick or in the cloud. When there are changes not yet saved in a backup, a reminder with a “Save backup” button appears at the top of the Library.\n\nTo go back to a backup use ⋮ › Restore from a backup and choose the .zip file. Katáloga shows you what it contains and asks you to confirm, because restoring replaces everything currently in the app.\n\nWith a backup you can also move your library to another device, or from the website to the Android app and back.';
+
+  @override
+  String get guideSyncTitle => 'Sync with Google Drive';
+
+  @override
+  String get guideSync =>
+      'To have the same library on all your devices, open ⋮ › Cloud sync and tap “Connect Google Drive”: choose your Google account and allow access to the files created by Katáloga. The library is copied to your Drive, in a “Katáloga” folder; Katáloga can\'t see your other files.\n\nFrom then on it syncs by itself: when it opens, a few seconds after each change and when you come back to the app. The cloud at the top of the Library shows whether everything is synced; tapping it opens the sync page. In the browser Google asks for confirmation once an hour: when needed, the cloud changes colour and you just tap it.\n\nOn your other devices connect the same Google account. If there is already a different library there, Katáloga asks whether to merge the two (recommended), use the one in your Drive or the one on the device. If you change the same book on two devices, the changes are merged. If many items that are on the device are missing from the Drive, Katáloga asks you what to do before removing them.\n\nYou can disconnect Drive whenever you like, from the same page: the books stay both on the device and in your Drive.';
+
+  @override
+  String get guideImportTitle => 'Importing from another app';
+
+  @override
+  String get guideImport =>
+      'If you used another app to catalogue your books, export your data from it, then in Katáloga choose ⋮ › Import from another app (or the button shown when the library is empty) and pick the file. If Katáloga knows the format, it adds the books and, where available, their covers and the places where they are; if not, it tells you. Books you already have are not added a second time.\n\nToday Katáloga can read:\n• the Bibliophilia backup (.zip or .sqlite file) and its recovered data (.json);\n• the CSV export of HandyLib (.csv file): see “Importing from HandyLib”.\n\nSome backups can only be imported from the Android app and not from the website: in that case Katáloga tells you.\n\nFor a Katáloga backup use ⋮ › Restore from a backup instead.';
+
+  @override
+  String get guideHandyLibTitle => 'Importing from HandyLib';
+
+  @override
+  String get guideHandyLib =>
+      'You can bring all your books from HandyLib into Katáloga. In HandyLib, export your library as a CSV file (Katáloga cannot read HandyLib\'s own backup); then in Katáloga choose ⋮ › Import from another app and pick the .csv file. Before importing, Katáloga tells you how many books it found and reminds you how it handles them:';
+
+  @override
+  String get guideLanguageTitle => 'Language';
+
+  @override
+  String get guideLanguage =>
+      'Katáloga is in Italian and English, and usually follows your device\'s language. To change it, tap one of the flags at the top of the Library, or open ⋮ › Language, where you can also go back to “Same as the device”. The choice applies only to the device you make it on.';
+
+  @override
+  String get guideDevicesTitle => 'Website, Android app and computer';
+
+  @override
+  String get guideDevices =>
+      'Katáloga works as an Android app and as a website, https://giaflogit.github.io/kataloga/, with the same features. From the browser menu you can add the website to your home screen or install it as an app. On the website your data is stored in the browser\'s memory: if you clear it, the library disappears, so save a backup often there too.\n\nEach device, and each browser, has its own library: to have the same one everywhere use sync with Google Drive, or a backup and a restore.\n\nOn wide screens (tablets, Chromebooks, computers) the list and the item\'s page sit side by side and the sections are on the left. With a mouse, books can be dragged straight away, without holding. From the keyboard: Ctrl+F to search, Ctrl+N to add an item, Esc to stop selecting.';
+
+  @override
+  String get guideInfoTitle => 'Privacy, legal notice and contacts';
+
+  @override
+  String get guideInfo =>
+      'In the Library\'s ⋮ menu you will also find:\n• ⋮ › Privacy: what data Katáloga uses and who sees it, with the online search switch;\n• ⋮ › Legal notice: the disclaimer of warranty and the limits of liability;\n• ⋮ › About and version: the version number (useful if you report a problem), the source code and the licences.\n\nFor suggestions and reports write to giaflogit@gmail.com.';
+}

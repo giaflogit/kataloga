@@ -1,0 +1,108 @@
+name: Pubblica
+
+# A ogni modifica su main: costruisce l'app Android firmata e la mette nelle
+# Release del repository, e pubblica l'app web su GitHub Pages.
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pubblica
+  cancel-in-progress: false
+
+jobs:
+  android:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: Numero di versione
+        # VERSION: vedi tools/version.sh. BUILD (numero interno di Android): i
+        # minuti passati dal 1° gennaio 2026, che crescono sempre.
+        run: |
+          echo "VERSION=$(sh tools/version.sh)" >> "$GITHUB_ENV"
+          echo "BUILD=$(( ($(date -u +%s) - 1767225600) / 60 ))" >> "$GITHUB_ENV"
+      # Java 21: il controllo (lint) del plugin della fotocamera usa API di Java 21
+      # e con Java 17 si interrompe.
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '21'
+      - uses: subosito/flutter-action@v2
+        with:
+          channel: stable
+      - run: flutter pub get
+      - run: flutter test
+      - name: Chiave di firma
+        id: key
+        env:
+          KEYSTORE_BASE64: ${{ secrets.KATALOGA_KEYSTORE_BASE64 }}
+        run: |
+          if [ -z "$KEYSTORE_BASE64" ]; then
+            echo "::notice::Manca la chiave ufficiale (segreto KATALOGA_KEYSTORE_BASE64): per ora niente APK ufficiale, solo l'app web."
+            echo "ok=false" >> "$GITHUB_OUTPUT"
+            exit 0
+          fi
+          echo "$KEYSTORE_BASE64" | base64 -d > "$RUNNER_TEMP/kataloga.jks"
+          echo "ok=true" >> "$GITHUB_OUTPUT"
+      - name: Costruisce l'APK
+        if: steps.key.outputs.ok == 'true'
+        env:
+          KATALOGA_KEYSTORE: ${{ runner.temp }}/kataloga.jks
+          KATALOGA_KEYSTORE_PASSWORD: ${{ secrets.KATALOGA_KEYSTORE_PASSWORD }}
+          KATALOGA_KEY_ALIAS: ${{ secrets.KATALOGA_KEY_ALIAS }}
+          KATALOGA_KEY_PASSWORD: ${{ secrets.KATALOGA_KEY_PASSWORD }}
+        run: |
+          flutter build apk --release --build-name "$VERSION" --build-number "$BUILD" \
+            --dart-define=KATALOGA_VERSION="$VERSION"
+          cp build/app/outputs/flutter-apk/app-release.apk "kataloga-$VERSION.apk"
+      - name: Crea la release
+        if: steps.key.outputs.ok == 'true'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          NOTES="App Android: scarica il file .apk qui sotto e aprilo sul telefono o sul Chromebook. Gli aggiornamenti si installano sopra la versione precedente senza perdere i dati.
+
+          Android app: download the .apk file below and open it on your phone or Chromebook. Updates install over the previous version without losing your data."
+          gh release create "v$VERSION" "kataloga-$VERSION.apk" \
+            --title "Katáloga $VERSION" \
+            --notes "$NOTES" \
+            --target "${{ github.sha }}"
+
+  web:
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deploy.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: Numero di versione
+        run: echo "VERSION=$(sh tools/version.sh)" >> "$GITHUB_ENV"
+      - uses: subosito/flutter-action@v2
+        with:
+          channel: stable
+      - run: flutter pub get
+      - run: flutter build web --release --no-web-resources-cdn --base-href /${{ github.event.repository.name }}/ --dart-define=KATALOGA_VERSION="$VERSION"
+      # I caratteri di riserva (emoji, cinese...) dentro il sito, così il browser non li chiede a Google.
+      - run: python3 tools/web-fonts/fetch_fallback_fonts.py build/web
+      # Prima di pubblicare: aprendo il sito, il browser deve contattare solo il
+      # sito stesso, cioè solo GitHub, come dice l'informativa. Se contatta anche
+      # altri, il controllo si ferma e il sito non viene pubblicato.
+      - name: Il sito contatta solo GitHub
+        run: |
+          npm install --no-save --no-package-lock playwright-core@1
+          CHROME="$(command -v google-chrome)" node tools/site-check/check_requests.js build/web
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: build/web
+      - id: deploy
+        uses: actions/deploy-pages@v4

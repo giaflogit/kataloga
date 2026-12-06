@@ -1,0 +1,25 @@
+# Traduzioni dell'app (flutter gen-l10n). I testi stanno in lib/l10n/app_*.arb:
+# l'italiano è la lingua di partenza, l'inglese deve avere le stesse chiavi.
+arb-dir: lib/l10n
+template-arb-file: app_it.arb
+output-localization-file: app_localizations.dart
+output-class: AppLocalizations
+required-resource-attributes: false
+# Intestazione con copyright e licenza dei file generati (come in tutti i file sorgente).
+header: |
+  // Copyright (C) 2026 Gianmarco Florio
+  // SPDX-License-Identifier: GPL-3.0-or-later
+  //
+  // This file is part of Katáloga.
+  //
+  // Katáloga is free software: you can redistribute it and/or modify it under
+  // the terms of the GNU General Public License as published by the Free Software
+  // Foundation, either version 3 of the License, or (at your option) any later
+  // version.
+  //
+  // Katáloga is distributed in the hope that it will be useful, but WITHOUT ANY
+  // WARRANTY; without even the implied warranty of MERCHANTABILITY or FITNESS FOR
+  // A PARTICULAR PURPOSE. See the GNU General Public License for more details.
+  //
+  // You should have received a copy of the GNU General Public License along with
+  // Katáloga. If not, see <https://www.gnu.org/licenses/>.

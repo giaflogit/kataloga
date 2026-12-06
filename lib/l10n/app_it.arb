@@ -1,0 +1,1462 @@
+{
+  "@@locale": "it",
+  "cancel": "Annulla",
+  "save": "Salva",
+  "close": "Chiudi",
+  "linkCopied": "Non riesco ad aprire il link: ho copiato {address}",
+  "@linkCopied": {
+    "description": "Il link non si apre (es. email senza programma di posta): l'indirizzo è copiato",
+    "placeholders": {
+      "address": {
+        "type": "String"
+      }
+    }
+  },
+  "delete": "Elimina",
+  "edit": "Modifica",
+  "rename": "Rinomina",
+  "more": "Altro",
+  "@more": {
+    "description": "Suggerimento del pulsante ⋮"
+  },
+  "back": "Indietro",
+  "tryAgain": "Riprova",
+  "next": "Avanti",
+  "add": "Aggiungi",
+  "choose": "Scegli",
+  "change": "Cambia",
+  "name": "Nome",
+  "book": "Libro",
+  "magazine": "Rivista",
+  "read": "Letto",
+  "@read": {
+    "description": "Un libro già letto"
+  },
+  "toRead": "Da leggere",
+  "wishlist": "Lista desideri",
+  "volumes": "{count, plural, =1{1 volume} other{{count} volumi}}",
+  "@volumes": {
+    "description": "Libri e riviste insieme",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "places": "{count, plural, =1{1 luogo} other{{count} luoghi}}",
+  "@places": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "lentTo": "In prestito a {name}",
+  "@lentTo": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "fromLeft": "{position} da sinistra",
+  "@fromLeft": {
+    "description": "Posto su un ripiano; position è già un ordinale (3°, 3rd)",
+    "placeholders": {
+      "position": {
+        "type": "String"
+      }
+    }
+  },
+  "positionTitle": "{position} da sinistra: {title}",
+  "@positionTitle": {
+    "placeholders": {
+      "position": {
+        "type": "String"
+      },
+      "title": {
+        "type": "String"
+      }
+    }
+  },
+  "listAnd": "{first} e {last}",
+  "@listAnd": {
+    "placeholders": {
+      "first": {
+        "type": "String"
+      },
+      "last": {
+        "type": "String"
+      }
+    }
+  },
+  "requiredField": "Campo obbligatorio",
+  "rangeError": "Da {min} a {max}",
+  "@rangeError": {
+    "placeholders": {
+      "min": {
+        "type": "String"
+      },
+      "max": {
+        "type": "String"
+      }
+    }
+  },
+  "whereItIs": "Dove si trova",
+  "scanBarcode": "Leggi il codice a barre",
+  "addBookOrMagazine": "Aggiungi un libro o una rivista",
+  "importFromOtherApp": "Importa da un'altra app",
+  "findMissingCovers": "Cerca le copertine mancanti",
+  "privacy": "Privacy",
+  "syncTitle": "Sincronizzazione nel cloud",
+  "saveBackup": "Salva un backup",
+  "restoreBackup": "Ripristina da un backup",
+  "libraryTab": "Biblioteca",
+  "shelvesTab": "Scaffali",
+  "issueTitle": "{title} n. {number}",
+  "@issueTitle": {
+    "description": "Titolo di una rivista con il numero del fascicolo",
+    "placeholders": {
+      "title": {
+        "type": "String"
+      },
+      "number": {
+        "type": "String"
+      }
+    }
+  },
+  "shelfName": "Ripiano {index}",
+  "@shelfName": {
+    "description": "Nome automatico di un ripiano (salvato sempre in italiano, mostrato tradotto)",
+    "placeholders": {
+      "index": {
+        "type": "String"
+      }
+    }
+  },
+  "sideShelfName": "Lato {side}, ripiano {index}",
+  "@sideShelfName": {
+    "placeholders": {
+      "side": {
+        "type": "String"
+      },
+      "index": {
+        "type": "String"
+      }
+    }
+  },
+  "untitled": "(senza titolo)",
+  "filterAll": "Tutti",
+  "filterBooks": "Libri",
+  "filterMagazines": "Riviste",
+  "filterLoaned": "In prestito",
+  "filterWishlist": "Desideri",
+  "addedToLibrary": "«{title}» è in biblioteca",
+  "@addedToLibrary": {
+    "placeholders": {
+      "title": {
+        "type": "String"
+      }
+    }
+  },
+  "scanAnother": "Leggi un altro",
+  "tagFilterTitle": "Mostra solo i volumi con il tag",
+  "addTooltip": "Aggiungi (Ctrl+N)",
+  "selectItem": "Seleziona un libro o una rivista",
+  "myLibrary": "La mia biblioteca",
+  "aboutVersion": "Versione {version}",
+  "@aboutVersion": {
+    "placeholders": {
+      "version": {
+        "type": "String"
+      }
+    }
+  },
+  "versionDevelopment": "sviluppo",
+  "@versionDevelopment": {
+    "description": "Al posto del numero di versione, nelle build di prova locali"
+  },
+  "versionTestChannel": "prova",
+  "@versionTestChannel": {
+    "description": "Dopo il numero delle versioni di prova: 1.1.0 (prova)"
+  },
+  "aboutLegalese": "Un progetto di Gianmarco Florio.\nSuggerimenti e segnalazioni: giaflogit@gmail.com\n\nCopyright © 2026 Gianmarco Florio.\nSoftware libero, licenza GNU GPL versione 3, fornito senza alcuna garanzia: vedi ⋮ › Note legali.\nCodice sorgente: github.com/giaflogit/kataloga",
+  "aboutMenu": "Informazioni e versione",
+  "languageMenu": "Lingua",
+  "itemsAndVersion": "{count, plural, =1{1 volume} other{{count} volumi}} · versione {version}",
+  "@itemsAndVersion": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      },
+      "version": {
+        "type": "String"
+      }
+    }
+  },
+  "searchHint": "Cerca titolo, autore, ISBN (Ctrl+F)",
+  "clear": "Cancella",
+  "removeFilter": "Togli il filtro",
+  "tags": "Tag",
+  "noResults": "Nessun risultato",
+  "noLocation": "Posizione non indicata",
+  "emptyLibraryTitle": "La tua biblioteca è vuota",
+  "emptyLibraryText": "Aggiungi un libro o una rivista, oppure importa i dati da un'altra app.",
+  "languageTitle": "Lingua dell'app",
+  "languageDevice": "Come il dispositivo",
+  "languageDeviceNow": "Ora: {language}",
+  "@languageDeviceNow": {
+    "placeholders": {
+      "language": {
+        "type": "String"
+      }
+    }
+  },
+  "scanBarcodeSubtitle": "Con la fotocamera: i dati li cerco io nei cataloghi online",
+  "typeIsbn": "Scrivi il codice ISBN",
+  "typeIsbnSubtitle": "Le cifre sotto il codice a barre, o nelle prime pagine",
+  "fillByHand": "Compila a mano",
+  "addPrivacyNote": "Nella richiesta ai cataloghi (SBN, Google Books, Open Library) metto solo il codice ISBN, mai la tua biblioteca, e la mando attraverso il proxy di Katáloga, così i cataloghi non vedono il tuo indirizzo IP. Dettagli in",
+  "onlineLookupSwitch": "Ricerca online nei cataloghi",
+  "onlineLookupOnHint": "Accesa: con l'ISBN cerco i dati del libro nei cataloghi, attraverso il proxy di Katáloga. Spegnendola revochi il consenso.",
+  "onlineLookupOffHint": "Spenta: Katáloga non contatta né il proxy né i cataloghi. Il codice a barre riempie solo l'ISBN, il resto lo scrivi tu. Accendendola dai il consenso alla ricerca online descritta qui sotto.",
+  "onlineLookupOffNotice": "La ricerca online nei cataloghi è spenta (⋮ › Privacy): compila i campi a mano.",
+  "scanBarcodeSubtitleOff": "Con la fotocamera: legge solo l'ISBN, perché la ricerca online è spenta",
+  "addPrivacyNoteOff": "La ricerca online nei cataloghi è spenta. Per accenderla:",
+  "consentTitle": "Cercare i dati del libro online?",
+  "consentText": "Con la ricerca online Katáloga compila la scheda da sola, cercando il libro nel catalogo SBN, in Google Books e in Open Library, attraverso il proxy di Katáloga.\n• Nella richiesta mette solo il codice ISBN, mai la tua biblioteca.\n• I cataloghi vedono solo il proxy, non il tuo indirizzo IP.\n• Il proxy non salva le richieste.\nLa ricerca resta spenta finché non la attivi tu. Puoi cambiare idea quando vuoi con l'interruttore in ⋮ › Privacy.",
+  "consentDetails": "Leggi l'informativa privacy",
+  "consentNo": "No, compilo a mano",
+  "consentYes": "Attiva la ricerca online",
+  "consentNotice": "Premendo «{button}» acconsenti al trattamento dei dati descritto nell'informativa privacy.",
+  "@consentNotice": {
+    "description": "Sopra i pulsanti della domanda sul consenso: premere «Attiva» vale come consenso",
+    "placeholders": {
+      "button": {
+        "type": "String"
+      }
+    }
+  },
+  "backupWhere": "Dove salvare il backup",
+  "backupSaved": "Backup salvato: {count, plural, =1{1 volume} other{{count} volumi}}. Tienine una copia anche fuori da questo dispositivo.",
+  "@backupSaved": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "backupFailed": "Backup non riuscito: {error}",
+  "@backupFailed": {
+    "placeholders": {
+      "error": {
+        "type": "String"
+      }
+    }
+  },
+  "restoreChoose": "Scegli il backup di Katáloga",
+  "restoreTitle": "Ripristinare questo backup?",
+  "restoreContains": "Il backup contiene {items} e {places}.",
+  "@restoreContains": {
+    "description": "items e places sono già con il numero, es. «12 volumi»",
+    "placeholders": {
+      "items": {
+        "type": "String"
+      },
+      "places": {
+        "type": "String"
+      }
+    }
+  },
+  "restoreContainsDated": "Il backup del {date} contiene {items} e {places}.",
+  "@restoreContainsDated": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      },
+      "items": {
+        "type": "String"
+      },
+      "places": {
+        "type": "String"
+      }
+    }
+  },
+  "restoreReplaces": "Quello che c'è ora in Katáloga ({items}) verrà sostituito.",
+  "@restoreReplaces": {
+    "placeholders": {
+      "items": {
+        "type": "String"
+      }
+    }
+  },
+  "restore": "Ripristina",
+  "restored": "{count, plural, =1{Ripristinato 1 volume.} other{Ripristinati {count} volumi.}}",
+  "@restored": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "restoreFailed": "Ripristino non riuscito: {error}",
+  "@restoreFailed": {
+    "placeholders": {
+      "error": {
+        "type": "String"
+      }
+    }
+  },
+  "backupNever": "Non hai ancora salvato un backup.",
+  "backupWebOnly": "Sul sito, anche se lo installi come app, la biblioteca sta solo nella memoria di questo browser: se cancelli i dati di navigazione, usi una finestra anonima o cambi browser o computer, non la ritrovi.",
+  "@backupWebOnly": {
+    "description": "Sotto il promemoria del backup, solo sul sito: dove sta la biblioteca e quando si perde"
+  },
+  "backupLast": "Ultimo backup il {date}: ci sono modifiche nuove.",
+  "@backupLast": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "saveBackupShort": "Salva backup",
+  "backupNotKataloga": "Questo file non è un backup di Katáloga.",
+  "backupDamaged": "Il backup è danneggiato e non si può leggere.",
+  "backupTooNew": "Questo backup viene da una versione più nuova di Katáloga: aggiorna l'app e riprova.",
+  "importChoose": "Scegli il file da importare",
+  "importRunning": "Importazione in corso…",
+  "importIsBackup": "Questo è un backup di Katáloga: usa \"Ripristina da un backup\".",
+  "importDone": "{count, plural, =1{Importato 1 volume.} other{Importati {count} volumi.}}",
+  "@importDone": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "importDoneSkipped": "{count, plural, =1{Importato 1 volume} other{Importati {count} volumi}} ({skipped, plural, =1{1 era già presente} other{{skipped} erano già presenti}}).",
+  "@importDoneSkipped": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      },
+      "skipped": {
+        "type": "int"
+      }
+    }
+  },
+  "importFailed": "Importazione non riuscita: {error}",
+  "@importFailed": {
+    "placeholders": {
+      "error": {
+        "type": "String"
+      }
+    }
+  },
+  "importNoDatabase": "Nel file .zip non c'è un database da importare.",
+  "importUnknownDatabase": "Questo database non è un backup che Katáloga sa leggere.",
+  "importWebUnsupported": "Questo backup è in un formato che la versione web non sa leggere. Importalo dall'app Android.",
+  "importDatabaseError": "Impossibile leggere il database: {error}",
+  "@importDatabaseError": {
+    "placeholders": {
+      "error": {
+        "type": "String"
+      }
+    }
+  },
+  "importJsonInvalid": "Il file JSON non è valido.",
+  "importJsonEmpty": "Nel file JSON non ci sono libri.",
+  "importCsvUnknown": "Questo file CSV non è un'esportazione che Katáloga sa leggere. Per ora Katáloga legge i file CSV esportati da HandyLib.",
+  "importCsvEmpty": "Nel file CSV non ci sono libri.",
+  "handylibConfirmTitle": "{count, plural, =1{Importare 1 libro da HandyLib?} other{Importare {count} libri da HandyLib?}}",
+  "@handylibConfirmTitle": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "handylibConfirmIntro": "Ecco come Katáloga tratta i dati di HandyLib. Trovi queste spiegazioni anche nella Guida, alla voce «Importare da HandyLib».",
+  "handylibRules": "• Ogni riga del file diventa un libro. Titolo, sottotitolo, editore, formato, pagine, lingua, ISBN, trama e genere vanno nei campi con lo stesso nome.\n• Autori: HandyLib li scrive «Cognome, Nome», separati da «;». Katáloga li scrive «Nome Cognome»: «Rossi, Anna; Bianchi, Marco» diventano due autori, «Anna Rossi» e «Marco Bianchi».\n• Collana e volume diventano una sola collana, con il numero dopo la virgola, per esempio «Collana, 12». Così «Duplica» sa passare al volume successivo.\n• Data di pubblicazione: una data completa diventa anno-mese-giorno, per esempio «2019-05-02»; un anno da solo resta com'è.\n• Le altre date (aggiunta, lettura, prestito) vengono lette nel formato scelto in HandyLib, che è scritto nel file stesso (per esempio mese/giorno/anno).\n• Valutazione: HandyLib usa i decimali, Katáloga le stelle intere, quindi il voto si arrotonda: 4,1 diventa 4 stelle, 4,5 diventa 5.\n• Etichette: «#saggistica #giardini» diventano le etichette «saggistica» e «giardini», senza il «#».\n• Letto: il libro risulta letto se in HandyLib è segnato come letto o ha una data di fine lettura, che diventa la data di lettura.\n• Posizione: il luogo (colonna «Location») e lo scaffale (colonna «BookShelf») diventano luoghi in «Scaffali», uno dentro l'altro, per esempio «Studio › Ripiano A»; se ce n'è solo uno, diventa un luogo a sé. Poi puoi spostarli dentro la stanza o il mobile giusto.\n• Prestiti: un libro che avevi prestato risulta prestato, alla stessa persona e con la stessa data di restituzione; un libro che avevi preso in prestito lo trovi scritto nelle note.\n• Quello che in Katáloga non ha un campo apposito finisce nelle note del libro, una cosa per riga: commenti, pagina a cui eri arrivato, inizio della lettura, preferito, prezzo, edizione, collaboratori, classificazione Dewey, codice interno.\n• Non si importano le copertine (nel file ci sono solo i link ai siti da cui HandyLib le aveva prese, e le foto restano nel dispositivo), i link ai negozi online e le impostazioni di HandyLib. Le copertine puoi cercarle dopo con ⋮ › Cerca le copertine mancanti.\n• I libri che hai già (stesso ISBN, oppure stesso titolo e autori) non vengono aggiunti una seconda volta: puoi importare di nuovo lo stesso file senza creare doppioni.",
+  "@handylibRules": {
+    "description": "Come si importa il CSV di HandyLib: nella finestra prima dell'import e nella Guida"
+  },
+  "importConfirm": "Importa",
+  "handylibVolume": "Volume {number}",
+  "@handylibVolume": {
+    "description": "Nelle note di un libro importato da HandyLib: il numero di volume, se non c'è una collana a cui aggiungerlo",
+    "placeholders": {
+      "number": {
+        "type": "String"
+      }
+    }
+  },
+  "handylibPageRead": "Letto fino a pagina {page}",
+  "@handylibPageRead": {
+    "description": "Nelle note di un libro importato da HandyLib",
+    "placeholders": {
+      "page": {
+        "type": "int"
+      }
+    }
+  },
+  "handylibStarted": "Iniziato a leggere il {date}",
+  "@handylibStarted": {
+    "description": "Nelle note di un libro importato da HandyLib",
+    "placeholders": {
+      "date": {
+        "type": "DateTime",
+        "format": "yMd"
+      }
+    }
+  },
+  "handylibFavorite": "Tra i preferiti",
+  "@handylibFavorite": {
+    "description": "Nelle note di un libro importato da HandyLib, se era tra i preferiti"
+  },
+  "handylibPrice": "Prezzo: {price}",
+  "@handylibPrice": {
+    "placeholders": {
+      "price": {
+        "type": "String"
+      }
+    }
+  },
+  "handylibEdition": "Edizione: {edition}",
+  "@handylibEdition": {
+    "placeholders": {
+      "edition": {
+        "type": "String"
+      }
+    }
+  },
+  "handylibContributors": "Collaboratori: {names}",
+  "@handylibContributors": {
+    "placeholders": {
+      "names": {
+        "type": "String"
+      }
+    }
+  },
+  "handylibDdc": "Classificazione Dewey: {code}",
+  "@handylibDdc": {
+    "placeholders": {
+      "code": {
+        "type": "String"
+      }
+    }
+  },
+  "handylibBarcode": "Codice interno: {code}",
+  "@handylibBarcode": {
+    "placeholders": {
+      "code": {
+        "type": "String"
+      }
+    }
+  },
+  "handylibBorrowedFrom": "Preso in prestito da {person}",
+  "@handylibBorrowedFrom": {
+    "description": "Nelle note di un libro importato da HandyLib che era stato preso in prestito",
+    "placeholders": {
+      "person": {
+        "type": "String"
+      }
+    }
+  },
+  "handylibReturnBy": "Da restituire entro il {date}",
+  "@handylibReturnBy": {
+    "placeholders": {
+      "date": {
+        "type": "DateTime",
+        "format": "yMd"
+      }
+    }
+  },
+  "privacyOpening": "Per Katáloga la tua privacy è fondamentale!",
+  "@privacyOpening": {
+    "description": "Prima frase dell'informativa privacy nell'app (⋮ › Privacy), in evidenza in cima"
+  },
+  "privacyCommitment": "Il titolare si è impegnato a mettere a disposizione un servizio pensato fin dall'inizio per proteggere la tua privacy («privacy by design» e «by default») e per trattare solo i dati strettamente necessari (minimizzazione dei dati): non servono account; la tua biblioteca resta sul tuo dispositivo; la ricerca online resta spenta finché non la attivi tu; le ricerche passano dal proxy di Katáloga, necessario per motivi tecnici, che è stato configurato per non conservare le richieste e per non far vedere il tuo indirizzo IP ai cataloghi; Google Drive si usa solo se lo colleghi tu; e il codice di Katáloga e del proxy è pubblico, così chiunque può controllare come funziona.",
+  "@privacyCommitment": {
+    "description": "Subito dopo la frase d'apertura dell'informativa privacy: l'impegno del titolare (privacy by design, minimizzazione)"
+  },
+  "privacyIntro": "Katáloga non richiede registrazione né account e non propone pubblicità né utilizza statistiche. Il titolare del trattamento (Gianmarco Florio, autore di Katáloga) non conserva i dati di chi la usa e non li usa per profilare nessuno. Da parte sua ci sono solo due eventuali trattamenti: il transito tecnico delle ricerche per ISBN attraverso il proxy, **soltanto nel caso venissero attivate** (vedi «Il proxy di Katáloga»), e i messaggi che eventualmente gli scrivi. La tua biblioteca resta su questo dispositivo, nei file di backup che salvi tu e, se lo colleghi, nel tuo Google Drive.",
+  "privacyDrive": "Se colleghi Google Drive, la biblioteca viene copiata nel tuo Drive, in una cartella «Katáloga». Katáloga può vedere solo i file che crea lei, non gli altri tuoi file. I tuoi libri stanno nel servizio di Google, secondo i suoi termini e la sua informativa: il titolare non li riceve né li vede, e Katáloga non li invia a nessun altro. Puoi scollegare il Drive quando vuoi. Sul sito, lo script di accesso di Google si scarica solo quando apri la pagina della sincronizzazione o se la sincronizzazione è attiva. I cookie che può usare servono all'accesso a Google che chiedi tu: sono strettamente necessari a quel servizio e per questo non serve un consenso separato. Li gestisce Google, secondo la propria informativa; Katáloga non li legge e non li usa.",
+  "privacyIsbnTitle": "Ricerca per ISBN",
+  "privacyIsbn": "La ricerca per ISBN è facoltativa e resta spenta finché non dai il consenso: la prima volta che servirebbe, Katáloga te lo chiede, e puoi accenderla o spegnerla in ogni momento con l'interruttore in cima a questa pagina. Da spenta, scrivi tu i dati del libro. Quando cerchi un libro, Katáloga lo cerca in questi cataloghi pubblici, per avere titolo, autori, editore e copertina:\n• catalogo SBN delle biblioteche italiane (ICCU, opac.sbn.it)\n• Google Books (Google)\n• Open Library (Internet Archive)\nLa ricerca parte solo quando la chiedi tu.",
+  "privacyCatalogDataTitle": "Cosa ricevono i cataloghi",
+  "privacyCatalogData": "Nella richiesta Katáloga mette solo il codice ISBN del libro cercato, mai il contenuto della tua biblioteca.\nDall'app Android e dal sito, **tutte le richieste ai cataloghi passano dal proxy** (vedi «Il proxy di Katáloga»), comprese quelle per scaricare la copertina. I cataloghi, e chi ospita le copertine (Google, Open Library e Internet Archive), ricevono quindi solo la ricerca: vedono la richiesta arrivare dal proxy e **non vedono il tuo indirizzo IP** né i dati tecnici della tua richiesta (dall'app Android il nome e la versione dell'app; dal sito il tipo e la versione del browser e del sistema operativo, la lingua preferita e l'indirizzo del sito).\nSe il proxy non risponde, la ricerca (o una sua parte, per esempio la copertina) non dà risultati: l'app non prova a chiedere direttamente ai cataloghi.",
+  "privacyCatalogUseTitle": "Come trattano questi dati",
+  "privacyCatalogUse": "Ogni catalogo tratta le richieste che riceve secondo la propria informativa (per esempio quella di Google: policies.google.com/privacy). Poiché le richieste arrivano dal proxy, i cataloghi ricevono solo la ricerca, non il tuo indirizzo IP né altri dati che permettano di identificarti. Il catalogo SBN è gestito in Italia; Google e Internet Archive (Open Library) hanno sede negli Stati Uniti.",
+  "privacyCameraTitle": "Fotocamera",
+  "privacyCamera": "Serve solo a leggere il codice a barre, direttamente sul dispositivo. Le immagini non vengono salvate né inviate a nessuno.",
+  "privacyBridgeTitle": "Il proxy di Katáloga",
+  "privacyBridge": "Il proxy è un piccolo servizio su Cloudflare (kataloga-ponte.giaflogit.workers.dev) e si usa **a ogni ricerca tramite ISBN, e solo per quella**: dall'app Android e dal sito, tutte le richieste ai cataloghi passano da qui, comprese quelle per scaricare la copertina. Se il proxy non risponde, la ricerca (o una sua parte, per esempio la copertina) non dà risultati: l'app non la chiede direttamente ai cataloghi. Al proxy arrivano solo: la ricerca (l'ISBN o, a seconda del caso, il codice della scheda SBN o l'indirizzo della copertina, che ne derivano), l'indirizzo IP e i dati tecnici della richiesta (dall'app Android il nome e la versione dell'app; dal sito il tipo e la versione del browser e del sistema operativo, la lingua preferita e l'indirizzo del sito). I dati transitano nell'istanza Cloudflare creata a questo fine dal titolare ma **non vengono salvati** dal proxy: il titolare non conserva né consulta registri delle richieste, e i Workers Logs di Cloudflare sono disattivati. Base giuridica: per il transito dei dati, il tuo consenso (art. 6.1.a GDPR), che dai attivando la ricerca online e puoi revocare in ogni momento spegnendo l'interruttore in cima a questa pagina, senza effetto sulle ricerche fatte prima (art. 7.3); per la sicurezza del proxy e della sua chiave, il legittimo interesse del titolare (art. 6.1.f), a cui puoi opporti (art. 21): poiché queste protezioni fanno parte del funzionamento del proxy, in pratica opporsi vuol dire non usare la ricerca online, lasciarla spenta e compilare a mano. La tua scelta è salvata solo sul tuo dispositivo, con data e ora, e puoi cambiarla quando vuoi in ⋮ › Privacy. I dati non sono usati per altri scopi. Cloudflare li tratta per conto del titolare, come responsabile del trattamento; per proteggere la propria rete agisce invece come titolare autonomo e può conservare dati tecnici, anche fuori dall'Unione europea, secondo la sua informativa (cloudflare.com/privacypolicy). Secondo quanto dichiarato da Cloudflare, le statistiche che mostra al titolare sono aggregate (numero di richieste e zona geografica approssimativa). I cataloghi interrogati dal proxy (SBN, Google Books e Open Library, comprese le copertine) ricevono solo la ricerca, e non l'indirizzo IP né gli altri dati tecnici di chi cerca: per loro la richiesta arriva dal proxy. Il codice sorgente del proxy è pubblicato su GitHub: github.com/giaflogit/kataloga/tree/main/tools/catalog-bridge",
+  "privacyHostingTitle": "Sito e download",
+  "privacyHosting": "Il sito e i file dell'app sono ospitati da GitHub, che come ogni servizio di hosting vede l'indirizzo IP di chi li apre e lo registra per la sicurezza del proprio servizio, come titolare autonomo. Anche i caratteri del sito, compresi quelli per le emoji e per gli altri alfabeti, arrivano dal sito stesso e non da Google Fonts.",
+  "privacyStorageTitle": "Memoria del browser e cookie",
+  "privacyStorage": "Sul sito, Katáloga usa la memoria del browser solo per funzionare: la biblioteca, le impostazioni e l'accesso al Drive se lo usi. Questa memoria è strettamente necessaria al servizio che chiedi, e per questo non serve un consenso (art. 122 del Codice privacy). Non usa cookie propri né strumenti di tracciamento; gli unici cookie possono essere quelli dell'accesso a Google, e solo se usi la sincronizzazione.",
+  "privacySecurityTitle": "Sicurezza, minori e modifiche",
+  "privacySecurity": "Tutti i collegamenti usano HTTPS. La chiave di Google Books sta solo nel proxy, mai nell'app, e il proxy è configurato per accettare solo le ricerche che servono a Katáloga. Non ci sono account, e per il Drive Katáloga chiede il permesso più ristretto. Katáloga non è rivolta ai minori di 14 anni, e chi ha meno di 14 anni non può dare da solo il consenso alla ricerca online. Oggi il titolare non conserva dati personali, a parte i messaggi che riceve; se in futuro dovesse conservarne altri, aggiornerà prima questa informativa e lo comunicherà nell'app. In caso di violazione dei dati avviserebbe il Garante entro 72 ore e, se il rischio è elevato, anche le persone interessate. Questa informativa può cambiare: la data dell'ultimo aggiornamento è nell'informativa completa, e le versioni precedenti sono su github.com/giaflogit/kataloga/commits/main/PRIVACY.md",
+  "privacyRightsTitle": "Titolare e diritti",
+  "privacyRights": "Titolare del trattamento: Gianmarco Florio, autore di Katáloga. I dati che inserisci in Katáloga restano sul tuo dispositivo (e, se lo scegli, nel tuo Google Drive): li gestisci tu, e puoi consultarli, modificarli, esportarli o cancellarli in qualsiasi momento dall'app. Il titolare non riceve né conserva questi dati, quindi non può consultarli, modificarli o cancellarli al posto tuo: può gestire solo i messaggi che riceve. Per esercitare i diritti previsti dal GDPR (articoli 15-21, compreso il diritto di opporti alla parte basata sul legittimo interesse; il consenso alla ricerca online lo revochi da solo, con l'interruttore in cima a questa pagina) o per domande sulla privacy, scrivi a giaflogit@gmail.com: il titolare risponde entro un mese (prorogabile nei casi previsti dalla legge). Poiché i dati del proxy non sono conservati, il titolare potrebbe non essere in grado di identificarti: in quel caso i diritti degli articoli 15-20 non si applicano, salvo che tu fornisca informazioni che permettano di identificarti (art. 11). Se scrivi al titolare, il tuo indirizzo email e il messaggio servono solo a risponderti; indicare il nome è facoltativo, basta l'indirizzo email. I messaggi passano da Gmail e restano nella sua casella: Google li tratta come fornitore del servizio di posta. Vengono cancellati entro 2 anni dalla chiusura della richiesta, per poter dimostrare di aver risposto in caso di contestazioni. Puoi chiedere una copia dei messaggi che vi siete scambiati; se ha dubbi ragionevoli sulla tua identità, il titolare può chiederti di confermarla. Puoi inoltre proporre reclamo al Garante per la protezione dei dati personali (garanteprivacy.it) o all'autorità di controllo del paese in cui vivi. Informativa completa: github.com/giaflogit/kataloga/blob/main/PRIVACY.md",
+  "notFound": "Non trovato",
+  "fieldIssue": "Numero",
+  "fieldPublisher": "Editore",
+  "fieldIssueDateShort": "Uscita",
+  "fieldPublishedShort": "Pubblicazione",
+  "fieldPages": "Pagine",
+  "fieldLanguage": "Lingua",
+  "fieldFormat": "Formato",
+  "fieldSeries": "Collana o serie",
+  "fieldGenre": "Genere",
+  "fieldReadOn": "Letto il",
+  "fieldAddedOn": "Aggiunto il",
+  "fieldDescription": "Descrizione",
+  "fieldNotes": "Note",
+  "deleteItemTitle": "Eliminare?",
+  "deleteItemText": "\"{title}\" verrà tolto dalla biblioteca.",
+  "@deleteItemText": {
+    "placeholders": {
+      "title": {
+        "type": "String"
+      }
+    }
+  },
+  "placeSet": "Indica",
+  "placeMove": "Sposta",
+  "noLocationYet": "Posizione non ancora indicata.",
+  "ratingOf": "{n} su 5",
+  "@ratingOf": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "removeTag": "Togli \"{tag}\"",
+  "@removeTag": {
+    "placeholders": {
+      "tag": {
+        "type": "String"
+      }
+    }
+  },
+  "addTag": "Aggiungi un tag",
+  "addTagHelper": "Es. \"da regalare\", \"cucina\", \"autografato\". Invio per confermare",
+  "newMagazine": "Nuova rivista",
+  "newBook": "Nuovo libro",
+  "editMagazine": "Modifica rivista",
+  "editBook": "Modifica libro",
+  "fieldMagazineTitle": "Testata",
+  "fieldIssueNumber": "Numero",
+  "fieldIssueDate": "Data di uscita",
+  "fieldCoverTitle": "Titolo di copertina o tema",
+  "isbnHelper": "Scrivilo o leggi il codice a barre: i dati li cerco io nei cataloghi online",
+  "isbnHelperOff": "Scrivilo o leggi il codice a barre (la ricerca online è spenta)",
+  "searchCatalogsTooltip": "Cerca nei cataloghi online e compila i campi vuoti",
+  "fieldTitle": "Titolo",
+  "fieldSubtitle": "Sottotitolo",
+  "fieldAuthors": "Autori",
+  "authorsHelper": "Più autori separati da virgola",
+  "fieldYear": "Anno di pubblicazione",
+  "placeNotSet": "Non indicato",
+  "placeNotSetHint": "Scegli la stanza, il mobile e il ripiano, o creali qui",
+  "fieldPosition": "Posto sul ripiano",
+  "positionHelper": "Contando da sinistra; se lo lasci vuoto va in fondo",
+  "fieldLentTo": "Prestato a",
+  "changeCover": "Cambia copertina",
+  "addCover": "Aggiungi copertina",
+  "isbnIsMagazine": "È il codice di una rivista: scegli «Rivista» qui sopra",
+  "isbnInvalidDigits": "Codice non valido: controlla le cifre",
+  "isbnInvalid": "Il codice ISBN non è valido: controlla le cifre (sono 13, o 10 nei libri più vecchi).",
+  "catalogsNothingToAdd": "Nei cataloghi non c'è niente da aggiungere",
+  "filledFields": "{count, plural, =1{Compilato 1 campo vuoto} other{Compilati {count} campi vuoti}}: controlla e salva",
+  "@filledFields": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "notAnImage": "Questo file non sembra un'immagine",
+  "alreadyHaveBook": "Hai già questo libro: «{title}».",
+  "@alreadyHaveBook": {
+    "placeholders": {
+      "title": {
+        "type": "String"
+      }
+    }
+  },
+  "alreadyHaveCopies": "Hai già {count} copie di questo libro.",
+  "@alreadyHaveCopies": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "searchingCatalogs": "Cerco nei cataloghi online…",
+  "dataFoundIn": "Dati trovati su {sources}. Controllali e premi Salva.",
+  "@dataFoundIn": {
+    "placeholders": {
+      "sources": {
+        "type": "String"
+      }
+    }
+  },
+  "catalogsOffline": "Non riesco a raggiungere i cataloghi online: sei senza connessione? Puoi riprovare o compilare a mano.",
+  "isbnNotFound": "Questo ISBN non è nei cataloghi online: compila tu i campi.",
+  "isbnNotFoundSomeOffline": "Non l'ho trovato negli altri cataloghi. {count, plural, =1{Non ha risposto} other{Non hanno risposto}}: {catalogs}. Puoi riprovare o compilare tu i campi.",
+  "@isbnNotFoundSomeOffline": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      },
+      "catalogs": {
+        "type": "String"
+      }
+    }
+  },
+  "catalogSbn": "catalogo SBN delle biblioteche italiane",
+  "sbnOnlyInApp": "Dal sito non posso consultare il catalogo SBN delle biblioteche italiane: l'app Android cerca anche lì.",
+  "scanHintBook": "Inquadra il codice a barre del libro",
+  "scanHintMagazine": "Inquadra il codice a barre della rivista",
+  "scanMagazineCodeTitle": "È il codice di una rivista",
+  "scanMagazineCodeText": "Per un libro serve il codice ISBN, che comincia con 978 o 979.",
+  "scanBookCodeTitle": "È il codice di un libro",
+  "scanBookCodeText": "Per una rivista serve il codice che comincia con 977.",
+  "scanNotIsbnTitle": "Non è un codice ISBN",
+  "scanNotIsbnText": "Cerca il codice a barre con scritto ISBN sopra, di solito sul retro.",
+  "home": "Casa",
+  "@home": {
+    "description": "Il primo livello dei luoghi, sopra le stanze"
+  },
+  "tapShelfWhere": "Tocca il ripiano dove si trova.",
+  "putIn": "Metti in \"{name}\"",
+  "@putIn": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "newPlaceLevel": "{level, select, room{Nuova stanza} furniture{Nuovo mobile} shelf{Nuovo ripiano} other{Nuovo luogo}}",
+  "@newPlaceLevel": {
+    "description": "level: room, furniture, shelf o other",
+    "placeholders": {
+      "level": {
+        "type": "String"
+      }
+    }
+  },
+  "addPlaceLevel": "{level, select, room{Aggiungi stanza} furniture{Aggiungi mobile} shelf{Aggiungi ripiano} other{Aggiungi luogo}}",
+  "@addPlaceLevel": {
+    "placeholders": {
+      "level": {
+        "type": "String"
+      }
+    }
+  },
+  "placeNameHint": "{level, select, room{Es. Soggiorno} furniture{Es. Libreria grande} shelf{Es. Ripiano 3} other{Es. Scatola blu}}",
+  "@placeNameHint": {
+    "placeholders": {
+      "level": {
+        "type": "String"
+      }
+    }
+  },
+  "newFurnitureHint": "Per esempio una libreria, con le sue misure",
+  "noPosition": "Nessuna posizione",
+  "enterName": "Scrivi un nome",
+  "kindBookcase": "Libreria",
+  "kindWall": "Mensole",
+  "kindOther": "Altro",
+  "columns": "Colonne",
+  "shelvesCountField": "Ripiani",
+  "wallShelvesCountField": "Mensole",
+  "width": "Larghezza",
+  "height": "Altezza",
+  "bookcaseRoughHelp": "Misure di massima del mobile. Subito dopo potrai dare a ogni ripiano la sua larghezza, altezza e posizione, e aggiungere un lato ad angolo.",
+  "wallRoughHelp": "Mensole appese a una parete, senza un mobile intorno. Subito dopo potrai dare a ognuna la sua larghezza e la sua posizione.",
+  "plainPlaceHelp": "Un mobile, una scatola o un altro luogo, senza disegno.",
+  "deletePlaceTitle": "Eliminare \"{name}\"?",
+  "@deletePlaceTitle": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "deletePlaceChildren": "Verranno eliminati anche i luoghi che contiene.",
+  "deletePlaceItemsNoPlace": "{count, plural, =1{Il volume che si trova qui resterà senza posizione.} other{I {count} volumi che si trovano qui resteranno senza posizione.}}",
+  "@deletePlaceItemsNoPlace": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "deletePlaceItemsMove": "{count, plural, =1{Il volume che si trova qui passerà in \"{parent}\".} other{I {count} volumi che si trovano qui passeranno in \"{parent}\".}}",
+  "@deletePlaceItemsMove": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      },
+      "parent": {
+        "type": "String"
+      }
+    }
+  },
+  "bookcaseMeasures": "Misure della libreria",
+  "drawAsBookcase": "Disegna come libreria",
+  "describeHomeTitle": "Descrivi la tua casa",
+  "describeHomeText": "Aggiungi le stanze, poi in ogni stanza i mobili e in ogni mobile i ripiani. Così di ogni libro saprai esattamente dove si trova.",
+  "tapShelfCloseUp": "Tocca un ripiano per vederlo da vicino.",
+  "shelfMeasuresButton": "Misure e posizione dei ripiani",
+  "leftToRight": "Da sinistra a destra",
+  "reorderHelp": "Per cambiare l'ordine trascina un libro dove vuoi: col dito tienilo premuto un attimo, col mouse prendilo e spostalo.",
+  "reorderHandleHelp": "Trascina un libro dai puntini a destra per cambiargli posto",
+  "dragToMove": "Trascina per cambiare posto",
+  "dragSpineHint": "Tieni premuto e trascina per spostarlo",
+  "@dragSpineHint": {
+    "description": "Per chi usa la lettura dello schermo, sul dorso di un libro"
+  },
+  "positionNotSet": "Posto non indicato",
+  "placesInside": "{count, plural, =1{1 luogo dentro} other{{count} luoghi dentro}}",
+  "@placesInside": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "shelvesSubtitle": "Stanze, mobili e ripiani della tua casa",
+  "emptyShelf": "Ripiano vuoto",
+  "shelvesCount": "{count, plural, =1{1 ripiano} other{{count} ripiani}}",
+  "@shelvesCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "cornerSides": "{count} lati ad angolo",
+  "@cornerSides": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "sidesOpenNote": "lati affiancati come se l'angolo fosse aperto",
+  "viewSidesOpen": "Vedi i lati aperti, uno accanto all'altro",
+  "viewCorner": "Vedi l'angolo com'è",
+  "shelfFull": "pieno al {percent} per cento",
+  "@shelfFull": {
+    "placeholders": {
+      "percent": {
+        "type": "int"
+      }
+    }
+  },
+  "removeShelvesTitle": "Togliere dei ripiani?",
+  "removeShelvesText": "Sui ripiani che hai tolto ci sono {items}: resteranno nella libreria, ma senza un ripiano preciso.",
+  "@removeShelvesText": {
+    "placeholders": {
+      "items": {
+        "type": "String"
+      }
+    }
+  },
+  "continueAction": "Continua",
+  "freeHeight": "Altezza libera",
+  "freeHeightAuto": "Facoltativa · ora {value}",
+  "@freeHeightAuto": {
+    "placeholders": {
+      "value": {
+        "type": "String"
+      }
+    }
+  },
+  "freeHeightHelp": "Spazio sopra i libri",
+  "freeHeightError": "Da 5 a 300, o vuota",
+  "wallShelfName": "Mensola {index}",
+  "@wallShelfName": {
+    "placeholders": {
+      "index": {
+        "type": "String"
+      }
+    }
+  },
+  "removeShelf": "Togli il ripiano {index}",
+  "@removeShelf": {
+    "placeholders": {
+      "index": {
+        "type": "String"
+      }
+    }
+  },
+  "removeWallShelf": "Togli la mensola {index}",
+  "@removeWallShelf": {
+    "placeholders": {
+      "index": {
+        "type": "String"
+      }
+    }
+  },
+  "fromLeftField": "Da sinistra",
+  "fromRightField": "Da destra",
+  "fromFloorField": "Da terra",
+  "sideName": "Lato {index}",
+  "@sideName": {
+    "placeholders": {
+      "index": {
+        "type": "String"
+      }
+    }
+  },
+  "overallMeasures": "Misure generali",
+  "removeSide": "Togli il lato {index}",
+  "@removeSide": {
+    "placeholders": {
+      "index": {
+        "type": "String"
+      }
+    }
+  },
+  "kindWallLong": "Mensole a parete",
+  "bookcaseWidth": "Larghezza mobile",
+  "wallWidth": "Larghezza parete",
+  "bookcaseHeight": "Altezza mobile",
+  "wallHeight": "Altezza parete",
+  "addShelf": "Aggiungi un ripiano",
+  "addWallShelf": "Aggiungi una mensola",
+  "measuresOf": "Misure di \"{name}\"",
+  "@measuresOf": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "bookcaseEditorHelp": "Ogni ripiano ha le sue misure, in centimetri: la larghezza, l'altezza libera sopra il piano e la posizione (da sinistra o da destra, e da terra). Il ripiano su cui stai scrivendo è evidenziato nel disegno.",
+  "addCornerSide": "Aggiungi un lato ad angolo",
+  "cornerHelp": "Per una libreria o delle mensole ad angolo: ogni lato ha le sue misure e i suoi ripiani, e nel disegno i lati compaiono uno accanto all'altro.",
+  "todayAt": "oggi alle {time}",
+  "@todayAt": {
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "yesterdayAt": "ieri alle {time}",
+  "@yesterdayAt": {
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "dateAt": "il {date} alle {time}",
+  "@dateAt": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      },
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "syncing": "Sincronizzazione in corso…",
+  "syncTapToSync": "Tocca per sincronizzare con Google Drive",
+  "syncOfflineStatus": "Senza connessione: sincronizzo appena torna",
+  "syncFailed": "Sincronizzazione non riuscita",
+  "syncPending": "Modifiche da sincronizzare",
+  "syncDone": "Sincronizzata con Google Drive",
+  "firstSyncTitle": "Nel tuo Drive c'è già una biblioteca",
+  "firstSyncCounts": "{remote, plural, =1{Nel Drive c'è 1 volume} other{Nel Drive ci sono {remote} volumi}}, su questo dispositivo {local}. Cosa vuoi fare?",
+  "@firstSyncCounts": {
+    "placeholders": {
+      "remote": {
+        "type": "int"
+      },
+      "local": {
+        "type": "int"
+      }
+    }
+  },
+  "firstSyncMerge": "Unisci le due (consigliato)",
+  "firstSyncMergeText": "Lo stesso libro presente in tutte e due resta uno solo. Se ci sono differenze, vale il Drive.",
+  "firstSyncUseRemote": "Usa quella del Drive",
+  "firstSyncUseRemoteText": "{count, plural, =1{Il volume di questo dispositivo viene sostituito da quelli del Drive.} other{I {count} volumi di questo dispositivo vengono sostituiti da quelli del Drive.}}",
+  "@firstSyncUseRemoteText": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "firstSyncUseLocal": "Usa quella di questo dispositivo",
+  "firstSyncUseLocalText": "{count, plural, =1{Il volume del Drive viene sostituito da quelli di qui.} other{I {count} volumi del Drive vengono sostituiti da quelli di qui.}}",
+  "@firstSyncUseLocalText": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "driveConnected": "Google Drive collegato: la biblioteca ora si sincronizza da sola.",
+  "disconnectTitle": "Scollegare Google Drive?",
+  "disconnectText": "La biblioteca smette di sincronizzarsi. I libri restano su questo dispositivo e anche nel tuo Drive, nella cartella «Katáloga».",
+  "disconnect": "Scollega",
+  "syncIntro": "Tieni la stessa biblioteca su tutti i tuoi dispositivi (smartphone, tablet, computer…), al sicuro nel tuo Google Drive. I dati vanno solo nel tuo Drive, in una cartella «Katáloga»: Katáloga non vede gli altri tuoi file, e l'autore non riceve né vede i tuoi libri.",
+  "syncNotAvailable": "In questa versione la sincronizzazione con Google Drive non è ancora attiva. Arriverà con un aggiornamento.",
+  "connectDrive": "Collega Google Drive",
+  "connectHelp": "Si apre una finestra di Google: scegli il tuo account e consenti l'accesso ai file creati da Katáloga.",
+  "connectedAccount": "Account collegato",
+  "lastSync": "Ultima sincronizzazione {when}",
+  "@lastSync": {
+    "placeholders": {
+      "when": {
+        "type": "String"
+      }
+    }
+  },
+  "notSyncedYet": "Non ancora sincronizzata",
+  "syncKeepOpen": "Lascia aperta Katáloga finché non ha finito.",
+  "syncNow": "Sincronizza ora",
+  "syncAutoHelp": "Si sincronizza da sola: all'apertura, pochi secondi dopo ogni modifica e quando torni nell'app. Se cambi lo stesso libro su due dispositivi, le modifiche si uniscono.",
+  "syncBrowserHelp": "Nel browser Google chiede conferma una volta ogni ora: quando serve, in alto compare l'icona della nuvola da toccare.",
+  "massDeleteTitle": "{count, plural, =1{Nel Drive manca 1 volume che su questo dispositivo c'è.} other{Nel Drive mancano {count} volumi che su questo dispositivo ci sono.}}",
+  "@massDeleteTitle": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "massDeleteText": "Forse sono stati eliminati da un altro dispositivo, oppure qualcuno ha cancellato la cartella nel Drive. Prima di toglierli anche da qui, scegli tu.",
+  "massDeleteKeep": "Tienili e rimettili nel Drive",
+  "massDeleteDelete": "Eliminali anche qui",
+  "syncMassDelete": "Il cloud eliminerebbe {count} volumi da questo dispositivo: serve una tua conferma.",
+  "@syncMassDelete": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "syncCancelled": "Sincronizzazione annullata.",
+  "syncNewCount": "{count, plural, =1{1 nuovo} other{{count} nuovi}}",
+  "@syncNewCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "syncUpdatedCount": "{count, plural, =1{1 aggiornato} other{{count} aggiornati}}",
+  "@syncUpdatedCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "syncRemovedCount": "{count, plural, =1{1 tolto} other{{count} tolti}}",
+  "@syncRemovedCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "syncUploaded": "Modifiche salvate nel cloud.",
+  "syncUpToDate": "Tutto già aggiornato.",
+  "syncFromCloud": "Dal cloud: {changes}.",
+  "@syncFromCloud": {
+    "placeholders": {
+      "changes": {
+        "type": "String"
+      }
+    }
+  },
+  "progressPreparing": "Preparo i dati di questo dispositivo…",
+  "progressReading": "Leggo la biblioteca nel {service}…",
+  "@progressReading": {
+    "placeholders": {
+      "service": {
+        "type": "String"
+      }
+    }
+  },
+  "progressDownloadingCovers": "Scarico le copertine: {done} di {total}",
+  "@progressDownloadingCovers": {
+    "placeholders": {
+      "done": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "progressUpdatingLocal": "Aggiorno la biblioteca su questo dispositivo…",
+  "progressUploadingCovers": "Carico le copertine nel {service}: {done} di {total}",
+  "@progressUploadingCovers": {
+    "placeholders": {
+      "service": {
+        "type": "String"
+      },
+      "done": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "progressSaving": "Salvo la biblioteca nel {service}…",
+  "@progressSaving": {
+    "placeholders": {
+      "service": {
+        "type": "String"
+      }
+    }
+  },
+  "syncChooseFirst": "Nel cloud c'è già una biblioteca: apri la sincronizzazione per scegliere cosa fare.",
+  "syncConnectFailed": "Collegamento non riuscito: {error}",
+  "@syncConnectFailed": {
+    "placeholders": {
+      "error": {
+        "type": "String"
+      }
+    }
+  },
+  "syncFailedError": "Sincronizzazione non riuscita: {error}",
+  "@syncFailedError": {
+    "placeholders": {
+      "error": {
+        "type": "String"
+      }
+    }
+  },
+  "authNotActive": "La sincronizzazione con Google Drive non è attiva in questa versione.",
+  "authCancelled": "Accesso a Google annullato.",
+  "authFailed": "Accesso a Google non riuscito: {error}",
+  "@authFailed": {
+    "placeholders": {
+      "error": {
+        "type": "String"
+      }
+    }
+  },
+  "authTapToSync": "Tocca per sincronizzare con Google Drive.",
+  "driveOffline": "Nessuna connessione a Internet: sincronizzo appena torna.",
+  "driveAuthAgain": "Google chiede di nuovo il permesso per il tuo Drive.",
+  "driveFull": "Il tuo Google Drive è pieno: libera spazio e riprova.",
+  "driveNotEnabled": "Google Drive non è ancora attivato per Katáloga nel progetto Google Cloud.",
+  "driveError": "Google Drive ha risposto con un errore ({code}). Riprova più tardi.",
+  "@driveError": {
+    "placeholders": {
+      "code": {
+        "type": "int"
+      }
+    }
+  },
+  "driveFileMissing": "Un file di Katáloga nel Drive non si trova più: riprova.",
+  "driveCoversFolder": "copertine",
+  "@driveCoversFolder": {
+    "description": "Nome della cartella delle copertine nel Drive"
+  },
+  "cloudDamaged": "Il file della biblioteca nel cloud è danneggiato.",
+  "cloudNotKataloga": "Il file nel cloud non è una biblioteca di Katáloga.",
+  "cloudTooNew": "La biblioteca nel cloud viene da una versione più nuova di Katáloga: aggiorna l'app e riprova.",
+  "legalNotes": "Note legali",
+  "@legalNotes": {
+    "description": "Titolo della finestra e voce del menu ⋮"
+  },
+  "legalFirstTitle": "Prima di iniziare",
+  "@legalFirstTitle": {
+    "description": "Titolo delle note legali al primo avvio"
+  },
+  "legalAccept": "Ho letto e accetto",
+  "legalIntro": "Katáloga è software libero, distribuito gratuitamente con licenza GNU GPL versione 3.",
+  "legalNoWarrantyTitle": "Nessuna garanzia",
+  "legalNoWarranty": "L'app è fornita «così com'è», senza garanzie di alcun tipo, espresse o implicite: non si garantisce che funzioni senza errori o interruzioni, né che sia adatta a uno scopo particolare. Può contenere errori e malfunzionamenti.",
+  "legalDataTitle": "I tuoi dati",
+  "legalData": "I dati restano sul tuo dispositivo e la loro custodia è affidata a te. Possono andare persi o rovinarsi, ad esempio per un errore dell'app, un aggiornamento, la cancellazione dei dati del browser, la disinstallazione, un guasto o lo smarrimento del dispositivo, o un problema della sincronizzazione. Salva spesso un backup (⋮ › Salva un backup) e tienine una copia fuori dal dispositivo.",
+  "legalDriveTitle": "Google Drive",
+  "legalDrive": "Se attivi la sincronizzazione, Katáloga legge e scrive nel tuo Google Drive solo la sua cartella «Katáloga», con il file della biblioteca e le copertine, e non può vedere gli altri tuoi file. I dati passano direttamente dal tuo dispositivo al tuo Drive: l'autore non li riceve, non li raccoglie e non li gestisce, perché non passano da server dell'autore. Per Google Drive valgono le condizioni e l'informativa privacy di Google. Altri dettagli in ⋮ › Privacy.",
+  "legalOthersTitle": "Servizi di altri",
+  "legalOthers": "I dati trovati con la ricerca per ISBN vengono da cataloghi pubblici di terzi e possono essere incompleti o sbagliati: controllali prima di salvare. Questi cataloghi e Google Drive non dipendono da Katáloga e possono cambiare, interrompersi o smettere di funzionare in qualsiasi momento.",
+  "legalLiabilityTitle": "Limitazione di responsabilità",
+  "legalLiability": "Nei limiti massimi consentiti dalla legge, l'autore e chi contribuisce a Katáloga non rispondono di alcun danno, diretto o indiretto, derivante dall'uso dell'app o dall'impossibilità di usarla, compresi la perdita o il danneggiamento di dati, i dati inesatti e i malfunzionamenti. Restano salvi i casi in cui la legge non consente di escludere la responsabilità.",
+  "legalLicenseTitle": "Licenza",
+  "legalLicense": "Valgono anche l'esclusione di garanzia (sezione 15) e la limitazione di responsabilità (sezione 16) della licenza GPLv3, interpretate secondo la sezione 17. Il testo completo della licenza è nell'app, in ⋮ › Informazioni e versione, nell'elenco delle licenze alla voce «Katáloga». Il codice sorgente, con la storia di tutte le modifiche, e queste note, anche in inglese, sono su github.com/giaflogit/kataloga.",
+  "legalContactTitle": "Autore e contatti",
+  "legalContact": "Katáloga è un progetto di Gianmarco Florio. Per suggerimenti e segnalazioni scrivi a giaflogit@gmail.com.",
+  "shelfFullSwitch": "Ripiano pieno",
+  "shelfFullHelp": "I libri registrati occupano tutta la larghezza: nel disegno i dorsi si allargano fino a riempirla, e l'app impara quanto sono spessi i tuoi libri.",
+  "shelfAlignLabel": "Libri allineati",
+  "alignLeft": "A sinistra",
+  "alignCenter": "Al centro",
+  "alignRight": "A destra",
+  "calibrationThicker": "Taratura dai ripiani pieni: i tuoi libri sono in media il {percent}% più spessi della stima, e il disegno ne tiene conto su tutti i ripiani.",
+  "@calibrationThicker": {
+    "placeholders": {
+      "percent": {
+        "type": "int"
+      }
+    }
+  },
+  "calibrationThinner": "Taratura dai ripiani pieni: i tuoi libri sono in media il {percent}% più sottili della stima, e il disegno ne tiene conto su tutti i ripiani.",
+  "@calibrationThinner": {
+    "placeholders": {
+      "percent": {
+        "type": "int"
+      }
+    }
+  },
+  "calibrationExact": "Taratura dai ripiani pieni: i tuoi libri corrispondono alla stima.",
+  "shelfNotCalibrated": "Questo ripiano non serve alla taratura: per la sua larghezza i libri registrati sembrano troppo pochi o troppi.",
+  "onTheShelf": "Sullo scaffale",
+  "fieldHeightCm": "Altezza (cm)",
+  "fieldThicknessCm": "Spessore (cm)",
+  "sizeHelper": "Facoltativi: senza, l'app usa una stima",
+  "invalidCm": "Scrivi i centimetri, per esempio 21 o 2,5",
+  "spineColorLabel": "Colore del dorso",
+  "spineColorAuto": "Automatico",
+  "spineColorAutoHint": "Automatico: preso dalla copertina, se c'è",
+  "fieldSize": "Misure",
+  "sizeHeight": "{cm} cm di altezza",
+  "@sizeHeight": {
+    "placeholders": {
+      "cm": {
+        "type": "String"
+      }
+    }
+  },
+  "sizeThickness": "{cm} cm di spessore",
+  "@sizeThickness": {
+    "placeholders": {
+      "cm": {
+        "type": "String"
+      }
+    }
+  },
+  "colorWhite": "Bianco",
+  "colorCream": "Crema",
+  "colorSand": "Sabbia",
+  "colorYellow": "Giallo",
+  "colorOrange": "Arancione",
+  "colorRed": "Rosso",
+  "colorBurgundy": "Bordeaux",
+  "colorPink": "Rosa",
+  "colorPurple": "Viola",
+  "colorNavy": "Blu scuro",
+  "colorBlue": "Blu",
+  "colorLightBlue": "Azzurro",
+  "colorTeal": "Verde acqua",
+  "colorGreen": "Verde",
+  "colorDarkGreen": "Verde scuro",
+  "colorOlive": "Verde oliva",
+  "colorBrown": "Marrone",
+  "colorGrey": "Grigio",
+  "colorCharcoal": "Antracite",
+  "colorBlack": "Nero",
+  "selectItems": "Seleziona",
+  "selectedCount": "{count, plural, =0{Nessuno selezionato} =1{1 selezionato} other{{count} selezionati}}",
+  "@selectedCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "selectAll": "Seleziona tutti",
+  "deselectAll": "Deseleziona tutti",
+  "exitSelection": "Esci dalla selezione",
+  "selectionHint": "Tocca i volumi da scegliere, poi «Modifica».",
+  "bulkEdit": "Modifica",
+  "bulkTitle": "Cosa vuoi fare con {count, plural, =1{questo volume} other{questi {count} volumi}}?",
+  "@bulkTitle": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "bulkMove": "Sposta in un ripiano o luogo",
+  "bulkMoveHint": "Vanno in fondo a destra, nell'ordine in cui li hai scelti",
+  "bulkSize": "Altezza e spessore",
+  "bulkLookupSizes": "Cerca le misure nei cataloghi",
+  "bulkLookupSizesHint": "Per i libri con ISBN di cui manca l'altezza",
+  "bulkAddTag": "Aggiungi un tag",
+  "bulkRemoveTag": "Togli un tag",
+  "bulkMarkRead": "Segna come letti",
+  "bulkMarkUnread": "Segna come da leggere",
+  "bulkDeleteTitle": "Eliminare {count, plural, =1{questo volume} other{questi {count} volumi}}?",
+  "@bulkDeleteTitle": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "bulkDeleteText": "Spariscono dalla biblioteca con le loro copertine. Non si può annullare.",
+  "bulkDone": "Fatto: {count, plural, =1{1 volume modificato} other{{count} volumi modificati}}",
+  "@bulkDone": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "bulkMoved": "{count, plural, =1{1 volume spostato} other{{count} volumi spostati}} in {place}",
+  "@bulkMoved": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      },
+      "place": {
+        "type": "String"
+      }
+    }
+  },
+  "bulkDeleted": "{count, plural, =1{1 volume eliminato} other{{count} volumi eliminati}}",
+  "@bulkDeleted": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "bulkSizeHelp": "Cambiano solo le misure che scrivi: lascia vuoto quello che non vuoi toccare.",
+  "bulkSizeClear": "Togli le misure (torna la stima)",
+  "apply": "Applica",
+  "stop": "Interrompi",
+  "lookupSizesProgress": "Cerco le misure: {done} di {total}",
+  "@lookupSizesProgress": {
+    "placeholders": {
+      "done": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "lookupSizesResult": "{found, plural, =0{Nessuna misura trovata} =1{Misure trovate per 1 libro} other{Misure trovate per {found} libri}} (cercati: {total}).",
+  "@lookupSizesResult": {
+    "placeholders": {
+      "found": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "lookupSizesNone": "Nessuno dei volumi scelti è un libro con ISBN senza altezza.",
+  "coversAllPresent": "Tutti i volumi hanno già una copertina.",
+  "coversNoIsbn": "{count, plural, =1{1 volume non ha la copertina} other{{count} volumi non hanno la copertina}}, ma nessuno ha un ISBN valido, che serve per cercarla online. Puoi aggiungerla a mano: apri la scheda del volume, tocca «Modifica» e poi «Aggiungi copertina».",
+  "@coversNoIsbn": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "coversOffNotice": "La ricerca online nei cataloghi è spenta: per cercare le copertine, accendila con l'interruttore in ⋮ › Privacy.",
+  "coversConfirmTitle": "Cercare le copertine mancanti?",
+  "coversConfirmText": "{count, plural, =1{1 libro con ISBN non ha la copertina} other{{count} libri con ISBN non hanno la copertina}}: Katáloga la cercherà online, un libro alla volta, prima in Open Library e poi, se serve, in Google Books.",
+  "@coversConfirmText": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "coversConfirmSkipped": "{count, plural, =1{Un altro volume senza copertina non ha} other{Altri {count} volumi senza copertina non hanno}} un ISBN valido: per quelli la copertina si aggiunge a mano dalla scheda.",
+  "@coversConfirmSkipped": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "coversConfirmRules": "• Le copertine che hai già non vengono mai cambiate.\n• Alla fine vedi quelle trovate e scegli quali salvare.\n• Ci vorrà {minutes, plural, =1{circa un minuto} other{circa {minutes} minuti}}: tieni Katáloga aperta. Puoi interrompere quando vuoi.",
+  "@coversConfirmRules": {
+    "placeholders": {
+      "minutes": {
+        "type": "int"
+      }
+    }
+  },
+  "coversStart": "Cerca le copertine",
+  "coversProgressTitle": "Cerco le copertine",
+  "coversProgress": "Cercati: {done} di {total}",
+  "@coversProgress": {
+    "placeholders": {
+      "done": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "coversFoundSoFar": "Copertine trovate: {found}",
+  "@coversFoundSoFar": {
+    "placeholders": {
+      "found": {
+        "type": "int"
+      }
+    }
+  },
+  "coversStopping": "Mi fermo dopo questo libro…",
+  "coversResultTitle": "{found, plural, =0{Nessuna copertina trovata} =1{1 copertina trovata} other{{found} copertine trovate}}",
+  "@coversResultTitle": {
+    "placeholders": {
+      "found": {
+        "type": "int"
+      }
+    }
+  },
+  "coversSearched": "{searched, plural, =1{Cercato 1 libro} other{Cercati {searched} libri}} su {total}.",
+  "@coversSearched": {
+    "placeholders": {
+      "searched": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "coversNotFound": "{count, plural, =1{Per 1 libro i cataloghi non hanno ancora una copertina} other{Per {count} libri i cataloghi non hanno ancora una copertina}}: puoi riprovare più avanti.",
+  "@coversNotFound": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "coversUnreachable": "{count, plural, =1{Per 1 libro un catalogo non ha risposto} other{Per {count} libri un catalogo non ha risposto}}: riprova più tardi.",
+  "@coversUnreachable": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "coversOffline": "La ricerca si è fermata perché la rete o il proxy di Katáloga non rispondono. Riprova più tardi.",
+  "coversReviewHint": "Tocca le copertine sbagliate per scartarle: si salvano solo quelle con la spunta.",
+  "coversSave": "{count, plural, =0{Salva} =1{Salva 1 copertina} other{Salva {count} copertine}}",
+  "@coversSave": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "coversDiscard": "Non salvare",
+  "coversSaved": "{count, plural, =0{Nessuna copertina salvata.} =1{1 copertina salvata.} other{{count} copertine salvate.}}",
+  "@coversSaved": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "tagToRemove": "Quale tag togliere?",
+  "dragToOtherShelfHelp": "Per spostarlo su un altro ripiano, trascinalo sul disegno qui sopra.",
+  "dragBetweenShelvesHelp": "Per spostare un libro su un altro ripiano trascinalo lì: col dito tienilo premuto un attimo, col mouse prendilo e spostalo.",
+  "movedToShelf": "«{title}» spostato in {place}",
+  "@movedToShelf": {
+    "placeholders": {
+      "title": {
+        "type": "String"
+      },
+      "place": {
+        "type": "String"
+      }
+    }
+  },
+  "undo": "Annulla",
+  "duplicate": "Duplica",
+  "@duplicate": {
+    "description": "Pulsante della scheda: crea un nuovo volume con gli stessi dati (per collane e opere in più volumi)"
+  },
+  "duplicateTooltip": "Aggiungi un altro volume con gli stessi dati, per esempio della stessa collana",
+  "duplicateAgain": "Duplica ancora",
+  "copyNoticeBook": "Copia di «{title}»: i dati in comune ci sono già. Aggiungi l'ISBN del nuovo volume (lo cerco nei cataloghi) e controlla titolo e numero.",
+  "@copyNoticeBook": {
+    "placeholders": {
+      "title": {
+        "type": "String"
+      }
+    }
+  },
+  "copyNoticeMagazine": "Copia di «{title}»: i dati della testata ci sono già. Controlla il numero e aggiungi la data di uscita.",
+  "@copyNoticeMagazine": {
+    "placeholders": {
+      "title": {
+        "type": "String"
+      }
+    }
+  },
+  "guideTab": "Guida",
+  "@guideTab": {
+    "description": "La terza sezione, sotto Biblioteca e Scaffali: la guida all'utilizzo."
+  },
+  "guideIntro": "Katáloga ti aiuta a catalogare i libri e le riviste di casa e a sapere sempre dove si trovano: stanza, mobile, ripiano e posto sul ripiano.",
+  "guideIntroHint": "Tocca un argomento per leggere come funziona.",
+  "guideStartTitle": "Per cominciare",
+  "guideStart": "Katáloga ha tre sezioni, in basso (sugli schermi larghi a sinistra):\n• «Biblioteca»: l'elenco di tutti i tuoi libri e riviste, con la ricerca e i filtri;\n• «Scaffali»: le stanze, i mobili e i ripiani della tua casa, con le librerie disegnate in scala e i libri sopra;\n• «Guida»: questa guida.\n\nIn alto nella Biblioteca ci sono le bandierine per cambiare lingua e il menu ⋮, con il backup, la sincronizzazione, l'importazione da altre app, la privacy e le informazioni sulla versione. Se attivi la sincronizzazione, accanto compare anche una nuvola che ne mostra lo stato.\n\nPuoi cominciare dai libri o dagli scaffali: i luoghi che mancano si possono creare anche mentre aggiungi un libro.\n\nI dati restano su questo dispositivo: salva spesso un backup (vedi «Backup e ripristino»).",
+  "guideAddTitle": "Aggiungere un libro o una rivista",
+  "guideAdd": "Nella Biblioteca tocca «Aggiungi», in basso a destra, e scegli come:\n• «Leggi il codice a barre»: inquadra con la fotocamera il codice a barre, di solito sul retro;\n• «Scrivi il codice ISBN»: scrivi le cifre che trovi sotto il codice a barre o nelle prime pagine (13, o 10 nei libri più vecchi);\n• «Compila a mano»: scrivi tu i dati.\n\nCon l'ISBN, se la ricerca online è accesa, Katáloga cerca il libro nei cataloghi appena l'ISBN è completo e compila da sola titolo, autori, editore, anno, copertina e, quando le trova, le misure (vedi «La ricerca online nei cataloghi»). Controlla i dati e premi «Salva»: l'unico campo obbligatorio è il titolo.\n\nDopo un libro letto con la fotocamera, tocca «Leggi un altro» per passare subito al successivo: così catalogare una pila di libri è più veloce.\n\nSe hai già lo stesso libro, Katáloga te lo segnala prima del salvataggio; se vuoi, puoi comunque registrare un'altra copia.",
+  "guideOnlineTitle": "La ricerca online nei cataloghi",
+  "guideOnline": "Per compilare un libro dal suo ISBN, Katáloga lo cerca nel catalogo SBN delle biblioteche italiane, in Google Books e in Open Library. Nella richiesta mette solo il codice ISBN, mai la tua biblioteca. Quali richieste passano dal proxy di Katáloga, e chi vede il tuo indirizzo IP, è spiegato in ⋮ › Privacy.\n\nLa ricerca online resta spenta finché non dai il consenso: la prima volta che servirebbe, Katáloga te lo chiede. Se rispondi «No, compilo a mano», il codice a barre riempie solo l'ISBN e il resto lo scrivi tu. Puoi accenderla o spegnerla quando vuoi con l'interruttore «Ricerca online nei cataloghi», in cima a ⋮ › Privacy.\n\nSe un catalogo non risponde, Katáloga te lo dice: puoi toccare «Riprova» o compilare a mano. In un volume già salvato, la lente accanto all'ISBN cerca di nuovo e compila solo i campi rimasti vuoti, senza toccare quelli che hai già scritto.",
+  "guideCoversTitle": "Cercare le copertine mancanti",
+  "guideCovers": "Se hai volumi senza copertina, per esempio inseriti a mano o importati da un'altra app, scegli ⋮ › Cerca le copertine mancanti: Katáloga cerca online la copertina di ognuno, usando il suo ISBN.\n• Cerca solo per i volumi che non hanno ancora una copertina e hanno un ISBN valido: le copertine che hai già non vengono mai cambiate. Ai volumi senza ISBN la copertina si aggiunge a mano dalla scheda (vedi «Modificare i dati di un volume»).\n• Cerca un libro alla volta, prima in Open Library e poi, se serve, in Google Books. Serve la ricerca online accesa (vedi «La ricerca online nei cataloghi»).\n• Con tanti libri ci vuole qualche minuto: tieni Katáloga aperta. Puoi toccare «Interrompi» quando vuoi.\n• Alla fine vedi le copertine trovate: tocca quelle sbagliate per scartarle, poi tocca «Salva». Sugli scaffali, il dorso prende il colore della nuova copertina, se non ne hai scelto uno tu.\n\nI cataloghi si arricchiscono col tempo: se oggi una copertina non c'è, puoi riprovare più avanti.",
+  "guideMagazinesTitle": "Le riviste",
+  "guideMagazines": "Per una rivista scegli «Rivista» in cima alla scheda: i campi diventano testata, numero, data di uscita, ISSN, titolo di copertina o tema, editore.\n\nSe leggi con la fotocamera il codice a barre di una rivista (comincia con 977), Katáloga capisce da sola che è una rivista. Se hai già un altro numero della stessa testata, ne riprende testata, editore, lingua, formato e genere: a te resta da scrivere il numero e la data di uscita. Per le riviste non c'è ricerca nei cataloghi.\n\nPer aggiungere il numero successivo di una rivista che hai già, usa «Duplica» (vedi «Duplicare un volume, per le collane»).",
+  "guideItemTitle": "La scheda di un volume",
+  "guideItem": "Tocca un libro o una rivista nell'elenco per aprirne la scheda (sugli schermi larghi si apre accanto all'elenco). Qui puoi:\n• dare un voto da 1 a 5 stelle (tocca di nuovo la stessa stella per toglierlo);\n• segnare se l'hai letto, toccando «Da leggere» o «Letto»;\n• metterlo nella «Lista desideri», se è un libro che vorresti avere;\n• vedere dove si trova: il percorso stanza › mobile › ripiano, il posto contando da sinistra, il disegno della libreria con il volume evidenziato e i dorsi del suo ripiano. Tocca un altro dorso per aprire quel volume;\n• cambiargli posto con «Sposta» (o «Indica», se il posto non c'è ancora).\n\nVoto, lettura e lista desideri si salvano subito. In fondo alla scheda ci sono «Modifica», «Duplica» ed «Elimina».",
+  "guideEditTitle": "Modificare i dati di un volume",
+  "guideEdit": "Tocca «Modifica» nella scheda di un volume. Oltre a titolo, autori, editore e agli altri dati del libro, puoi indicare:\n• «Collana o serie» e «Genere»;\n• i tag, cioè etichette libere come «da regalare» o «autografato»: scrivi il tag e premi Invio; Katáloga ti propone quelli che hai già usato;\n• «Dove si trova»: tocca «Scegli» e scendi stanza › mobile › ripiano; se un luogo non c'è ancora, puoi crearlo lì;\n• «Posto sul ripiano», contando da sinistra: se lo lasci vuoto, il volume va in fondo;\n• altezza, spessore e colore del dorso (vedi «Dorsi, misure e colori»);\n• «Prestato a»: il nome di chi ha il libro in prestito, che compare nell'elenco e nel filtro «In prestito»;\n• descrizione, note e copertina: con «Aggiungi copertina» scegli un'immagine dal dispositivo.\n\nPremi «Salva» in alto per confermare, o la X per uscire senza salvare.",
+  "guideDuplicateTitle": "Duplicare un volume, per le collane",
+  "guideDuplicate": "Per inserire in fretta i volumi di una collana o di un'opera in più volumi, apri la scheda di un volume e tocca «Duplica». Si apre un nuovo volume già compilato con i dati in comune: titolo, autori, editore, anno, lingua, formato, collana, genere, tag, posto, misure e colore del dorso. Sullo scaffale va subito a destra dell'originale.\n\nSe nel titolo o nella collana c'è un numero di volume, come «vol. 3», «n. 12» o «tomo II», o un numero in fondo alla collana dopo una virgola («Classici, 12»), passa da solo al successivo; in una rivista passa al successivo il numero.\n\nRestano vuoti ISBN, sottotitolo, copertina, pagine, descrizione, note, voto, lettura, prestito e, per le riviste, la data di uscita. Scrivi o leggi l'ISBN del nuovo volume: con la ricerca online accesa, titolo, autori e anno arrivano dal catalogo. Dopo il salvataggio, «Duplica ancora» prepara subito il volume successivo.",
+  "guideSearchTitle": "Cercare e filtrare",
+  "guideSearch": "Nella casella di ricerca, in cima alla Biblioteca, scrivi una o più parole: Katáloga cerca in titolo, sottotitolo, numero, autori, editore, ISBN, ISSN, collana, genere, tag e note, e mostra i volumi che contengono tutte le parole. La X svuota la casella.\n\nSotto la ricerca ci sono i filtri:\n• «Tutti»: tutti i volumi, tranne quelli della lista desideri;\n• «Libri» e «Riviste»;\n• «Da leggere»: quelli non ancora segnati come letti;\n• «In prestito»: quelli prestati a qualcuno;\n• «Desideri»: la lista desideri.\n\nSe usi i tag, il pulsante «Tag» mostra solo i volumi con il tag che scegli; tocca la X sul tag per togliere il filtro. Ricerca, filtri e tag si possono usare insieme.",
+  "guideBulkTitle": "Modificare più volumi insieme",
+  "guideBulk": "Nella Biblioteca tocca «Seleziona», oppure tieni premuto un volume, e tocca i volumi da scegliere. «Seleziona tutti» sceglie tutti quelli che vedi nell'elenco: puoi prima cercare o filtrare. Poi tocca «Modifica» in basso e scegli cosa fare:\n• «Sposta in un ripiano o luogo»: i volumi vanno in fondo a destra, nell'ordine in cui li hai scelti;\n• «Colore del dorso» e «Altezza e spessore»;\n• «Cerca le misure nei cataloghi», per i libri con ISBN di cui manca l'altezza;\n• «Aggiungi un tag» o «Togli un tag»;\n• «Segna come letti» o «Segna come da leggere»;\n• «Elimina», che non si può annullare.\n\nPer uscire dalla selezione tocca la X in alto (o premi Esc).",
+  "guidePlacesTitle": "Descrivere la casa: stanze, mobili e ripiani",
+  "guidePlaces": "Nella sezione «Scaffali» si scende di livello: stanza › mobile › ripiano. Il pulsante in basso a destra aggiunge quello che serve dove ti trovi: all'inizio le stanze («Aggiungi stanza»), poi in ogni stanza i mobili.\n\nQuando aggiungi un mobile, scegli che cos'è:\n• «Libreria»: un mobile con colonne e ripiani; indica quante colonne e quanti ripiani ha, e le misure di massima;\n• «Mensole»: mensole appese a una parete, senza un mobile intorno;\n• «Altro»: una scatola, un armadio o un altro luogo, senza disegno.\n\nPer librerie e mensole si apre subito la schermata delle misure: per ogni ripiano la larghezza, l'altezza libera sopra il piano e la posizione (da sinistra o da destra, e da terra), in centimetri. Il ripiano su cui stai scrivendo è evidenziato nel disegno. Puoi aggiungere o togliere ripiani e, per una libreria ad angolo, «Aggiungi un lato ad angolo». Le misure si cambiano quando vuoi con «Misure e posizione dei ripiani».\n\nIl menu ⋮ accanto al nome di un luogo serve a rinominarlo, a cambiarne le misure (o a disegnarlo come libreria, se è un «Altro») e a eliminarlo. Eliminando un luogo si eliminano anche quelli che contiene; i volumi che c'erano passano al luogo di sopra, o restano senza posizione se elimini una stanza. Il percorso sotto il titolo ti riporta ai livelli di sopra.",
+  "guideBookcaseTitle": "La libreria disegnata e il ripiano da vicino",
+  "guideBookcase": "Aprendo una libreria o un gruppo di mensole vedi il disegno in scala, con i dorsi dei volumi sui ripiani. In una libreria ad angolo puoi passare dalla vista dell'angolo com'è a quella con i lati aperti, uno accanto all'altro. Tocca un dorso per aprire il volume, oppure un ripiano per vederlo da vicino.\n\nNel ripiano da vicino ci sono i dorsi in fila, le impostazioni del ripiano e l'elenco «Da sinistra a destra». Le impostazioni sono:\n• «Ripiano pieno»: accendilo se i libri registrati occupano davvero tutta la larghezza del ripiano. Nel disegno i dorsi si allargano fino a riempirlo, e Katáloga impara quanto sono spessi i tuoi libri: la taratura vale poi per il disegno di tutti i ripiani;\n• «Libri allineati»: a sinistra, al centro o a destra.",
+  "guideMoveTitle": "Spostare i libri trascinandoli",
+  "guideMove": "Puoi cambiare l'ordine dei libri, e spostarli da un ripiano all'altro, trascinandoli: col dito tieni premuto il libro un attimo e poi muovilo, col mouse prendilo e spostalo.\n• Sullo stesso ripiano: nel ripiano da vicino trascina un dorso, o una riga dell'elenco «Da sinistra a destra», nel punto in cui deve stare. Dai puntini a destra della riga si trascina subito, anche col dito.\n• Su un altro ripiano: nel disegno della libreria trascina il dorso sul nuovo ripiano; dal ripiano da vicino, trascinalo sul disegno in alto.\n\nQuando un libro cambia ripiano compare «Annulla», per rimetterlo dov'era. Per spostare molti libri insieme vedi «Modificare più volumi insieme»; per portarne uno in un altro mobile o in un'altra stanza usa «Sposta» nella sua scheda.",
+  "guideSpinesTitle": "Dorsi, misure e colori",
+  "guideSpines": "Nei disegni ogni dorso è alto e spesso come il libro vero. Se le misure non si conoscono, Katáloga le stima: l'altezza è uguale per tutti i libri (21 cm, 28 per le riviste) e lo spessore dipende dal numero di pagine, se lo conosci. Le misure puoi scriverle tu in «Modifica» (altezza e spessore in centimetri), oppure arrivano dai cataloghi con la ricerca per ISBN. Per i libri che hai già, usa «Cerca le misure nei cataloghi» (vedi «Modificare più volumi insieme»).\n\nSe c'è la copertina, il colore del dorso è preso da lì («Automatico»). Puoi sceglierne un altro in «Modifica», alla voce «Colore del dorso», oppure per più volumi insieme.",
+  "guideBackupTitle": "Backup e ripristino",
+  "guideBackup": "I tuoi dati stanno su questo dispositivo. Per non perderli salva spesso un backup con ⋮ › Salva un backup: è un file .zip con tutti i libri, le riviste, i luoghi e le copertine. Scegli dove salvarlo (dal sito, il browser lo scarica) e tienine una copia anche fuori dal dispositivo, per esempio su una chiavetta o nel cloud. Quando ci sono modifiche non ancora salvate in un backup, in cima alla Biblioteca compare un promemoria con il pulsante «Salva backup».\n\nPer tornare a un backup usa ⋮ › Ripristina da un backup e scegli il file .zip. Katáloga ti mostra cosa contiene e chiede conferma, perché il ripristino sostituisce tutto quello che c'è ora nell'app.\n\nCon un backup puoi anche portare la biblioteca su un altro dispositivo, o dal sito all'app Android e viceversa.",
+  "guideSyncTitle": "Sincronizzazione con Google Drive",
+  "guideSync": "Per avere la stessa biblioteca su tutti i tuoi dispositivi, apri ⋮ › Sincronizzazione nel cloud e tocca «Collega Google Drive»: scegli il tuo account Google e consenti l'accesso ai file creati da Katáloga. La biblioteca viene copiata nel tuo Drive, in una cartella «Katáloga»; Katáloga non vede gli altri tuoi file.\n\nDa quel momento si sincronizza da sola: all'apertura, pochi secondi dopo ogni modifica e quando torni nell'app. La nuvola in alto nella Biblioteca mostra se è tutto sincronizzato; toccandola apri la pagina della sincronizzazione. Nel browser Google chiede conferma una volta ogni ora: quando serve, la nuvola si colora e basta toccarla.\n\nSugli altri dispositivi collega lo stesso account Google. Se lì c'è già una biblioteca diversa, Katáloga ti chiede se unire le due (consigliato), usare quella del Drive o quella del dispositivo. Se cambi lo stesso libro su due dispositivi, le modifiche si uniscono. Se nel Drive mancano molti volumi che sul dispositivo ci sono, Katáloga ti chiede cosa fare prima di toglierli.\n\nPuoi scollegare il Drive quando vuoi, dalla stessa pagina: i libri restano sia sul dispositivo sia nel Drive.",
+  "guideImportTitle": "Importare da un'altra app",
+  "guideImport": "Se prima usavi un'altra app per catalogare i libri, esporta da lì i tuoi dati, poi in Katáloga scegli ⋮ › Importa da un'altra app (o il pulsante che compare quando la biblioteca è vuota) e indica il file. Se Katáloga ne conosce il formato, aggiunge i libri e, se ci sono, le loro copertine e i posti in cui si trovano; se no, te lo dice. I libri che hai già non vengono aggiunti una seconda volta.\n\nOggi Katáloga sa leggere:\n• il backup di Bibliophilia (file .zip o .sqlite) e i suoi dati recuperati (.json);\n• l'esportazione in CSV di HandyLib (file .csv): vedi «Importare da HandyLib».\n\nAlcuni backup si possono importare solo dall'app Android e non dal sito: in quel caso Katáloga te lo dice.\n\nPer un backup di Katáloga usa invece ⋮ › Ripristina da un backup.",
+  "guideHandyLibTitle": "Importare da HandyLib",
+  "guideHandyLib": "Da HandyLib puoi portare in Katáloga tutti i tuoi libri. In HandyLib esporta la biblioteca in formato CSV (il backup di HandyLib, invece, Katáloga non lo sa leggere); poi in Katáloga scegli ⋮ › Importa da un'altra app e indica il file .csv. Prima di importare, Katáloga ti dice quanti libri ha trovato e ti ricorda come li tratta:",
+  "guideLanguageTitle": "Lingua",
+  "guideLanguage": "Katáloga è in italiano e in inglese, e di solito segue la lingua del dispositivo. Per cambiarla tocca una delle bandierine in alto nella Biblioteca, oppure apri ⋮ › Lingua, dove puoi anche tornare a «Come il dispositivo». La scelta vale solo per il dispositivo su cui la fai.",
+  "guideDevicesTitle": "Sito, app Android e computer",
+  "guideDevices": "Katáloga funziona come app Android e come sito, https://giaflogit.github.io/kataloga/, con le stesse funzioni. Dal menu del browser puoi aggiungere il sito alla schermata Home o installarlo come un'app. Sul sito i dati stanno nella memoria del browser: se la cancelli, la biblioteca sparisce, quindi anche lì salva spesso un backup.\n\nOgni dispositivo, e ogni browser, ha la sua biblioteca: per avere la stessa dappertutto usa la sincronizzazione con Google Drive, oppure un backup e un ripristino.\n\nSugli schermi larghi (tablet, Chromebook, computer) l'elenco e la scheda del volume stanno affiancati e le sezioni sono a sinistra. Con il mouse i libri si trascinano subito, senza tenere premuto. Dalla tastiera: Ctrl+F per cercare, Ctrl+N per aggiungere un volume, Esc per uscire dalla selezione.",
+  "guideInfoTitle": "Privacy, note legali e contatti",
+  "guideInfo": "Nel menu ⋮ della Biblioteca trovi anche:\n• ⋮ › Privacy: quali dati usa Katáloga e chi li vede, con l'interruttore della ricerca online;\n• ⋮ › Note legali: l'esclusione di garanzia e i limiti di responsabilità;\n• ⋮ › Informazioni e versione: il numero di versione (utile se segnali un problema), il codice sorgente e le licenze.\n\nPer suggerimenti e segnalazioni scrivi a giaflogit@gmail.com."
+}

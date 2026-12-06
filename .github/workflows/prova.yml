@@ -1,0 +1,66 @@
+name: Versione di prova
+
+# A ogni modifica su un ramo diverso da main costruisce "Katáloga (prova)" e la
+# mette sempre allo stesso indirizzo:
+#   https://github.com/<proprietario>/<repo>/releases/download/prova/kataloga-prova.apk
+# Ogni versione ha un numero interno più alto della precedente e la stessa chiave di
+# prova, quindi si installa sopra senza perdere i dati.
+on:
+  push:
+    branches-ignore: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: prova
+  cancel-in-progress: true
+
+jobs:
+  apk:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      # Java 21: il controllo (lint) del plugin della fotocamera usa API di Java 21
+      # e con Java 17 si interrompe.
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '21'
+      - uses: subosito/flutter-action@v2
+        with:
+          channel: stable
+      - run: flutter pub get
+      - run: flutter test
+      - name: Costruisce l'APK di prova
+        run: |
+          # Il numero di versione (lo stesso del sito, vedi tools/version.sh).
+          # Il numero interno di Android sono i minuti passati dal 1° gennaio
+          # 2026: cresce sempre, così ogni versione si installa sopra la
+          # precedente.
+          VERSION="$(sh tools/version.sh)"
+          BUILD=$(( ($(date -u +%s) - 1767225600) / 60 ))
+          flutter build apk --release --build-name "$VERSION" --build-number "$BUILD" \
+            --dart-define=KATALOGA_VERSION="$VERSION" --dart-define=KATALOGA_CHANNEL=prova
+          cp build/app/outputs/flutter-apk/app-release.apk kataloga-prova.apk
+          echo "VERSION=$VERSION" >> "$GITHUB_ENV"
+      - name: Aggiorna la release "prova"
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          SOURCE="${{ github.server_url }}/${{ github.repository }}/tree/${{ github.sha }}"
+          NOTES="Versione di prova $VERSION ($(date -u +'%d/%m/%Y %H:%M') UTC).
+          Scarica kataloga-prova.apk qui sotto e aprilo sul telefono: si installa sopra la versione di prova precedente senza perdere i dati.
+          Codice sorgente esatto di questa versione (licenza GNU GPL v3): $SOURCE
+
+          Test version $VERSION ($(date -u +'%Y-%m-%d %H:%M') UTC).
+          Download kataloga-prova.apk below and open it on your phone: it installs over the previous test version without losing your data.
+          Exact source code of this version (GNU GPL v3 license): $SOURCE"
+          if ! gh release view prova >/dev/null 2>&1; then
+            gh release create prova --prerelease --title "Katáloga (prova / test)" --notes "$NOTES" --target "${{ github.sha }}"
+          fi
+          gh release upload prova kataloga-prova.apk --clobber
+          gh release edit prova --title "Katáloga (prova / test) $VERSION" --notes "$NOTES"

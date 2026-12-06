@@ -1,0 +1,29 @@
+name: kataloga_sign_in_web
+description: "Accesso a Google per il sito di Katáloga: lo script di Google si carica solo quando si usa la sincronizzazione."
+publish_to: 'none'
+version: 1.0.0
+
+environment:
+  sdk: ^3.14.0
+
+# Prende il posto di google_sign_in_web (che resta sotto, e fa tutto il lavoro):
+# un'app che dipende direttamente da un'altra implementazione per il web usa
+# quella al posto di quella predefinita.
+flutter:
+  plugin:
+    implements: google_sign_in
+    platforms:
+      web:
+        pluginClass: KatalogaSignInWeb
+        fileName: kataloga_sign_in_web.dart
+
+dependencies:
+  flutter:
+    sdk: flutter
+  flutter_web_plugins:
+    sdk: flutter
+  google_identity_services_web: ^0.3.3
+  google_sign_in_platform_interface: ^3.1.0
+  # Versione bloccata: qui si usa un'opzione pensata per i test (debugOverrideLoader),
+  # da ricontrollare quando si aggiorna.
+  google_sign_in_web: 1.1.3
