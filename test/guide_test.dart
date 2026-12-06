@@ -132,6 +132,9 @@ void main() {
     await tester.ensureVisible(find.textContaining('⋮ › Ripristina da un backup', findRichText: true));
     await tester.pumpAndSettle();
     await tester.scrollUntilVisible(find.text('La ricerca online nei cataloghi'), -200, scrollable: list);
+    // Tutto il titolo sullo schermo, come in openTopic.
+    await tester.ensureVisible(find.text('La ricerca online nei cataloghi'));
+    await tester.pumpAndSettle();
     await tester.tap(find.text('La ricerca online nei cataloghi'));
     await tester.pumpAndSettle();
     await tester.ensureVisible(find.textContaining('⋮ › Privacy', findRichText: true));

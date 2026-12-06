@@ -20,7 +20,6 @@ import 'dart:convert';
 import 'package:flutter/gestures.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:http/http.dart' as http;
-import 'package:http/testing.dart';
 import 'package:kataloga/data/library.dart';
 import 'package:kataloga/lookup/book_lookup.dart';
 import 'package:kataloga/lookup/online_lookup.dart';
@@ -32,6 +31,7 @@ import 'package:kataloga/ui/legal.dart';
 import 'package:kataloga/ui/shelf_strip.dart';
 import 'package:material_ui/material_ui.dart';
 
+import 'catalog_mock.dart';
 import 'isbn_lookup_test.dart' show italianIsbn, sbnBrief, sbnFull;
 import 'library_test.dart' show newLibrary;
 
@@ -161,7 +161,7 @@ void main() {
         return library;
       }))!;
       final lookup = BookLookup(
-        client: MockClient((request) async {
+        client: catalogMock((request) async {
           if (request.url.path == '/opacmobilegw/search.json') {
             return http.Response(
               jsonEncode({
@@ -207,7 +207,7 @@ void main() {
       }))!;
       var requests = 0;
       final lookup = BookLookup(
-        client: MockClient((_) async {
+        client: catalogMock((_) async {
           requests++;
           return http.Response('{}', 200);
         }),

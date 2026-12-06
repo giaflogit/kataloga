@@ -19,7 +19,6 @@ import 'dart:convert';
 
 import 'package:flutter_test/flutter_test.dart';
 import 'package:http/http.dart' as http;
-import 'package:http/testing.dart';
 import 'package:kataloga/data/library.dart';
 import 'package:kataloga/lookup/book_lookup.dart';
 import 'package:kataloga/lookup/online_lookup.dart';
@@ -32,6 +31,7 @@ import 'package:kataloga/ui/item_form.dart';
 import 'package:material_ui/material_ui.dart';
 
 import 'bulk_and_drag_test.dart' show twoShelves, titles;
+import 'catalog_mock.dart';
 import 'isbn_lookup_test.dart' show italianIsbn, sbnBrief, sbnFull;
 
 // Tutti i libri di queste prove sono inventati.
@@ -186,7 +186,7 @@ void main() {
         onlineLookup.value = false;
         onlineLookupAsked.value = false;
       });
-      final lookup = BookLookup(client: MockClient((request) async {
+      final lookup = BookLookup(client: catalogMock((request) async {
         if (request.url.path == '/opacmobilegw/search.json') {
           return http.Response(jsonEncode({'briefRecords': [sbnBrief(italianIsbn)]}), 200);
         }

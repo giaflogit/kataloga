@@ -40,7 +40,7 @@ IP di chi cerca. Non costa nulla.
    Logs** se è attivo, così Cloudflare non conserva nemmeno l'elenco delle
    richieste.
 7. Apri l'indirizzo del Worker (finisce con `.workers.dev`): deve comparire
-   «Proxy di Katáloga attivo (versione 5). Chiave Google Books: presente.
+   «Proxy di Katáloga attivo (versione 6). Chiave Google Books: presente.
    Copie delle risposte: nessuna.» Il numero di versione è quello scritto in
    `VERSION` in `worker.js`. Se invece dice «Copie delle risposte: NON
    escluse», in **Settings** › **Runtime** porta la **Compatibility date** a

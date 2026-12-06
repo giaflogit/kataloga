@@ -4,10 +4,15 @@
     <!-- Lettura dei codici a barre; l'app si installa anche senza fotocamera. -->
     <uses-permission android:name="android.permission.CAMERA"/>
     <uses-feature android:name="android.hardware.camera" android:required="false"/>
+    <!-- allowBackup="false": la biblioteca non finisce nel backup automatico
+         di Android sull'account Google. Esce dal dispositivo solo con i backup
+         salvati da Katáloga o con la sincronizzazione con Google Drive, come
+         dice PRIVACY.md. -->
     <application
         android:label="${appName}"
         android:name="${applicationName}"
-        android:icon="@mipmap/ic_launcher">
+        android:icon="@mipmap/ic_launcher"
+        android:allowBackup="false">
         <activity
             android:name=".MainActivity"
             android:exported="true"
