@@ -34,6 +34,11 @@
 // Inoltra solo la ricerca per ISBN (e la scheda completa SBN) e le copertine,
 // risponde solo all'app e al sito di Katáloga e non salva né registra niente.
 // Se il proxy non risponde, l'app non chiede mai direttamente ai cataloghi.
+//
+// L'app manda la ricerca nel corpo di una richiesta POST, non nell'indirizzo:
+// Cloudflare tiene per il titolare un registro delle richieste (data e ora,
+// indirizzo IP, paese, indirizzo chiamato), e così nel registro non c'è il
+// libro cercato ma solo il catalogo (per esempio /api/books).
 
 // Le pagine che possono usare il proxy: il sito e le prove sul computer.
 const SITE = 'https://giaflogit.github.io';
@@ -73,6 +78,9 @@ const ROUTES = {
     target: (bibkeys) => openLibrary(bibkeys),
   },
 };
+
+// La ricerca nel corpo della richiesta non può essere più lunga di così.
+const BODY_MAX_BYTES = 2048;
 
 // Le copertine si scaricano solo da qui, e solo immagini fino a questa misura.
 const COVER_MAX_BYTES = 5 * 1024 * 1024;
@@ -235,7 +243,7 @@ function noStore() {
 
 // Cresce a ogni cambiamento del proxy: la pagina principale lo mostra, così si
 // vede se su Cloudflare c'è il codice nuovo.
-const VERSION = 5;
+const VERSION = 6;
 
 async function ask(target) {
   return fetchFollowing(
@@ -255,7 +263,7 @@ export default {
     const allowed = app || origin === SITE || LOCAL.test(origin || '');
     const cors = {
       'Access-Control-Allow-Origin': origin && allowed ? origin : SITE,
-      'Access-Control-Allow-Methods': 'GET, OPTIONS',
+      'Access-Control-Allow-Methods': 'GET, POST, OPTIONS',
       'Access-Control-Max-Age': '86400',
       Vary: 'Origin',
       // Il browser non deve mai interpretare una risposta come una pagina.
@@ -264,13 +272,13 @@ export default {
     const reply = (status, body = null) => new Response(body, { status, headers: cors });
 
     if (request.method === 'OPTIONS') return reply(204);
-    if (request.method !== 'GET') return reply(405);
+    if (request.method !== 'GET' && request.method !== 'POST') return reply(405);
     const url = new URL(request.url);
     const key = (env && env.GOOGLE_BOOKS_KEY) || '';
 
     // La pagina principale dice solo se il proxy funziona e se ha la chiave,
     // senza mostrarla: serve a controllarlo dopo averlo messo in funzione.
-    if (url.pathname === '/' && url.search === '') {
+    if (request.method === 'GET' && url.pathname === '/' && url.search === '') {
       return reply(
         200,
         `Proxy di Katáloga attivo (versione ${VERSION}). Chiave Google Books: ${key ? 'presente' : 'assente'}. ` +
@@ -279,16 +287,26 @@ export default {
     }
     if (!allowed) return reply(403, 'Questo proxy serve solo a Katáloga: https://giaflogit.github.io/kataloga/');
 
+    // La ricerca: nel corpo della richiesta POST, come la manda l'app, o
+    // nell'indirizzo di una richiesta GET. Mai in tutti e due.
+    let params = url.searchParams;
+    if (request.method === 'POST') {
+      if (url.search !== '') return reply(400, 'Katáloga: richiesta non prevista');
+      const body = await readLimited(request.body, BODY_MAX_BYTES);
+      if (!body) return reply(413, 'Katáloga: richiesta troppo lunga');
+      params = new URLSearchParams(new TextDecoder().decode(body));
+    }
+
     // Le copertine, per l'app e per il sito.
     if (url.pathname === '/cover') {
-      const target = [...url.searchParams.keys()].length === 1 ? coverTarget(url.searchParams.get('url')) : null;
+      const target = [...params.keys()].length === 1 ? coverTarget(params.get('url')) : null;
       if (!target) return reply(400, 'Katáloga: richiesta non prevista');
       return cover(target, cors);
     }
 
     const route = ROUTES[url.pathname];
-    const value = route ? url.searchParams.get(route.param) : null;
-    if (!value || !route.valid.test(value) || [...url.searchParams.keys()].length !== 1) {
+    const value = route ? params.get(route.param) : null;
+    if (!value || !route.valid.test(value) || [...params.keys()].length !== 1) {
       return reply(400, 'Katáloga: richiesta non prevista');
     }
 

@@ -84,7 +84,7 @@ void main() {
       if (span is TextSpan && span.style?.fontWeight == FontWeight.bold) bold.add(span.text);
       return true;
     });
-    expect(bold, ['a ogni ricerca tramite ISBN, e solo per quella', 'non vengono salvati']);
+    expect(bold, ['a ogni ricerca tramite ISBN, e solo per quella', 'non vengono salvati', 'non il libro cercato']);
     // Gli asterischi non si vedono.
     expect(find.textContaining('**', findRichText: true), findsNothing);
   });
@@ -127,7 +127,7 @@ void main() {
   test('in ogni lingua gli asterischi del grassetto sono a coppie', () async {
     for (final locale in AppLocalizations.supportedLocales) {
       final t = await AppLocalizations.delegate.load(locale);
-      expect('**'.allMatches(t.privacyBridge).length, 4, reason: locale.toString());
+      expect('**'.allMatches(t.privacyBridge).length, 6, reason: locale.toString());
     }
   });
 }

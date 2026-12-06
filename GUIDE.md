@@ -158,7 +158,7 @@ I tuoi dati stanno su questo dispositivo. Per non perderli salva spesso un backu
 
 Per tornare a un backup usa ⋮ › Ripristina da un backup e scegli il file .zip. Katáloga ti mostra cosa contiene e chiede conferma, perché il ripristino sostituisce tutto quello che c'è ora nell'app.
 
-Con un backup puoi anche portare la biblioteca su un altro dispositivo, o dal sito all'app Android e viceversa.
+Con un backup puoi anche portare la biblioteca su un altro dispositivo, o dal sito all'app Android e viceversa. Il backup automatico di Android non copia Katáloga: per passare a un nuovo dispositivo usa un backup di Katáloga o la sincronizzazione con Google Drive.
 
 ### Sincronizzazione con Google Drive
 
@@ -376,7 +376,7 @@ Your data is stored on this device. To avoid losing it, save a backup often with
 
 To go back to a backup use ⋮ › Restore from a backup and choose the .zip file. Katáloga shows you what it contains and asks you to confirm, because restoring replaces everything currently in the app.
 
-With a backup you can also move your library to another device, or from the website to the Android app and back.
+With a backup you can also move your library to another device, or from the website to the Android app and back. Android's automatic backup does not copy Katáloga: to move to a new device, use a Katáloga backup or sync with Google Drive.
 
 ### Sync with Google Drive
 

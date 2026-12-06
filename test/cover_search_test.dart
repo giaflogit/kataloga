@@ -30,6 +30,7 @@ import 'package:kataloga/models/item.dart';
 import 'package:kataloga/ui/cover_search.dart';
 import 'package:material_ui/material_ui.dart';
 
+import 'catalog_mock.dart';
 import 'isbn_lookup_test.dart' show englishIsbn, italianIsbn, pngCover;
 import 'library_test.dart' show newLibrary;
 
@@ -44,7 +45,7 @@ final bareIsbn = () {
 /// Un catalogo finto, raggiunto dal proxy: Open Library ha la copertina di
 /// [italianIsbn], Google Books quella di [englishIsbn], nessuno quella di
 /// [bareIsbn]. Annota ogni richiesta in [requests].
-MockClient fakeCatalogs(List<Uri> requests, {Future<void> Function()? before}) => MockClient((request) async {
+MockClient fakeCatalogs(List<Uri> requests, {Future<void> Function()? before}) => catalogMock((request) async {
   requests.add(request.url);
   await before?.call();
   final url = request.url;
@@ -140,7 +141,7 @@ void main() {
     test('se nessun catalogo risponde lo dice, e si potrà riprovare', () async {
       var requests = 0;
       final lookup = BookLookup(
-        client: MockClient((_) async {
+        client: catalogMock((_) async {
           requests++;
           throw http.ClientException('nessuna rete');
         }),
@@ -157,7 +158,7 @@ void main() {
 
     test('se risponde solo un catalogo e la copertina non c\'è, si potrà riprovare', () async {
       final lookup = BookLookup(
-        client: MockClient((request) async {
+        client: catalogMock((request) async {
           if (request.url.path == '/books/v1/volumes') return http.Response('', 429);
           return http.Response('{}', 200);
         }),
@@ -311,7 +312,7 @@ void main() {
         }
         return library;
       }))!;
-      final lookup = BookLookup(client: MockClient((_) async => throw http.ClientException('nessuna rete')));
+      final lookup = BookLookup(client: catalogMock((_) async => throw http.ClientException('nessuna rete')));
       await open(tester, lib, lookup);
       await tester.tap(find.text('Cerca le copertine'));
       await tester.pump();

@@ -299,10 +299,24 @@ class BookLookup {
     // La ricerca online può essere spenta mentre una ricerca è in corso: da
     // lì in poi non parte più nessuna richiesta.
     if (!onlineLookup.value) return null;
-    final response = await _client.get(uri, headers: _headers).timeout(timeout);
+    final response = await _send(uri);
     if (response.statusCode == 404) return null;
     if (response.statusCode != 200) throw http.ClientException('HTTP ${response.statusCode}', uri);
     return jsonDecode(_decode(response.bodyBytes));
+  }
+
+  /// Manda una richiesta. Al proxy la ricerca (l'ISBN, il codice della scheda
+  /// SBN o l'indirizzo della copertina) va nel corpo di una richiesta POST e
+  /// non nell'indirizzo: Cloudflare tiene per il titolare un registro delle
+  /// richieste al proxy, e così nel registro non c'è il libro cercato, solo il
+  /// catalogo. Senza proxy (solo nelle prove) una normale richiesta GET.
+  Future<http.Response> _send(Uri uri) {
+    final bridge = this.bridge;
+    if (bridge != null && uri.origin == bridge.origin && uri.hasQuery) {
+      final path = Uri(scheme: uri.scheme, host: uri.host, port: uri.port, path: uri.path);
+      return _client.post(path, headers: _headers, body: uri.queryParameters).timeout(timeout);
+    }
+    return _client.get(uri, headers: _headers).timeout(timeout);
   }
 
   /// UTF-8 come si deve; se non lo è, Latin-1 (alcuni server vecchi).
@@ -333,7 +347,7 @@ class BookLookup {
     // Come per i dati: a ricerca online spenta non si scarica più niente.
     if (!onlineLookup.value) return (null, false);
     try {
-      final response = await _client.get(url, headers: _headers).timeout(timeout);
+      final response = await _send(url);
       if (response.statusCode != 200) {
         final missing = response.statusCode == 404 || response.statusCode == 415;
         return (null, !missing);

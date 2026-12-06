@@ -34,6 +34,7 @@ import 'package:kataloga/ui/add_item.dart';
 import 'package:kataloga/ui/item_form.dart';
 import 'package:material_ui/material_ui.dart';
 
+import 'catalog_mock.dart';
 import 'library_test.dart' show newLibrary;
 
 // Tutti i libri di queste prove sono inventati.
@@ -284,7 +285,7 @@ void main() {
   group('ricerca', () {
     test('mette insieme i cataloghi che rispondono e scarica la copertina, tutto dal proxy', () async {
       final requested = <String>[];
-      final lookup = BookLookup(client: MockClient((request) async {
+      final lookup = BookLookup(client: catalogMock((request) async {
         requested.add(request.url.host + request.url.path);
         return switch (request.url.path) {
           '/opacmobilegw/search.json' => http.Response(
@@ -324,13 +325,67 @@ void main() {
       expect(requested.map((r) => r.split('/').first).toSet(), {proxy});
     });
 
+    test('al proxy la ricerca va nel corpo della richiesta, mai nell\'indirizzo', () async {
+      // Cloudflare tiene per il titolare un registro delle richieste al proxy
+      // con l'indirizzo chiamato: lì deve esserci solo il catalogo, non il
+      // libro cercato.
+      final sent = <http.Request>[];
+      final lookup = BookLookup(client: MockClient((request) async {
+        sent.add(request);
+        return switch (request.url.path) {
+          '/opacmobilegw/search.json' => http.Response(
+              jsonEncode({
+                'numFound': 1,
+                'briefRecords': [sbnBrief(italianIsbn)],
+              }),
+              200),
+          '/opacmobilegw/full.json' => http.Response(jsonEncode(sbnFull), 200),
+          '/api/books' => http.Response(
+              jsonEncode({
+                'ISBN:$italianIsbn': {
+                  'title': 'Il giardino delle prove',
+                  'cover': {'large': 'https://covers.openlibrary.org/b/id/1-L.jpg'},
+                },
+              }),
+              200),
+          '/cover' => http.Response.bytes(pngCover(400, 1200), 200),
+          _ => http.Response('{}', 200),
+        };
+      }));
+      final result = await lookup.lookup(italianIsbn);
+      expect(result.cover, isNotNull);
+      expect(sent.map((r) => r.url.path).toSet(),
+          {'/opacmobilegw/search.json', '/opacmobilegw/full.json', '/books/v1/volumes', '/api/books', '/cover'});
+      for (final request in sent) {
+        expect(request.method, 'POST', reason: request.url.path);
+        expect(request.url.hasQuery, isFalse, reason: request.url.path);
+        expect(request.url.toString(), isNot(contains(italianIsbn)));
+        expect(request.bodyFields, hasLength(1), reason: request.url.path);
+      }
+      final bodies = {for (final r in sent) r.url.path: r.bodyFields};
+      expect(bodies['/opacmobilegw/search.json'], {'isbn': italianIsbn});
+      expect(bodies['/books/v1/volumes'], {'q': 'isbn:$italianIsbn'});
+      expect(bodies['/api/books']!['bibkeys'], startsWith('ISBN:$italianIsbn'));
+      expect(bodies['/cover'], {'url': 'https://covers.openlibrary.org/b/id/1-L.jpg'});
+    });
+
+    test('senza proxy (solo nelle prove) le richieste restano normali GET', () async {
+      final sent = <http.Request>[];
+      await BookLookup(web: false, bridge: '', client: MockClient((request) async {
+        sent.add(request);
+        return http.Response('{}', 200);
+      })).lookup(englishIsbn);
+      expect(sent, isNotEmpty);
+      expect(sent.map((r) => r.method).toSet(), {'GET'});
+    });
+
     test('senza rete lo dice, senza un catalogo che conosce il libro no', () async {
-      final offline = BookLookup(client: MockClient((_) async => throw http.ClientException('nessuna rete')));
+      final offline = BookLookup(client: catalogMock((_) async => throw http.ClientException('nessuna rete')));
       final r1 = await offline.lookup(englishIsbn);
       expect(r1.found, isFalse);
       expect(r1.offline, isTrue);
 
-      final unknown = BookLookup(client: MockClient((request) async {
+      final unknown = BookLookup(client: catalogMock((request) async {
         if (request.url.host == 'opac.sbn.it') return http.Response('{"numFound": 0, "briefRecords": []}', 200);
         if (request.url.host == 'openlibrary.org') return http.Response('{}', 200);
         return http.Response('{}', 200);
@@ -342,7 +397,7 @@ void main() {
 
     test('con la ricerca online spenta non parte nessuna richiesta', () async {
       var requests = 0;
-      final lookup = BookLookup(client: MockClient((_) async {
+      final lookup = BookLookup(client: catalogMock((_) async {
         requests++;
         return http.Response('{}', 200);
       }));
@@ -361,7 +416,7 @@ void main() {
     });
 
     test('se SBN risponde con un altro libro, non lo prende', () async {
-      final lookup = BookLookup(client: MockClient((request) async {
+      final lookup = BookLookup(client: catalogMock((request) async {
         if (request.url.path == '/opacmobilegw/search.json') {
           return http.Response(
               jsonEncode({
@@ -382,7 +437,7 @@ void main() {
       BookLookup lookupWith({required bool bridgeUp, String bridge = 'https://proxy.example.org'}) => BookLookup(
             web: false,
             bridge: bridge,
-            client: MockClient((request) async {
+            client: catalogMock((request) async {
               if (request.url.path != '/books/v1/volumes') return http.Response('{}', 200);
               asked.add(request.url);
               if (request.url.host == 'proxy.example.org' && !bridgeUp) throw http.ClientException('proxy spento');
@@ -426,7 +481,7 @@ void main() {
       BookLookup lookupWith({required bool proxyUp, String bridge = 'https://proxy.example.org'}) => BookLookup(
             web: false,
             bridge: bridge,
-            client: MockClient((request) async {
+            client: catalogMock((request) async {
               if (request.url.path != '/api/books') return http.Response('{}', 200);
               asked.add(request.url);
               if (request.url.host == 'proxy.example.org' && !proxyUp) throw http.ClientException('proxy spento');
@@ -463,7 +518,7 @@ void main() {
           BookLookup(
             web: web,
             bridge: bridge,
-            client: MockClient((request) async {
+            client: catalogMock((request) async {
               final url = request.url;
               if (url.path == '/api/books') {
                 return http.Response(
@@ -517,7 +572,7 @@ void main() {
       final lookup = BookLookup(
         web: false,
         bridge: 'https://proxy.example.org',
-        client: MockClient((request) async {
+        client: catalogMock((request) async {
           asked.add(request.url.path);
           if (request.url.path == '/api/books') {
             // Proprio mentre arriva la risposta, l'utente spegne la ricerca.
@@ -557,7 +612,7 @@ void main() {
       final lookup = BookLookup(
         web: true,
         bridge: 'https://proxy.example.org',
-        client: MockClient((request) async {
+        client: catalogMock((request) async {
           requested.add(request.url);
           return switch (request.url.path) {
             '/opacmobilegw/search.json' => http.Response(jsonEncode({'briefRecords': [sbnBrief(italianIsbn)]}), 200),
@@ -587,7 +642,7 @@ void main() {
       // Con "Katáloga" (accento) dart:io rifiutava la richiesta prima di
       // spedirla: sull'app Android nessun catalogo rispondeva.
       final seen = <String?>[];
-      final lookup = BookLookup(client: MockClient((request) async {
+      final lookup = BookLookup(client: catalogMock((request) async {
         seen.add(request.headers['User-Agent']);
         return http.Response('{}', 200);
       }));
@@ -626,7 +681,7 @@ void main() {
       final library = await tester.runAsync(() => newLibrary('isbn-form'));
       await tester.runAsync(() => library!.setOnlineLookup(true));
       await tester.runAsync(() => library!.save(Item(title: 'Il giardino delle prove', isbn: italianIsbn)));
-      final lookup = BookLookup(client: MockClient((request) async {
+      final lookup = BookLookup(client: catalogMock((request) async {
         if (request.url.path == '/opacmobilegw/search.json') {
           return http.Response(jsonEncode({'briefRecords': [sbnBrief(italianIsbn)]}), 200);
         }
@@ -655,7 +710,7 @@ void main() {
     testWidgets('un ISBN con una cifra sbagliata viene segnalato e non cercato', (tester) async {
       final library = await tester.runAsync(() => newLibrary('isbn-errato'));
       var requests = 0;
-      final lookup = BookLookup(client: MockClient((_) async {
+      final lookup = BookLookup(client: catalogMock((_) async {
         requests++;
         return http.Response('{}', 200);
       }));
@@ -670,7 +725,7 @@ void main() {
       final library = await tester.runAsync(() => newLibrary('isbn-parziale'));
       await tester.runAsync(() => library!.setOnlineLookup(true));
       var googleUp = false;
-      final lookup = BookLookup(bridge: '', client: MockClient((request) async {
+      final lookup = BookLookup(bridge: '', client: catalogMock((request) async {
         if (request.url.host != 'www.googleapis.com') return http.Response('{}', 200);
         if (!googleUp) return http.Response('', 503);
         return http.Response(
@@ -712,7 +767,7 @@ void main() {
       final lookup = BookLookup(
         web: true,
         bridge: '',
-        client: MockClient((request) async {
+        client: catalogMock((request) async {
           hosts.add(request.url.host);
           return http.Response('{}', 200);
         }),
@@ -740,7 +795,7 @@ void main() {
       // L'utente ha già detto di no: niente domanda, niente ricerca.
       await tester.runAsync(() => library!.setOnlineLookup(false));
       var requests = 0;
-      final lookup = BookLookup(client: MockClient((_) async {
+      final lookup = BookLookup(client: catalogMock((_) async {
         requests++;
         return http.Response('{}', 200);
       }));
@@ -760,7 +815,7 @@ void main() {
     Future<(Library, BookLookup, List<Uri>)> consentForm(WidgetTester tester, String name) async {
       final library = (await tester.runAsync(() => newLibrary(name)))!;
       final requests = <Uri>[];
-      final lookup = BookLookup(client: MockClient((request) async {
+      final lookup = BookLookup(client: catalogMock((request) async {
         requests.add(request.url);
         if (request.url.path == '/opacmobilegw/search.json') {
           return http.Response(jsonEncode({'briefRecords': [sbnBrief(italianIsbn)]}), 200);
