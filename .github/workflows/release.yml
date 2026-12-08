@@ -78,9 +78,6 @@ jobs:
 
   web:
     runs-on: ubuntu-latest
-    environment:
-      name: github-pages
-      url: ${{ steps.deploy.outputs.page_url }}
     steps:
       - uses: actions/checkout@v4
         with:
@@ -104,5 +101,16 @@ jobs:
       - uses: actions/upload-pages-artifact@v3
         with:
           path: build/web
+
+  # La pubblicazione sta in un lavoro separato, dopo quello che prepara il sito:
+  # se parte subito dopo il caricamento, nello stesso lavoro, a volte GitHub non
+  # trova ancora il sito caricato e la pubblicazione fallisce.
+  pages:
+    needs: web
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deploy.outputs.page_url }}
+    steps:
       - id: deploy
         uses: actions/deploy-pages@v4
