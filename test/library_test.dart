@@ -170,7 +170,7 @@ void main() {
         ShelfSpec(key: 3, xCm: 2, yCm: 100, widthCm: 76, heightCm: 35),
       ]),
     ]));
-    expect(library.childrenOf(bookcase.id).map((l) => l.name), ['Lato 1, ripiano 1', 'Lato 1, ripiano 2', 'Lato 2, ripiano 1']);
+    expect(library.childrenOf(bookcase.id).map((l) => l.name), ['Lato 1, mensola 1', 'Lato 1, mensola 2', 'Lato 2, ripiano 1']);
     final reloaded = Library(library.dbForTests);
     await reloaded.load();
     final sides = reloaded.location(bookcase.id)!.sides!;

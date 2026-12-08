@@ -49,6 +49,7 @@ class _BookcaseEditorState extends State<_BookcaseEditor> {
   /// Copia di lavoro: si salva solo con "Salva".
   late final Location _draft = Location(
     name: widget.bookcase.name,
+    colors: widget.bookcase.colors,
     sides: [
       // Ripiani in ordine di lettura; l'ordine resta fisso mentre si scrive,
       // così una scheda non si sposta sotto il dito cambiando una misura.
@@ -57,6 +58,23 @@ class _BookcaseEditorState extends State<_BookcaseEditor> {
             widthCm: s.widthCm, heightCm: s.heightCm, framed: s.framed, shelves: [for (final x in s.ordered) x.copy()]),
     ],
   );
+
+  /// Il nome di ogni ripiano (per chiave): vuoto se ha quello automatico.
+  final _names = <int, TextEditingController>{};
+
+  TextEditingController _nameOf(int key) => _names.putIfAbsent(key, () {
+        final shelf = widget.bookcase.id == null ? null : widget.library.shelfByKey(widget.bookcase.id!, key);
+        return TextEditingController(
+            text: shelf == null || Library.isAutoShelfName(shelf.name) ? '' : shelf.name);
+      });
+
+  @override
+  void dispose() {
+    for (final c in _names.values) {
+      c.dispose();
+    }
+    super.dispose();
+  }
 
   @override
   void initState() {
@@ -114,7 +132,7 @@ class _BookcaseEditorState extends State<_BookcaseEditor> {
     }
     setState(() => _saving = true);
     widget.bookcase.sides = _sides;
-    await library.saveBookcase(widget.bookcase);
+    await library.saveBookcase(widget.bookcase, names: {for (final e in _names.entries) e.key: e.value.text});
     if (mounted) Navigator.pop(context);
   }
 
@@ -281,6 +299,21 @@ class _BookcaseEditorState extends State<_BookcaseEditor> {
             }),
           ),
         ]),
+        Focus(
+          onFocusChange: (f) {
+            if (f && spec.key != _selectedKey) setState(() => _selectedKey = spec.key);
+          },
+          child: TextFormField(
+            controller: _nameOf(spec.key),
+            textCapitalization: TextCapitalization.sentences,
+            decoration: InputDecoration(
+              labelText: t.shelfNameField,
+              hintText: Location(name: Library.autoShelfNames(_draft)[spec.key] ?? '').label,
+              isDense: true,
+            ),
+          ),
+        ),
+        const SizedBox(height: 8),
         _pair(
           _number(
             id: 'w${spec.key}',

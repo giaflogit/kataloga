@@ -22,6 +22,7 @@ import '../l10n/l10n.dart';
 import '../models/book_size.dart';
 import '../models/item.dart';
 import '../models/location.dart';
+import 'bookcase_colors.dart';
 import 'bookcase_editor.dart';
 import 'bookcase_view.dart';
 import 'drag.dart';
@@ -46,26 +47,6 @@ class _ShelvesPageState extends State<ShelvesPage> {
 
   Library get library => widget.library;
 
-  Future<String?> _askName({required String title, String initial = '', required String hint}) {
-    final controller = TextEditingController(text: initial);
-    return showDialog<String>(
-      context: context,
-      builder: (context) => AlertDialog(
-        title: Text(title),
-        content: TextField(
-          controller: controller,
-          autofocus: true,
-          decoration: InputDecoration(labelText: context.l10n.name, hintText: hint),
-          onSubmitted: (v) => Navigator.pop(context, v),
-        ),
-        actions: [
-          TextButton(onPressed: () => Navigator.pop(context), child: Text(context.l10n.cancel)),
-          FilledButton(onPressed: () => Navigator.pop(context, controller.text), child: Text(context.l10n.save)),
-        ],
-      ),
-    ).whenComplete(controller.dispose);
-  }
-
   Future<void> _add(int depth) async {
     final saved = await addPlace(context, library, parentId: _currentId, depth: depth);
     if (saved != null && saved.isBookcase) setState(() => _currentId = saved.id);
@@ -73,11 +54,33 @@ class _ShelvesPageState extends State<ShelvesPage> {
 
   Future<void> _measures(Location bookcase) => editBookcase(context, library, bookcase);
 
+  Future<void> _colors(Location bookcase) => editBookcaseColors(context, library, bookcase);
+
+  /// Cambia il nome di un luogo. Un ripiano di una libreria disegnata si può
+  /// lasciare senza nome: riprende quello automatico («Ripiano 3»).
   Future<void> _rename(Location loc) async {
-    // Un ripiano col nome automatico si vede tradotto: se il nome resta
-    // quello, non si cambia (resta automatico).
-    final name = (await _askName(title: context.l10n.rename, initial: loc.label, hint: ''))?.trim();
-    if (name == null || name.isEmpty || name == loc.label) return;
+    final t = context.l10n;
+    final parent = library.location(loc.parentId);
+    final drawnShelf = loc.isBookcaseShelf && parent != null && parent.isBookcase;
+    final auto = drawnShelf ? Location(name: Library.autoShelfNames(parent)[loc.shelfKey] ?? '').label : null;
+    final custom = !Library.isAutoShelfName(loc.name);
+    final name = await askPlaceName(
+      context,
+      // Un nome automatico non si riscrive: il campo resta vuoto.
+      initial: drawnShelf && !custom ? '' : loc.label,
+      autoName: auto,
+      suggestions: drawnShelf ? const [] : placeSuggestions(t, placeLevel(library.pathOf(loc.id).length - 1)),
+      taken: [
+        for (final l in library.childrenOf(loc.parentId))
+          if (l.id != loc.id) l.label,
+      ],
+    );
+    if (name == null || !mounted) return;
+    if (name.isEmpty) {
+      if (drawnShelf) await library.resetShelfName(loc);
+      return;
+    }
+    if (name == loc.label) return;
     await library.saveLocation(loc..name = name);
   }
 
@@ -186,13 +189,32 @@ class _ShelvesPageState extends State<ShelvesPage> {
                                 icon: const Icon(Icons.arrow_back),
                                 onPressed: () => setState(() => _currentId = current.parentId),
                               ),
-                            Expanded(child: Text(current?.label ?? t.shelvesTab, style: text.headlineMedium)),
+                            Expanded(
+                              child: current == null
+                                  ? Text(t.shelvesTab, style: text.headlineMedium)
+                                  // Il nome si cambia toccandolo, o con la matita accanto.
+                                  : Row(children: [
+                                      Flexible(
+                                        child: InkWell(
+                                          borderRadius: BorderRadius.circular(6),
+                                          onTap: () => _rename(current),
+                                          child: Text(current.label, style: text.headlineMedium),
+                                        ),
+                                      ),
+                                      IconButton(
+                                        tooltip: t.rename,
+                                        icon: const Icon(Icons.edit_outlined),
+                                        onPressed: () => _rename(current),
+                                      ),
+                                    ]),
+                            ),
                             if (current != null)
                               PopupMenuButton<String>(
                                 tooltip: t.more,
                                 onSelected: (v) => switch (v) {
                                   'rename' => _rename(current),
                                   'measures' => _measures(bookcase ?? current),
+                                  'colors' => _colors(bookcase ?? current),
                                   _ => _delete(current),
                                 },
                                 itemBuilder: (_) => [
@@ -204,6 +226,8 @@ class _ShelvesPageState extends State<ShelvesPage> {
                                     )
                                   else if (bookcase != null)
                                     PopupMenuItem(value: 'measures', child: Text(t.bookcaseMeasures)),
+                                  if (current.isBookcase || bookcase != null)
+                                    PopupMenuItem(value: 'colors', child: Text(t.colorsButton)),
                                   PopupMenuItem(value: 'delete', child: Text(t.delete)),
                                 ],
                               ),
@@ -238,13 +262,18 @@ class _ShelvesPageState extends State<ShelvesPage> {
                           if (library.countIn(current.id!) > 0)
                             Text(t.dragBetweenShelvesHelp, textAlign: TextAlign.center, style: text.bodySmall),
                           const SizedBox(height: 4),
-                          Center(
-                            child: TextButton.icon(
+                          Wrap(alignment: WrapAlignment.center, spacing: 8, children: [
+                            TextButton.icon(
                               onPressed: () => _measures(current),
                               icon: const Icon(Icons.straighten),
                               label: Text(t.shelfMeasuresButton),
                             ),
-                          ),
+                            TextButton.icon(
+                              onPressed: () => _colors(current),
+                              icon: const Icon(Icons.palette_outlined),
+                              label: Text(t.colorsButton),
+                            ),
+                          ]),
                           const SizedBox(height: 16),
                         ],
                         if (bookcase != null) ...[

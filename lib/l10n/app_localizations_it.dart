@@ -2222,7 +2222,7 @@ class AppLocalizationsIt extends AppLocalizations {
 
   @override
   String get guidePlaces =>
-      'Nella sezione «Scaffali» si scende di livello: stanza › mobile › ripiano. Il pulsante in basso a destra aggiunge quello che serve dove ti trovi: all\'inizio le stanze («Aggiungi stanza»), poi in ogni stanza i mobili.\n\nQuando aggiungi un mobile, scegli che cos\'è:\n• «Libreria»: un mobile con colonne e ripiani; indica quante colonne e quanti ripiani ha, e le misure di massima;\n• «Mensole»: mensole appese a una parete, senza un mobile intorno;\n• «Altro»: una scatola, un armadio o un altro luogo, senza disegno.\n\nPer librerie e mensole si apre subito la schermata delle misure: per ogni ripiano la larghezza, l\'altezza libera sopra il piano e la posizione (da sinistra o da destra, e da terra), in centimetri. Il ripiano su cui stai scrivendo è evidenziato nel disegno. Puoi aggiungere o togliere ripiani e, per una libreria ad angolo, «Aggiungi un lato ad angolo». Le misure si cambiano quando vuoi con «Misure e posizione dei ripiani».\n\nIl menu ⋮ accanto al nome di un luogo serve a rinominarlo, a cambiarne le misure (o a disegnarlo come libreria, se è un «Altro») e a eliminarlo. Eliminando un luogo si eliminano anche quelli che contiene; i volumi che c\'erano passano al luogo di sopra, o restano senza posizione se elimini una stanza. Il percorso sotto il titolo ti riporta ai livelli di sopra.';
+      'Nella sezione «Scaffali» si scende di livello: stanza › mobile › ripiano. Il pulsante in basso a destra aggiunge quello che serve dove ti trovi: all\'inizio le stanze («Aggiungi stanza»), poi in ogni stanza i mobili.\n\nQuando aggiungi un mobile, scegli che cos\'è:\n• «Libreria»: un mobile con colonne e ripiani; indica quante colonne e quanti ripiani ha, e le misure di massima;\n• «Mensole»: mensole appese a una parete, senza un mobile intorno;\n• «Altro»: una scatola, un armadio o un altro luogo, senza disegno.\n\nIl nome puoi scriverlo o toccarne uno pronto (Soggiorno, Studio, Libreria, Scrivania…); se c\'è già un luogo con quel nome, Katáloga aggiunge un numero. Per una libreria o delle mensole il nome è già scritto («Libreria», «Libreria 2», «Mensole»…): puoi tenerlo e andare avanti, oppure scriverci sopra.\n\nPer librerie e mensole si apre subito la schermata delle misure: per ogni ripiano la larghezza, l\'altezza libera sopra il piano e la posizione (da sinistra o da destra, e da terra), in centimetri. Il ripiano su cui stai scrivendo è evidenziato nel disegno. Puoi aggiungere o togliere ripiani e, per una libreria ad angolo, «Aggiungi un lato ad angolo». Le misure si cambiano quando vuoi con «Misure e posizione dei ripiani».\n\nI ripiani hanno un nome automatico: «Ripiano 1», «Ripiano 2»… dall\'alto in basso, e «Mensola 1», «Mensola 2»… per le mensole a parete. Nella stessa schermata delle misure puoi dare a ogni ripiano un nome tuo, tutti insieme, nel campo «Nome (facoltativo)»; se lo lasci vuoto resta quello automatico.\n\nPer cambiare il nome di un luogo tocca il nome in cima alla pagina, o la matita accanto. Il menu ⋮ accanto al nome serve anche a cambiarne le misure (o a disegnarlo come libreria, se è un «Altro»), a sceglierne i colori e a eliminarlo. Eliminando un luogo si eliminano anche quelli che contiene; i volumi che c\'erano passano al luogo di sopra, o restano senza posizione se elimini una stanza. Il percorso sotto il titolo ti riporta ai livelli di sopra.';
 
   @override
   String get guideBookcaseTitle =>
@@ -2230,7 +2230,7 @@ class AppLocalizationsIt extends AppLocalizations {
 
   @override
   String get guideBookcase =>
-      'Aprendo una libreria o un gruppo di mensole vedi il disegno in scala, con i dorsi dei volumi sui ripiani. In una libreria ad angolo puoi passare dalla vista dell\'angolo com\'è a quella con i lati aperti, uno accanto all\'altro. Tocca un dorso per aprire il volume, oppure un ripiano per vederlo da vicino.\n\nNel ripiano da vicino, sotto il disegno della libreria con il ripiano evidenziato, ci sono le sue misure: larghezza e altezza libera sopra il piano (per una mensola senza niente sopra, solo la larghezza). Le stesse misure le vedi quando scegli il ripiano di un libro in «Modifica». Poi ci sono i dorsi in fila, le impostazioni del ripiano e l\'elenco «Da sinistra a destra». Le impostazioni sono:\n• «Ripiano pieno»: accendilo se i libri registrati occupano davvero tutta la larghezza del ripiano. Nel disegno i dorsi si allargano fino a riempirlo, e Katáloga impara quanto sono spessi i tuoi libri: la taratura vale poi per il disegno di tutti i ripiani;\n• «Libri allineati»: a sinistra, al centro o a destra.';
+      'Aprendo una libreria o un gruppo di mensole vedi il disegno in scala, con i dorsi dei volumi sui ripiani. In una libreria ad angolo puoi passare dalla vista dell\'angolo com\'è a quella con i lati aperti, uno accanto all\'altro. Tocca un dorso per aprire il volume, oppure un ripiano per vederlo da vicino.\n\nCon «Colori», sotto il disegno, scegli i colori del mobile: la struttura (fianchi, cappello e zoccolo), i ripiani, il fondo e, per le mensole a parete, le mensole e il muro dietro. Tocca un colore e il disegno cambia subito; «Altro colore…» ne fa scegliere uno qualsiasi e «Rimetti i colori originali» torna a quelli di sempre. I colori valgono per quel mobile, si salvano con «Salva» e passano agli altri dispositivi con la sincronizzazione.\n\nNel ripiano da vicino, sotto il disegno della libreria con il ripiano evidenziato, ci sono le sue misure: larghezza e altezza libera sopra il piano (per una mensola senza niente sopra, solo la larghezza). Le stesse misure le vedi quando scegli il ripiano di un libro in «Modifica». Poi ci sono i dorsi in fila, le impostazioni del ripiano e l\'elenco «Da sinistra a destra». Le impostazioni sono:\n• «Ripiano pieno»: accendilo se i libri registrati occupano davvero tutta la larghezza del ripiano. Nel disegno i dorsi si allargano fino a riempirlo, e Katáloga impara quanto sono spessi i tuoi libri: la taratura vale poi per il disegno di tutti i ripiani;\n• «Libri allineati»: a sinistra, al centro o a destra.';
 
   @override
   String get guideMoveTitle => 'Spostare i libri trascinandoli';
@@ -2294,4 +2294,145 @@ class AppLocalizationsIt extends AppLocalizations {
   @override
   String get guideInfo =>
       'Nel menu ⋮ della Biblioteca trovi anche:\n• ⋮ › Privacy: quali dati usa Katáloga e chi li vede, con l\'interruttore della ricerca online;\n• ⋮ › Note legali: l\'esclusione di garanzia e i limiti di responsabilità;\n• ⋮ › Informazioni e versione: il numero di versione (utile se segnali un problema), il codice sorgente e le licenze.\n\nPer suggerimenti e segnalazioni scrivi a giaflogit@gmail.com.';
+
+  @override
+  String sideWallShelfName(String side, String index) {
+    return 'Lato $side, mensola $index';
+  }
+
+  @override
+  String get colorsButton => 'Colori';
+
+  @override
+  String colorsOf(String name) {
+    return 'Colori di \"$name\"';
+  }
+
+  @override
+  String get colorsHelp =>
+      'Tocca un colore: il disegno cambia subito. I colori valgono per questo mobile e si salvano con «Salva».';
+
+  @override
+  String get colorPartFrame => 'Struttura del mobile';
+
+  @override
+  String get colorPartFrameHelp =>
+      'Fianchi, cappello, zoccolo e divisori tra le colonne';
+
+  @override
+  String get colorPartShelves => 'Ripiani';
+
+  @override
+  String get colorPartBack => 'Fondo del mobile';
+
+  @override
+  String get colorPartWallShelves => 'Mensole a parete';
+
+  @override
+  String get colorPartWall => 'Muro';
+
+  @override
+  String get colorPartWallHelp => 'Il muro dietro le mensole';
+
+  @override
+  String get colorOriginal => 'Originale';
+
+  @override
+  String get colorSameAsFrame => 'Come la struttura';
+
+  @override
+  String get colorOther => 'Altro colore…';
+
+  @override
+  String get colorsReset => 'Rimetti i colori originali';
+
+  @override
+  String get colorPickerTitle => 'Scegli un colore';
+
+  @override
+  String get colorHue => 'Tinta';
+
+  @override
+  String get colorSaturation => 'Intensità';
+
+  @override
+  String get colorBrightness => 'Luminosità';
+
+  @override
+  String get colorCode => 'Codice del colore';
+
+  @override
+  String get colorCodeError => 'Scrivi un codice come #6B4423';
+
+  @override
+  String get colorWalnut => 'Noce';
+
+  @override
+  String get colorWenge => 'Wengé';
+
+  @override
+  String get colorCherry => 'Ciliegio';
+
+  @override
+  String get colorOak => 'Rovere';
+
+  @override
+  String get colorLightOak => 'Rovere chiaro';
+
+  @override
+  String get colorBirch => 'Betulla';
+
+  @override
+  String get colorLightGrey => 'Grigio chiaro';
+
+  @override
+  String get colorSage => 'Verde salvia';
+
+  @override
+  String get colorIvory => 'Avorio';
+
+  @override
+  String get colorPearlGrey => 'Grigio perla';
+
+  @override
+  String get colorDove => 'Tortora';
+
+  @override
+  String get colorPaleYellow => 'Giallo tenue';
+
+  @override
+  String get colorOldRose => 'Rosa antico';
+
+  @override
+  String get colorTerracotta => 'Terracotta';
+
+  @override
+  String get colorNightBlue => 'Blu notte';
+
+  @override
+  String get shelfNameField => 'Nome (facoltativo)';
+
+  @override
+  String shelfNameAutoHelp(String name) {
+    return 'Se lo lasci vuoto: «$name»';
+  }
+
+  @override
+  String get placeSuggestionsLabel => 'Oppure tocca un nome:';
+
+  @override
+  String placeSuggestions(String level) {
+    String _temp0 = intl.Intl.selectLogic(level, {
+      'room': 'Soggiorno|Studio|Camera da letto|Cameretta|Camera degli ospiti|Ingresso|Corridoio|Cucina|Sala da pranzo|Mansarda|Taverna|Cantina|Garage|Ufficio',
+      'furniture': 'Libreria|Libreria grande|Libreria piccola|Mensole|Scaffale|Scrivania|Comodino|Armadio|Credenza|Vetrinetta|Cassettiera|Baule',
+      'other': 'Ripiano in alto|Ripiano in mezzo|Ripiano in basso|Cassetto|Anta sinistra|Anta destra|Scatola',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String get defaultBookcaseName => 'Libreria';
+
+  @override
+  String get defaultWallShelvesName => 'Mensole';
 }

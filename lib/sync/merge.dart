@@ -58,11 +58,14 @@ Map<String, SyncRecord> _mergeRecords(
   for (final uid in {...base.keys, ...local.keys, ...remote.keys}) {
     final b = base[uid];
     var l = local[uid], r = remote[uid];
-    // Un volume scritto da un'app più vecchia non ha i campi che non
-    // conosceva: non vuol dire che li abbia tolti.
+    // Un volume o luogo scritto da un'app più vecchia non ha i campi che
+    // non conosceva: non vuol dire che li abbia tolti.
     if (items) {
       if (l != null) l = withFieldsFrom(l, b);
       if (r != null) r = withFieldsFrom(r, b);
+    } else {
+      if (l != null) l = withFieldsFrom(l, b, version: locationFieldsVersion, since: locationFieldsSince);
+      if (r != null) r = withFieldsFrom(r, b, version: locationFieldsVersion, since: locationFieldsSince);
     }
     SyncRecord? result;
     if (l == null && r == null) {

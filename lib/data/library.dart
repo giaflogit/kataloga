@@ -87,10 +87,14 @@ class Library extends ChangeNotifier {
     _sort();
     // Librerie i cui ripiani non hanno ancora il loro luogo (o ne hanno uno
     // che non corrisponde a nessun ripiano): si allineano.
+    // Anche quelle con un nome automatico che non è più giusto: le mensole a
+    // parete, fino alla 1.1.3, si chiamavano «Ripiano» come quelle dei mobili.
     for (final b in _locations.where((l) => l.isBookcase).toList()) {
       final children = childrenOf(b.id);
+      final auto = autoShelfNames(b);
       if (b.allShelves.any((s) => !children.any((c) => c.shelfKey == s.key)) ||
-          children.any((c) => c.shelfKey == -1)) {
+          children.any((c) => c.shelfKey == -1) ||
+          children.any((c) => isAutoShelfName(c.name) && auto[c.shelfKey] != null && auto[c.shelfKey] != c.name)) {
         await saveBookcase(b);
       }
     }
@@ -375,50 +379,72 @@ class Library extends ChangeNotifier {
 
   /// Salva una libreria disegnata e ne allinea i ripiani: crea quelli nuovi,
   /// toglie quelli eliminati (i loro volumi passano alla libreria) e aggiorna
-  /// i nomi automatici. I nomi scelti dall'utente restano.
-  Future<Location> saveBookcase(Location bookcase) async {
+  /// i nomi automatici. I nomi scelti dall'utente restano, salvo quelli
+  /// indicati in [names] (chiave del ripiano › nome; vuoto = automatico).
+  Future<Location> saveBookcase(Location bookcase, {Map<int, String>? names}) async {
     await saveLocation(bookcase);
-    final sides = bookcase.sides!;
     final keys = {for (final s in bookcase.allShelves) s.key};
     for (final extra in childrenOf(bookcase.id).where((l) => l.isBookcaseShelf && !keys.contains(l.shelfKey)).toList()) {
       await deleteLocation(extra);
     }
+    final auto = autoShelfNames(bookcase);
     var order = 0;
     await _db.transaction((txn) async {
-      for (final (si, side) in sides.indexed) {
-        for (final (ri, spec) in side.ordered.indexed) {
-          final name = shelfName(sides.length, si + 1, ri + 1);
-          var loc = shelfByKey(bookcase.id!, spec.key);
-          if (loc == null) {
-            loc = Location(name: name, parentId: bookcase.id, shelfKey: spec.key, order: order);
+      for (final MapEntry(key: key, value: name) in auto.entries) {
+        final chosen = names?[key]?.trim();
+        var loc = shelfByKey(bookcase.id!, key);
+        if (loc == null) {
+          loc = Location(name: chosen == null || chosen.isEmpty ? name : chosen, parentId: bookcase.id, shelfKey: key);
+          await _putLocation(txn, loc);
+          loc.order = order;
+          await _putLocation(txn, loc);
+          _locations.add(loc);
+        } else {
+          final newName = chosen != null
+              ? (chosen.isEmpty ? name : chosen)
+              : (isAutoShelfName(loc.name) ? name : loc.name);
+          if (loc.order != order || loc.name != newName) {
+            loc
+              ..order = order
+              ..name = newName;
             await _putLocation(txn, loc);
-            loc.order = order;
-            await _putLocation(txn, loc);
-            _locations.add(loc);
-          } else {
-            final newName = isAutoShelfName(loc.name) ? name : loc.name;
-            if (loc.order != order || loc.name != newName) {
-              loc
-                ..order = order
-                ..name = newName;
-              await _putLocation(txn, loc);
-            }
           }
-          order++;
         }
+        order++;
       }
     });
     _changed();
     return bookcase;
   }
 
-  /// Nome automatico di un ripiano. Si salva sempre in italiano, così è
-  /// uguale su tutti i dispositivi sincronizzati qualunque sia la loro
-  /// lingua; sullo schermo si mostra tradotto (vedi [LocationLabel.label]).
-  static String shelfName(int sides, int side, int index) =>
-      sides == 1 ? 'Ripiano $index' : 'Lato $side, ripiano $index';
+  /// Il nome automatico di ogni ripiano di [bookcase] (chiave › nome), in
+  /// ordine di lettura: lato per lato, dall'alto in basso e da sinistra.
+  static Map<int, String> autoShelfNames(Location bookcase) {
+    final sides = bookcase.sides ?? const <BookcaseSide>[];
+    return {
+      for (final (si, side) in sides.indexed)
+        for (final (ri, spec) in side.ordered.indexed)
+          spec.key: shelfName(sides.length, si + 1, ri + 1, wall: !side.framed),
+    };
+  }
 
-  static final _autoName = RegExp(r'^(?:(?:Lato|Colonna) (\d+), ripiano|Ripiano) (\d+)$');
+  /// Rimette il nome automatico a un ripiano di una libreria disegnata.
+  Future<void> resetShelfName(Location shelf) async {
+    final bookcase = location(shelf.parentId);
+    final name = bookcase == null ? null : autoShelfNames(bookcase)[shelf.shelfKey];
+    if (name == null || name == shelf.name) return;
+    await saveLocation(shelf..name = name);
+  }
+
+  /// Nome automatico di un ripiano ([wall]: di una mensola a parete). Si
+  /// salva sempre in italiano, così è uguale su tutti i dispositivi
+  /// sincronizzati qualunque sia la loro lingua; sullo schermo si mostra
+  /// tradotto (vedi [LocationLabel.label]).
+  static String shelfName(int sides, int side, int index, {bool wall = false}) => sides == 1
+      ? '${wall ? 'Mensola' : 'Ripiano'} $index'
+      : 'Lato $side, ${wall ? 'mensola' : 'ripiano'} $index';
+
+  static final _autoName = RegExp(r'^(?:(?:Lato|Colonna) (\d+), (ripiano|mensola)|(Ripiano|Mensola)) (\d+)$');
   static bool isAutoShelfName(String name) => _autoName.hasMatch(name);
 
   /// Il ripiano di una libreria con la chiave [key], se esiste.
@@ -777,8 +803,11 @@ extension LocationLabel on Location {
   String get label {
     final m = Library._autoName.firstMatch(name);
     if (m == null) return name;
-    final side = m.group(1), index = m.group(2)!;
-    return side == null ? tr.shelfName(index) : tr.sideShelfName(side, index);
+    final side = m.group(1), index = m.group(4)!;
+    final kind = m.group(2) ?? m.group(3);
+    final wall = kind == 'mensola' || kind == 'Mensola';
+    if (side == null) return wall ? tr.wallShelfName(index) : tr.shelfName(index);
+    return wall ? tr.sideWallShelfName(side, index) : tr.sideShelfName(side, index);
   }
 }
 

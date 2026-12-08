@@ -24,6 +24,7 @@ import '../l10n/l10n.dart';
 import '../models/book_size.dart';
 import '../models/item.dart';
 import '../models/location.dart';
+import 'bookcase_paint.dart';
 import 'drag.dart';
 import 'spine_style.dart';
 import 'theme.dart';
@@ -251,14 +252,24 @@ class _SideView extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final s = scale, H = side.heightCm;
+    final paint = BookcasePaint.of(bookcase.colors);
     return Container(
       width: side.widthCm * s,
       height: H * s,
       decoration: BoxDecoration(
-        color: side.framed ? Palette.wood : const Color(0xFFE9DFCF),
+        // Il mobile, oppure il muro dietro le mensole.
+        color: side.framed ? paint.frame : paint.wall,
         borderRadius: BorderRadius.circular(side.framed ? 3 : 0),
         boxShadow: side.framed ? const [BoxShadow(color: Color(0x40000000), blurRadius: 10, offset: Offset(0, 4))] : null,
       ),
+      // Un mobile chiaro (bianco, betulla...) ha un filo più scuro intorno,
+      // così non si confonde con lo sfondo della pagina.
+      foregroundDecoration: side.framed && paint.frame.computeLuminance() > 0.5
+          ? BoxDecoration(
+              borderRadius: BorderRadius.circular(3),
+              border: Border.all(color: Color.lerp(paint.frame, Colors.black, 0.3)!),
+            )
+          : null,
       child: ClipRect(
         child: Stack(children: [
           for (final spec in side.shelves) ...[
@@ -270,11 +281,21 @@ class _SideView extends StatelessWidget {
                 width: spec.widthCm * s,
                 height: bookcasePlankCm * s < 3 ? 3 : bookcasePlankCm * s,
                 child: Container(
-                  decoration: const BoxDecoration(
-                    color: Palette.wood,
-                    boxShadow: [BoxShadow(color: Color(0x33000000), blurRadius: 3, offset: Offset(0, 2))],
+                  decoration: BoxDecoration(
+                    color: paint.wallShelves,
+                    boxShadow: const [BoxShadow(color: Color(0x33000000), blurRadius: 3, offset: Offset(0, 2))],
                   ),
                 ),
+              )
+            else if (spec.yCm > bookcaseFrameCm + 0.5)
+              // Il ripiano: la tavola sotto i volumi (quello più in basso
+              // poggia sullo zoccolo, che è della struttura).
+              Positioned(
+                left: spec.xCm * s,
+                top: (H - spec.yCm) * s,
+                width: spec.widthCm * s,
+                height: bookcasePlankCm * s,
+                child: ColoredBox(color: paint.shelves),
               ),
             Positioned(
               left: spec.xCm * s,
@@ -287,7 +308,7 @@ class _SideView extends StatelessWidget {
                 widthCm: spec.widthCm,
                 heightCm: spec.heightCm,
                 scale: s,
-                backPanel: side.framed,
+                backPanel: side.framed ? paint.backGradient : null,
                 highlightItemId: highlightItemId,
                 highlightShelfId: highlightShelfId,
                 highlighted: spec.key == highlightShelfKey,
@@ -310,7 +331,7 @@ class _Compartment extends StatefulWidget {
     required this.widthCm,
     required this.heightCm,
     required this.scale,
-    this.backPanel = true,
+    this.backPanel,
     this.highlighted = false,
     this.highlightItemId,
     this.highlightShelfId,
@@ -323,8 +344,9 @@ class _Compartment extends StatefulWidget {
   final Location? shelf;
   final double widthCm, heightCm, scale;
 
-  /// Fondo di legno chiaro (libreria) o trasparente (mensola a parete).
-  final bool backPanel;
+  /// I colori del fondo (libreria, dall'alto in basso), oppure null:
+  /// trasparente (mensola a parete, si vede il muro).
+  final List<Color>? backPanel;
   final bool highlighted;
   final int? highlightItemId, highlightShelfId;
   final ValueChanged<Location>? onShelfTap;
@@ -398,12 +420,12 @@ class _CompartmentState extends State<_Compartment> {
     Widget compartment = Container(
       decoration: BoxDecoration(
         // Il fondo della libreria, più chiaro del legno della struttura.
-        gradient: !widget.backPanel
+        gradient: widget.backPanel == null
             ? null
-            : const LinearGradient(
+            : LinearGradient(
                 begin: Alignment.topCenter,
                 end: Alignment.bottomCenter,
-                colors: [Color(0xFFB08A60), Color(0xFFCBA77B)],
+                colors: widget.backPanel!,
               ),
       ),
       // Il bordo del ripiano evidenziato si disegna sopra i libri, senza

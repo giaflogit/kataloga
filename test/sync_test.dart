@@ -318,6 +318,51 @@ void main() {
     });
   });
 
+  group('un dispositivo con l\'app di prima (fino a 1.1.3)', () {
+    test('non fa perdere i colori di una libreria, e un nuovo nome arriva', () async {
+      final room = await laptop.saveLocation(Location(name: 'Studio'));
+      final bookcase = await laptop.saveBookcase(Location(
+        name: 'Libreria',
+        parentId: room.id,
+        sides: Location.uniformLayout(columns: 1, rows: 2, widthCm: 80, heightCm: 100),
+        colors: BookcaseColors({BookcasePart.frame: 0xF4F1EA, BookcasePart.wall: 0xC9DCE6}),
+      ));
+      await laptopSync.sync();
+      // L'app vecchia non conosce i colori: li perde, e intanto rinomina.
+      final snapshot = SyncSnapshot.decode(cloud.library!);
+      for (final loc in snapshot.locations.values) {
+        loc.removeWhere((k, _) => locationFieldsSince.containsKey(k) || k == 'fv');
+        if (loc['name'] == 'Libreria') loc['name'] = 'Libreria bianca';
+      }
+      await cloud.writeLibrary(snapshot.encode());
+
+      await laptopSync.sync();
+      await phoneSync.sync();
+      for (final l in [laptop, phone]) {
+        final b = l.locations.singleWhere((x) => x.isBookcase);
+        expect(b.name, 'Libreria bianca');
+        expect(b.colors?[BookcasePart.frame], 0xF4F1EA);
+        expect(b.colors?[BookcasePart.wall], 0xC9DCE6);
+      }
+      expect(laptop.location(bookcase.id)!.colors?[BookcasePart.frame], 0xF4F1EA);
+    });
+
+    test('i colori tolti con l\'app nuova restano tolti', () async {
+      final b = await laptop.saveBookcase(Location(
+        name: 'Mensole',
+        sides: Location.wallShelves(count: 2, widthCm: 60),
+        colors: BookcaseColors({BookcasePart.wall: 0xC9DCE6}),
+      ));
+      await laptopSync.sync();
+      await phoneSync.sync();
+      expect(phone.locations.singleWhere((x) => x.isBookcase).colors?[BookcasePart.wall], 0xC9DCE6);
+      await laptop.saveLocation(laptop.location(b.id)!..colors = null);
+      await laptopSync.sync();
+      await phoneSync.sync();
+      expect(phone.locations.singleWhere((x) => x.isBookcase).colors, isNull);
+    });
+  });
+
   test('una copertina cambiata arriva e quella vecchia sparisce dal cloud', () async {
     final a = await phone.save(Item(title: 'Con copertina'), cover: Uint8List.fromList([1, 1, 1]));
     await phoneSync.sync();

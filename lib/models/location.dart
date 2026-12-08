@@ -124,6 +124,65 @@ class BookcaseSide {
       );
 }
 
+/// Le parti di una libreria disegnata (o di un gruppo di mensole) a cui si
+/// può dare un colore.
+enum BookcasePart {
+  /// Fianchi, cappello, zoccolo e divisori delle colonne.
+  frame,
+
+  /// I ripiani dentro il mobile.
+  shelves,
+
+  /// Il fondo (lo schienale) del mobile.
+  back,
+
+  /// Le mensole appese a una parete.
+  wallShelves,
+
+  /// Il muro dietro le mensole.
+  wall,
+}
+
+/// I colori scelti per le parti di una libreria disegnata, come 0xRRGGBB.
+/// Una parte che non c'è ha il colore predefinito del disegno; i ripiani
+/// senza un colore loro prendono quello della struttura.
+class BookcaseColors {
+  BookcaseColors([Map<BookcasePart, int>? values]) : values = {...?values};
+
+  final Map<BookcasePart, int> values;
+
+  int? operator [](BookcasePart part) => values[part];
+
+  bool get isEmpty => values.isEmpty;
+
+  BookcaseColors copy() => BookcaseColors(values);
+
+  /// Si salva come {"frame": "#6B4423", ...}: leggibile anche nei backup.
+  Map<String, Object?> toMap() => {
+        for (final part in BookcasePart.values)
+          if (values[part] case final v?) part.name: '#${(v & 0xFFFFFF).toRadixString(16).padLeft(6, '0').toUpperCase()}',
+      };
+
+  /// Legge i colori salvati; quelli scritti male si ignorano.
+  static BookcaseColors? fromMap(Object? m) {
+    if (m is! Map) return null;
+    final values = <BookcasePart, int>{};
+    for (final part in BookcasePart.values) {
+      final v = parseHexColor(m[part.name]);
+      if (v != null) values[part] = v;
+    }
+    return values.isEmpty ? null : BookcaseColors(values);
+  }
+}
+
+/// «#6B4423» (o «6B4423») come 0x6B4423; null se non è un colore.
+int? parseHexColor(Object? v) {
+  if (v is! String) return null;
+  final hex = v.trim().replaceFirst('#', '');
+  if (!RegExp(r'^[0-9a-fA-F]{6}$').hasMatch(hex)) return null;
+  return int.parse(hex, radix: 16);
+}
+
 /// Un luogo della casa: stanza, mobile, ripiano, scatola... I livelli
 /// sono liberi: ogni luogo può contenerne altri.
 ///
@@ -151,6 +210,7 @@ class Location {
     this.shelfKey,
     this.full = false,
     this.align = ShelfAlign.left,
+    this.colors,
   });
 
   int? id;
@@ -179,6 +239,10 @@ class Location {
 
   /// Solo per un ripiano: dove stanno i volumi se non lo riempiono.
   ShelfAlign align;
+
+  /// Solo per una libreria disegnata: i colori scelti per le sue parti
+  /// (null: i colori predefiniti).
+  BookcaseColors? colors;
 
   bool get isBookcase => sides != null && sides!.isNotEmpty;
   bool get isBookcaseShelf => shelfKey != null;
@@ -238,6 +302,7 @@ class Location {
         'shelfKey': shelfKey,
         if (full) 'full': true,
         if (align != ShelfAlign.left) 'align': align.name,
+        if (colors != null && !colors!.isEmpty) 'colors': colors!.toMap(),
       }..removeWhere((_, v) => v == null);
 
   factory Location.fromMap(Map<String, Object?> m, {int? id}) {
@@ -266,6 +331,7 @@ class Location {
           (m['row'] is num ? -1 : null),
       full: m['full'] as bool? ?? false,
       align: ShelfAlign.fromName(m['align']),
+      colors: BookcaseColors.fromMap(m['colors']),
     );
   }
 

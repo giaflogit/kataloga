@@ -3271,7 +3271,7 @@ abstract class AppLocalizations {
   /// No description provided for @guidePlaces.
   ///
   /// In it, this message translates to:
-  /// **'Nella sezione «Scaffali» si scende di livello: stanza › mobile › ripiano. Il pulsante in basso a destra aggiunge quello che serve dove ti trovi: all\'inizio le stanze («Aggiungi stanza»), poi in ogni stanza i mobili.\n\nQuando aggiungi un mobile, scegli che cos\'è:\n• «Libreria»: un mobile con colonne e ripiani; indica quante colonne e quanti ripiani ha, e le misure di massima;\n• «Mensole»: mensole appese a una parete, senza un mobile intorno;\n• «Altro»: una scatola, un armadio o un altro luogo, senza disegno.\n\nPer librerie e mensole si apre subito la schermata delle misure: per ogni ripiano la larghezza, l\'altezza libera sopra il piano e la posizione (da sinistra o da destra, e da terra), in centimetri. Il ripiano su cui stai scrivendo è evidenziato nel disegno. Puoi aggiungere o togliere ripiani e, per una libreria ad angolo, «Aggiungi un lato ad angolo». Le misure si cambiano quando vuoi con «Misure e posizione dei ripiani».\n\nIl menu ⋮ accanto al nome di un luogo serve a rinominarlo, a cambiarne le misure (o a disegnarlo come libreria, se è un «Altro») e a eliminarlo. Eliminando un luogo si eliminano anche quelli che contiene; i volumi che c\'erano passano al luogo di sopra, o restano senza posizione se elimini una stanza. Il percorso sotto il titolo ti riporta ai livelli di sopra.'**
+  /// **'Nella sezione «Scaffali» si scende di livello: stanza › mobile › ripiano. Il pulsante in basso a destra aggiunge quello che serve dove ti trovi: all\'inizio le stanze («Aggiungi stanza»), poi in ogni stanza i mobili.\n\nQuando aggiungi un mobile, scegli che cos\'è:\n• «Libreria»: un mobile con colonne e ripiani; indica quante colonne e quanti ripiani ha, e le misure di massima;\n• «Mensole»: mensole appese a una parete, senza un mobile intorno;\n• «Altro»: una scatola, un armadio o un altro luogo, senza disegno.\n\nIl nome puoi scriverlo o toccarne uno pronto (Soggiorno, Studio, Libreria, Scrivania…); se c\'è già un luogo con quel nome, Katáloga aggiunge un numero. Per una libreria o delle mensole il nome è già scritto («Libreria», «Libreria 2», «Mensole»…): puoi tenerlo e andare avanti, oppure scriverci sopra.\n\nPer librerie e mensole si apre subito la schermata delle misure: per ogni ripiano la larghezza, l\'altezza libera sopra il piano e la posizione (da sinistra o da destra, e da terra), in centimetri. Il ripiano su cui stai scrivendo è evidenziato nel disegno. Puoi aggiungere o togliere ripiani e, per una libreria ad angolo, «Aggiungi un lato ad angolo». Le misure si cambiano quando vuoi con «Misure e posizione dei ripiani».\n\nI ripiani hanno un nome automatico: «Ripiano 1», «Ripiano 2»… dall\'alto in basso, e «Mensola 1», «Mensola 2»… per le mensole a parete. Nella stessa schermata delle misure puoi dare a ogni ripiano un nome tuo, tutti insieme, nel campo «Nome (facoltativo)»; se lo lasci vuoto resta quello automatico.\n\nPer cambiare il nome di un luogo tocca il nome in cima alla pagina, o la matita accanto. Il menu ⋮ accanto al nome serve anche a cambiarne le misure (o a disegnarlo come libreria, se è un «Altro»), a sceglierne i colori e a eliminarlo. Eliminando un luogo si eliminano anche quelli che contiene; i volumi che c\'erano passano al luogo di sopra, o restano senza posizione se elimini una stanza. Il percorso sotto il titolo ti riporta ai livelli di sopra.'**
   String get guidePlaces;
 
   /// No description provided for @guideBookcaseTitle.
@@ -3283,7 +3283,7 @@ abstract class AppLocalizations {
   /// No description provided for @guideBookcase.
   ///
   /// In it, this message translates to:
-  /// **'Aprendo una libreria o un gruppo di mensole vedi il disegno in scala, con i dorsi dei volumi sui ripiani. In una libreria ad angolo puoi passare dalla vista dell\'angolo com\'è a quella con i lati aperti, uno accanto all\'altro. Tocca un dorso per aprire il volume, oppure un ripiano per vederlo da vicino.\n\nNel ripiano da vicino, sotto il disegno della libreria con il ripiano evidenziato, ci sono le sue misure: larghezza e altezza libera sopra il piano (per una mensola senza niente sopra, solo la larghezza). Le stesse misure le vedi quando scegli il ripiano di un libro in «Modifica». Poi ci sono i dorsi in fila, le impostazioni del ripiano e l\'elenco «Da sinistra a destra». Le impostazioni sono:\n• «Ripiano pieno»: accendilo se i libri registrati occupano davvero tutta la larghezza del ripiano. Nel disegno i dorsi si allargano fino a riempirlo, e Katáloga impara quanto sono spessi i tuoi libri: la taratura vale poi per il disegno di tutti i ripiani;\n• «Libri allineati»: a sinistra, al centro o a destra.'**
+  /// **'Aprendo una libreria o un gruppo di mensole vedi il disegno in scala, con i dorsi dei volumi sui ripiani. In una libreria ad angolo puoi passare dalla vista dell\'angolo com\'è a quella con i lati aperti, uno accanto all\'altro. Tocca un dorso per aprire il volume, oppure un ripiano per vederlo da vicino.\n\nCon «Colori», sotto il disegno, scegli i colori del mobile: la struttura (fianchi, cappello e zoccolo), i ripiani, il fondo e, per le mensole a parete, le mensole e il muro dietro. Tocca un colore e il disegno cambia subito; «Altro colore…» ne fa scegliere uno qualsiasi e «Rimetti i colori originali» torna a quelli di sempre. I colori valgono per quel mobile, si salvano con «Salva» e passano agli altri dispositivi con la sincronizzazione.\n\nNel ripiano da vicino, sotto il disegno della libreria con il ripiano evidenziato, ci sono le sue misure: larghezza e altezza libera sopra il piano (per una mensola senza niente sopra, solo la larghezza). Le stesse misure le vedi quando scegli il ripiano di un libro in «Modifica». Poi ci sono i dorsi in fila, le impostazioni del ripiano e l\'elenco «Da sinistra a destra». Le impostazioni sono:\n• «Ripiano pieno»: accendilo se i libri registrati occupano davvero tutta la larghezza del ripiano. Nel disegno i dorsi si allargano fino a riempirlo, e Katáloga impara quanto sono spessi i tuoi libri: la taratura vale poi per il disegno di tutti i ripiani;\n• «Libri allineati»: a sinistra, al centro o a destra.'**
   String get guideBookcase;
 
   /// No description provided for @guideMoveTitle.
@@ -3393,6 +3393,258 @@ abstract class AppLocalizations {
   /// In it, this message translates to:
   /// **'Nel menu ⋮ della Biblioteca trovi anche:\n• ⋮ › Privacy: quali dati usa Katáloga e chi li vede, con l\'interruttore della ricerca online;\n• ⋮ › Note legali: l\'esclusione di garanzia e i limiti di responsabilità;\n• ⋮ › Informazioni e versione: il numero di versione (utile se segnali un problema), il codice sorgente e le licenze.\n\nPer suggerimenti e segnalazioni scrivi a giaflogit@gmail.com.'**
   String get guideInfo;
+
+  /// No description provided for @sideWallShelfName.
+  ///
+  /// In it, this message translates to:
+  /// **'Lato {side}, mensola {index}'**
+  String sideWallShelfName(String side, String index);
+
+  /// No description provided for @colorsButton.
+  ///
+  /// In it, this message translates to:
+  /// **'Colori'**
+  String get colorsButton;
+
+  /// No description provided for @colorsOf.
+  ///
+  /// In it, this message translates to:
+  /// **'Colori di \"{name}\"'**
+  String colorsOf(String name);
+
+  /// No description provided for @colorsHelp.
+  ///
+  /// In it, this message translates to:
+  /// **'Tocca un colore: il disegno cambia subito. I colori valgono per questo mobile e si salvano con «Salva».'**
+  String get colorsHelp;
+
+  /// No description provided for @colorPartFrame.
+  ///
+  /// In it, this message translates to:
+  /// **'Struttura del mobile'**
+  String get colorPartFrame;
+
+  /// No description provided for @colorPartFrameHelp.
+  ///
+  /// In it, this message translates to:
+  /// **'Fianchi, cappello, zoccolo e divisori tra le colonne'**
+  String get colorPartFrameHelp;
+
+  /// No description provided for @colorPartShelves.
+  ///
+  /// In it, this message translates to:
+  /// **'Ripiani'**
+  String get colorPartShelves;
+
+  /// No description provided for @colorPartBack.
+  ///
+  /// In it, this message translates to:
+  /// **'Fondo del mobile'**
+  String get colorPartBack;
+
+  /// No description provided for @colorPartWallShelves.
+  ///
+  /// In it, this message translates to:
+  /// **'Mensole a parete'**
+  String get colorPartWallShelves;
+
+  /// No description provided for @colorPartWall.
+  ///
+  /// In it, this message translates to:
+  /// **'Muro'**
+  String get colorPartWall;
+
+  /// No description provided for @colorPartWallHelp.
+  ///
+  /// In it, this message translates to:
+  /// **'Il muro dietro le mensole'**
+  String get colorPartWallHelp;
+
+  /// No description provided for @colorOriginal.
+  ///
+  /// In it, this message translates to:
+  /// **'Originale'**
+  String get colorOriginal;
+
+  /// No description provided for @colorSameAsFrame.
+  ///
+  /// In it, this message translates to:
+  /// **'Come la struttura'**
+  String get colorSameAsFrame;
+
+  /// No description provided for @colorOther.
+  ///
+  /// In it, this message translates to:
+  /// **'Altro colore…'**
+  String get colorOther;
+
+  /// No description provided for @colorsReset.
+  ///
+  /// In it, this message translates to:
+  /// **'Rimetti i colori originali'**
+  String get colorsReset;
+
+  /// No description provided for @colorPickerTitle.
+  ///
+  /// In it, this message translates to:
+  /// **'Scegli un colore'**
+  String get colorPickerTitle;
+
+  /// No description provided for @colorHue.
+  ///
+  /// In it, this message translates to:
+  /// **'Tinta'**
+  String get colorHue;
+
+  /// No description provided for @colorSaturation.
+  ///
+  /// In it, this message translates to:
+  /// **'Intensità'**
+  String get colorSaturation;
+
+  /// No description provided for @colorBrightness.
+  ///
+  /// In it, this message translates to:
+  /// **'Luminosità'**
+  String get colorBrightness;
+
+  /// No description provided for @colorCode.
+  ///
+  /// In it, this message translates to:
+  /// **'Codice del colore'**
+  String get colorCode;
+
+  /// No description provided for @colorCodeError.
+  ///
+  /// In it, this message translates to:
+  /// **'Scrivi un codice come #6B4423'**
+  String get colorCodeError;
+
+  /// No description provided for @colorWalnut.
+  ///
+  /// In it, this message translates to:
+  /// **'Noce'**
+  String get colorWalnut;
+
+  /// No description provided for @colorWenge.
+  ///
+  /// In it, this message translates to:
+  /// **'Wengé'**
+  String get colorWenge;
+
+  /// No description provided for @colorCherry.
+  ///
+  /// In it, this message translates to:
+  /// **'Ciliegio'**
+  String get colorCherry;
+
+  /// No description provided for @colorOak.
+  ///
+  /// In it, this message translates to:
+  /// **'Rovere'**
+  String get colorOak;
+
+  /// No description provided for @colorLightOak.
+  ///
+  /// In it, this message translates to:
+  /// **'Rovere chiaro'**
+  String get colorLightOak;
+
+  /// No description provided for @colorBirch.
+  ///
+  /// In it, this message translates to:
+  /// **'Betulla'**
+  String get colorBirch;
+
+  /// No description provided for @colorLightGrey.
+  ///
+  /// In it, this message translates to:
+  /// **'Grigio chiaro'**
+  String get colorLightGrey;
+
+  /// No description provided for @colorSage.
+  ///
+  /// In it, this message translates to:
+  /// **'Verde salvia'**
+  String get colorSage;
+
+  /// No description provided for @colorIvory.
+  ///
+  /// In it, this message translates to:
+  /// **'Avorio'**
+  String get colorIvory;
+
+  /// No description provided for @colorPearlGrey.
+  ///
+  /// In it, this message translates to:
+  /// **'Grigio perla'**
+  String get colorPearlGrey;
+
+  /// No description provided for @colorDove.
+  ///
+  /// In it, this message translates to:
+  /// **'Tortora'**
+  String get colorDove;
+
+  /// No description provided for @colorPaleYellow.
+  ///
+  /// In it, this message translates to:
+  /// **'Giallo tenue'**
+  String get colorPaleYellow;
+
+  /// No description provided for @colorOldRose.
+  ///
+  /// In it, this message translates to:
+  /// **'Rosa antico'**
+  String get colorOldRose;
+
+  /// No description provided for @colorTerracotta.
+  ///
+  /// In it, this message translates to:
+  /// **'Terracotta'**
+  String get colorTerracotta;
+
+  /// No description provided for @colorNightBlue.
+  ///
+  /// In it, this message translates to:
+  /// **'Blu notte'**
+  String get colorNightBlue;
+
+  /// No description provided for @shelfNameField.
+  ///
+  /// In it, this message translates to:
+  /// **'Nome (facoltativo)'**
+  String get shelfNameField;
+
+  /// No description provided for @shelfNameAutoHelp.
+  ///
+  /// In it, this message translates to:
+  /// **'Se lo lasci vuoto: «{name}»'**
+  String shelfNameAutoHelp(String name);
+
+  /// No description provided for @placeSuggestionsLabel.
+  ///
+  /// In it, this message translates to:
+  /// **'Oppure tocca un nome:'**
+  String get placeSuggestionsLabel;
+
+  /// No description provided for @placeSuggestions.
+  ///
+  /// In it, this message translates to:
+  /// **'{level, select, room{Soggiorno|Studio|Camera da letto|Cameretta|Camera degli ospiti|Ingresso|Corridoio|Cucina|Sala da pranzo|Mansarda|Taverna|Cantina|Garage|Ufficio} furniture{Libreria|Libreria grande|Libreria piccola|Mensole|Scaffale|Scrivania|Comodino|Armadio|Credenza|Vetrinetta|Cassettiera|Baule} other{Ripiano in alto|Ripiano in mezzo|Ripiano in basso|Cassetto|Anta sinistra|Anta destra|Scatola}}'**
+  String placeSuggestions(String level);
+
+  /// No description provided for @defaultBookcaseName.
+  ///
+  /// In it, this message translates to:
+  /// **'Libreria'**
+  String get defaultBookcaseName;
+
+  /// No description provided for @defaultWallShelvesName.
+  ///
+  /// In it, this message translates to:
+  /// **'Mensole'**
+  String get defaultWallShelvesName;
 }
 
 class _AppLocalizationsDelegate

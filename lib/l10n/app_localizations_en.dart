@@ -2203,7 +2203,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get guidePlaces =>
-      'In the “Shelves” section you go down level by level: room › furniture › shelf. The button at the bottom right adds what fits where you are: rooms first (“Add room”), then the furniture in each room.\n\nWhen you add a piece of furniture, choose what it is:\n• “Bookcase”: a piece of furniture with columns and shelves; set how many columns and shelves it has, and its rough measurements;\n• “Wall shelves”: shelves hung on a wall, with no furniture around them;\n• “Other”: a box, a wardrobe or another place, with no drawing.\n\nFor bookcases and wall shelves the measurements screen opens straight away: for each shelf its width, the clear height above it and its position (from the left or from the right, and from the floor), in centimetres. The shelf you are typing in is highlighted in the drawing. You can add or remove shelves and, for a corner bookcase, “Add a corner side”. You can change the measurements whenever you like with “Shelf measurements and positions”.\n\nThe ⋮ menu next to a place\'s name lets you rename it, change its measurements (or draw it as a bookcase, if it\'s an “Other”) and delete it. Deleting a place also deletes the places inside it; the items that were there move to the place above, or are left without a place if you delete a room. The path under the title takes you back to the levels above.';
+      'In the “Shelves” section you go down level by level: room › furniture › shelf. The button at the bottom right adds what fits where you are: rooms first (“Add room”), then the furniture in each room.\n\nWhen you add a piece of furniture, choose what it is:\n• “Bookcase”: a piece of furniture with columns and shelves; set how many columns and shelves it has, and its rough measurements;\n• “Wall shelves”: shelves hung on a wall, with no furniture around them;\n• “Other”: a box, a wardrobe or another place, with no drawing.\n\nYou can type the name or tap a ready-made one (Living room, Study, Bookcase, Desk…); if there is already a place with that name, Katáloga adds a number. For a bookcase or wall shelves the name is already filled in (“Bookcase”, “Bookcase 2”, “Wall shelves”…): you can keep it and go on, or type over it.\n\nFor bookcases and wall shelves the measurements screen opens straight away: for each shelf its width, the clear height above it and its position (from the left or from the right, and from the floor), in centimetres. The shelf you are typing in is highlighted in the drawing. You can add or remove shelves and, for a corner bookcase, “Add a corner side”. You can change the measurements whenever you like with “Shelf measurements and positions”.\n\nShelves get a name automatically: “Shelf 1”, “Shelf 2”… from top to bottom. In the same measurements screen you can give each shelf a name of your own, all at once, in the “Name (optional)” field; if you leave it empty the automatic name stays.\n\nTo change a place\'s name tap the name at the top of the page, or the pencil next to it. The ⋮ menu next to the name also lets you change its measurements (or draw it as a bookcase, if it\'s an “Other”), choose its colours and delete it. Deleting a place also deletes the places inside it; the items that were there move to the place above, or are left without a place if you delete a room. The path under the title takes you back to the levels above.';
 
   @override
   String get guideBookcaseTitle =>
@@ -2211,7 +2211,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get guideBookcase =>
-      'When you open a bookcase or a set of wall shelves you see its drawing to scale, with the spines of the items on the shelves. In a corner bookcase you can switch between the corner as it is and the sides opened out, next to each other. Tap a spine to open the item, or a shelf to see it up close.\n\nIn the shelf close-up, under the drawing of the bookcase with the shelf highlighted, you see its measurements: width and clear height above it (for a wall shelf with nothing above, only the width). You see the same measurements when you choose a book\'s shelf in “Edit”. Then come the spines in a row, the shelf settings and the “From left to right” list. The settings are:\n• “Full shelf”: turn it on if the books you have recorded really take up the whole width of the shelf. In the drawing the spines widen to fill it, and Katáloga learns how thick your books are: the calibration is then used in the drawing of every shelf;\n• “Books aligned”: left, centre or right.';
+      'When you open a bookcase or a set of wall shelves you see its drawing to scale, with the spines of the items on the shelves. In a corner bookcase you can switch between the corner as it is and the sides opened out, next to each other. Tap a spine to open the item, or a shelf to see it up close.\n\nWith “Colours”, under the drawing, you choose the colours of the furniture: the frame (sides, top and base), the shelves, the back panel and, for wall shelves, the shelves and the wall behind them. Tap a colour and the drawing changes straight away; “Other colour…” lets you choose any colour and “Restore the original colours” goes back to the usual ones. The colours apply to that piece of furniture, are saved with “Save” and reach your other devices with sync.\n\nIn the shelf close-up, under the drawing of the bookcase with the shelf highlighted, you see its measurements: width and clear height above it (for a wall shelf with nothing above, only the width). You see the same measurements when you choose a book\'s shelf in “Edit”. Then come the spines in a row, the shelf settings and the “From left to right” list. The settings are:\n• “Full shelf”: turn it on if the books you have recorded really take up the whole width of the shelf. In the drawing the spines widen to fill it, and Katáloga learns how thick your books are: the calibration is then used in the drawing of every shelf;\n• “Books aligned”: left, centre or right.';
 
   @override
   String get guideMoveTitle => 'Moving books by dragging';
@@ -2275,4 +2275,146 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get guideInfo =>
       'In the Library\'s ⋮ menu you will also find:\n• ⋮ › Privacy: what data Katáloga uses and who sees it, with the online search switch;\n• ⋮ › Legal notice: the disclaimer of warranty and the limits of liability;\n• ⋮ › About and version: the version number (useful if you report a problem), the source code and the licences.\n\nFor suggestions and reports write to giaflogit@gmail.com.';
+
+  @override
+  String sideWallShelfName(String side, String index) {
+    return 'Side $side, shelf $index';
+  }
+
+  @override
+  String get colorsButton => 'Colours';
+
+  @override
+  String colorsOf(String name) {
+    return 'Colours of \"$name\"';
+  }
+
+  @override
+  String get colorsHelp =>
+      'Tap a colour: the drawing changes straight away. The colours apply to this piece of furniture and are saved with “Save”.';
+
+  @override
+  String get colorPartFrame => 'Frame';
+
+  @override
+  String get colorPartFrameHelp =>
+      'Sides, top, base and the dividers between columns';
+
+  @override
+  String get colorPartShelves => 'Shelves';
+
+  @override
+  String get colorPartBack => 'Back panel';
+
+  @override
+  String get colorPartWallShelves => 'Wall shelves';
+
+  @override
+  String get colorPartWall => 'Wall';
+
+  @override
+  String get colorPartWallHelp => 'The wall behind the shelves';
+
+  @override
+  String get colorOriginal => 'Original';
+
+  @override
+  String get colorSameAsFrame => 'Same as the frame';
+
+  @override
+  String get colorOther => 'Other colour…';
+
+  @override
+  String get colorsReset => 'Restore the original colours';
+
+  @override
+  String get colorPickerTitle => 'Choose a colour';
+
+  @override
+  String get colorHue => 'Hue';
+
+  @override
+  String get colorSaturation => 'Intensity';
+
+  @override
+  String get colorBrightness => 'Brightness';
+
+  @override
+  String get colorCode => 'Colour code';
+
+  @override
+  String get colorCodeError => 'Enter a code like #6B4423';
+
+  @override
+  String get colorWalnut => 'Walnut';
+
+  @override
+  String get colorWenge => 'Wenge';
+
+  @override
+  String get colorCherry => 'Cherry';
+
+  @override
+  String get colorOak => 'Oak';
+
+  @override
+  String get colorLightOak => 'Light oak';
+
+  @override
+  String get colorBirch => 'Birch';
+
+  @override
+  String get colorLightGrey => 'Light grey';
+
+  @override
+  String get colorSage => 'Sage green';
+
+  @override
+  String get colorIvory => 'Ivory';
+
+  @override
+  String get colorPearlGrey => 'Pearl grey';
+
+  @override
+  String get colorDove => 'Taupe';
+
+  @override
+  String get colorPaleYellow => 'Pale yellow';
+
+  @override
+  String get colorOldRose => 'Old rose';
+
+  @override
+  String get colorTerracotta => 'Terracotta';
+
+  @override
+  String get colorNightBlue => 'Midnight blue';
+
+  @override
+  String get shelfNameField => 'Name (optional)';
+
+  @override
+  String shelfNameAutoHelp(String name) {
+    return 'If you leave it empty: “$name”';
+  }
+
+  @override
+  String get placeSuggestionsLabel => 'Or tap a name:';
+
+  @override
+  String placeSuggestions(String level) {
+    String _temp0 = intl.Intl.selectLogic(level, {
+      'room': 'Living room|Study|Bedroom|Kids\' room|Guest room|Entrance|Hallway|Kitchen|Dining room|Attic|Den|Cellar|Garage|Office',
+      'furniture': 'Bookcase|Big bookcase|Small bookcase|Wall shelves|Shelving unit|Desk|Bedside table|Wardrobe|Sideboard|Display cabinet|Chest of drawers|Chest',
+      'other':
+          'Top shelf|Middle shelf|Bottom shelf|Drawer|Left door|Right door|Box',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String get defaultBookcaseName => 'Bookcase';
+
+  @override
+  String get defaultWallShelvesName => 'Wall shelves';
 }
