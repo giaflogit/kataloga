@@ -116,7 +116,17 @@ const itemFieldsSince = {
   'purchaseStore': 2,
 };
 
-/// Il valore di `fv` di un volume sincronizzato (1 se non c'è: app fino a 1.1.1).
+/// Come [itemFieldsVersion], per i luoghi: quali campi dei luoghi conosce
+/// questa versione dell'app (ogni luogo sincronizzato lo porta in `fv`).
+const locationFieldsVersion = 2;
+
+/// I campi dei luoghi aggiunti dopo la prima versione (vedi [itemFieldsSince]).
+const locationFieldsSince = {
+  'colors': 2,
+};
+
+/// Il valore di `fv` di un volume o luogo sincronizzato (1 se non c'è:
+/// volumi scritti da un'app fino a 1.1.1, luoghi fino a 1.1.3).
 int fieldsVersionOf(SyncRecord r) => (r['fv'] as num?)?.toInt() ?? 1;
 
 /// [r] come se l'avesse scritto questa versione dell'app: i campi che chi
@@ -124,12 +134,18 @@ int fieldsVersionOf(SyncRecord r) => (r['fv'] as num?)?.toInt() ?? 1;
 /// non può averli cambiati né tolti, quindi prendono il valore di [base]
 /// (com'erano all'ultima sincronizzazione). Così aggiornare l'app su un
 /// dispositivo prima che sugli altri non fa perdere i dati nuovi.
-SyncRecord withFieldsFrom(SyncRecord r, SyncRecord? base) {
-  final version = fieldsVersionOf(r);
-  if (base == null || version >= itemFieldsVersion) return r;
+/// Per i luoghi si passano [version] e [since] dei luoghi.
+SyncRecord withFieldsFrom(
+  SyncRecord r,
+  SyncRecord? base, {
+  int version = itemFieldsVersion,
+  Map<String, int> since = itemFieldsSince,
+}) {
+  final written = fieldsVersionOf(r);
+  if (base == null || written >= version) return r;
   final out = {...r};
-  for (final MapEntry(key: field, value: since) in itemFieldsSince.entries) {
-    if (since <= version) continue;
+  for (final MapEntry(key: field, value: from) in since.entries) {
+    if (from <= written) continue;
     if (base[field] != null) {
       out[field] = base[field];
     } else {
@@ -183,6 +199,7 @@ SyncRecord locationRecord(Location loc, {required String? parentUid}) {
     ..remove('uid')
     ..remove('parentId');
   if (parentUid != null) m['parent'] = parentUid;
+  m['fv'] = locationFieldsVersion;
   return m;
 }
 

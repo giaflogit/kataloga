@@ -321,7 +321,7 @@ class SyncEngine {
       }
       for (final e in merged.locations.entries) {
         final before = local.snapshot.locations[e.key];
-        final same = before != null && deepEquals(before, e.value);
+        final same = before != null && sameContent(before, e.value);
         if (same && !local.renamed.contains(e.key)) continue;
         await w.putLocation(locIds[e.key]!, locationFromRecord(e.key, e.value, parentId: locIds[e.value['parent']]));
         if (before == null) {

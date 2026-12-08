@@ -1485,9 +1485,9 @@
   "guideBulkTitle": "Modificare più volumi insieme",
   "guideBulk": "Nella Biblioteca tocca «Seleziona», oppure tieni premuto un volume, e tocca i volumi da scegliere. «Seleziona tutti» sceglie tutti quelli che vedi nell'elenco: puoi prima cercare o filtrare. Poi tocca «Modifica» in basso e scegli cosa fare:\n• «Sposta in un ripiano o luogo»: i volumi vanno in fondo a destra, nell'ordine in cui li hai scelti;\n• «Colore del dorso» e «Altezza e spessore»;\n• «Cerca le misure nei cataloghi», per i libri con ISBN di cui manca l'altezza;\n• «Dati di acquisto»: lo stesso negozio, la stessa data o lo stesso prezzo per tutti (quello che lasci vuoto non cambia), oppure «Cancella i dati di acquisto da tutti»;\n• «Aggiungi un tag» o «Togli un tag»;\n• «Segna come letti» o «Segna come da leggere»;\n• «Elimina», che non si può annullare.\n\nPer uscire dalla selezione tocca la X in alto (o premi Esc).",
   "guidePlacesTitle": "Descrivere la casa: stanze, mobili e ripiani",
-  "guidePlaces": "Nella sezione «Scaffali» si scende di livello: stanza › mobile › ripiano. Il pulsante in basso a destra aggiunge quello che serve dove ti trovi: all'inizio le stanze («Aggiungi stanza»), poi in ogni stanza i mobili.\n\nQuando aggiungi un mobile, scegli che cos'è:\n• «Libreria»: un mobile con colonne e ripiani; indica quante colonne e quanti ripiani ha, e le misure di massima;\n• «Mensole»: mensole appese a una parete, senza un mobile intorno;\n• «Altro»: una scatola, un armadio o un altro luogo, senza disegno.\n\nPer librerie e mensole si apre subito la schermata delle misure: per ogni ripiano la larghezza, l'altezza libera sopra il piano e la posizione (da sinistra o da destra, e da terra), in centimetri. Il ripiano su cui stai scrivendo è evidenziato nel disegno. Puoi aggiungere o togliere ripiani e, per una libreria ad angolo, «Aggiungi un lato ad angolo». Le misure si cambiano quando vuoi con «Misure e posizione dei ripiani».\n\nIl menu ⋮ accanto al nome di un luogo serve a rinominarlo, a cambiarne le misure (o a disegnarlo come libreria, se è un «Altro») e a eliminarlo. Eliminando un luogo si eliminano anche quelli che contiene; i volumi che c'erano passano al luogo di sopra, o restano senza posizione se elimini una stanza. Il percorso sotto il titolo ti riporta ai livelli di sopra.",
+  "guidePlaces": "Nella sezione «Scaffali» si scende di livello: stanza › mobile › ripiano. Il pulsante in basso a destra aggiunge quello che serve dove ti trovi: all'inizio le stanze («Aggiungi stanza»), poi in ogni stanza i mobili.\n\nQuando aggiungi un mobile, scegli che cos'è:\n• «Libreria»: un mobile con colonne e ripiani; indica quante colonne e quanti ripiani ha, e le misure di massima;\n• «Mensole»: mensole appese a una parete, senza un mobile intorno;\n• «Altro»: una scatola, un armadio o un altro luogo, senza disegno.\n\nIl nome puoi scriverlo o toccarne uno pronto (Soggiorno, Studio, Libreria, Scrivania…); se c'è già un luogo con quel nome, Katáloga aggiunge un numero. Per una libreria o delle mensole il nome è già scritto («Libreria», «Libreria 2», «Mensole»…): puoi tenerlo e andare avanti, oppure scriverci sopra.\n\nPer librerie e mensole si apre subito la schermata delle misure: per ogni ripiano la larghezza, l'altezza libera sopra il piano e la posizione (da sinistra o da destra, e da terra), in centimetri. Il ripiano su cui stai scrivendo è evidenziato nel disegno. Puoi aggiungere o togliere ripiani e, per una libreria ad angolo, «Aggiungi un lato ad angolo». Le misure si cambiano quando vuoi con «Misure e posizione dei ripiani».\n\nI ripiani hanno un nome automatico: «Ripiano 1», «Ripiano 2»… dall'alto in basso, e «Mensola 1», «Mensola 2»… per le mensole a parete. Nella stessa schermata delle misure puoi dare a ogni ripiano un nome tuo, tutti insieme, nel campo «Nome (facoltativo)»; se lo lasci vuoto resta quello automatico.\n\nPer cambiare il nome di un luogo tocca il nome in cima alla pagina, o la matita accanto. Il menu ⋮ accanto al nome serve anche a cambiarne le misure (o a disegnarlo come libreria, se è un «Altro»), a sceglierne i colori e a eliminarlo. Eliminando un luogo si eliminano anche quelli che contiene; i volumi che c'erano passano al luogo di sopra, o restano senza posizione se elimini una stanza. Il percorso sotto il titolo ti riporta ai livelli di sopra.",
   "guideBookcaseTitle": "La libreria disegnata e il ripiano da vicino",
-  "guideBookcase": "Aprendo una libreria o un gruppo di mensole vedi il disegno in scala, con i dorsi dei volumi sui ripiani. In una libreria ad angolo puoi passare dalla vista dell'angolo com'è a quella con i lati aperti, uno accanto all'altro. Tocca un dorso per aprire il volume, oppure un ripiano per vederlo da vicino.\n\nNel ripiano da vicino, sotto il disegno della libreria con il ripiano evidenziato, ci sono le sue misure: larghezza e altezza libera sopra il piano (per una mensola senza niente sopra, solo la larghezza). Le stesse misure le vedi quando scegli il ripiano di un libro in «Modifica». Poi ci sono i dorsi in fila, le impostazioni del ripiano e l'elenco «Da sinistra a destra». Le impostazioni sono:\n• «Ripiano pieno»: accendilo se i libri registrati occupano davvero tutta la larghezza del ripiano. Nel disegno i dorsi si allargano fino a riempirlo, e Katáloga impara quanto sono spessi i tuoi libri: la taratura vale poi per il disegno di tutti i ripiani;\n• «Libri allineati»: a sinistra, al centro o a destra.",
+  "guideBookcase": "Aprendo una libreria o un gruppo di mensole vedi il disegno in scala, con i dorsi dei volumi sui ripiani. In una libreria ad angolo puoi passare dalla vista dell'angolo com'è a quella con i lati aperti, uno accanto all'altro. Tocca un dorso per aprire il volume, oppure un ripiano per vederlo da vicino.\n\nCon «Colori», sotto il disegno, scegli i colori del mobile: la struttura (fianchi, cappello e zoccolo), i ripiani, il fondo e, per le mensole a parete, le mensole e il muro dietro. Tocca un colore e il disegno cambia subito; «Altro colore…» ne fa scegliere uno qualsiasi e «Rimetti i colori originali» torna a quelli di sempre. I colori valgono per quel mobile, si salvano con «Salva» e passano agli altri dispositivi con la sincronizzazione.\n\nNel ripiano da vicino, sotto il disegno della libreria con il ripiano evidenziato, ci sono le sue misure: larghezza e altezza libera sopra il piano (per una mensola senza niente sopra, solo la larghezza). Le stesse misure le vedi quando scegli il ripiano di un libro in «Modifica». Poi ci sono i dorsi in fila, le impostazioni del ripiano e l'elenco «Da sinistra a destra». Le impostazioni sono:\n• «Ripiano pieno»: accendilo se i libri registrati occupano davvero tutta la larghezza del ripiano. Nel disegno i dorsi si allargano fino a riempirlo, e Katáloga impara quanto sono spessi i tuoi libri: la taratura vale poi per il disegno di tutti i ripiani;\n• «Libri allineati»: a sinistra, al centro o a destra.",
   "guideMoveTitle": "Spostare i libri trascinandoli",
   "guideMove": "Puoi cambiare l'ordine dei libri, e spostarli da un ripiano all'altro, trascinandoli: col dito tieni premuto il libro un attimo e poi muovilo, col mouse prendilo e spostalo.\n• Sullo stesso ripiano: nel ripiano da vicino trascina un dorso, o una riga dell'elenco «Da sinistra a destra», nel punto in cui deve stare. Dai puntini a destra della riga si trascina subito, anche col dito.\n• Su un altro ripiano: nel disegno della libreria trascina il dorso sul nuovo ripiano; dal ripiano da vicino, trascinalo sul disegno in alto.\n\nQuando un libro cambia ripiano compare «Annulla», per rimetterlo dov'era. Per spostare molti libri insieme vedi «Modificare più volumi insieme»; per portarne uno in un altro mobile o in un'altra stanza usa «Sposta» nella sua scheda.",
   "guideSpinesTitle": "Dorsi, misure e colori",
@@ -1505,5 +1505,78 @@
   "guideDevicesTitle": "Sito, app Android e computer",
   "guideDevices": "Katáloga funziona come app Android e come sito, https://giaflogit.github.io/kataloga/, con le stesse funzioni. Dal menu del browser puoi aggiungere il sito alla schermata Home o installarlo come un'app. Sul sito i dati stanno nella memoria del browser: se la cancelli, la biblioteca sparisce, quindi anche lì salva spesso un backup.\n\nOgni dispositivo, e ogni browser, ha la sua biblioteca: per avere la stessa dappertutto usa la sincronizzazione con Google Drive, oppure un backup e un ripristino.\n\nSugli schermi larghi (tablet, Chromebook, computer) l'elenco e la scheda del volume stanno affiancati e le sezioni sono a sinistra. Con il mouse i libri si trascinano subito, senza tenere premuto. Dalla tastiera: Ctrl+F per cercare, Ctrl+N per aggiungere un volume, Esc per uscire dalla selezione.",
   "guideInfoTitle": "Privacy, note legali e contatti",
-  "guideInfo": "Nel menu ⋮ della Biblioteca trovi anche:\n• ⋮ › Privacy: quali dati usa Katáloga e chi li vede, con l'interruttore della ricerca online;\n• ⋮ › Note legali: l'esclusione di garanzia e i limiti di responsabilità;\n• ⋮ › Informazioni e versione: il numero di versione (utile se segnali un problema), il codice sorgente e le licenze.\n\nPer suggerimenti e segnalazioni scrivi a giaflogit@gmail.com."
+  "guideInfo": "Nel menu ⋮ della Biblioteca trovi anche:\n• ⋮ › Privacy: quali dati usa Katáloga e chi li vede, con l'interruttore della ricerca online;\n• ⋮ › Note legali: l'esclusione di garanzia e i limiti di responsabilità;\n• ⋮ › Informazioni e versione: il numero di versione (utile se segnali un problema), il codice sorgente e le licenze.\n\nPer suggerimenti e segnalazioni scrivi a giaflogit@gmail.com.",
+  "sideWallShelfName": "Lato {side}, mensola {index}",
+  "@sideWallShelfName": {
+    "placeholders": {
+      "side": {
+        "type": "String"
+      },
+      "index": {
+        "type": "String"
+      }
+    }
+  },
+  "colorsButton": "Colori",
+  "colorsOf": "Colori di \"{name}\"",
+  "@colorsOf": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "colorsHelp": "Tocca un colore: il disegno cambia subito. I colori valgono per questo mobile e si salvano con «Salva».",
+  "colorPartFrame": "Struttura del mobile",
+  "colorPartFrameHelp": "Fianchi, cappello, zoccolo e divisori tra le colonne",
+  "colorPartShelves": "Ripiani",
+  "colorPartBack": "Fondo del mobile",
+  "colorPartWallShelves": "Mensole a parete",
+  "colorPartWall": "Muro",
+  "colorPartWallHelp": "Il muro dietro le mensole",
+  "colorOriginal": "Originale",
+  "colorSameAsFrame": "Come la struttura",
+  "colorOther": "Altro colore…",
+  "colorsReset": "Rimetti i colori originali",
+  "colorPickerTitle": "Scegli un colore",
+  "colorHue": "Tinta",
+  "colorSaturation": "Intensità",
+  "colorBrightness": "Luminosità",
+  "colorCode": "Codice del colore",
+  "colorCodeError": "Scrivi un codice come #6B4423",
+  "colorWalnut": "Noce",
+  "colorWenge": "Wengé",
+  "colorCherry": "Ciliegio",
+  "colorOak": "Rovere",
+  "colorLightOak": "Rovere chiaro",
+  "colorBirch": "Betulla",
+  "colorLightGrey": "Grigio chiaro",
+  "colorSage": "Verde salvia",
+  "colorIvory": "Avorio",
+  "colorPearlGrey": "Grigio perla",
+  "colorDove": "Tortora",
+  "colorPaleYellow": "Giallo tenue",
+  "colorOldRose": "Rosa antico",
+  "colorTerracotta": "Terracotta",
+  "colorNightBlue": "Blu notte",
+  "shelfNameField": "Nome (facoltativo)",
+  "shelfNameAutoHelp": "Se lo lasci vuoto: «{name}»",
+  "@shelfNameAutoHelp": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "placeSuggestionsLabel": "Oppure tocca un nome:",
+  "placeSuggestions": "{level, select, room{Soggiorno|Studio|Camera da letto|Cameretta|Camera degli ospiti|Ingresso|Corridoio|Cucina|Sala da pranzo|Mansarda|Taverna|Cantina|Garage|Ufficio} furniture{Libreria|Libreria grande|Libreria piccola|Mensole|Scaffale|Scrivania|Comodino|Armadio|Credenza|Vetrinetta|Cassettiera|Baule} other{Ripiano in alto|Ripiano in mezzo|Ripiano in basso|Cassetto|Anta sinistra|Anta destra|Scatola}}",
+  "@placeSuggestions": {
+    "placeholders": {
+      "level": {
+        "type": "String"
+      }
+    }
+  },
+  "defaultBookcaseName": "Libreria",
+  "defaultWallShelvesName": "Mensole"
 }
