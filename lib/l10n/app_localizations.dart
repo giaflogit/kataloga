@@ -658,6 +658,12 @@ abstract class AppLocalizations {
   /// **'Backup salvato: {count, plural, =1{1 volume} other{{count} volumi}}. Tienine una copia anche fuori da questo dispositivo.'**
   String backupSaved(int count);
 
+  /// No description provided for @backupDownloaded.
+  ///
+  /// In it, this message translates to:
+  /// **'Backup scaricato: {count, plural, =1{1 volume} other{{count} volumi}}. Lo trovi tra i download del browser (di solito nella cartella Download): tienine una copia anche fuori da questo dispositivo.'**
+  String backupDownloaded(int count);
+
   /// No description provided for @backupFailed.
   ///
   /// In it, this message translates to:
@@ -1336,6 +1342,66 @@ abstract class AppLocalizations {
   /// **'Aggiungi copertina'**
   String get addCover;
 
+  /// No description provided for @deleteCover.
+  ///
+  /// In it, this message translates to:
+  /// **'Elimina copertina'**
+  String get deleteCover;
+
+  /// No description provided for @restoreCover.
+  ///
+  /// In it, this message translates to:
+  /// **'Rimetti la copertina'**
+  String get restoreCover;
+
+  /// No description provided for @coverDeletedOnSave.
+  ///
+  /// In it, this message translates to:
+  /// **'La copertina viene eliminata quando salvi. Puoi aggiungerne un\'altra quando vuoi.'**
+  String get coverDeletedOnSave;
+
+  /// No description provided for @purchaseSection.
+  ///
+  /// In it, this message translates to:
+  /// **'Acquisto'**
+  String get purchaseSection;
+
+  /// No description provided for @fieldPurchasePrice.
+  ///
+  /// In it, this message translates to:
+  /// **'Prezzo di acquisto'**
+  String get fieldPurchasePrice;
+
+  /// No description provided for @fieldPurchaseDate.
+  ///
+  /// In it, this message translates to:
+  /// **'Data di acquisto'**
+  String get fieldPurchaseDate;
+
+  /// No description provided for @fieldPurchaseStore.
+  ///
+  /// In it, this message translates to:
+  /// **'Negozio'**
+  String get fieldPurchaseStore;
+
+  /// No description provided for @purchaseStoreHelper.
+  ///
+  /// In it, this message translates to:
+  /// **'Dove l\'hai comprato, anche online'**
+  String get purchaseStoreHelper;
+
+  /// No description provided for @invalidPrice.
+  ///
+  /// In it, this message translates to:
+  /// **'Scrivi un importo, per esempio 12,50'**
+  String get invalidPrice;
+
+  /// No description provided for @currency.
+  ///
+  /// In it, this message translates to:
+  /// **'Valuta'**
+  String get currency;
+
   /// No description provided for @isbnIsMagazine.
   ///
   /// In it, this message translates to:
@@ -1653,6 +1719,18 @@ abstract class AppLocalizations {
   /// In it, this message translates to:
   /// **'Misure e posizione dei ripiani'**
   String get shelfMeasuresButton;
+
+  /// No description provided for @shelfMeasures.
+  ///
+  /// In it, this message translates to:
+  /// **'{name}: larghezza {width} cm, altezza libera {height} cm'**
+  String shelfMeasures(String name, String width, String height);
+
+  /// No description provided for @shelfMeasuresWidth.
+  ///
+  /// In it, this message translates to:
+  /// **'{name}: larghezza {width} cm'**
+  String shelfMeasuresWidth(String name, String width);
 
   /// No description provided for @leftToRight.
   ///
@@ -2728,6 +2806,30 @@ abstract class AppLocalizations {
   /// **'Altezza e spessore'**
   String get bulkSize;
 
+  /// No description provided for @bulkPurchase.
+  ///
+  /// In it, this message translates to:
+  /// **'Dati di acquisto'**
+  String get bulkPurchase;
+
+  /// No description provided for @bulkPurchaseHint.
+  ///
+  /// In it, this message translates to:
+  /// **'Stesso negozio, data o prezzo per tutti'**
+  String get bulkPurchaseHint;
+
+  /// No description provided for @bulkPurchaseHelp.
+  ///
+  /// In it, this message translates to:
+  /// **'Scrivi solo quello che vuoi cambiare: quello che lasci vuoto resta com\'è in ogni volume.'**
+  String get bulkPurchaseHelp;
+
+  /// No description provided for @bulkPurchaseClear.
+  ///
+  /// In it, this message translates to:
+  /// **'Cancella i dati di acquisto da tutti'**
+  String get bulkPurchaseClear;
+
   /// No description provided for @bulkLookupSizes.
   ///
   /// In it, this message translates to:
@@ -3121,7 +3223,7 @@ abstract class AppLocalizations {
   /// No description provided for @guideEdit.
   ///
   /// In it, this message translates to:
-  /// **'Tocca «Modifica» nella scheda di un volume. Oltre a titolo, autori, editore e agli altri dati del libro, puoi indicare:\n• «Collana o serie» e «Genere»;\n• i tag, cioè etichette libere come «da regalare» o «autografato»: scrivi il tag e premi Invio; Katáloga ti propone quelli che hai già usato;\n• «Dove si trova»: tocca «Scegli» e scendi stanza › mobile › ripiano; se un luogo non c\'è ancora, puoi crearlo lì;\n• «Posto sul ripiano», contando da sinistra: se lo lasci vuoto, il volume va in fondo;\n• altezza, spessore e colore del dorso (vedi «Dorsi, misure e colori»);\n• «Prestato a»: il nome di chi ha il libro in prestito, che compare nell\'elenco e nel filtro «In prestito»;\n• descrizione, note e copertina: con «Aggiungi copertina» scegli un\'immagine dal dispositivo.\n\nPremi «Salva» in alto per confermare, o la X per uscire senza salvare.'**
+  /// **'Tocca «Modifica» nella scheda di un volume. Oltre a titolo, autori, editore e agli altri dati del libro, puoi indicare:\n• «Collana o serie» e «Genere»;\n• i tag, cioè etichette libere come «da regalare» o «autografato»: scrivi il tag e premi Invio; Katáloga ti propone quelli che hai già usato;\n• «Dove si trova»: tocca «Scegli» e scendi stanza › mobile › ripiano; se un luogo non c\'è ancora, puoi crearlo lì;\n• «Posto sul ripiano», contando da sinistra: se lo lasci vuoto, il volume va in fondo;\n• altezza, spessore e colore del dorso (vedi «Dorsi, misure e colori»);\n• «Prestato a»: il nome di chi ha il libro in prestito, che compare nell\'elenco e nel filtro «In prestito»;\n• «Acquisto»: prezzo di acquisto, data di acquisto e negozio (anche online), tutti facoltativi. La valuta si cambia toccando il simbolo accanto al prezzo, la data si sceglie dal calendario e per il negozio Katáloga ti propone quelli che hai già scritto;\n• descrizione, note e copertina: con «Aggiungi copertina» scegli un\'immagine dal dispositivo; con «Elimina copertina» la togli (sparisce quando premi «Salva», e fino ad allora puoi rimetterla).\n\nPremi «Salva» in alto per confermare, o la X per uscire senza salvare.'**
   String get guideEdit;
 
   /// No description provided for @guideDuplicateTitle.
@@ -3133,7 +3235,7 @@ abstract class AppLocalizations {
   /// No description provided for @guideDuplicate.
   ///
   /// In it, this message translates to:
-  /// **'Per inserire in fretta i volumi di una collana o di un\'opera in più volumi, apri la scheda di un volume e tocca «Duplica». Si apre un nuovo volume già compilato con i dati in comune: titolo, autori, editore, anno, lingua, formato, collana, genere, tag, posto, misure e colore del dorso. Sullo scaffale va subito a destra dell\'originale.\n\nSe nel titolo o nella collana c\'è un numero di volume, come «vol. 3», «n. 12» o «tomo II», o un numero in fondo alla collana dopo una virgola («Classici, 12»), passa da solo al successivo; in una rivista passa al successivo il numero.\n\nRestano vuoti ISBN, sottotitolo, copertina, pagine, descrizione, note, voto, lettura, prestito e, per le riviste, la data di uscita. Scrivi o leggi l\'ISBN del nuovo volume: con la ricerca online accesa, titolo, autori e anno arrivano dal catalogo. Dopo il salvataggio, «Duplica ancora» prepara subito il volume successivo.'**
+  /// **'Per inserire in fretta i volumi di una collana o di un\'opera in più volumi, apri la scheda di un volume e tocca «Duplica». Si apre un nuovo volume già compilato con i dati in comune: titolo, autori, editore, anno, lingua, formato, collana, genere, tag, posto, misure, colore del dorso e dati di acquisto. Sullo scaffale va subito a destra dell\'originale.\n\nSe nel titolo o nella collana c\'è un numero di volume, come «vol. 3», «n. 12» o «tomo II», o un numero in fondo alla collana dopo una virgola («Classici, 12»), passa da solo al successivo; in una rivista passa al successivo il numero.\n\nRestano vuoti ISBN, sottotitolo, copertina, pagine, descrizione, note, voto, lettura, prestito e, per le riviste, la data di uscita. Scrivi o leggi l\'ISBN del nuovo volume: con la ricerca online accesa, titolo, autori e anno arrivano dal catalogo. Dopo il salvataggio, «Duplica ancora» prepara subito il volume successivo.'**
   String get guideDuplicate;
 
   /// No description provided for @guideSearchTitle.
@@ -3145,7 +3247,7 @@ abstract class AppLocalizations {
   /// No description provided for @guideSearch.
   ///
   /// In it, this message translates to:
-  /// **'Nella casella di ricerca, in cima alla Biblioteca, scrivi una o più parole: Katáloga cerca in titolo, sottotitolo, numero, autori, editore, ISBN, ISSN, collana, genere, tag e note, e mostra i volumi che contengono tutte le parole. La X svuota la casella.\n\nSotto la ricerca ci sono i filtri:\n• «Tutti»: tutti i volumi, tranne quelli della lista desideri;\n• «Libri» e «Riviste»;\n• «Da leggere»: quelli non ancora segnati come letti;\n• «In prestito»: quelli prestati a qualcuno;\n• «Desideri»: la lista desideri.\n\nSe usi i tag, il pulsante «Tag» mostra solo i volumi con il tag che scegli; tocca la X sul tag per togliere il filtro. Ricerca, filtri e tag si possono usare insieme.'**
+  /// **'Nella casella di ricerca, in cima alla Biblioteca, scrivi una o più parole: Katáloga cerca in titolo, sottotitolo, numero, autori, editore, ISBN, ISSN, collana, genere, tag, note e negozio, e mostra i volumi che contengono tutte le parole. La X svuota la casella.\n\nSotto la ricerca ci sono i filtri:\n• «Tutti»: tutti i volumi, tranne quelli della lista desideri;\n• «Libri» e «Riviste»;\n• «Da leggere»: quelli non ancora segnati come letti;\n• «In prestito»: quelli prestati a qualcuno;\n• «Desideri»: la lista desideri.\n\nSe usi i tag, il pulsante «Tag» mostra solo i volumi con il tag che scegli; tocca la X sul tag per togliere il filtro. Ricerca, filtri e tag si possono usare insieme.'**
   String get guideSearch;
 
   /// No description provided for @guideBulkTitle.
@@ -3157,7 +3259,7 @@ abstract class AppLocalizations {
   /// No description provided for @guideBulk.
   ///
   /// In it, this message translates to:
-  /// **'Nella Biblioteca tocca «Seleziona», oppure tieni premuto un volume, e tocca i volumi da scegliere. «Seleziona tutti» sceglie tutti quelli che vedi nell\'elenco: puoi prima cercare o filtrare. Poi tocca «Modifica» in basso e scegli cosa fare:\n• «Sposta in un ripiano o luogo»: i volumi vanno in fondo a destra, nell\'ordine in cui li hai scelti;\n• «Colore del dorso» e «Altezza e spessore»;\n• «Cerca le misure nei cataloghi», per i libri con ISBN di cui manca l\'altezza;\n• «Aggiungi un tag» o «Togli un tag»;\n• «Segna come letti» o «Segna come da leggere»;\n• «Elimina», che non si può annullare.\n\nPer uscire dalla selezione tocca la X in alto (o premi Esc).'**
+  /// **'Nella Biblioteca tocca «Seleziona», oppure tieni premuto un volume, e tocca i volumi da scegliere. «Seleziona tutti» sceglie tutti quelli che vedi nell\'elenco: puoi prima cercare o filtrare. Poi tocca «Modifica» in basso e scegli cosa fare:\n• «Sposta in un ripiano o luogo»: i volumi vanno in fondo a destra, nell\'ordine in cui li hai scelti;\n• «Colore del dorso» e «Altezza e spessore»;\n• «Cerca le misure nei cataloghi», per i libri con ISBN di cui manca l\'altezza;\n• «Dati di acquisto»: lo stesso negozio, la stessa data o lo stesso prezzo per tutti (quello che lasci vuoto non cambia), oppure «Cancella i dati di acquisto da tutti»;\n• «Aggiungi un tag» o «Togli un tag»;\n• «Segna come letti» o «Segna come da leggere»;\n• «Elimina», che non si può annullare.\n\nPer uscire dalla selezione tocca la X in alto (o premi Esc).'**
   String get guideBulk;
 
   /// No description provided for @guidePlacesTitle.
@@ -3181,7 +3283,7 @@ abstract class AppLocalizations {
   /// No description provided for @guideBookcase.
   ///
   /// In it, this message translates to:
-  /// **'Aprendo una libreria o un gruppo di mensole vedi il disegno in scala, con i dorsi dei volumi sui ripiani. In una libreria ad angolo puoi passare dalla vista dell\'angolo com\'è a quella con i lati aperti, uno accanto all\'altro. Tocca un dorso per aprire il volume, oppure un ripiano per vederlo da vicino.\n\nNel ripiano da vicino ci sono i dorsi in fila, le impostazioni del ripiano e l\'elenco «Da sinistra a destra». Le impostazioni sono:\n• «Ripiano pieno»: accendilo se i libri registrati occupano davvero tutta la larghezza del ripiano. Nel disegno i dorsi si allargano fino a riempirlo, e Katáloga impara quanto sono spessi i tuoi libri: la taratura vale poi per il disegno di tutti i ripiani;\n• «Libri allineati»: a sinistra, al centro o a destra.'**
+  /// **'Aprendo una libreria o un gruppo di mensole vedi il disegno in scala, con i dorsi dei volumi sui ripiani. In una libreria ad angolo puoi passare dalla vista dell\'angolo com\'è a quella con i lati aperti, uno accanto all\'altro. Tocca un dorso per aprire il volume, oppure un ripiano per vederlo da vicino.\n\nNel ripiano da vicino, sotto il disegno della libreria con il ripiano evidenziato, ci sono le sue misure: larghezza e altezza libera sopra il piano (per una mensola senza niente sopra, solo la larghezza). Le stesse misure le vedi quando scegli il ripiano di un libro in «Modifica». Poi ci sono i dorsi in fila, le impostazioni del ripiano e l\'elenco «Da sinistra a destra». Le impostazioni sono:\n• «Ripiano pieno»: accendilo se i libri registrati occupano davvero tutta la larghezza del ripiano. Nel disegno i dorsi si allargano fino a riempirlo, e Katáloga impara quanto sono spessi i tuoi libri: la taratura vale poi per il disegno di tutti i ripiani;\n• «Libri allineati»: a sinistra, al centro o a destra.'**
   String get guideBookcase;
 
   /// No description provided for @guideMoveTitle.
@@ -3217,7 +3319,7 @@ abstract class AppLocalizations {
   /// No description provided for @guideBackup.
   ///
   /// In it, this message translates to:
-  /// **'I tuoi dati stanno su questo dispositivo. Per non perderli salva spesso un backup con ⋮ › Salva un backup: è un file .zip con tutti i libri, le riviste, i luoghi e le copertine. Scegli dove salvarlo (dal sito, il browser lo scarica) e tienine una copia anche fuori dal dispositivo, per esempio su una chiavetta o nel cloud. Quando ci sono modifiche non ancora salvate in un backup, in cima alla Biblioteca compare un promemoria con il pulsante «Salva backup».\n\nPer tornare a un backup usa ⋮ › Ripristina da un backup e scegli il file .zip. Katáloga ti mostra cosa contiene e chiede conferma, perché il ripristino sostituisce tutto quello che c\'è ora nell\'app.\n\nCon un backup puoi anche portare la biblioteca su un altro dispositivo, o dal sito all\'app Android e viceversa. Il backup automatico di Android non copia Katáloga: per passare a un nuovo dispositivo usa un backup di Katáloga o la sincronizzazione con Google Drive.'**
+  /// **'I tuoi dati stanno su questo dispositivo. Per non perderli salva spesso un backup con ⋮ › Salva un backup: è un file .zip con tutti i libri, le riviste, i luoghi e le copertine. Scegli dove salvarlo (dal sito, il browser lo scarica tra i download) e tienine una copia anche fuori dal dispositivo, per esempio su una chiavetta o nel cloud. Quando ci sono modifiche non ancora salvate in un backup, in cima alla Biblioteca compare un promemoria con il pulsante «Salva backup»: appena il backup è salvato, sparisce.\n\nPer tornare a un backup usa ⋮ › Ripristina da un backup e scegli il file .zip. Katáloga ti mostra cosa contiene e chiede conferma, perché il ripristino sostituisce tutto quello che c\'è ora nell\'app.\n\nCon un backup puoi anche portare la biblioteca su un altro dispositivo, o dal sito all\'app Android e viceversa. Il backup automatico di Android non copia Katáloga: per passare a un nuovo dispositivo usa un backup di Katáloga o la sincronizzazione con Google Drive.'**
   String get guideBackup;
 
   /// No description provided for @guideSyncTitle.

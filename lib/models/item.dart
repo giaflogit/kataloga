@@ -16,6 +16,7 @@
 // Katáloga. If not, see <https://www.gnu.org/licenses/>.
 
 import '../l10n/l10n.dart';
+import 'purchase.dart';
 
 /// Tipi di oggetto gestiti. Altri tipi potranno aggiungersi senza
 /// cambiare il formato dei dati: un valore sconosciuto torna a [book].
@@ -73,6 +74,10 @@ class Item {
     this.thicknessCm,
     this.spineColor,
     this.coverColor,
+    this.purchasePrice,
+    this.purchaseCurrency,
+    this.purchaseDate,
+    this.purchaseStore,
     this.legacyId,
     this.legacyPlacement,
   }) : addedOn = addedOn ?? DateTime.now();
@@ -139,6 +144,14 @@ class Item {
   /// l'utente non ne ha scelto uno. Lo calcola l'app da sola.
   int? coverColor;
 
+  /// Acquisto, tutto facoltativo: quanto è costato (nella valuta
+  /// [purchaseCurrency], codice ISO come «EUR»), quando e dove è stato
+  /// comprato (il negozio, anche online).
+  double? purchasePrice;
+  String? purchaseCurrency;
+  DateTime? purchaseDate;
+  String? purchaseStore;
+
   /// Id nell'archivio di un'altra app, se importato da lì.
   int? legacyId;
 
@@ -154,7 +167,7 @@ class Item {
       isMagazine && issueNumber != null && issueNumber!.isNotEmpty ? tr.issueTitle(title, issueNumber!) : title;
 
   /// Testo in minuscolo usato dalla ricerca.
-  String get searchText => [title, subtitle, issueNumber, ...authors, publisher, isbn, issn, series, genre, ...tags, notes]
+  String get searchText => [title, subtitle, issueNumber, ...authors, publisher, isbn, issn, series, genre, ...tags, notes, purchaseStore]
       .whereType<String>()
       .join(' ')
       .toLowerCase();
@@ -192,6 +205,10 @@ class Item {
         'thicknessCm': thicknessCm,
         'spineColor': spineColor,
         'coverColor': coverColor,
+        'purchasePrice': purchasePrice,
+        'purchaseCurrency': purchasePrice == null ? null : purchaseCurrency,
+        'purchaseDate': purchaseDate == null ? null : isoDate(purchaseDate!),
+        'purchaseStore': purchaseStore,
         'legacyId': legacyId,
       }..removeWhere((_, v) => v == null);
 
@@ -229,6 +246,10 @@ class Item {
         thicknessCm: _cm(m['thicknessCm']),
         spineColor: (m['spineColor'] as num?)?.toInt(),
         coverColor: (m['coverColor'] as num?)?.toInt(),
+        purchasePrice: validPrice(m['purchasePrice']),
+        purchaseCurrency: normalizeCurrency(m['purchaseCurrency']),
+        purchaseDate: _date(m['purchaseDate']),
+        purchaseStore: m['purchaseStore'] as String?,
         legacyId: (m['legacyId'] as num?)?.toInt(),
       );
 

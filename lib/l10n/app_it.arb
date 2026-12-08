@@ -246,6 +246,14 @@
       }
     }
   },
+  "backupDownloaded": "Backup scaricato: {count, plural, =1{1 volume} other{{count} volumi}}. Lo trovi tra i download del browser (di solito nella cartella Download): tienine una copia anche fuori da questo dispositivo.",
+  "@backupDownloaded": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
   "backupFailed": "Backup non riuscito: {error}",
   "@backupFailed": {
     "placeholders": {
@@ -568,6 +576,16 @@
   "fieldLentTo": "Prestato a",
   "changeCover": "Cambia copertina",
   "addCover": "Aggiungi copertina",
+  "deleteCover": "Elimina copertina",
+  "restoreCover": "Rimetti la copertina",
+  "coverDeletedOnSave": "La copertina viene eliminata quando salvi. Puoi aggiungerne un'altra quando vuoi.",
+  "purchaseSection": "Acquisto",
+  "fieldPurchasePrice": "Prezzo di acquisto",
+  "fieldPurchaseDate": "Data di acquisto",
+  "fieldPurchaseStore": "Negozio",
+  "purchaseStoreHelper": "Dove l'hai comprato, anche online",
+  "invalidPrice": "Scrivi un importo, per esempio 12,50",
+  "currency": "Valuta",
   "isbnIsMagazine": "È il codice di una rivista: scegli «Rivista» qui sopra",
   "isbnInvalidDigits": "Codice non valido: controlla le cifre",
   "isbnInvalid": "Il codice ISBN non è valido: controlla le cifre (sono 13, o 10 nei libri più vecchi).",
@@ -715,6 +733,31 @@
   "describeHomeText": "Aggiungi le stanze, poi in ogni stanza i mobili e in ogni mobile i ripiani. Così di ogni libro saprai esattamente dove si trova.",
   "tapShelfCloseUp": "Tocca un ripiano per vederlo da vicino.",
   "shelfMeasuresButton": "Misure e posizione dei ripiani",
+  "shelfMeasures": "{name}: larghezza {width} cm, altezza libera {height} cm",
+  "@shelfMeasures": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      },
+      "width": {
+        "type": "String"
+      },
+      "height": {
+        "type": "String"
+      }
+    }
+  },
+  "shelfMeasuresWidth": "{name}: larghezza {width} cm",
+  "@shelfMeasuresWidth": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      },
+      "width": {
+        "type": "String"
+      }
+    }
+  },
   "leftToRight": "Da sinistra a destra",
   "reorderHelp": "Per cambiare l'ordine trascina un libro dove vuoi: col dito tienilo premuto un attimo, col mouse prendilo e spostalo.",
   "reorderHandleHelp": "Trascina un libro dai puntini a destra per cambiargli posto",
@@ -1194,6 +1237,10 @@
   "bulkMove": "Sposta in un ripiano o luogo",
   "bulkMoveHint": "Vanno in fondo a destra, nell'ordine in cui li hai scelti",
   "bulkSize": "Altezza e spessore",
+  "bulkPurchase": "Dati di acquisto",
+  "bulkPurchaseHint": "Stesso negozio, data o prezzo per tutti",
+  "bulkPurchaseHelp": "Scrivi solo quello che vuoi cambiare: quello che lasci vuoto resta com'è in ogni volume.",
+  "bulkPurchaseClear": "Cancella i dati di acquisto da tutti",
   "bulkLookupSizes": "Cerca le misure nei cataloghi",
   "bulkLookupSizesHint": "Per i libri con ISBN di cui manca l'altezza",
   "bulkAddTag": "Aggiungi un tag",
@@ -1430,23 +1477,23 @@
   "guideItemTitle": "La scheda di un volume",
   "guideItem": "Tocca un libro o una rivista nell'elenco per aprirne la scheda (sugli schermi larghi si apre accanto all'elenco). Qui puoi:\n• dare un voto da 1 a 5 stelle (tocca di nuovo la stessa stella per toglierlo);\n• segnare se l'hai letto, toccando «Da leggere» o «Letto»;\n• metterlo nella «Lista desideri», se è un libro che vorresti avere;\n• vedere dove si trova: il percorso stanza › mobile › ripiano, il posto contando da sinistra, il disegno della libreria con il volume evidenziato e i dorsi del suo ripiano. Tocca un altro dorso per aprire quel volume;\n• cambiargli posto con «Sposta» (o «Indica», se il posto non c'è ancora).\n\nVoto, lettura e lista desideri si salvano subito. In fondo alla scheda ci sono «Modifica», «Duplica» ed «Elimina».",
   "guideEditTitle": "Modificare i dati di un volume",
-  "guideEdit": "Tocca «Modifica» nella scheda di un volume. Oltre a titolo, autori, editore e agli altri dati del libro, puoi indicare:\n• «Collana o serie» e «Genere»;\n• i tag, cioè etichette libere come «da regalare» o «autografato»: scrivi il tag e premi Invio; Katáloga ti propone quelli che hai già usato;\n• «Dove si trova»: tocca «Scegli» e scendi stanza › mobile › ripiano; se un luogo non c'è ancora, puoi crearlo lì;\n• «Posto sul ripiano», contando da sinistra: se lo lasci vuoto, il volume va in fondo;\n• altezza, spessore e colore del dorso (vedi «Dorsi, misure e colori»);\n• «Prestato a»: il nome di chi ha il libro in prestito, che compare nell'elenco e nel filtro «In prestito»;\n• descrizione, note e copertina: con «Aggiungi copertina» scegli un'immagine dal dispositivo.\n\nPremi «Salva» in alto per confermare, o la X per uscire senza salvare.",
+  "guideEdit": "Tocca «Modifica» nella scheda di un volume. Oltre a titolo, autori, editore e agli altri dati del libro, puoi indicare:\n• «Collana o serie» e «Genere»;\n• i tag, cioè etichette libere come «da regalare» o «autografato»: scrivi il tag e premi Invio; Katáloga ti propone quelli che hai già usato;\n• «Dove si trova»: tocca «Scegli» e scendi stanza › mobile › ripiano; se un luogo non c'è ancora, puoi crearlo lì;\n• «Posto sul ripiano», contando da sinistra: se lo lasci vuoto, il volume va in fondo;\n• altezza, spessore e colore del dorso (vedi «Dorsi, misure e colori»);\n• «Prestato a»: il nome di chi ha il libro in prestito, che compare nell'elenco e nel filtro «In prestito»;\n• «Acquisto»: prezzo di acquisto, data di acquisto e negozio (anche online), tutti facoltativi. La valuta si cambia toccando il simbolo accanto al prezzo, la data si sceglie dal calendario e per il negozio Katáloga ti propone quelli che hai già scritto;\n• descrizione, note e copertina: con «Aggiungi copertina» scegli un'immagine dal dispositivo; con «Elimina copertina» la togli (sparisce quando premi «Salva», e fino ad allora puoi rimetterla).\n\nPremi «Salva» in alto per confermare, o la X per uscire senza salvare.",
   "guideDuplicateTitle": "Duplicare un volume, per le collane",
-  "guideDuplicate": "Per inserire in fretta i volumi di una collana o di un'opera in più volumi, apri la scheda di un volume e tocca «Duplica». Si apre un nuovo volume già compilato con i dati in comune: titolo, autori, editore, anno, lingua, formato, collana, genere, tag, posto, misure e colore del dorso. Sullo scaffale va subito a destra dell'originale.\n\nSe nel titolo o nella collana c'è un numero di volume, come «vol. 3», «n. 12» o «tomo II», o un numero in fondo alla collana dopo una virgola («Classici, 12»), passa da solo al successivo; in una rivista passa al successivo il numero.\n\nRestano vuoti ISBN, sottotitolo, copertina, pagine, descrizione, note, voto, lettura, prestito e, per le riviste, la data di uscita. Scrivi o leggi l'ISBN del nuovo volume: con la ricerca online accesa, titolo, autori e anno arrivano dal catalogo. Dopo il salvataggio, «Duplica ancora» prepara subito il volume successivo.",
+  "guideDuplicate": "Per inserire in fretta i volumi di una collana o di un'opera in più volumi, apri la scheda di un volume e tocca «Duplica». Si apre un nuovo volume già compilato con i dati in comune: titolo, autori, editore, anno, lingua, formato, collana, genere, tag, posto, misure, colore del dorso e dati di acquisto. Sullo scaffale va subito a destra dell'originale.\n\nSe nel titolo o nella collana c'è un numero di volume, come «vol. 3», «n. 12» o «tomo II», o un numero in fondo alla collana dopo una virgola («Classici, 12»), passa da solo al successivo; in una rivista passa al successivo il numero.\n\nRestano vuoti ISBN, sottotitolo, copertina, pagine, descrizione, note, voto, lettura, prestito e, per le riviste, la data di uscita. Scrivi o leggi l'ISBN del nuovo volume: con la ricerca online accesa, titolo, autori e anno arrivano dal catalogo. Dopo il salvataggio, «Duplica ancora» prepara subito il volume successivo.",
   "guideSearchTitle": "Cercare e filtrare",
-  "guideSearch": "Nella casella di ricerca, in cima alla Biblioteca, scrivi una o più parole: Katáloga cerca in titolo, sottotitolo, numero, autori, editore, ISBN, ISSN, collana, genere, tag e note, e mostra i volumi che contengono tutte le parole. La X svuota la casella.\n\nSotto la ricerca ci sono i filtri:\n• «Tutti»: tutti i volumi, tranne quelli della lista desideri;\n• «Libri» e «Riviste»;\n• «Da leggere»: quelli non ancora segnati come letti;\n• «In prestito»: quelli prestati a qualcuno;\n• «Desideri»: la lista desideri.\n\nSe usi i tag, il pulsante «Tag» mostra solo i volumi con il tag che scegli; tocca la X sul tag per togliere il filtro. Ricerca, filtri e tag si possono usare insieme.",
+  "guideSearch": "Nella casella di ricerca, in cima alla Biblioteca, scrivi una o più parole: Katáloga cerca in titolo, sottotitolo, numero, autori, editore, ISBN, ISSN, collana, genere, tag, note e negozio, e mostra i volumi che contengono tutte le parole. La X svuota la casella.\n\nSotto la ricerca ci sono i filtri:\n• «Tutti»: tutti i volumi, tranne quelli della lista desideri;\n• «Libri» e «Riviste»;\n• «Da leggere»: quelli non ancora segnati come letti;\n• «In prestito»: quelli prestati a qualcuno;\n• «Desideri»: la lista desideri.\n\nSe usi i tag, il pulsante «Tag» mostra solo i volumi con il tag che scegli; tocca la X sul tag per togliere il filtro. Ricerca, filtri e tag si possono usare insieme.",
   "guideBulkTitle": "Modificare più volumi insieme",
-  "guideBulk": "Nella Biblioteca tocca «Seleziona», oppure tieni premuto un volume, e tocca i volumi da scegliere. «Seleziona tutti» sceglie tutti quelli che vedi nell'elenco: puoi prima cercare o filtrare. Poi tocca «Modifica» in basso e scegli cosa fare:\n• «Sposta in un ripiano o luogo»: i volumi vanno in fondo a destra, nell'ordine in cui li hai scelti;\n• «Colore del dorso» e «Altezza e spessore»;\n• «Cerca le misure nei cataloghi», per i libri con ISBN di cui manca l'altezza;\n• «Aggiungi un tag» o «Togli un tag»;\n• «Segna come letti» o «Segna come da leggere»;\n• «Elimina», che non si può annullare.\n\nPer uscire dalla selezione tocca la X in alto (o premi Esc).",
+  "guideBulk": "Nella Biblioteca tocca «Seleziona», oppure tieni premuto un volume, e tocca i volumi da scegliere. «Seleziona tutti» sceglie tutti quelli che vedi nell'elenco: puoi prima cercare o filtrare. Poi tocca «Modifica» in basso e scegli cosa fare:\n• «Sposta in un ripiano o luogo»: i volumi vanno in fondo a destra, nell'ordine in cui li hai scelti;\n• «Colore del dorso» e «Altezza e spessore»;\n• «Cerca le misure nei cataloghi», per i libri con ISBN di cui manca l'altezza;\n• «Dati di acquisto»: lo stesso negozio, la stessa data o lo stesso prezzo per tutti (quello che lasci vuoto non cambia), oppure «Cancella i dati di acquisto da tutti»;\n• «Aggiungi un tag» o «Togli un tag»;\n• «Segna come letti» o «Segna come da leggere»;\n• «Elimina», che non si può annullare.\n\nPer uscire dalla selezione tocca la X in alto (o premi Esc).",
   "guidePlacesTitle": "Descrivere la casa: stanze, mobili e ripiani",
   "guidePlaces": "Nella sezione «Scaffali» si scende di livello: stanza › mobile › ripiano. Il pulsante in basso a destra aggiunge quello che serve dove ti trovi: all'inizio le stanze («Aggiungi stanza»), poi in ogni stanza i mobili.\n\nQuando aggiungi un mobile, scegli che cos'è:\n• «Libreria»: un mobile con colonne e ripiani; indica quante colonne e quanti ripiani ha, e le misure di massima;\n• «Mensole»: mensole appese a una parete, senza un mobile intorno;\n• «Altro»: una scatola, un armadio o un altro luogo, senza disegno.\n\nPer librerie e mensole si apre subito la schermata delle misure: per ogni ripiano la larghezza, l'altezza libera sopra il piano e la posizione (da sinistra o da destra, e da terra), in centimetri. Il ripiano su cui stai scrivendo è evidenziato nel disegno. Puoi aggiungere o togliere ripiani e, per una libreria ad angolo, «Aggiungi un lato ad angolo». Le misure si cambiano quando vuoi con «Misure e posizione dei ripiani».\n\nIl menu ⋮ accanto al nome di un luogo serve a rinominarlo, a cambiarne le misure (o a disegnarlo come libreria, se è un «Altro») e a eliminarlo. Eliminando un luogo si eliminano anche quelli che contiene; i volumi che c'erano passano al luogo di sopra, o restano senza posizione se elimini una stanza. Il percorso sotto il titolo ti riporta ai livelli di sopra.",
   "guideBookcaseTitle": "La libreria disegnata e il ripiano da vicino",
-  "guideBookcase": "Aprendo una libreria o un gruppo di mensole vedi il disegno in scala, con i dorsi dei volumi sui ripiani. In una libreria ad angolo puoi passare dalla vista dell'angolo com'è a quella con i lati aperti, uno accanto all'altro. Tocca un dorso per aprire il volume, oppure un ripiano per vederlo da vicino.\n\nNel ripiano da vicino ci sono i dorsi in fila, le impostazioni del ripiano e l'elenco «Da sinistra a destra». Le impostazioni sono:\n• «Ripiano pieno»: accendilo se i libri registrati occupano davvero tutta la larghezza del ripiano. Nel disegno i dorsi si allargano fino a riempirlo, e Katáloga impara quanto sono spessi i tuoi libri: la taratura vale poi per il disegno di tutti i ripiani;\n• «Libri allineati»: a sinistra, al centro o a destra.",
+  "guideBookcase": "Aprendo una libreria o un gruppo di mensole vedi il disegno in scala, con i dorsi dei volumi sui ripiani. In una libreria ad angolo puoi passare dalla vista dell'angolo com'è a quella con i lati aperti, uno accanto all'altro. Tocca un dorso per aprire il volume, oppure un ripiano per vederlo da vicino.\n\nNel ripiano da vicino, sotto il disegno della libreria con il ripiano evidenziato, ci sono le sue misure: larghezza e altezza libera sopra il piano (per una mensola senza niente sopra, solo la larghezza). Le stesse misure le vedi quando scegli il ripiano di un libro in «Modifica». Poi ci sono i dorsi in fila, le impostazioni del ripiano e l'elenco «Da sinistra a destra». Le impostazioni sono:\n• «Ripiano pieno»: accendilo se i libri registrati occupano davvero tutta la larghezza del ripiano. Nel disegno i dorsi si allargano fino a riempirlo, e Katáloga impara quanto sono spessi i tuoi libri: la taratura vale poi per il disegno di tutti i ripiani;\n• «Libri allineati»: a sinistra, al centro o a destra.",
   "guideMoveTitle": "Spostare i libri trascinandoli",
   "guideMove": "Puoi cambiare l'ordine dei libri, e spostarli da un ripiano all'altro, trascinandoli: col dito tieni premuto il libro un attimo e poi muovilo, col mouse prendilo e spostalo.\n• Sullo stesso ripiano: nel ripiano da vicino trascina un dorso, o una riga dell'elenco «Da sinistra a destra», nel punto in cui deve stare. Dai puntini a destra della riga si trascina subito, anche col dito.\n• Su un altro ripiano: nel disegno della libreria trascina il dorso sul nuovo ripiano; dal ripiano da vicino, trascinalo sul disegno in alto.\n\nQuando un libro cambia ripiano compare «Annulla», per rimetterlo dov'era. Per spostare molti libri insieme vedi «Modificare più volumi insieme»; per portarne uno in un altro mobile o in un'altra stanza usa «Sposta» nella sua scheda.",
   "guideSpinesTitle": "Dorsi, misure e colori",
   "guideSpines": "Nei disegni ogni dorso è alto e spesso come il libro vero. Se le misure non si conoscono, Katáloga le stima: l'altezza è uguale per tutti i libri (21 cm, 28 per le riviste) e lo spessore dipende dal numero di pagine, se lo conosci. Le misure puoi scriverle tu in «Modifica» (altezza e spessore in centimetri), oppure arrivano dai cataloghi con la ricerca per ISBN. Per i libri che hai già, usa «Cerca le misure nei cataloghi» (vedi «Modificare più volumi insieme»).\n\nSe c'è la copertina, il colore del dorso è preso da lì («Automatico»). Puoi sceglierne un altro in «Modifica», alla voce «Colore del dorso», oppure per più volumi insieme.",
   "guideBackupTitle": "Backup e ripristino",
-  "guideBackup": "I tuoi dati stanno su questo dispositivo. Per non perderli salva spesso un backup con ⋮ › Salva un backup: è un file .zip con tutti i libri, le riviste, i luoghi e le copertine. Scegli dove salvarlo (dal sito, il browser lo scarica) e tienine una copia anche fuori dal dispositivo, per esempio su una chiavetta o nel cloud. Quando ci sono modifiche non ancora salvate in un backup, in cima alla Biblioteca compare un promemoria con il pulsante «Salva backup».\n\nPer tornare a un backup usa ⋮ › Ripristina da un backup e scegli il file .zip. Katáloga ti mostra cosa contiene e chiede conferma, perché il ripristino sostituisce tutto quello che c'è ora nell'app.\n\nCon un backup puoi anche portare la biblioteca su un altro dispositivo, o dal sito all'app Android e viceversa. Il backup automatico di Android non copia Katáloga: per passare a un nuovo dispositivo usa un backup di Katáloga o la sincronizzazione con Google Drive.",
+  "guideBackup": "I tuoi dati stanno su questo dispositivo. Per non perderli salva spesso un backup con ⋮ › Salva un backup: è un file .zip con tutti i libri, le riviste, i luoghi e le copertine. Scegli dove salvarlo (dal sito, il browser lo scarica tra i download) e tienine una copia anche fuori dal dispositivo, per esempio su una chiavetta o nel cloud. Quando ci sono modifiche non ancora salvate in un backup, in cima alla Biblioteca compare un promemoria con il pulsante «Salva backup»: appena il backup è salvato, sparisce.\n\nPer tornare a un backup usa ⋮ › Ripristina da un backup e scegli il file .zip. Katáloga ti mostra cosa contiene e chiede conferma, perché il ripristino sostituisce tutto quello che c'è ora nell'app.\n\nCon un backup puoi anche portare la biblioteca su un altro dispositivo, o dal sito all'app Android e viceversa. Il backup automatico di Android non copia Katáloga: per passare a un nuovo dispositivo usa un backup di Katáloga o la sincronizzazione con Google Drive.",
   "guideSyncTitle": "Sincronizzazione con Google Drive",
   "guideSync": "Per avere la stessa biblioteca su tutti i tuoi dispositivi, apri ⋮ › Sincronizzazione nel cloud e tocca «Collega Google Drive»: scegli il tuo account Google e consenti l'accesso ai file creati da Katáloga. La biblioteca viene copiata nel tuo Drive, in una cartella «Katáloga»; Katáloga non vede gli altri tuoi file.\n\nDa quel momento si sincronizza da sola: all'apertura, pochi secondi dopo ogni modifica e quando torni nell'app. La nuvola in alto nella Biblioteca mostra se è tutto sincronizzato; toccandola apri la pagina della sincronizzazione. Nel browser Google chiede conferma una volta ogni ora: quando serve, la nuvola si colora e basta toccarla.\n\nSugli altri dispositivi collega lo stesso account Google. Se lì c'è già una biblioteca diversa, Katáloga ti chiede se unire le due (consigliato), usare quella del Drive o quella del dispositivo. Se cambi lo stesso libro su due dispositivi, le modifiche si uniscono. Se nel Drive mancano molti volumi che sul dispositivo ci sono, Katáloga ti chiede cosa fare prima di toglierli.\n\nPuoi scollegare il Drive quando vuoi, dalla stessa pagina: i libri restano sia sul dispositivo sia nel Drive.",
   "guideImportTitle": "Importare da un'altra app",

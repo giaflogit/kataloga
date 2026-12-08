@@ -98,6 +98,20 @@ class _BookcaseViewState extends State<BookcaseView> {
         onDropItem: widget.onDropItem,
       );
 
+  /// Le misure del ripiano (o della mensola) evidenziato, cioè scelto:
+  /// larghezza e altezza libera; per una mensola senza niente sopra solo la
+  /// larghezza. Null se non ce n'è uno evidenziato.
+  String? _highlightedShelfMeasures(AppLocalizations t) {
+    final shelf = widget.library.location(widget.highlightShelfId);
+    if (shelf == null || shelf.parentId != widget.bookcase.id) return null;
+    final spec = widget.library.shelfSpec(shelf);
+    if (spec == null) return null;
+    final side = widget.bookcase.sides?.where((s) => s.shelves.contains(spec)).firstOrNull;
+    return side != null && side.openAbove(spec)
+        ? t.shelfMeasuresWidth(shelf.label, t.cm(spec.widthCm))
+        : t.shelfMeasures(shelf.label, t.cm(spec.widthCm), t.cm(spec.heightCm));
+  }
+
   @override
   Widget build(BuildContext context) {
     final sides = widget.bookcase.sides ?? const <BookcaseSide>[];
@@ -163,6 +177,17 @@ class _BookcaseViewState extends State<BookcaseView> {
           ),
         ),
         const SizedBox(height: 6),
+        if (_highlightedShelfMeasures(t) case final measures?)
+          Padding(
+            padding: const EdgeInsets.only(bottom: 2),
+            child: Row(mainAxisSize: MainAxisSize.min, children: [
+              Icon(Icons.straighten, size: 18, color: Theme.of(context).colorScheme.primary),
+              const SizedBox(width: 6),
+              Flexible(
+                child: Text(measures, textAlign: TextAlign.center, style: Theme.of(context).textTheme.bodyMedium),
+              ),
+            ]),
+          ),
         Text(
           [for (final side in sides) '${side.widthCm.round()} × ${side.heightCm.round()} cm'].join(' + ') +
               (sides.length > 1 && !corner ? ' · ${t.sidesOpenNote}' : ''),

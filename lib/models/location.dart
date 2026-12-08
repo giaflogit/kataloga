@@ -101,6 +101,15 @@ class BookcaseSide {
     }
   }
 
+  /// true se sopra [s] non c'è niente che ne limiti l'altezza: una mensola
+  /// a parete senza mensole sopra e senza un'altezza indicata (quella che
+  /// ha è solo una stima, [wallShelfDefaultHeightCm]).
+  bool openAbove(ShelfSpec s) =>
+      !framed &&
+      s.autoHeight &&
+      !shelves.any((o) =>
+          !identical(o, s) && o.yCm > s.yCm + 0.5 && o.xCm < s.xCm + s.widthCm && o.xCm + o.widthCm > s.xCm);
+
   BookcaseSide copy() =>
       BookcaseSide(widthCm: widthCm, heightCm: heightCm, framed: framed, shelves: [for (final s in shelves) s.copy()]);
 

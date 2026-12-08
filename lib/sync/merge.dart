@@ -41,7 +41,7 @@ enum FirstSyncChoice {
 /// quelli che ha solo il dispositivo.
 SyncSnapshot mergeSnapshots(SyncSnapshot base, SyncSnapshot local, SyncSnapshot remote) {
   final merged = SyncSnapshot(
-    items: _mergeRecords(base.items, local.items, remote.items),
+    items: _mergeRecords(base.items, local.items, remote.items, items: true),
     locations: _mergeRecords(base.locations, local.locations, remote.locations),
   );
   repairReferences(merged, [local, remote, base]);
@@ -51,11 +51,19 @@ SyncSnapshot mergeSnapshots(SyncSnapshot base, SyncSnapshot local, SyncSnapshot 
 Map<String, SyncRecord> _mergeRecords(
   Map<String, SyncRecord> base,
   Map<String, SyncRecord> local,
-  Map<String, SyncRecord> remote,
-) {
+  Map<String, SyncRecord> remote, {
+  bool items = false,
+}) {
   final out = <String, SyncRecord>{};
   for (final uid in {...base.keys, ...local.keys, ...remote.keys}) {
-    final b = base[uid], l = local[uid], r = remote[uid];
+    final b = base[uid];
+    var l = local[uid], r = remote[uid];
+    // Un volume scritto da un'app più vecchia non ha i campi che non
+    // conosceva: non vuol dire che li abbia tolti.
+    if (items) {
+      if (l != null) l = withFieldsFrom(l, b);
+      if (r != null) r = withFieldsFrom(r, b);
+    }
     SyncRecord? result;
     if (l == null && r == null) {
       result = null;
@@ -63,9 +71,9 @@ Map<String, SyncRecord> _mergeRecords(
       result = (l != null && r != null) ? _combine(prefer: r, other: l) : (l ?? r);
     } else if (l == null) {
       // Eliminato qui: resta solo se nel frattempo nel cloud è stato cambiato.
-      result = deepEquals(r, b) ? null : r;
+      result = sameContent(r, b) ? null : r;
     } else if (r == null) {
-      result = deepEquals(l, b) ? null : l;
+      result = sameContent(l, b) ? null : l;
     } else {
       result = _mergeFields(b, l, r);
     }

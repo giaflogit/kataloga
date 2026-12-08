@@ -29,10 +29,12 @@ import '../lookup/online_lookup.dart';
 import '../models/book_size.dart';
 import '../models/duplicate.dart';
 import '../models/item.dart';
+import '../models/purchase.dart';
 import 'bookcase_view.dart';
 import 'item_cover.dart';
 import 'online_consent.dart';
 import 'place_picker.dart';
+import 'purchase_fields.dart';
 import 'scan_code.dart';
 import 'spine_style.dart';
 import 'tag_editor.dart';
@@ -58,7 +60,10 @@ Future<Item?> editItem(BuildContext context, Library library, Item? item,
   );
 }
 
-enum _F { title, subtitle, authors, publisher, isbn, published, pages, language, format, series, genre, issueNumber, issn, loanedTo, description, notes, position, height, thickness }
+enum _F {
+  title, subtitle, authors, publisher, isbn, published, pages, language, format, series, genre, issueNumber, issn,
+  loanedTo, description, notes, position, height, thickness, price, store,
+}
 
 class ItemForm extends StatefulWidget {
   const ItemForm({
@@ -103,7 +108,15 @@ class _ItemFormState extends State<ItemForm> {
   late int? _locationId = _item.locationId;
   late List<String> _tags = [..._item.tags];
   late int? _spineColor = _item.spineColor;
+  late String _currency = _item.purchaseCurrency ??
+      defaultCurrency(widget.library.items.where((i) => i.purchasePrice != null).map((i) => i.purchaseCurrency),
+          deviceLocale: View.of(context).platformDispatcher.locale);
+  late DateTime? _purchaseDate = _item.purchaseDate;
+  final _storeFocus = FocusNode();
   Uint8List? _newCover;
+
+  /// L'utente ha tolto la copertina: si toglie davvero quando salva.
+  bool _removeCover = false;
   bool _saving = false;
 
   /// Ricerca nei cataloghi online: in corso, ultimo ISBN cercato e risultato.
@@ -155,6 +168,8 @@ class _ItemFormState extends State<ItemForm> {
           _F.position => b.shelfPosition?.toString(),
           _F.height => b.heightCm == null ? null : tr.cm(b.heightCm!),
           _F.thickness => b.thicknessCm == null ? null : tr.cm(b.thicknessCm!),
+          _F.price => b.purchasePrice == null ? null : priceInput(b.purchasePrice!, tr.localeName),
+          _F.store => b.purchaseStore,
         };
     _c = {for (final f in _F.values) f: TextEditingController(text: text(f))};
     if (widget.copyOf != null) {
@@ -177,6 +192,7 @@ class _ItemFormState extends State<ItemForm> {
       c.dispose();
     }
     _isbnFocus.dispose();
+    _storeFocus.dispose();
     super.dispose();
   }
 
@@ -296,7 +312,36 @@ class _ItemFormState extends State<ItemForm> {
       _snack(context.l10n.notAnImage);
       return;
     }
-    setState(() => _newCover = bytes);
+    setState(() {
+      _newCover = bytes;
+      _removeCover = false;
+    });
+  }
+
+  /// Il volume ha una copertina (quella salvata o una nuova appena scelta).
+  bool get _showsCover => _newCover != null || (_item.hasCover && !_removeCover);
+
+  void _deleteCover() => setState(() {
+        _newCover = null;
+        _removeCover = _item.hasCover;
+      });
+
+  String? _validatePrice(String? s) =>
+      (s ?? '').trim().isEmpty || parsePrice(s) != null ? null : context.l10n.invalidPrice;
+
+  Future<void> _pickPurchaseDate() async {
+    final now = DateTime.now();
+    final today = DateTime(now.year, now.month, now.day);
+    final initial = _purchaseDate ?? today;
+    final picked = await showDatePicker(
+      context: context,
+      // Una data salvata nel futuro (per esempio da un altro dispositivo) non blocca il calendario.
+      initialDate: initial.isAfter(today) ? today : initial,
+      firstDate: initial.year < 1800 ? DateTime(initial.year) : DateTime(1800),
+      lastDate: today,
+      helpText: context.l10n.fieldPurchaseDate,
+    );
+    if (picked != null) setState(() => _purchaseDate = picked);
   }
 
   Future<void> _save() async {
@@ -324,9 +369,13 @@ class _ItemFormState extends State<ItemForm> {
       ..notes = _v(_F.notes)
       ..heightCm = parseCm(_v(_F.height))
       ..thicknessCm = parseCm(_v(_F.thickness))
-      ..spineColor = _spineColor;
+      ..spineColor = _spineColor
+      ..purchasePrice = parsePrice(_v(_F.price))
+      ..purchaseCurrency = parsePrice(_v(_F.price)) == null ? null : _currency
+      ..purchaseDate = _purchaseDate
+      ..purchaseStore = _v(_F.store);
     final library = widget.library;
-    final saved = await library.save(_item, cover: _newCover);
+    final saved = await library.save(_item, cover: _newCover, removeCover: _removeCover && _newCover == null);
     var position = int.tryParse(_v(_F.position) ?? '');
     // Su un ripiano nuovo, senza un posto indicato, il volume va in fondo a destra.
     if (position == null && _locationId != null && _locationId != widget.item?.locationId) {
@@ -523,35 +572,74 @@ class _ItemFormState extends State<ItemForm> {
           ),
           SpineColorPicker(
             value: _spineColor,
-            automatic: Color(_item.hasCover && _newCover == null && _item.coverColor != null
+            automatic: Color(_item.hasCover && !_removeCover && _newCover == null && _item.coverColor != null
                 ? _item.coverColor!
                 : spineColorOf(Item(title: _c[_F.title]!.text)).toARGB32()),
             onChanged: (c) => setState(() => _spineColor = c),
           ),
           const SizedBox(height: 16),
+          Text(t.purchaseSection, style: Theme.of(context).textTheme.titleMedium),
+          const SizedBox(height: 8),
+          _pair(
+            _field(_F.price, t.fieldPurchasePrice,
+                keyboard: const TextInputType.numberWithOptions(decimal: true),
+                validator: _validatePrice,
+                suffix: CurrencyButton(
+                  value: _currency,
+                  onChanged: (c) => setState(() => _currency = c),
+                )),
+            PurchaseDateField(
+              date: _purchaseDate,
+              onTap: _pickPurchaseDate,
+              onClear: () => setState(() => _purchaseDate = null),
+            ),
+          ),
+          StoreField(
+            controller: _c[_F.store]!,
+            focusNode: _storeFocus,
+            stores: widget.library.purchaseStores,
+          ),
+          const SizedBox(height: 8),
           _field(_F.loanedTo, t.fieldLentTo),
           _field(_F.description, t.fieldDescription, lines: 3),
           _field(_F.notes, t.fieldNotes, lines: 3),
-          Row(children: [
+          Wrap(spacing: 8, runSpacing: 8, crossAxisAlignment: WrapCrossAlignment.center, children: [
             if (_newCover != null)
               Padding(
-                padding: const EdgeInsets.only(right: 12),
+                padding: const EdgeInsets.only(right: 4),
                 child: ClipRRect(
                   borderRadius: BorderRadius.circular(3),
                   child: Image.memory(_newCover!, width: 56, height: 83, fit: BoxFit.cover),
                 ),
               )
-            else if (_item.hasCover && _item.id != null)
+            else if (_showsCover && _item.id != null)
               Padding(
-                padding: const EdgeInsets.only(right: 12),
+                padding: const EdgeInsets.only(right: 4),
                 child: ItemCover(library: widget.library, item: _item, width: 56),
               ),
             OutlinedButton.icon(
               onPressed: _pickCover,
               icon: const Icon(Icons.image_outlined),
-              label: Text(_newCover != null || _item.hasCover ? t.changeCover : t.addCover),
+              label: Text(_showsCover ? t.changeCover : t.addCover),
             ),
+            if (_showsCover)
+              TextButton.icon(
+                onPressed: _deleteCover,
+                icon: const Icon(Icons.hide_image_outlined),
+                label: Text(t.deleteCover),
+              )
+            else if (_removeCover)
+              TextButton.icon(
+                onPressed: () => setState(() => _removeCover = false),
+                icon: const Icon(Icons.undo),
+                label: Text(t.restoreCover),
+              ),
           ]),
+          if (_removeCover && _newCover == null)
+            Padding(
+              padding: const EdgeInsets.only(top: 8),
+              child: Text(t.coverDeletedOnSave, style: Theme.of(context).textTheme.bodySmall),
+            ),
         ]),
       ),
     );

@@ -369,6 +369,17 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
+  String backupDownloaded(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count items',
+      one: '1 item',
+    );
+    return 'Backup downloaded: $_temp0. You\'ll find it among your browser\'s downloads (usually in the Downloads folder): keep a copy outside this device too.';
+  }
+
+  @override
   String backupFailed(String error) {
     return 'Backup failed: $error';
   }
@@ -820,6 +831,37 @@ class AppLocalizationsEn extends AppLocalizations {
   String get addCover => 'Add cover';
 
   @override
+  String get deleteCover => 'Remove cover';
+
+  @override
+  String get restoreCover => 'Put the cover back';
+
+  @override
+  String get coverDeletedOnSave =>
+      'The cover is removed when you save. You can add another one whenever you like.';
+
+  @override
+  String get purchaseSection => 'Purchase';
+
+  @override
+  String get fieldPurchasePrice => 'Purchase price';
+
+  @override
+  String get fieldPurchaseDate => 'Purchase date';
+
+  @override
+  String get fieldPurchaseStore => 'Shop';
+
+  @override
+  String get purchaseStoreHelper => 'Where you bought it, online too';
+
+  @override
+  String get invalidPrice => 'Enter an amount, for example 12.50';
+
+  @override
+  String get currency => 'Currency';
+
+  @override
   String get isbnIsMagazine =>
       'This is a magazine code: choose \"Magazine\" above';
 
@@ -1056,6 +1098,16 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get shelfMeasuresButton => 'Shelf measurements and positions';
+
+  @override
+  String shelfMeasures(String name, String width, String height) {
+    return '$name: $width cm wide, $height cm clear height';
+  }
+
+  @override
+  String shelfMeasuresWidth(String name, String width) {
+    return '$name: $width cm wide';
+  }
 
   @override
   String get leftToRight => 'From left to right';
@@ -1760,6 +1812,19 @@ class AppLocalizationsEn extends AppLocalizations {
   String get bulkSize => 'Height and thickness';
 
   @override
+  String get bulkPurchase => 'Purchase details';
+
+  @override
+  String get bulkPurchaseHint => 'Same shop, date or price for all';
+
+  @override
+  String get bulkPurchaseHelp =>
+      'Fill in only what you want to change: whatever you leave empty stays as it is in each item.';
+
+  @override
+  String get bulkPurchaseClear => 'Clear the purchase details from all';
+
+  @override
   String get bulkLookupSizes => 'Look up sizes in the catalogues';
 
   @override
@@ -2109,28 +2174,28 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get guideEdit =>
-      'Tap “Edit” on an item\'s page. Besides title, authors, publisher and the other details of the book, you can set:\n• “Series” and “Genre”;\n• tags, free labels like “to give away” or “signed”: type the tag and press Enter; Katáloga suggests the ones you have already used;\n• “Where it is”: tap “Choose” and go down room › furniture › shelf; if a place doesn\'t exist yet, you can create it there;\n• “Position on the shelf”, counting from the left: if you leave it empty, the item goes at the end;\n• height, thickness and spine colour (see “Spines, sizes and colours”);\n• “Lent to”: the name of the person who has borrowed the book, shown in the list and in the “On loan” filter;\n• description, notes and cover: with “Add cover” you choose a picture from your device.\n\nPress “Save” at the top to confirm, or the X to leave without saving.';
+      'Tap “Edit” on an item\'s page. Besides title, authors, publisher and the other details of the book, you can set:\n• “Series” and “Genre”;\n• tags, free labels like “to give away” or “signed”: type the tag and press Enter; Katáloga suggests the ones you have already used;\n• “Where it is”: tap “Choose” and go down room › furniture › shelf; if a place doesn\'t exist yet, you can create it there;\n• “Position on the shelf”, counting from the left: if you leave it empty, the item goes at the end;\n• height, thickness and spine colour (see “Spines, sizes and colours”);\n• “Lent to”: the name of the person who has borrowed the book, shown in the list and in the “On loan” filter;\n• “Purchase”: purchase price, purchase date and shop (online too), all optional. Change the currency by tapping the symbol next to the price, pick the date from the calendar; for the shop Katáloga suggests the ones you have already entered;\n• description, notes and cover: with “Add cover” you choose a picture from your device; with “Remove cover” you take it away (it goes when you press “Save”, and until then you can put it back).\n\nPress “Save” at the top to confirm, or the X to leave without saving.';
 
   @override
   String get guideDuplicateTitle => 'Duplicating an item, for series';
 
   @override
   String get guideDuplicate =>
-      'To quickly add the volumes of a series or of a work in several volumes, open the page of one volume and tap “Duplicate”. A new item opens, already filled in with the shared details: title, authors, publisher, year, language, format, series, genre, tags, place, sizes and spine colour. On the shelf it goes right after the original.\n\nIf the title or the series contains a volume number, like “vol. 3”, “no. 12” or “Book II”, or a number after a comma at the end of the series (“Classics, 12”), it moves on to the next one by itself; in a magazine the issue number moves on.\n\nISBN, subtitle, cover, pages, description, notes, rating, read, loan and, for magazines, the issue date are left empty. Type or scan the ISBN of the new volume: with online search on, title, authors and year come from the catalogue. After saving, “Duplicate again” prepares the next volume straight away.';
+      'To quickly add the volumes of a series or of a work in several volumes, open the page of one volume and tap “Duplicate”. A new item opens, already filled in with the shared details: title, authors, publisher, year, language, format, series, genre, tags, place, sizes, spine colour and purchase details. On the shelf it goes right after the original.\n\nIf the title or the series contains a volume number, like “vol. 3”, “no. 12” or “Book II”, or a number after a comma at the end of the series (“Classics, 12”), it moves on to the next one by itself; in a magazine the issue number moves on.\n\nISBN, subtitle, cover, pages, description, notes, rating, read, loan and, for magazines, the issue date are left empty. Type or scan the ISBN of the new volume: with online search on, title, authors and year come from the catalogue. After saving, “Duplicate again” prepares the next volume straight away.';
 
   @override
   String get guideSearchTitle => 'Searching and filtering';
 
   @override
   String get guideSearch =>
-      'In the search box at the top of the Library, type one or more words: Katáloga searches title, subtitle, issue number, authors, publisher, ISBN, ISSN, series, genre, tags and notes, and shows the items that contain all the words. The X clears the box.\n\nBelow the search box there are the filters:\n• “All”: all items except those on the wishlist;\n• “Books” and “Magazines”;\n• “To read”: those not yet marked as read;\n• “On loan”: those lent to someone;\n• “Wishlist”: the wishlist.\n\nIf you use tags, the “Tags” button shows only the items with the tag you choose; tap the X on the tag to remove the filter. Search, filters and tags can be used together.';
+      'In the search box at the top of the Library, type one or more words: Katáloga searches title, subtitle, issue number, authors, publisher, ISBN, ISSN, series, genre, tags, notes and shop, and shows the items that contain all the words. The X clears the box.\n\nBelow the search box there are the filters:\n• “All”: all items except those on the wishlist;\n• “Books” and “Magazines”;\n• “To read”: those not yet marked as read;\n• “On loan”: those lent to someone;\n• “Wishlist”: the wishlist.\n\nIf you use tags, the “Tags” button shows only the items with the tag you choose; tap the X on the tag to remove the filter. Search, filters and tags can be used together.';
 
   @override
   String get guideBulkTitle => 'Editing several items at once';
 
   @override
   String get guideBulk =>
-      'In the Library tap “Select”, or press and hold an item, then tap the items you want. “Select all” picks all those you see in the list, so you can search or filter first. Then tap “Edit” at the bottom and choose what to do:\n• “Move to a shelf or place”: the items go at the right end, in the order you picked them;\n• “Spine colour” and “Height and thickness”;\n• “Look up sizes in the catalogues”, for books with an ISBN but no height;\n• “Add a tag” or “Remove a tag”;\n• “Mark as read” or “Mark as to read”;\n• “Delete”, which cannot be undone.\n\nTo stop selecting, tap the X at the top (or press Esc).';
+      'In the Library tap “Select”, or press and hold an item, then tap the items you want. “Select all” picks all those you see in the list, so you can search or filter first. Then tap “Edit” at the bottom and choose what to do:\n• “Move to a shelf or place”: the items go at the right end, in the order you picked them;\n• “Spine colour” and “Height and thickness”;\n• “Look up sizes in the catalogues”, for books with an ISBN but no height;\n• “Purchase details”: the same shop, date or price for all of them (whatever you leave empty doesn\'t change), or “Clear the purchase details from all”;\n• “Add a tag” or “Remove a tag”;\n• “Mark as read” or “Mark as to read”;\n• “Delete”, which cannot be undone.\n\nTo stop selecting, tap the X at the top (or press Esc).';
 
   @override
   String get guidePlacesTitle =>
@@ -2146,7 +2211,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get guideBookcase =>
-      'When you open a bookcase or a set of wall shelves you see its drawing to scale, with the spines of the items on the shelves. In a corner bookcase you can switch between the corner as it is and the sides opened out, next to each other. Tap a spine to open the item, or a shelf to see it up close.\n\nThe shelf close-up shows the spines in a row, the shelf settings and the “From left to right” list. The settings are:\n• “Full shelf”: turn it on if the books you have recorded really take up the whole width of the shelf. In the drawing the spines widen to fill it, and Katáloga learns how thick your books are: the calibration is then used in the drawing of every shelf;\n• “Books aligned”: left, centre or right.';
+      'When you open a bookcase or a set of wall shelves you see its drawing to scale, with the spines of the items on the shelves. In a corner bookcase you can switch between the corner as it is and the sides opened out, next to each other. Tap a spine to open the item, or a shelf to see it up close.\n\nIn the shelf close-up, under the drawing of the bookcase with the shelf highlighted, you see its measurements: width and clear height above it (for a wall shelf with nothing above, only the width). You see the same measurements when you choose a book\'s shelf in “Edit”. Then come the spines in a row, the shelf settings and the “From left to right” list. The settings are:\n• “Full shelf”: turn it on if the books you have recorded really take up the whole width of the shelf. In the drawing the spines widen to fill it, and Katáloga learns how thick your books are: the calibration is then used in the drawing of every shelf;\n• “Books aligned”: left, centre or right.';
 
   @override
   String get guideMoveTitle => 'Moving books by dragging';
@@ -2167,7 +2232,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get guideBackup =>
-      'Your data is stored on this device. To avoid losing it, save a backup often with ⋮ › Save a backup: it\'s a .zip file with all the books, magazines, places and covers. Choose where to save it (on the website, the browser downloads it) and keep a copy off the device too, for example on a USB stick or in the cloud. When there are changes not yet saved in a backup, a reminder with a “Save backup” button appears at the top of the Library.\n\nTo go back to a backup use ⋮ › Restore from a backup and choose the .zip file. Katáloga shows you what it contains and asks you to confirm, because restoring replaces everything currently in the app.\n\nWith a backup you can also move your library to another device, or from the website to the Android app and back. Android\'s automatic backup does not copy Katáloga: to move to a new device, use a Katáloga backup or sync with Google Drive.';
+      'Your data is stored on this device. To avoid losing it, save a backup often with ⋮ › Save a backup: it\'s a .zip file with all the books, magazines, places and covers. Choose where to save it (on the website, the browser puts it among your downloads) and keep a copy off the device too, for example on a USB stick or in the cloud. When there are changes not yet saved in a backup, a reminder with a “Save backup” button appears at the top of the Library: it goes away as soon as the backup is saved.\n\nTo go back to a backup use ⋮ › Restore from a backup and choose the .zip file. Katáloga shows you what it contains and asks you to confirm, because restoring replaces everything currently in the app.\n\nWith a backup you can also move your library to another device, or from the website to the Android app and back. Android\'s automatic backup does not copy Katáloga: to move to a new device, use a Katáloga backup or sync with Google Drive.';
 
   @override
   String get guideSyncTitle => 'Sync with Google Drive';

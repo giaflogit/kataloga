@@ -23,27 +23,50 @@ import '../data/backup.dart';
 import '../data/library.dart';
 import '../l10n/l10n.dart';
 
+/// Salva [bytes] come file di backup e dice se il salvataggio è andato a
+/// buon fine (false: l'utente ha rinunciato).
+typedef SaveBackupFile = Future<bool> Function(Uint8List bytes, {required String dialogTitle, required bool web});
+
 /// Salva tutta la biblioteca in un file .zip scelto dall'utente.
-Future<void> saveBackup(BuildContext context, Library library) async {
+///
+/// [web] e [saveFile] servono alle prove (sito o app, e il salvataggio vero).
+Future<void> saveBackup(BuildContext context, Library library, {bool web = kIsWeb, SaveBackupFile? saveFile}) async {
   final messenger = ScaffoldMessenger.of(context);
   final t = context.l10n;
   try {
     final bytes = await buildBackup(library);
-    final saved = await FilePicker.saveFile(
-      dialogTitle: t.backupWhere,
-      fileName: backupFileName(),
-      bytes: bytes,
-      mimeType: 'application/zip',
-    );
-    if (saved == null) return;
+    final saved = await (saveFile ?? _saveBackupFile)(bytes, dialogTitle: t.backupWhere, web: web);
+    if (!saved) return;
     await library.markBackedUp();
+    final count = library.items.length;
     messenger.showSnackBar(SnackBar(
-      content: Text(t.backupSaved(library.items.length)),
+      content: Text(web ? t.backupDownloaded(count) : t.backupSaved(count)),
     ));
   } catch (e) {
     messenger.showSnackBar(SnackBar(content: Text(t.backupFailed('$e'))));
   }
 }
+
+Future<bool> _saveBackupFile(Uint8List bytes, {required String dialogTitle, required bool web}) async {
+  final saved = await FilePicker.saveFile(
+    dialogTitle: dialogTitle,
+    fileName: backupFileName(),
+    bytes: bytes,
+    mimeType: 'application/zip',
+  );
+  return backupFileSaved(saved, web: web);
+}
+
+/// Se il backup risulta salvato, dato quello che risponde il salvataggio
+/// ([saved]: dove è finito il file, null se non si sa).
+///
+/// Nell'app Android si sceglie dove salvarlo e null vuol dire che l'utente ha
+/// rinunciato. Sul sito invece il browser scarica il file da solo (di solito
+/// nella cartella Download) e non dice mai dove: la risposta è sempre null,
+/// anche se il file c'è. Per questo sul sito il promemoria «Non hai ancora
+/// salvato un backup» restava anche dopo il salvataggio.
+@visibleForTesting
+bool backupFileSaved(Uri? saved, {required bool web}) => saved != null || web;
 
 /// Sostituisce la biblioteca con quella di un backup di Katáloga, dopo conferma.
 Future<void> restoreBackup(BuildContext context, Library library) async {
@@ -89,12 +112,15 @@ Future<void> restoreBackup(BuildContext context, Library library) async {
 
 /// Promemoria in cima all'elenco quando ci sono modifiche non salvate in un backup.
 class BackupReminder extends StatelessWidget {
-  const BackupReminder({super.key, required this.library, this.web = kIsWeb});
+  const BackupReminder({super.key, required this.library, this.web = kIsWeb, this.saveFile});
 
   final Library library;
 
   /// Vero sul sito (nelle prove si può simulare).
   final bool web;
+
+  /// Il salvataggio del file; null quello vero (serve alle prove).
+  final SaveBackupFile? saveFile;
 
   @override
   Widget build(BuildContext context) {
@@ -127,7 +153,8 @@ class BackupReminder extends StatelessWidget {
                 ),
             ]),
           ),
-          TextButton(onPressed: () => saveBackup(context, library), child: Text(context.l10n.saveBackupShort)),
+          TextButton(
+              onPressed: () => saveBackup(context, library, web: web, saveFile: saveFile), child: Text(context.l10n.saveBackupShort)),
         ]),
       ),
     );

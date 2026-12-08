@@ -81,4 +81,60 @@ void main() {
     await show(web: false);
     expect(find.textContaining('memoria di questo browser'), findsNothing);
   });
+
+  test('sul sito il file scaricato conta come backup salvato; nell\'app solo se si sceglie dove', () {
+    // Sul sito il browser scarica il file da solo e il salvataggio risponde
+    // sempre null: prima per questo il promemoria non spariva mai.
+    expect(backupFileSaved(null, web: true), isTrue);
+    expect(backupFileSaved(null, web: false), isFalse);
+    expect(backupFileSaved(Uri.parse('content://documenti/kataloga-backup.zip'), web: false), isTrue);
+  });
+
+  for (final web in [true, false]) {
+    testWidgets('dopo il salvataggio il promemoria sparisce (${web ? 'sito' : 'app'})', (tester) async {
+      final library = (await tester.runAsync(() => newLibrary('promemoria-salvato-$web')))!;
+      await tester.runAsync(() => library.save(Item(title: 'Libro inventato')));
+      await tester.pumpWidget(MaterialApp(
+        home: Scaffold(
+          body: ListenableBuilder(
+            listenable: library,
+            builder: (context, _) => BackupReminder(
+              library: library,
+              web: web,
+              // Come risponde davvero il salvataggio: sul sito sempre null.
+              saveFile: (bytes, {required dialogTitle, required web}) async =>
+                  backupFileSaved(web ? null : Uri.parse('content://documenti/backup.zip'), web: web),
+            ),
+          ),
+        ),
+      ));
+      expect(find.text('Non hai ancora salvato un backup.'), findsOneWidget);
+
+      await tester.tap(find.text('Salva backup'));
+      await tester.runAsync(() => Future<void>.delayed(const Duration(milliseconds: 100)));
+      await tester.pumpAndSettle();
+      expect(find.text('Non hai ancora salvato un backup.'), findsNothing);
+      expect(library.lastBackup, isNotNull);
+      expect(find.textContaining(web ? 'Backup scaricato: 1 volume' : 'Backup salvato: 1 volume'), findsOneWidget);
+    });
+  }
+
+  testWidgets('se si rinuncia a salvare, il promemoria resta', (tester) async {
+    final library = (await tester.runAsync(() => newLibrary('promemoria-rinuncia')))!;
+    await tester.runAsync(() => library.save(Item(title: 'Libro inventato')));
+    await tester.pumpWidget(MaterialApp(
+      home: Scaffold(
+        body: BackupReminder(
+          library: library,
+          web: false,
+          saveFile: (bytes, {required dialogTitle, required web}) async => backupFileSaved(null, web: web),
+        ),
+      ),
+    ));
+    await tester.tap(find.text('Salva backup'));
+    await tester.runAsync(() => Future<void>.delayed(const Duration(milliseconds: 100)));
+    await tester.pumpAndSettle();
+    expect(find.text('Non hai ancora salvato un backup.'), findsOneWidget);
+    expect(library.lastBackup, isNull);
+  });
 }
