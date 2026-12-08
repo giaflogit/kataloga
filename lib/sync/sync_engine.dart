@@ -338,7 +338,7 @@ class SyncEngine {
       }
       for (final e in merged.items.entries) {
         final before = local.snapshot.items[e.key];
-        final same = before != null && deepEquals(before, e.value);
+        final same = before != null && sameContent(before, e.value);
         if (same && !local.renamed.contains(e.key)) continue;
         final map = itemFromRecord(e.key, e.value, locationId: locIds[e.value['location']]);
         final id = local.itemIds[e.key] ?? await w.addItem(map);

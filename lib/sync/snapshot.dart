@@ -101,6 +101,57 @@ class SyncSnapshot {
 /// così ogni copertina si carica nel cloud una volta sola.
 String coverHash(Uint8List bytes) => sha256.convert(bytes).toString().substring(0, 32);
 
+/// Quali campi dei volumi conosce questa versione dell'app: ogni volume
+/// sincronizzato lo porta scritto in `fv`. Va aumentato di uno quando si
+/// aggiunge un campo, segnandolo in [itemFieldsSince].
+const itemFieldsVersion = 2;
+
+/// I campi dei volumi aggiunti dopo la prima versione, con il numero di
+/// [itemFieldsVersion] da cui esistono. Un'app più vecchia non li conosce
+/// e, quando rimanda un volume, li perde: vedi [withFieldsFrom].
+const itemFieldsSince = {
+  'purchasePrice': 2,
+  'purchaseCurrency': 2,
+  'purchaseDate': 2,
+  'purchaseStore': 2,
+};
+
+/// Il valore di `fv` di un volume sincronizzato (1 se non c'è: app fino a 1.1.1).
+int fieldsVersionOf(SyncRecord r) => (r['fv'] as num?)?.toInt() ?? 1;
+
+/// [r] come se l'avesse scritto questa versione dell'app: i campi che chi
+/// l'ha scritto non conosceva (un'app più vecchia, su un altro dispositivo)
+/// non può averli cambiati né tolti, quindi prendono il valore di [base]
+/// (com'erano all'ultima sincronizzazione). Così aggiornare l'app su un
+/// dispositivo prima che sugli altri non fa perdere i dati nuovi.
+SyncRecord withFieldsFrom(SyncRecord r, SyncRecord? base) {
+  final version = fieldsVersionOf(r);
+  if (base == null || version >= itemFieldsVersion) return r;
+  final out = {...r};
+  for (final MapEntry(key: field, value: since) in itemFieldsSince.entries) {
+    if (since <= version) continue;
+    if (base[field] != null) {
+      out[field] = base[field];
+    } else {
+      out.remove(field);
+    }
+  }
+  if (base['fv'] != null) {
+    out['fv'] = base['fv'];
+  } else {
+    out.remove('fv');
+  }
+  return out;
+}
+
+/// Lo stesso volume o luogo, senza contare `fv` (quali campi conosceva l'app
+/// che l'ha scritto): un volume salvato dall'app nuova non è «cambiato» solo
+/// perché ora lo porta scritto.
+bool sameContent(SyncRecord? a, SyncRecord? b) {
+  if (a == null || b == null) return a == b;
+  return deepEquals({...a}..remove('fv'), {...b}..remove('fv'));
+}
+
 /// Un volume in forma di sincronizzazione.
 SyncRecord itemRecord(Item item, {required String? locationUid, required String? cover}) {
   final m = item.toMap()
@@ -109,6 +160,7 @@ SyncRecord itemRecord(Item item, {required String? locationUid, required String?
     ..remove('hasCover');
   if (locationUid != null) m['location'] = locationUid;
   if (cover != null) m['cover'] = cover;
+  m['fv'] = itemFieldsVersion;
   return m;
 }
 

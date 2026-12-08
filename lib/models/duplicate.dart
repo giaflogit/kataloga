@@ -22,7 +22,8 @@ import 'item.dart';
 /// vuoti quelli propri di ogni volume. Non è ancora salvata.
 ///
 /// Si tengono tipo, titolo, autori, editore, anno, lingua,
-/// formato, collana, genere, tag, luogo, misure e «desiderati»; il dorso
+/// formato, collana, genere, tag, luogo, misure, «desiderati» e i dati di
+/// acquisto (i volumi di una collana spesso si comprano insieme); il dorso
 /// prende [spineColor] (il colore che l'originale ha sullo scaffale) e il
 /// posto sul ripiano è [shelfPosition] (di solito subito a destra).
 /// Un numero di volume scritto nel titolo o nella collana («Vol. 3»,
@@ -53,6 +54,10 @@ Item duplicateOf(Item original, {int? shelfPosition, int? spineColor}) {
     heightCm: original.heightCm,
     thicknessCm: original.thicknessCm,
     spineColor: spineColor ?? original.spineColor,
+    purchasePrice: original.purchasePrice,
+    purchaseCurrency: original.purchaseCurrency,
+    purchaseDate: original.purchaseDate,
+    purchaseStore: original.purchaseStore,
   );
 }
 

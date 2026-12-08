@@ -20,6 +20,7 @@ import 'package:material_ui/material_ui.dart';
 import '../data/library.dart';
 import '../l10n/l10n.dart';
 import '../models/item.dart';
+import '../models/purchase.dart';
 import 'bookcase_view.dart';
 import 'item_cover.dart';
 import 'item_form.dart';
@@ -110,6 +111,12 @@ class ItemDetail extends StatelessWidget {
           (t.fieldSeries, item.series),
           (t.fieldGenre, item.genre),
           (t.fieldReadOn, date(item.readDate)),
+          (t.fieldPurchaseDate, date(item.purchaseDate)),
+          (t.fieldPurchaseStore, item.purchaseStore),
+          (
+            t.fieldPurchasePrice,
+            item.purchasePrice == null ? null : formatPrice(item.purchasePrice!, item.purchaseCurrency, t.localeName),
+          ),
           (t.fieldAddedOn, date(item.addedOn)),
         ].where((f) => f.$2 != null && f.$2!.isNotEmpty);
         final byline = item.isMagazine ? t.magazine : item.authorsLabel;

@@ -23,11 +23,13 @@ import '../lookup/book_lookup.dart';
 import '../lookup/isbn.dart';
 import '../models/book_size.dart';
 import '../models/item.dart';
+import '../models/purchase.dart';
 import 'online_consent.dart';
 import 'place_picker.dart';
+import 'purchase_fields.dart';
 import 'spine_style.dart';
 
-enum _Action { move, color, size, lookup, addTag, removeTag, read, unread, delete }
+enum _Action { move, color, size, lookup, purchase, addTag, removeTag, read, unread, delete }
 
 /// Le modifiche che si possono fare in un colpo solo su più volumi scelti
 /// nella Biblioteca. Restituisce il messaggio da mostrare quando qualcosa è
@@ -61,6 +63,7 @@ Future<String?> bulkEdit(BuildContext context, Library library, List<Item> items
               tile(_Action.color, Icons.palette_outlined, t.spineColorLabel),
               tile(_Action.size, Icons.straighten, t.bulkSize),
               tile(_Action.lookup, Icons.travel_explore, t.bulkLookupSizes, subtitle: t.bulkLookupSizesHint),
+              tile(_Action.purchase, Icons.shopping_bag_outlined, t.bulkPurchase, subtitle: t.bulkPurchaseHint),
               tile(_Action.addTag, Icons.sell_outlined, t.bulkAddTag),
               if (hasTags) tile(_Action.removeTag, Icons.label_off_outlined, t.bulkRemoveTag),
               tile(_Action.read, Icons.done_all, t.bulkMarkRead),
@@ -117,6 +120,36 @@ Future<String?> bulkEdit(BuildContext context, Library library, List<Item> items
         builder: (_) => _LookupSizesDialog(library: library, books: books, lookup: lookup ?? bookLookup),
       );
       return result == null ? null : t.lookupSizesResult(result.found, result.total);
+    case _Action.purchase:
+      final purchase = await showDialog<_Purchase>(
+        context: context,
+        builder: (_) => _PurchaseDialog(
+          stores: library.purchaseStores,
+          currency: defaultCurrency(
+            library.items.where((i) => i.purchasePrice != null).map((i) => i.purchaseCurrency),
+            deviceLocale: View.of(context).platformDispatcher.locale,
+          ),
+        ),
+      );
+      if (purchase == null) return null;
+      return saveAll((i) {
+        if (purchase.clear) {
+          i
+            ..purchasePrice = null
+            ..purchaseCurrency = null
+            ..purchaseDate = null
+            ..purchaseStore = null;
+          return;
+        }
+        if (purchase.price != null) {
+          i
+            ..purchasePrice = purchase.price
+            ..purchaseCurrency = purchase.currency;
+        }
+        i
+          ..purchaseDate = purchase.date ?? i.purchaseDate
+          ..purchaseStore = purchase.store ?? i.purchaseStore;
+      });
     case _Action.addTag:
       final tag = await showDialog<String>(
         context: context,
@@ -191,6 +224,126 @@ class _ColorDialogState extends State<_ColorDialog> {
 }
 
 typedef _Sizes = ({double? heightCm, double? thicknessCm, bool clear});
+
+/// I dati di acquisto da dare a tutti i volumi scelti: null lascia com'è.
+typedef _Purchase = ({double? price, String currency, DateTime? date, String? store, bool clear});
+
+class _PurchaseDialog extends StatefulWidget {
+  const _PurchaseDialog({required this.stores, required this.currency});
+
+  final List<String> stores;
+  final String currency;
+
+  @override
+  State<_PurchaseDialog> createState() => _PurchaseDialogState();
+}
+
+class _PurchaseDialogState extends State<_PurchaseDialog> {
+  final _price = TextEditingController();
+  final _store = TextEditingController();
+  final _storeFocus = FocusNode();
+  final _form = GlobalKey<FormState>();
+  late String _currency = widget.currency;
+  DateTime? _date;
+  bool _clear = false;
+
+  @override
+  void dispose() {
+    _price.dispose();
+    _store.dispose();
+    _storeFocus.dispose();
+    super.dispose();
+  }
+
+  Future<void> _pickDate() async {
+    final now = DateTime.now();
+    final today = DateTime(now.year, now.month, now.day);
+    final initial = _date ?? today;
+    final picked = await showDatePicker(
+      context: context,
+      // Una data salvata nel futuro (per esempio da un altro dispositivo) non blocca il calendario.
+      initialDate: initial.isAfter(today) ? today : initial,
+      firstDate: initial.year < 1800 ? DateTime(initial.year) : DateTime(1800),
+      lastDate: today,
+      helpText: context.l10n.fieldPurchaseDate,
+    );
+    if (picked != null) setState(() => _date = picked);
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final t = context.l10n;
+    return AlertDialog(
+      title: Text(t.bulkPurchase),
+      content: SizedBox(
+        width: 380,
+        child: Form(
+          key: _form,
+          child: SingleChildScrollView(
+            child: Column(
+              mainAxisSize: MainAxisSize.min,
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Text(t.bulkPurchaseHelp),
+                const SizedBox(height: 12),
+                IgnorePointer(
+                  ignoring: _clear,
+                  child: Opacity(
+                    opacity: _clear ? 0.4 : 1,
+                    child: Column(children: [
+                      Padding(
+                        padding: const EdgeInsets.only(bottom: 12),
+                        child: TextFormField(
+                          controller: _price,
+                          keyboardType: const TextInputType.numberWithOptions(decimal: true),
+                          decoration: InputDecoration(
+                            labelText: t.fieldPurchasePrice,
+                            errorMaxLines: 2,
+                            suffixIcon: CurrencyButton(value: _currency, onChanged: (c) => setState(() => _currency = c)),
+                          ),
+                          validator: (s) =>
+                              _clear || (s ?? '').trim().isEmpty || parsePrice(s) != null ? null : t.invalidPrice,
+                        ),
+                      ),
+                      PurchaseDateField(date: _date, onTap: _pickDate, onClear: () => setState(() => _date = null)),
+                      StoreField(controller: _store, focusNode: _storeFocus, stores: widget.stores),
+                    ]),
+                  ),
+                ),
+                CheckboxListTile(
+                  contentPadding: EdgeInsets.zero,
+                  controlAffinity: ListTileControlAffinity.leading,
+                  title: Text(t.bulkPurchaseClear),
+                  value: _clear,
+                  onChanged: (v) => setState(() => _clear = v ?? false),
+                ),
+              ],
+            ),
+          ),
+        ),
+      ),
+      actions: [
+        TextButton(onPressed: () => Navigator.pop(context), child: Text(t.cancel)),
+        FilledButton(
+          onPressed: () {
+            if (!_form.currentState!.validate()) return;
+            final price = parsePrice(_price.text);
+            final store = _store.text.trim().isEmpty ? null : _store.text.trim();
+            if (!_clear && price == null && _date == null && store == null) {
+              Navigator.pop(context);
+              return;
+            }
+            Navigator.pop<_Purchase>(
+              context,
+              (price: price, currency: _currency, date: _date, store: store, clear: _clear),
+            );
+          },
+          child: Text(t.apply),
+        ),
+      ],
+    );
+  }
+}
 
 class _SizeDialog extends StatefulWidget {
   const _SizeDialog();

@@ -80,13 +80,14 @@ Tocca «Modifica» nella scheda di un volume. Oltre a titolo, autori, editore e 
 - «Posto sul ripiano», contando da sinistra: se lo lasci vuoto, il volume va in fondo;
 - altezza, spessore e colore del dorso (vedi «Dorsi, misure e colori»);
 - «Prestato a»: il nome di chi ha il libro in prestito, che compare nell'elenco e nel filtro «In prestito»;
-- descrizione, note e copertina: con «Aggiungi copertina» scegli un'immagine dal dispositivo.
+- «Acquisto»: prezzo di acquisto, data di acquisto e negozio (anche online), tutti facoltativi. La valuta si cambia toccando il simbolo accanto al prezzo, la data si sceglie dal calendario e per il negozio Katáloga ti propone quelli che hai già scritto;
+- descrizione, note e copertina: con «Aggiungi copertina» scegli un'immagine dal dispositivo; con «Elimina copertina» la togli (sparisce quando premi «Salva», e fino ad allora puoi rimetterla).
 
 Premi «Salva» in alto per confermare, o la X per uscire senza salvare.
 
 ### Duplicare un volume, per le collane
 
-Per inserire in fretta i volumi di una collana o di un'opera in più volumi, apri la scheda di un volume e tocca «Duplica». Si apre un nuovo volume già compilato con i dati in comune: titolo, autori, editore, anno, lingua, formato, collana, genere, tag, posto, misure e colore del dorso. Sullo scaffale va subito a destra dell'originale.
+Per inserire in fretta i volumi di una collana o di un'opera in più volumi, apri la scheda di un volume e tocca «Duplica». Si apre un nuovo volume già compilato con i dati in comune: titolo, autori, editore, anno, lingua, formato, collana, genere, tag, posto, misure, colore del dorso e dati di acquisto. Sullo scaffale va subito a destra dell'originale.
 
 Se nel titolo o nella collana c'è un numero di volume, come «vol. 3», «n. 12» o «tomo II», o un numero in fondo alla collana dopo una virgola («Classici, 12»), passa da solo al successivo; in una rivista passa al successivo il numero.
 
@@ -94,7 +95,7 @@ Restano vuoti ISBN, sottotitolo, copertina, pagine, descrizione, note, voto, let
 
 ### Cercare e filtrare
 
-Nella casella di ricerca, in cima alla Biblioteca, scrivi una o più parole: Katáloga cerca in titolo, sottotitolo, numero, autori, editore, ISBN, ISSN, collana, genere, tag e note, e mostra i volumi che contengono tutte le parole. La X svuota la casella.
+Nella casella di ricerca, in cima alla Biblioteca, scrivi una o più parole: Katáloga cerca in titolo, sottotitolo, numero, autori, editore, ISBN, ISSN, collana, genere, tag, note e negozio, e mostra i volumi che contengono tutte le parole. La X svuota la casella.
 
 Sotto la ricerca ci sono i filtri:
 - «Tutti»: tutti i volumi, tranne quelli della lista desideri;
@@ -111,6 +112,7 @@ Nella Biblioteca tocca «Seleziona», oppure tieni premuto un volume, e tocca i 
 - «Sposta in un ripiano o luogo»: i volumi vanno in fondo a destra, nell'ordine in cui li hai scelti;
 - «Colore del dorso» e «Altezza e spessore»;
 - «Cerca le misure nei cataloghi», per i libri con ISBN di cui manca l'altezza;
+- «Dati di acquisto»: lo stesso negozio, la stessa data o lo stesso prezzo per tutti (quello che lasci vuoto non cambia), oppure «Cancella i dati di acquisto da tutti»;
 - «Aggiungi un tag» o «Togli un tag»;
 - «Segna come letti» o «Segna come da leggere»;
 - «Elimina», che non si può annullare.
@@ -134,7 +136,7 @@ Il menu ⋮ accanto al nome di un luogo serve a rinominarlo, a cambiarne le misu
 
 Aprendo una libreria o un gruppo di mensole vedi il disegno in scala, con i dorsi dei volumi sui ripiani. In una libreria ad angolo puoi passare dalla vista dell'angolo com'è a quella con i lati aperti, uno accanto all'altro. Tocca un dorso per aprire il volume, oppure un ripiano per vederlo da vicino.
 
-Nel ripiano da vicino ci sono i dorsi in fila, le impostazioni del ripiano e l'elenco «Da sinistra a destra». Le impostazioni sono:
+Nel ripiano da vicino, sotto il disegno della libreria con il ripiano evidenziato, ci sono le sue misure: larghezza e altezza libera sopra il piano (per una mensola senza niente sopra, solo la larghezza). Le stesse misure le vedi quando scegli il ripiano di un libro in «Modifica». Poi ci sono i dorsi in fila, le impostazioni del ripiano e l'elenco «Da sinistra a destra». Le impostazioni sono:
 - «Ripiano pieno»: accendilo se i libri registrati occupano davvero tutta la larghezza del ripiano. Nel disegno i dorsi si allargano fino a riempirlo, e Katáloga impara quanto sono spessi i tuoi libri: la taratura vale poi per il disegno di tutti i ripiani;
 - «Libri allineati»: a sinistra, al centro o a destra.
 
@@ -154,7 +156,7 @@ Se c'è la copertina, il colore del dorso è preso da lì («Automatico»). Puoi
 
 ### Backup e ripristino
 
-I tuoi dati stanno su questo dispositivo. Per non perderli salva spesso un backup con ⋮ › Salva un backup: è un file .zip con tutti i libri, le riviste, i luoghi e le copertine. Scegli dove salvarlo (dal sito, il browser lo scarica) e tienine una copia anche fuori dal dispositivo, per esempio su una chiavetta o nel cloud. Quando ci sono modifiche non ancora salvate in un backup, in cima alla Biblioteca compare un promemoria con il pulsante «Salva backup».
+I tuoi dati stanno su questo dispositivo. Per non perderli salva spesso un backup con ⋮ › Salva un backup: è un file .zip con tutti i libri, le riviste, i luoghi e le copertine. Scegli dove salvarlo (dal sito, il browser lo scarica tra i download) e tienine una copia anche fuori dal dispositivo, per esempio su una chiavetta o nel cloud. Quando ci sono modifiche non ancora salvate in un backup, in cima alla Biblioteca compare un promemoria con il pulsante «Salva backup»: appena il backup è salvato, sparisce.
 
 Per tornare a un backup usa ⋮ › Ripristina da un backup e scegli il file .zip. Katáloga ti mostra cosa contiene e chiede conferma, perché il ripristino sostituisce tutto quello che c'è ora nell'app.
 
@@ -298,13 +300,14 @@ Tap “Edit” on an item's page. Besides title, authors, publisher and the othe
 - “Position on the shelf”, counting from the left: if you leave it empty, the item goes at the end;
 - height, thickness and spine colour (see “Spines, sizes and colours”);
 - “Lent to”: the name of the person who has borrowed the book, shown in the list and in the “On loan” filter;
-- description, notes and cover: with “Add cover” you choose a picture from your device.
+- “Purchase”: purchase price, purchase date and shop (online too), all optional. Change the currency by tapping the symbol next to the price, pick the date from the calendar; for the shop Katáloga suggests the ones you have already entered;
+- description, notes and cover: with “Add cover” you choose a picture from your device; with “Remove cover” you take it away (it goes when you press “Save”, and until then you can put it back).
 
 Press “Save” at the top to confirm, or the X to leave without saving.
 
 ### Duplicating an item, for series
 
-To quickly add the volumes of a series or of a work in several volumes, open the page of one volume and tap “Duplicate”. A new item opens, already filled in with the shared details: title, authors, publisher, year, language, format, series, genre, tags, place, sizes and spine colour. On the shelf it goes right after the original.
+To quickly add the volumes of a series or of a work in several volumes, open the page of one volume and tap “Duplicate”. A new item opens, already filled in with the shared details: title, authors, publisher, year, language, format, series, genre, tags, place, sizes, spine colour and purchase details. On the shelf it goes right after the original.
 
 If the title or the series contains a volume number, like “vol. 3”, “no. 12” or “Book II”, or a number after a comma at the end of the series (“Classics, 12”), it moves on to the next one by itself; in a magazine the issue number moves on.
 
@@ -312,7 +315,7 @@ ISBN, subtitle, cover, pages, description, notes, rating, read, loan and, for ma
 
 ### Searching and filtering
 
-In the search box at the top of the Library, type one or more words: Katáloga searches title, subtitle, issue number, authors, publisher, ISBN, ISSN, series, genre, tags and notes, and shows the items that contain all the words. The X clears the box.
+In the search box at the top of the Library, type one or more words: Katáloga searches title, subtitle, issue number, authors, publisher, ISBN, ISSN, series, genre, tags, notes and shop, and shows the items that contain all the words. The X clears the box.
 
 Below the search box there are the filters:
 - “All”: all items except those on the wishlist;
@@ -329,6 +332,7 @@ In the Library tap “Select”, or press and hold an item, then tap the items y
 - “Move to a shelf or place”: the items go at the right end, in the order you picked them;
 - “Spine colour” and “Height and thickness”;
 - “Look up sizes in the catalogues”, for books with an ISBN but no height;
+- “Purchase details”: the same shop, date or price for all of them (whatever you leave empty doesn't change), or “Clear the purchase details from all”;
 - “Add a tag” or “Remove a tag”;
 - “Mark as read” or “Mark as to read”;
 - “Delete”, which cannot be undone.
@@ -352,7 +356,7 @@ The ⋮ menu next to a place's name lets you rename it, change its measurements 
 
 When you open a bookcase or a set of wall shelves you see its drawing to scale, with the spines of the items on the shelves. In a corner bookcase you can switch between the corner as it is and the sides opened out, next to each other. Tap a spine to open the item, or a shelf to see it up close.
 
-The shelf close-up shows the spines in a row, the shelf settings and the “From left to right” list. The settings are:
+In the shelf close-up, under the drawing of the bookcase with the shelf highlighted, you see its measurements: width and clear height above it (for a wall shelf with nothing above, only the width). You see the same measurements when you choose a book's shelf in “Edit”. Then come the spines in a row, the shelf settings and the “From left to right” list. The settings are:
 - “Full shelf”: turn it on if the books you have recorded really take up the whole width of the shelf. In the drawing the spines widen to fill it, and Katáloga learns how thick your books are: the calibration is then used in the drawing of every shelf;
 - “Books aligned”: left, centre or right.
 
@@ -372,7 +376,7 @@ If there is a cover, the spine colour is taken from it (“Automatic”). You ca
 
 ### Backup and restore
 
-Your data is stored on this device. To avoid losing it, save a backup often with ⋮ › Save a backup: it's a .zip file with all the books, magazines, places and covers. Choose where to save it (on the website, the browser downloads it) and keep a copy off the device too, for example on a USB stick or in the cloud. When there are changes not yet saved in a backup, a reminder with a “Save backup” button appears at the top of the Library.
+Your data is stored on this device. To avoid losing it, save a backup often with ⋮ › Save a backup: it's a .zip file with all the books, magazines, places and covers. Choose where to save it (on the website, the browser puts it among your downloads) and keep a copy off the device too, for example on a USB stick or in the cloud. When there are changes not yet saved in a backup, a reminder with a “Save backup” button appears at the top of the Library: it goes away as soon as the backup is saved.
 
 To go back to a backup use ⋮ › Restore from a backup and choose the .zip file. Katáloga shows you what it contains and asks you to confirm, because restoring replaces everything currently in the app.
 

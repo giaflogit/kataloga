@@ -182,13 +182,41 @@ class Library extends ChangeNotifier {
     return {for (final k in keys) k: counts[k]!};
   }
 
+  /// I negozi già scritti nei dati di acquisto, in ordine alfabetico (per i
+  /// suggerimenti nel modulo). Uno scritto con maiuscole diverse conta una
+  /// volta, come lo si è scritto più spesso.
+  List<String> get purchaseStores {
+    final counts = <String, Map<String, int>>{};
+    for (final i in _items) {
+      final s = i.purchaseStore?.trim();
+      if (s == null || s.isEmpty) continue;
+      final spellings = counts.putIfAbsent(s.toLowerCase(), () => {});
+      spellings[s] = (spellings[s] ?? 0) + 1;
+    }
+    return [
+      for (final spellings in counts.values) spellings.entries.reduce((a, b) => b.value > a.value ? b : a).key,
+    ]..sort((a, b) => a.toLowerCase().compareTo(b.toLowerCase()));
+  }
+
   Item? byId(int id) => _items.where((b) => b.id == id).firstOrNull;
 
   // ---------------------------------------------------------------- oggetti
 
-  Future<Item> save(Item item, {Uint8List? cover}) async {
-    if (cover != null) item.coverColor = await _colorOf(cover);
-    await _db.transaction((txn) => _put(txn, item, cover));
+  /// Salva [item]; con [cover] gli mette quella copertina, con
+  /// [removeCover] gli toglie quella che ha (anche nel cloud, alla prossima
+  /// sincronizzazione).
+  Future<Item> save(Item item, {Uint8List? cover, bool removeCover = false}) async {
+    if (cover != null) {
+      item.coverColor = await _colorOf(cover);
+    } else if (removeCover) {
+      item
+        ..hasCover = false
+        ..coverColor = null;
+    }
+    await _db.transaction((txn) async {
+      await _put(txn, item, cover);
+      if (cover == null && removeCover) await _covers.record(item.id!).delete(txn);
+    });
     _items.removeWhere((b) => b.id == item.id);
     _items.add(item);
     _sort();

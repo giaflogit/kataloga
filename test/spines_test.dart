@@ -25,6 +25,7 @@ import 'package:kataloga/models/book_size.dart';
 import 'package:kataloga/models/item.dart';
 import 'package:kataloga/models/location.dart';
 import 'package:kataloga/ui/cover_color.dart';
+import 'package:kataloga/ui/bookcase_view.dart';
 import 'package:kataloga/ui/legal.dart';
 import 'package:kataloga/ui/spine_style.dart';
 import 'package:kataloga/ui/theme.dart';
@@ -195,6 +196,9 @@ void main() {
     await tester.tap(find.text('Ripiano 1'));
     await tester.pumpAndSettle();
 
+    // Scelto il ripiano, se ne vedono le misure.
+    expect(find.text('Ripiano 1: larghezza 30 cm, altezza libera 30 cm'), findsOneWidget);
+
     final shelf = library.locations.firstWhere((l) => l.shelfKey == 1);
     await tester.tap(find.byTooltip('Al centro'));
     await tester.pumpAndSettle();
@@ -205,5 +209,32 @@ void main() {
     expect(shelf.full, isTrue);
     // Un solo libro non può riempire 30 cm: il ripiano non conta per la taratura.
     expect(find.textContaining('non serve alla taratura'), findsOneWidget);
+  });
+
+  testWidgets('di una mensola senza niente sopra si dice solo la larghezza', (tester) async {
+    final (library, bookcase) = (await tester.runAsync(() async {
+      final library = await newLibrary('mensole');
+      final bookcase = await library.saveBookcase(
+        await library.saveLocation(
+          Location(name: 'Mensole di prova', sides: Location.wallShelves(count: 2, widthCm: 60, gapCm: 30)),
+        ),
+      );
+      return (library, bookcase);
+    }))!;
+    final shelves = library.childrenOf(bookcase.id)
+      ..sort((a, b) => library.shelfSpec(b)!.yCm.compareTo(library.shelfSpec(a)!.yCm));
+    Future<void> show(int? shelfId) => tester.pumpWidget(MaterialApp(
+          home: Scaffold(body: BookcaseView(library: library, bookcase: bookcase, highlightShelfId: shelfId)),
+        ));
+
+    // Nessun ripiano scelto: solo le misure del mobile.
+    await show(null);
+    expect(find.textContaining('larghezza'), findsNothing);
+    // La mensola in alto non ha niente sopra: l'altezza non c'è.
+    await show(shelves.first.id);
+    expect(find.text('${shelves.first.label}: larghezza 60 cm'), findsOneWidget);
+    // Quella in basso arriva fino alla mensola sopra.
+    await show(shelves.last.id);
+    expect(find.text('${shelves.last.label}: larghezza 60 cm, altezza libera 28,2 cm'), findsOneWidget);
   });
 }

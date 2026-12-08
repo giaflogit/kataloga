@@ -234,6 +234,90 @@ void main() {
     expect(laptop.items.map((i) => i.title).toSet(), {'Base', 'Dal portatile', 'Dal telefono'});
   });
 
+  test('una copertina eliminata sparisce anche dall\'altro dispositivo e dal cloud', () async {
+    final a = await phone.save(Item(title: 'Con copertina'), cover: Uint8List.fromList([1, 1, 1]));
+    await phoneSync.sync();
+    await laptopSync.sync();
+    expect(byTitle(laptop, 'Con copertina').hasCover, isTrue);
+
+    await phone.save(a.copy(), removeCover: true);
+    await phoneSync.sync();
+    await laptopSync.sync();
+    final onLaptop = byTitle(laptop, 'Con copertina');
+    expect(onLaptop.hasCover, isFalse);
+    expect(await laptop.cover(onLaptop.id!), isNull);
+    expect(cloud.covers, isEmpty);
+  });
+
+  group('un dispositivo con l\'app di prima (fino a 1.1.1)', () {
+    /// Il file nel cloud riscritto da un'app che non conosce i dati di
+    /// acquisto: li perde, come fa davvero, e può cambiare altro con [change].
+    Future<void> oldAppWrites({void Function(SyncRecord item)? change}) async {
+      final snapshot = SyncSnapshot.decode(cloud.library!);
+      for (final item in snapshot.items.values) {
+        item.removeWhere((k, _) => itemFieldsSince.containsKey(k) || k == 'fv');
+        change?.call(item);
+      }
+      await cloud.writeLibrary(snapshot.encode());
+    }
+
+    test('non fa perdere i dati di acquisto, e le sue modifiche arrivano', () async {
+      await laptop.save(Item(
+        title: 'Comprato',
+        purchasePrice: 12.5,
+        purchaseCurrency: 'EUR',
+        purchaseDate: DateTime(2026, 3, 14),
+        purchaseStore: 'Libreria di prova',
+      ));
+      await laptopSync.sync();
+      await oldAppWrites(change: (item) => item['notes'] = 'scritta con l\'app vecchia');
+
+      await laptopSync.sync();
+      await phoneSync.sync();
+      for (final l in [laptop, phone]) {
+        final i = byTitle(l, 'Comprato');
+        expect(i.notes, 'scritta con l\'app vecchia');
+        expect(i.purchasePrice, 12.5);
+        expect(i.purchaseCurrency, 'EUR');
+        expect(i.purchaseDate, DateTime(2026, 3, 14));
+        expect(i.purchaseStore, 'Libreria di prova');
+      }
+      // E il cloud li ha di nuovo, per l'altro dispositivo appena si aggiorna.
+      final inCloud = SyncSnapshot.decode(cloud.library!).items.values.single;
+      expect(inCloud['purchasePrice'], 12.5);
+    });
+
+    test('un prezzo tolto con l\'app nuova resta tolto', () async {
+      final item = await laptop.save(Item(title: 'Comprato', purchasePrice: 9.9, purchaseCurrency: 'EUR'));
+      await laptopSync.sync();
+      await oldAppWrites();
+      await laptop.save(item.copy()
+        ..purchasePrice = null
+        ..purchaseCurrency = null);
+      await laptopSync.sync();
+      expect(byTitle(laptop, 'Comprato').purchasePrice, isNull);
+      expect(SyncSnapshot.decode(cloud.library!).items.values.single.containsKey('purchasePrice'), isFalse);
+    });
+
+    test('un volume eliminato con l\'app vecchia sparisce anche qui', () {
+      // L'ultima sincronizzazione l'aveva fatta l'app vecchia (niente «fv»);
+      // qui il volume non è cambiato, nel cloud non c'è più.
+      final base = SyncSnapshot(items: {
+        'a': {'title': 'Tolto', 'kind': 'book'},
+        'b': {'title': 'Resta', 'kind': 'book'},
+      });
+      final local = SyncSnapshot(items: {
+        'a': {'title': 'Tolto', 'kind': 'book', 'fv': itemFieldsVersion},
+        'b': {'title': 'Resta', 'kind': 'book', 'fv': itemFieldsVersion},
+      });
+      final remote = SyncSnapshot(items: {
+        'b': {'title': 'Resta', 'kind': 'book'},
+      });
+      final merged = mergeSnapshots(base, local, remote);
+      expect(merged.items.keys, ['b']);
+    });
+  });
+
   test('una copertina cambiata arriva e quella vecchia sparisce dal cloud', () async {
     final a = await phone.save(Item(title: 'Con copertina'), cover: Uint8List.fromList([1, 1, 1]));
     await phoneSync.sync();
