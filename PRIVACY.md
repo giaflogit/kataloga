@@ -16,17 +16,19 @@ conservare il contenuto delle ricerche e per non far vedere il tuo indirizzo
 IP ai cataloghi; Google Drive si usa solo se lo colleghi tu; e il codice di
 Katáloga e del proxy è pubblico, così chiunque può controllare come funziona.
 
-Ultimo aggiornamento: 6 dicembre 2026.
+Ultimo aggiornamento: 9 dicembre 2026.
 
 Katáloga è un'app libera (GPLv3) per catalogare i libri e le riviste di casa.
 Non richiede registrazione né account e non propone pubblicità né utilizza
 statistiche. Il titolare non conserva i dati di chi la usa, a parte un
 registro tecnico che Cloudflare tiene per 31 giorni (vedi «Il proxy di
-Katáloga»), e non li usa per profilare nessuno. Da parte sua ci sono solo due
+Katáloga»), e non li usa per profilare nessuno. Da parte sua ci sono solo tre
 eventuali trattamenti: il transito tecnico delle ricerche per ISBN attraverso
 il «proxy» (un intermediario tra l'app e i cataloghi), **soltanto nel caso
-venissero attivate** (vedi «Il proxy di Katáloga»), e i messaggi che
-eventualmente gli scrivi (vedi «Se scrivi al titolare»).
+venissero attivate** (vedi «Il proxy di Katáloga»), i messaggi che
+eventualmente gli scrivi (vedi «Se scrivi al titolare») e, finché la
+sincronizzazione con Google Drive è in fase di test, il tuo indirizzo Gmail se
+chiedi di provarla (vedi «Sincronizzazione con Google Drive»).
 
 ### Titolare del trattamento
 
@@ -61,6 +63,17 @@ termini e l'informativa di Google (<https://policies.google.com/privacy>):
 il titolare non li riceve né li vede, e Katáloga non li invia a nessun altro.
 Puoi scollegare il Drive quando vuoi, dall'app o dalle impostazioni del tuo account
 Google.
+
+Finché la sincronizzazione è in fase di test, Google la fa usare solo agli
+account che il titolare inserisce nell'elenco dei tester del progetto Google
+Cloud di Katáloga (al massimo 100). Per usarla devi chiedere al titolare di
+abilitarti, mandandogli il tuo indirizzo Gmail: lo usa solo per inserirti
+nell'elenco, che Google conserva come fornitore del servizio. Base giuridica:
+la tua richiesta (art. 6, par. 1, lett. b GDPR). L'indirizzo resta nell'elenco
+fino alla fine dei test o finché non chiedi di essere tolto: allora il
+titolare lo toglie dall'elenco. Il messaggio con cui hai chiesto di essere
+abilitato viene trattato come gli altri messaggi al titolare e cancellato
+entro 2 anni (vedi «Se scrivi al titolare»).
 
 Sul sito, lo script di accesso di Google (<https://accounts.google.com>) si
 scarica solo quando apri la pagina della sincronizzazione, per poterti far
@@ -272,9 +285,12 @@ trattare lì i dati che ricevono:
   Privacy Framework.
 - **Google**, con un ruolo che dipende dal servizio: con la sincronizzazione,
   la biblioteca e l'accesso nel tuo account Google, che Google tratta come
-  titolare autonomo; se scrivi al titolare, i messaggi nella sua casella
-  Gmail, che Google tratta come fornitore del servizio di posta. Google
-  aderisce all'EU-U.S. Data Privacy Framework.
+  titolare autonomo; se chiedi di provare la sincronizzazione mentre è in
+  fase di test, il tuo indirizzo Gmail nell'elenco dei tester del progetto
+  Google Cloud di Katáloga, che Google conserva come fornitore del servizio;
+  se scrivi al titolare, i messaggi nella sua casella Gmail, che Google
+  tratta come fornitore del servizio di posta. Google aderisce all'EU-U.S.
+  Data Privacy Framework.
 
 Con la ricerca online, anche Google Books e Open Library (Internet Archive)
 ricevono le richieste negli Stati Uniti, ma solo dal proxy e solo la ricerca:
@@ -342,7 +358,8 @@ nel tuo Google Drive): li gestisci tu, e puoi consultarli, modificarli,
 esportarli o cancellarli in qualsiasi momento dall'app. Il titolare non riceve
 né conserva questi dati, quindi non può consultarli, modificarli o cancellarli
 al posto tuo: può gestire solo i messaggi che riceve (vedi «Se scrivi al
-titolare»).
+titolare») e l'elenco dei tester della sincronizzazione, da cui può toglierti
+quando lo chiedi (vedi «Sincronizzazione con Google Drive»).
 
 L'unico servizio del titolare da cui possono transitare dati è il proxy, che
 si usa **a ogni ricerca tramite ISBN, e solo per quella**, dall'app Android e
@@ -386,7 +403,9 @@ vivi.
 ### Dati conservati in futuro e violazioni
 
 Oggi il titolare non conserva dati personali di chi usa Katáloga, a parte i
-messaggi che riceve (vedi «Se scrivi al titolare») e il registro tecnico che
+messaggi che riceve (vedi «Se scrivi al titolare»), l'indirizzo Gmail dei
+tester della sincronizzazione finché è in fase di test (vedi
+«Sincronizzazione con Google Drive») e il registro tecnico che
 Cloudflare tiene per 31 giorni (vedi «Il proxy di Katáloga» › «Quanto
 restano»). Se in futuro dovesse conservarne altri, aggiornerà prima questa
 informativa e lo comunicherà nell'app.
@@ -421,18 +440,19 @@ and not to show your IP address to the catalogues; Google Drive is used only
 if you connect it; and the code of Katáloga and of its proxy is public, so
 anyone can check how it works.
 
-Last updated: 6 December 2026.
+Last updated: 9 December 2026.
 
 Katáloga is a free (GPLv3) app for cataloguing the books and magazines you
 have at home. It requires no registration or account, shows no ads and uses no
 statistics. The controller does not keep any data about the people who use it,
 apart from a technical log that Cloudflare keeps for 31 days (see "The
 Katáloga proxy"), and does not use it to profile anyone. On the controller's
-side there are only two possible kinds of processing: the technical transit of
+side there are only three possible kinds of processing: the technical transit of
 ISBN searches through the "proxy" (an intermediary between the app and the
-catalogues), **only if they are turned on** (see "The Katáloga proxy"), and
-any messages you write to the controller (see "If you write to the
-controller").
+catalogues), **only if they are turned on** (see "The Katáloga proxy"), any
+messages you write to the controller (see "If you write to the controller")
+and, while sync with Google Drive is in its test phase, your Gmail address if
+you ask to try it (see "Sync with Google Drive").
 
 ### Data controller
 
@@ -466,6 +486,17 @@ Google's service, under Google's terms and privacy policy
 (<https://policies.google.com/privacy>): the controller neither receives nor sees
 them, and Katáloga does not send them to anyone else. You can disconnect Drive whenever you like,
 from the app or from your Google account settings.
+
+While sync is in its test phase, Google lets only the accounts that the
+controller adds to the testers list of Katáloga's Google Cloud project use it
+(at most 100). To use it, you need to ask the controller to enable you by
+sending your Gmail address: it is used only to add you to the list, which
+Google keeps as the service provider. Legal basis: your request (Article
+6(1)(b) GDPR). The address stays on the list until the end of the tests or
+until you ask to be removed: then the controller removes it from the list.
+The message in which you asked to be enabled is handled like the other
+messages to the controller and deleted within 2 years (see "If you write to
+the controller").
 
 On the website, Google's sign-in script (<https://accounts.google.com>) is
 downloaded only when you open the sync page, so that you can sign in to your
@@ -673,9 +704,12 @@ process the data they receive there:
   participates in the EU-U.S. Data Privacy Framework.
 - **Google**, in a role that depends on the service: with sync, your library
   and sign-in in your Google account, which Google processes as an
-  independent controller; if you write to the controller, the messages in the
-  controller's Gmail inbox, which Google processes as the email service
-  provider. Google participates in the EU-U.S. Data Privacy Framework.
+  independent controller; if you ask to try sync while it is in its test
+  phase, your Gmail address on the testers list of Katáloga's Google Cloud
+  project, which Google keeps as the service provider; if you write to the
+  controller, the messages in the controller's Gmail inbox, which Google
+  processes as the email service provider. Google participates in the EU-U.S.
+  Data Privacy Framework.
 
 With online search, Google Books and Open Library (Internet Archive) also
 receive requests in the United States, but only from the proxy and only the
@@ -744,7 +778,9 @@ The data you enter in Katáloga stays on your device (and, if you choose, in
 your Google Drive): you manage it, and you can view, change, export or delete
 it at any time from the app. The controller does not receive or keep this
 data, so cannot look at, change or delete it for you: the controller can only
-handle the messages received (see "If you write to the controller").
+handle the messages received (see "If you write to the controller") and the
+sync testers list, from which you can be removed whenever you ask (see "Sync
+with Google Drive").
 
 The only service of the controller's that data can pass through is the proxy,
 which is used **for every ISBN search, and only for that**, from the Android
@@ -789,9 +825,10 @@ country where you live.
 ### Data kept in the future and breaches
 
 Today the controller keeps no personal data about the people who use Katáloga,
-apart from the messages received (see "If you write to the controller") and
-the technical log that Cloudflare keeps for 31 days (see "The Katáloga proxy"
-› "How long it is kept"). If the controller ever needed to keep any other
+apart from the messages received (see "If you write to the controller"), the
+Gmail addresses of sync testers while sync is in its test phase (see "Sync
+with Google Drive") and the technical log that Cloudflare keeps for 31 days
+(see "The Katáloga proxy" › "How long it is kept"). If the controller ever needed to keep any other
 data, this notice would be updated first and the app would say so.
 
 In case of a personal data breach, the controller will notify the Garante within
