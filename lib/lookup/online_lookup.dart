@@ -39,7 +39,7 @@ final onlineLookupAsked = ValueNotifier<bool>(false);
 /// aggiornamento» in PRIVACY.md. Si salva con ogni scelta sulla ricerca online,
 /// per poter dimostrare a quale testo si riferisce il consenso (art. 7.1 GDPR):
 /// va aggiornata a ogni modifica dell'informativa.
-const privacyNoticeVersion = '2026-12-06';
+const privacyNoticeVersion = '2026-12-09';
 
 /// Una scelta sulla ricerca online: sì o no, quando, con quale informativa e
 /// quale versione dell'app, e da dove (la domanda alla prima ricerca o
