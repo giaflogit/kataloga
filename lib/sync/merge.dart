@@ -39,10 +39,32 @@ enum FirstSyncChoice {
 /// Un record nuovo da tutte e due le parti senza [base] (dopo un
 /// abbinamento della prima volta) tiene i campi del cloud, completati con
 /// quelli che ha solo il dispositivo.
-SyncSnapshot mergeSnapshots(SyncSnapshot base, SyncSnapshot local, SyncSnapshot remote) {
+///
+/// [localKnew]: quali campi conosceva l'app che ha fatto qui l'ultima
+/// sincronizzazione (vedi [withMissingFieldsFrom]).
+SyncSnapshot mergeSnapshots(
+  SyncSnapshot base,
+  SyncSnapshot local,
+  SyncSnapshot remote, {
+  FieldsVersions localKnew = currentFieldsVersions,
+}) {
   final merged = SyncSnapshot(
-    items: _mergeRecords(base.items, local.items, remote.items, items: true),
-    locations: _mergeRecords(base.locations, local.locations, remote.locations),
+    items: _mergeRecords(
+      base.items,
+      local.items,
+      remote.items,
+      version: itemFieldsVersion,
+      since: itemFieldsSince,
+      localKnew: localKnew.items,
+    ),
+    locations: _mergeRecords(
+      base.locations,
+      local.locations,
+      remote.locations,
+      version: locationFieldsVersion,
+      since: locationFieldsSince,
+      localKnew: localKnew.locations,
+    ),
   );
   repairReferences(merged, [local, remote, base]);
   return merged;
@@ -52,21 +74,22 @@ Map<String, SyncRecord> _mergeRecords(
   Map<String, SyncRecord> base,
   Map<String, SyncRecord> local,
   Map<String, SyncRecord> remote, {
-  bool items = false,
+  required int version,
+  required Map<String, int> since,
+  required int localKnew,
 }) {
   final out = <String, SyncRecord>{};
   for (final uid in {...base.keys, ...local.keys, ...remote.keys}) {
     final b = base[uid];
     var l = local[uid], r = remote[uid];
     // Un volume o luogo scritto da un'app più vecchia non ha i campi che
-    // non conosceva: non vuol dire che li abbia tolti.
-    if (items) {
-      if (l != null) l = withFieldsFrom(l, b);
-      if (r != null) r = withFieldsFrom(r, b);
-    } else {
-      if (l != null) l = withFieldsFrom(l, b, version: locationFieldsVersion, since: locationFieldsSince);
-      if (r != null) r = withFieldsFrom(r, b, version: locationFieldsVersion, since: locationFieldsSince);
+    // non conosceva: non vuol dire che li abbia tolti. Vale per il cloud
+    // (un altro dispositivo) e per questo dispositivo prima dell'aggiornamento.
+    if (l != null) {
+      l = withFieldsFrom(l, b, version: version, since: since);
+      if (localKnew < version) l = withMissingFieldsFrom(l, b, knew: localKnew, since: since);
     }
+    if (r != null) r = withFieldsFrom(r, b, version: version, since: since);
     SyncRecord? result;
     if (l == null && r == null) {
       result = null;

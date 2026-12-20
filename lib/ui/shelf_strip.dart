@@ -22,6 +22,7 @@ import 'package:material_ui/material_ui.dart';
 import '../l10n/l10n.dart';
 import '../models/book_size.dart';
 import '../models/item.dart';
+import '../models/location.dart';
 import 'drag.dart';
 import 'spine_style.dart';
 import 'theme.dart';
@@ -42,6 +43,7 @@ class ShelfStrip extends StatefulWidget {
     this.onAccept,
     this.height = 78,
     this.thicknessFactor = 1,
+    this.align = ShelfAlign.left,
   });
 
   final List<Item> items;
@@ -62,6 +64,10 @@ class ShelfStrip extends StatefulWidget {
 
   /// Correzione degli spessori stimati (vedi [Library.thicknessFactor]).
   final double thicknessFactor;
+
+  /// Dove stanno i libri quando non riempiono il ripiano: come nel disegno
+  /// della libreria (vedi [Location.align]).
+  final ShelfAlign align;
 
   @override
   State<ShelfStrip> createState() => _ShelfStripState();
@@ -132,6 +138,17 @@ class _ShelfStripState extends State<ShelfStrip> {
   /// La distanza da sinistra, nella fila dei dorsi, del punto [slot].
   double _slotX(int slot) => _items.take(slot).fold(0.0, (a, i) => a + _width(i) + 2 * _margin);
 
+  /// Lo spazio a sinistra della fila dei dorsi, in uno spazio largo [width]:
+  /// la fila sta a sinistra, al centro o a destra come scelto per il ripiano.
+  double _rowLeft(double width) {
+    final free = (width - _slotX(_items.length)).clamp(0.0, double.infinity);
+    return switch (widget.align) {
+      ShelfAlign.left => 0.0,
+      ShelfAlign.center => free / 2,
+      ShelfAlign.right => free,
+    };
+  }
+
   void _hover(Offset pointer) {
     _pointer = pointer;
     // Vicino ai bordi la fila scorre da sola, per portare il libro più in là.
@@ -200,41 +217,59 @@ class _ShelfStripState extends State<ShelfStrip> {
         ),
       );
     } else {
-      row = SingleChildScrollView(
-        controller: _scroll,
-        scrollDirection: Axis.horizontal,
-        padding: const EdgeInsets.symmetric(horizontal: _padding),
-        child: Stack(
-          clipBehavior: Clip.none,
-          children: [
-            Row(
-              key: _rowKey,
-              crossAxisAlignment: CrossAxisAlignment.end,
-              children: [
-                for (final item in _items)
-                  if (reorder == null)
-                    _spine(item)
-                  else
-                    HybridDraggable<Item>(
-                      key: ValueKey(item.id),
-                      data: item,
-                      feedback: DraggedSpine(item: item, thicknessFactor: widget.thicknessFactor),
-                      childWhenDragging: Opacity(opacity: 0.3, child: _spine(item)),
-                      child: _spine(item),
+      row = LayoutBuilder(
+        builder: (context, constraints) {
+          // Lo spazio dei dorsi è largo quanto il ripiano, così i libri stanno
+          // a sinistra, al centro o a destra; se non ci stanno, si scorre.
+          final width = constraints.hasBoundedWidth ? constraints.maxWidth - 2 * _padding : 0.0;
+          final left = _rowLeft(width);
+          return SingleChildScrollView(
+            controller: _scroll,
+            scrollDirection: Axis.horizontal,
+            padding: const EdgeInsets.symmetric(horizontal: _padding),
+            child: ConstrainedBox(
+              constraints: BoxConstraints(minWidth: width.clamp(0.0, double.infinity)),
+              child: Stack(
+                // I dorsi stanno in basso, appoggiati sul ripiano: senza questo la
+                // fila (alta quanto il libro più alto) resterebbe in cima e i libri
+                // sembrerebbero sospesi nell'aria.
+                alignment: AlignmentDirectional.bottomStart,
+                clipBehavior: Clip.none,
+                children: [
+                  Padding(
+                    padding: EdgeInsets.only(left: left),
+                    child: Row(
+                      key: _rowKey,
+                      crossAxisAlignment: CrossAxisAlignment.end,
+                      children: [
+                        for (final item in _items)
+                          if (reorder == null)
+                            _spine(item)
+                          else
+                            HybridDraggable<Item>(
+                              key: ValueKey(item.id),
+                              data: item,
+                              feedback: DraggedSpine(item: item, thicknessFactor: widget.thicknessFactor),
+                              childWhenDragging: Opacity(opacity: 0.3, child: _spine(item)),
+                              child: _spine(item),
+                            ),
+                      ],
                     ),
-              ],
-            ),
-            // Dove cadrebbe il libro che si sta trascinando.
-            if (_slot != null)
-              Positioned(
-                left: _slotX(_slot!) - 2,
-                top: 0,
-                bottom: 0,
-                width: 4,
-                child: const IgnorePointer(child: ColoredBox(color: Palette.highlight)),
+                  ),
+                  // Dove cadrebbe il libro che si sta trascinando.
+                  if (_slot != null)
+                    Positioned(
+                      left: left + _slotX(_slot!) - 2,
+                      top: 0,
+                      bottom: 0,
+                      width: 4,
+                      child: const IgnorePointer(child: ColoredBox(color: Palette.highlight)),
+                    ),
+                ],
               ),
-          ],
-        ),
+            ),
+          );
+        },
       );
     }
     final shelf = !_accepts

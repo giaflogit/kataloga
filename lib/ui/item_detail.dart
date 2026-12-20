@@ -20,6 +20,7 @@ import 'package:material_ui/material_ui.dart';
 import '../data/library.dart';
 import '../l10n/l10n.dart';
 import '../models/item.dart';
+import '../models/location.dart';
 import '../models/purchase.dart';
 import 'bookcase_view.dart';
 import 'item_cover.dart';
@@ -275,6 +276,7 @@ class _WhereCard extends StatelessWidget {
             ShelfStrip(
               items: library.itemsAt(item.locationId!),
               thicknessFactor: library.thicknessFactor,
+              align: library.location(item.locationId)?.align ?? ShelfAlign.left,
               highlightId: item.id,
               onTap: (other) {
                 if (other.id != item.id) openItem(context, library, other);

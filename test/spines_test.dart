@@ -27,6 +27,7 @@ import 'package:kataloga/models/location.dart';
 import 'package:kataloga/ui/cover_color.dart';
 import 'package:kataloga/ui/bookcase_view.dart';
 import 'package:kataloga/ui/legal.dart';
+import 'package:kataloga/ui/shelf_strip.dart';
 import 'package:kataloga/ui/spine_style.dart';
 import 'package:kataloga/ui/theme.dart';
 import 'package:material_ui/material_ui.dart';
@@ -223,9 +224,13 @@ void main() {
     }))!;
     final shelves = library.childrenOf(bookcase.id)
       ..sort((a, b) => library.shelfSpec(b)!.yCm.compareTo(library.shelfSpec(a)!.yCm));
-    Future<void> show(int? shelfId) => tester.pumpWidget(MaterialApp(
-          home: Scaffold(body: BookcaseView(library: library, bookcase: bookcase, highlightShelfId: shelfId)),
-        ));
+    Future<void> show(int? shelfId) => tester.pumpWidget(
+      MaterialApp(
+        home: Scaffold(
+          body: BookcaseView(library: library, bookcase: bookcase, highlightShelfId: shelfId),
+        ),
+      ),
+    );
 
     // Nessun ripiano scelto: solo le misure del mobile.
     await show(null);
@@ -236,5 +241,68 @@ void main() {
     // Quella in basso arriva fino alla mensola sopra.
     await show(shelves.last.id);
     expect(find.text('${shelves.last.label}: larghezza 60 cm, altezza libera 28,2 cm'), findsOneWidget);
+  });
+
+  testWidgets('nel ripiano visto da vicino i libri appoggiano sulla mensola', (tester) async {
+    // Un libro senza misure (alto come tutti) e uno più basso: nessuno dei
+    // due arriva in cima allo spazio dei dorsi, ma entrambi devono toccare
+    // il legno sotto, non restare sospesi in alto.
+    for (final height in [78.0, 150.0]) {
+      for (final draggable in [false, true]) {
+        await tester.pumpWidget(
+          MaterialApp(
+            home: Scaffold(
+              body: ListView(
+                children: [
+                  ShelfStrip(
+                    height: height,
+                    items: [
+                      Item(id: 1, title: 'Alfa'),
+                      Item(id: 2, title: 'Beta', heightCm: 18),
+                    ],
+                    onReorder: draggable ? (_, _) {} : null,
+                  ),
+                ],
+              ),
+            ),
+          ),
+        );
+        // Il legno del ripiano è la striscia alta 8 in fondo.
+        final board = tester.getRect(find.byType(ShelfStrip)).bottom - 8;
+        for (final title in ['Alfa', 'Beta']) {
+          final spine = tester.getRect(find.byWidgetPredicate((w) => w is Tooltip && w.message == title));
+          expect(spine.bottom, moreOrLessEquals(board), reason: '$title, alto $height, trascinabile $draggable');
+          expect(spine.height, lessThan(height));
+        }
+      }
+    }
+  });
+
+  testWidgets('nel ripiano visto da vicino i libri sono allineati come scelto', (tester) async {
+    final books = [Item(id: 1, title: 'Alfa'), Item(id: 2, title: 'Beta')];
+    Rect spine(String title) => tester.getRect(find.byWidgetPredicate((w) => w is Tooltip && w.message == title));
+    for (final align in ShelfAlign.values) {
+      await tester.pumpWidget(
+        MaterialApp(
+          home: Scaffold(
+            body: ListView(
+              children: [ShelfStrip(height: 150, items: books, align: align, onReorder: (_, _) {})],
+            ),
+          ),
+        ),
+      );
+      final strip = tester.getRect(find.byType(ShelfStrip));
+      final (first, last) = (spine('Alfa'), spine('Beta'));
+      // Tra il bordo del ripiano e il primo dorso (con il suo spazio
+      // attorno): 4 di bordo e 6 di margine della fila.
+      switch (align) {
+        case ShelfAlign.left:
+          expect(first.left, moreOrLessEquals(strip.left + 10));
+        case ShelfAlign.center:
+          expect((first.left + last.right) / 2, moreOrLessEquals(strip.center.dx));
+        case ShelfAlign.right:
+          expect(last.right, moreOrLessEquals(strip.right - 10));
+      }
+    }
   });
 }
