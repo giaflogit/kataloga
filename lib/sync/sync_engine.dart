@@ -77,9 +77,12 @@ class SyncEngine {
 
   static const _base = 'base', _version = 'version', _syncedChange = 'syncedChange', _covers = 'coverCache';
 
+  /// Quali campi conosceva l'app che ha salvato [_base] (vedi [FieldsVersions]).
+  static const _fields = 'fields';
+
   /// Dimentica l'ultima sincronizzazione: la prossima sarà come la prima.
   Future<void> reset() async {
-    for (final k in [_base, _version, _syncedChange]) {
+    for (final k in [_base, _version, _syncedChange, _fields]) {
       await library.setSyncValue(k, null);
     }
   }
@@ -102,9 +105,12 @@ class SyncEngine {
     final baseJson = await library.syncValue(_base);
     SyncSnapshot? base = baseJson == null ? null : SyncSnapshot.fromJson(jsonDecode(baseJson) as Map<String, Object?>);
     final startChange = library.lastChange?.toIso8601String() ?? '';
+    // L'ultima sincronizzazione l'ha fatta un'app che non conosceva alcuni
+    // campi (prima di un aggiornamento): qui mancano, e si riprendono.
+    var localKnew = decodeFieldsVersions(await library.syncValue(_fields));
 
     // Controllo veloce: niente di nuovo né qui né nel cloud.
-    if (base != null) {
+    if (base != null && localKnew == currentFieldsVersions) {
       final remoteVersion = await store.libraryVersion();
       if (remoteVersion != null &&
           remoteVersion == await library.syncValue(_version) &&
@@ -153,7 +159,7 @@ class SyncEngine {
             merged = mergeSnapshots(SyncSnapshot(), local.snapshot, remote);
         }
       } else {
-        merged = mergeSnapshots(base, local.snapshot, remote);
+        merged = mergeSnapshots(base, local.snapshot, remote, localKnew: localKnew);
       }
 
       // ---- Protezione: niente eliminazioni in massa senza conferma.
@@ -194,6 +200,8 @@ class SyncEngine {
         updated += counts.updated;
         removed += counts.removed;
       }
+      // Da qui i dati di questo dispositivo li ha scritti quest'app.
+      localKnew = currentFieldsVersions;
 
       // ---- Manda al cloud.
       String? newVersion = remoteFile?.version;
@@ -228,6 +236,7 @@ class SyncEngine {
       }
 
       await library.setSyncValue(_base, jsonEncode(merged.toJson()));
+      await library.setSyncValue(_fields, encodeFieldsVersions(currentFieldsVersions));
       await library.setSyncValue(_version, newVersion);
       await library.setSyncValue(_syncedChange, startChange);
       return SyncResult(added: added, updated: updated, removed: removed, uploaded: uploaded);

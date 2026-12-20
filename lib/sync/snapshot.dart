@@ -160,6 +160,52 @@ SyncRecord withFieldsFrom(
   return out;
 }
 
+/// Quali campi conosceva l'app che ha fatto l'ultima sincronizzazione su
+/// questo dispositivo (i suoi [itemFieldsVersion] e [locationFieldsVersion]):
+/// si salva accanto a com'era tutto in quel momento (vedi sync_engine.dart).
+typedef FieldsVersions = ({int items, int locations});
+
+const currentFieldsVersions = (items: itemFieldsVersion, locations: locationFieldsVersion);
+
+String encodeFieldsVersions(FieldsVersions v) => jsonEncode({'items': v.items, 'locations': v.locations});
+
+/// Senza indicazione l'ultima sincronizzazione l'ha fatta un'app fino alla
+/// 1.1.4, che non la salvava: si considera la più vecchia (1 e 1).
+FieldsVersions decodeFieldsVersions(String? json) {
+  const oldest = (items: 1, locations: 1);
+  if (json == null) return oldest;
+  try {
+    final m = jsonDecode(json) as Map;
+    return (items: (m['items'] as num?)?.toInt() ?? 1, locations: (m['locations'] as num?)?.toInt() ?? 1);
+  } catch (_) {
+    return oldest;
+  }
+}
+
+/// [local], un volume o luogo di questo dispositivo, con i campi che mancano
+/// qui ma ci sono in [base] presi da lì, se l'app dell'ultima
+/// sincronizzazione su questo dispositivo non li conosceva ([knew]).
+///
+/// Quell'app li ha ricevuti dal cloud (e li ha in [base]) ma non li ha
+/// salvati, perché non sapeva cosa fossero: qui mancano senza che l'utente
+/// li abbia tolti. Senza questo, dopo l'aggiornamento dell'app sembrerebbe
+/// che l'utente li abbia cancellati, e si cancellerebbero ovunque.
+/// Un valore che qui c'è resta com'è: può averlo scelto l'utente con l'app nuova.
+SyncRecord withMissingFieldsFrom(
+  SyncRecord local,
+  SyncRecord? base, {
+  required int knew,
+  required Map<String, int> since,
+}) {
+  if (base == null) return local;
+  SyncRecord? out;
+  for (final MapEntry(key: field, value: from) in since.entries) {
+    if (from <= knew || local[field] != null || base[field] == null) continue;
+    (out ??= {...local})[field] = base[field];
+  }
+  return out ?? local;
+}
+
 /// Lo stesso volume o luogo, senza contare `fv` (quali campi conosceva l'app
 /// che l'ha scritto): un volume salvato dall'app nuova non è «cambiato» solo
 /// perché ora lo porta scritto.
