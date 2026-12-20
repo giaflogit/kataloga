@@ -166,10 +166,10 @@ class AppLocalizationsEn extends AppLocalizations {
   String get restoreBackup => 'Restore from a backup';
 
   @override
-  String get libraryTab => 'Library';
+  String get libraryTab => 'Books';
 
   @override
-  String get shelvesTab => 'Shelves';
+  String get shelvesTab => 'Bookcases';
 
   @override
   String issueTitle(String title, String number) {
@@ -538,7 +538,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get handylibRules =>
-      '• Each row of the file becomes a book. Title, subtitle, publisher, format, pages, language, ISBN, summary and genre go into the fields with the same name.\n• Authors: HandyLib writes them as \"Last, First\", separated by \";\". Katáloga writes them as \"First Last\": \"Rossi, Anna; Bianchi, Marco\" become two authors, \"Anna Rossi\" and \"Marco Bianchi\".\n• Series and volume become a single series, with the number after a comma, for example \"Series, 12\". This way \"Duplicate\" can move on to the next volume.\n• Publication date: a full date becomes year-month-day, for example \"2019-05-02\"; a year on its own stays as it is.\n• The other dates (added, read, loans) are read in the format chosen in HandyLib, which is written in the file itself (for example month/day/year).\n• Rating: HandyLib uses decimals, Katáloga whole stars, so the rating is rounded: 4.1 becomes 4 stars, 4.5 becomes 5.\n• Tags: \"#essays #gardens\" become the tags \"essays\" and \"gardens\", without the \"#\".\n• Read: the book is marked as read if HandyLib marks it as read or it has a date when you finished reading it, which becomes the read date.\n• Position: the location (\"Location\" column) and the shelf (\"BookShelf\" column) become places in “Shelves”, one inside the other, for example \"Study › Shelf A\"; if there is only one, it becomes a place of its own. You can then move them into the right room or piece of furniture.\n• Loans: a book you had lent is marked as lent, to the same person and with the same return date; a book you had borrowed is written in the notes.\n• Anything without a field of its own in Katáloga goes into the book\'s notes, one item per line: comments, the page you had reached, when you started reading, favourite, price, edition, contributors, Dewey classification, internal barcode.\n• Not imported: covers (the file only has links to the sites HandyLib took them from, and the photos stay on the device), links to online shops and HandyLib\'s settings. You can look for the covers afterwards with ⋮ › Find missing covers.\n• Books you already have (same ISBN, or same title and authors) are not added a second time: you can import the same file again without creating duplicates.';
+      '• Each row of the file becomes a book. Title, subtitle, publisher, format, pages, language, ISBN, summary and genre go into the fields with the same name.\n• Authors: HandyLib writes them as \"Last, First\", separated by \";\". Katáloga writes them as \"First Last\": \"Rossi, Anna; Bianchi, Marco\" become two authors, \"Anna Rossi\" and \"Marco Bianchi\".\n• Series and volume become a single series, with the number after a comma, for example \"Series, 12\". This way \"Duplicate\" can move on to the next volume.\n• Publication date: a full date becomes year-month-day, for example \"2019-05-02\"; a year on its own stays as it is.\n• The other dates (added, read, loans) are read in the format chosen in HandyLib, which is written in the file itself (for example month/day/year).\n• Rating: HandyLib uses decimals, Katáloga whole stars, so the rating is rounded: 4.1 becomes 4 stars, 4.5 becomes 5.\n• Tags: \"#essays #gardens\" become the tags \"essays\" and \"gardens\", without the \"#\".\n• Read: the book is marked as read if HandyLib marks it as read or it has a date when you finished reading it, which becomes the read date.\n• Position: the location (\"Location\" column) and the shelf (\"BookShelf\" column) become places in “Bookcases”, one inside the other, for example \"Study › Shelf A\"; if there is only one, it becomes a place of its own. You can then move them into the right room or piece of furniture.\n• Loans: a book you had lent is marked as lent, to the same person and with the same return date; a book you had borrowed is written in the notes.\n• Anything without a field of its own in Katáloga goes into the book\'s notes, one item per line: comments, the page you had reached, when you started reading, favourite, price, edition, contributors, Dewey classification, internal barcode.\n• Not imported: covers (the file only has links to the sites HandyLib took them from, and the photos stay on the device), links to online shops and HandyLib\'s settings. You can look for the covers afterwards with ⋮ › Find missing covers.\n• Books you already have (same ISBN, or same title and authors) are not added a second time: you can import the same file again without creating duplicates.';
 
   @override
   String get importConfirm => 'Import';
@@ -2132,14 +2132,14 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get guideStart =>
-      'Katáloga has three sections, at the bottom (on wide screens, on the left):\n• “Library”: the list of all your books and magazines, with search and filters;\n• “Shelves”: the rooms, furniture and shelves of your home, with the bookcases drawn to scale and the books on them;\n• “Guide”: this guide.\n\nAt the top of the Library there are the flags to change language and the ⋮ menu, with backup, sync, import from other apps, privacy and version information. If you turn on sync, a cloud next to them shows its status.\n\nYou can start from the books or from the shelves: missing places can also be created while you add a book.\n\nYour data stays on this device: save a backup often (see “Backup and restore”).';
+      'Katáloga has four sections, at the bottom (on wide screens, on the left):\n• “Books”: the list of all your books and magazines, with search, filters and the choice of view;\n• “Bookcases”: the rooms, furniture and shelves of your home, with the bookcases drawn to scale and the books on them;\n• “Readers”: optional, for a library shared at home (whose each book is and who has read it);\n• “Guide”: this guide.\n\nAt the top of “Books” there are the flags to change language and the ⋮ menu, with backup, sync, import from other apps, privacy and version information. If you turn on sync, a cloud next to them shows its status.\n\nYou can start from the books or from the bookcases: missing places can also be created while you add a book.\n\nYour data stays on this device: save a backup often (see “Backup and restore”).';
 
   @override
   String get guideAddTitle => 'Adding a book or magazine';
 
   @override
   String get guideAdd =>
-      'In the Library tap “Add”, at the bottom right, and choose how:\n• “Scan the barcode”: point the camera at the barcode, usually on the back;\n• “Type the ISBN”: type the digits printed under the barcode or in the first pages (13, or 10 in older books);\n• “Fill in by hand”: type the details yourself.\n\nWith the ISBN, if online search is on, Katáloga looks the book up in the catalogues as soon as the ISBN is complete and fills in title, authors, publisher, year, cover and, when it finds them, the sizes (see “Online search in the catalogues”). Check the details and press “Save”: the only required field is the title.\n\nAfter a book scanned with the camera, tap “Scan another” to go straight to the next one: that way cataloguing a stack of books is quicker.\n\nIf you already have the same book, Katáloga tells you before you save; you can still add another copy if you want.';
+      'In “Books” tap “Add”, at the bottom right, and choose how:\n• “Scan the barcode”: point the camera at the barcode, usually on the back;\n• “Type the ISBN”: type the digits printed under the barcode or in the first pages (13, or 10 in older books);\n• “Fill in by hand”: type the details yourself.\n\nWith the ISBN, if online search is on, Katáloga looks the book up in the catalogues as soon as the ISBN is complete and fills in title, authors, publisher, year, cover and, when it finds them, the sizes (see “Online search in the catalogues”). Check the details and press “Save”: the only required field is the title.\n\nAfter a book scanned with the camera, tap “Scan another” to go straight to the next one: that way cataloguing a stack of books is quicker.\n\nIf you already have the same book, Katáloga tells you before you save; you can still add another copy if you want.';
 
   @override
   String get guideOnlineTitle => 'Online search in the catalogues';
@@ -2188,14 +2188,14 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get guideSearch =>
-      'In the search box at the top of the Library, type one or more words: Katáloga searches title, subtitle, issue number, authors, publisher, ISBN, ISSN, series, genre, tags, notes and shop, and shows the items that contain all the words. The X clears the box.\n\nBelow the search box there are the filters:\n• “All”: all items except those on the wishlist;\n• “Books” and “Magazines”;\n• “To read”: those not yet marked as read;\n• “On loan”: those lent to someone;\n• “Wishlist”: the wishlist.\n\nIf you use tags, the “Tags” button shows only the items with the tag you choose; tap the X on the tag to remove the filter. Search, filters and tags can be used together.';
+      'In the search box at the top of “Books”, type one or more words: Katáloga searches title, subtitle, issue number, authors, publisher, ISBN, ISSN, series, genre, tags, notes and shop, and shows the items that contain all the words. The X clears the box.\n\nBelow the search box there are the filters:\n• “All”: all items except those on the wishlist;\n• “Books” and “Magazines”;\n• “To read”: those not yet marked as read;\n• “On loan”: those lent to someone;\n• “Wishlist”: the wishlist.\n\nIf you use tags, the “Tags” button shows only the items with the tag you choose; tap the X on the tag to remove the filter. Search, filters and tags can be used together.';
 
   @override
   String get guideBulkTitle => 'Editing several items at once';
 
   @override
   String get guideBulk =>
-      'In the Library tap “Select”, or press and hold an item, then tap the items you want. “Select all” picks all those you see in the list, so you can search or filter first. Then tap “Edit” at the bottom and choose what to do:\n• “Move to a shelf or place”: the items go at the right end, in the order you picked them;\n• “Spine colour” and “Height and thickness”;\n• “Look up sizes in the catalogues”, for books with an ISBN but no height;\n• “Purchase details”: the same shop, date or price for all of them (whatever you leave empty doesn\'t change), or “Clear the purchase details from all”;\n• “Add a tag” or “Remove a tag”;\n• “Mark as read” or “Mark as to read”;\n• “Delete”, which cannot be undone.\n\nTo stop selecting, tap the X at the top (or press Esc).';
+      'In “Books” tap “Select”, or press and hold an item, then tap the items you want. “Select all” picks all those you see in the list, so you can search or filter first. Then tap “Edit” at the bottom and choose what to do:\n• “Move to a shelf or place”: the items go at the right end, in the order you picked them;\n• “Spine colour” and “Height and thickness”;\n• “Look up sizes in the catalogues”, for books with an ISBN but no height;\n• “Purchase details”: the same shop, date or price for all of them (whatever you leave empty doesn\'t change), or “Clear the purchase details from all”;\n• “Add a tag” or “Remove a tag”;\n• “Mark as read” or “Mark as to read”;\n• “Delete”, which cannot be undone.\n\nTo stop selecting, tap the X at the top (or press Esc).';
 
   @override
   String get guidePlacesTitle =>
@@ -2203,7 +2203,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get guidePlaces =>
-      'In the “Shelves” section you go down level by level: room › furniture › shelf. The button at the bottom right adds what fits where you are: rooms first (“Add room”), then the furniture in each room.\n\nWhen you add a piece of furniture, choose what it is:\n• “Bookcase”: a piece of furniture with columns and shelves; set how many columns and shelves it has, and its rough measurements;\n• “Wall shelves”: shelves hung on a wall, with no furniture around them;\n• “Other”: a box, a wardrobe or another place, with no drawing.\n\nYou can type the name or tap a ready-made one (Living room, Study, Bookcase, Desk…); if there is already a place with that name, Katáloga adds a number. For a bookcase or wall shelves the name is already filled in (“Bookcase”, “Bookcase 2”, “Wall shelves”…): you can keep it and go on, or type over it.\n\nFor bookcases and wall shelves the measurements screen opens straight away: for each shelf its width, the clear height above it and its position (from the left or from the right, and from the floor), in centimetres. The shelf you are typing in is highlighted in the drawing. You can add or remove shelves and, for a corner bookcase, “Add a corner side”. You can change the measurements whenever you like with “Shelf measurements and positions”.\n\nShelves get a name automatically: “Shelf 1”, “Shelf 2”… from top to bottom. In the same measurements screen you can give each shelf a name of your own, all at once, in the “Name (optional)” field; if you leave it empty the automatic name stays.\n\nTo change a place\'s name tap the name at the top of the page, or the pencil next to it. The ⋮ menu next to the name also lets you change its measurements (or draw it as a bookcase, if it\'s an “Other”), choose its colours and delete it. Deleting a place also deletes the places inside it; the items that were there move to the place above, or are left without a place if you delete a room. The path under the title takes you back to the levels above.';
+      'In the “Bookcases” section you go down level by level: room › furniture › shelf. The button at the bottom right adds what fits where you are: rooms first (“Add room”), then the furniture in each room.\n\nWhen you add a piece of furniture, choose what it is:\n• “Bookcase”: a piece of furniture with columns and shelves; set how many columns and shelves it has, and its rough measurements;\n• “Wall shelves”: shelves hung on a wall, with no furniture around them;\n• “Other”: a box, a wardrobe or another place, with no drawing.\n\nYou can type the name or tap a ready-made one (Living room, Study, Bookcase, Desk…); if there is already a place with that name, Katáloga adds a number. For a bookcase or wall shelves the name is already filled in (“Bookcase”, “Bookcase 2”, “Wall shelves”…): you can keep it and go on, or type over it.\n\nFor bookcases and wall shelves the measurements screen opens straight away: for each shelf its width, the clear height above it and its position (from the left or from the right, and from the floor), in centimetres. The shelf you are typing in is highlighted in the drawing. You can add or remove shelves and, for a corner bookcase, “Add a corner side”. You can change the measurements whenever you like with “Shelf measurements and positions”.\n\nShelves get a name automatically: “Shelf 1”, “Shelf 2”… from top to bottom. In the same measurements screen you can give each shelf a name of your own, all at once, in the “Name (optional)” field; if you leave it empty the automatic name stays.\n\nTo change a place\'s name tap the name at the top of the page, or the pencil next to it. The ⋮ menu next to the name also lets you change its measurements (or draw it as a bookcase, if it\'s an “Other”), choose its colours and delete it. Deleting a place also deletes the places inside it; the items that were there move to the place above, or are left without a place if you delete a room. The path under the title takes you back to the levels above.';
 
   @override
   String get guideBookcaseTitle =>
@@ -2232,14 +2232,14 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get guideBackup =>
-      'Your data is stored on this device. To avoid losing it, save a backup often with ⋮ › Save a backup: it\'s a .zip file with all the books, magazines, places and covers. Choose where to save it (on the website, the browser puts it among your downloads) and keep a copy off the device too, for example on a USB stick or in the cloud. When there are changes not yet saved in a backup, a reminder with a “Save backup” button appears at the top of the Library: it goes away as soon as the backup is saved.\n\nTo go back to a backup use ⋮ › Restore from a backup and choose the .zip file. Katáloga shows you what it contains and asks you to confirm, because restoring replaces everything currently in the app.\n\nWith a backup you can also move your library to another device, or from the website to the Android app and back. Android\'s automatic backup does not copy Katáloga: to move to a new device, use a Katáloga backup or sync with Google Drive.';
+      'Your data is stored on this device. To avoid losing it, save a backup often with ⋮ › Save a backup: it\'s a .zip file with all the books, magazines, places and covers. Choose where to save it (on the website, the browser puts it among your downloads) and keep a copy off the device too, for example on a USB stick or in the cloud. When there are changes not yet saved in a backup, a reminder with a “Save backup” button appears at the top of “Books”: it goes away as soon as the backup is saved.\n\nTo go back to a backup use ⋮ › Restore from a backup and choose the .zip file. Katáloga shows you what it contains and asks you to confirm, because restoring replaces everything currently in the app.\n\nWith a backup you can also move your library to another device, or from the website to the Android app and back. Android\'s automatic backup does not copy Katáloga: to move to a new device, use a Katáloga backup or sync with Google Drive.';
 
   @override
   String get guideSyncTitle => 'Sync with Google Drive';
 
   @override
   String get guideSync =>
-      'To have the same library on all your devices, open ⋮ › Cloud sync and tap “Connect Google Drive”: choose your Google account and allow access to the files created by Katáloga. The library is copied to your Drive, in a “Katáloga” folder; Katáloga can\'t see your other files.\n\nFrom then on it syncs by itself: when it opens, a few seconds after each change and when you come back to the app. The cloud at the top of the Library shows whether everything is synced; tapping it opens the sync page. In the browser Google asks for confirmation once an hour: when needed, the cloud changes colour and you just tap it.\n\nOn your other devices connect the same Google account. If there is already a different library there, Katáloga asks whether to merge the two (recommended), use the one in your Drive or the one on the device. If you change the same book on two devices, the changes are merged. If many items that are on the device are missing from the Drive, Katáloga asks you what to do before removing them.\n\nYou can disconnect Drive whenever you like, from the same page: the books stay both on the device and in your Drive.';
+      'To have the same library on all your devices, open ⋮ › Cloud sync and tap “Connect Google Drive”: choose your Google account and allow access to the files created by Katáloga. The library is copied to your Drive, in a “Katáloga” folder; Katáloga can\'t see your other files.\n\nFrom then on it syncs by itself: when it opens, a few seconds after each change and when you come back to the app. The cloud at the top of “Books” shows whether everything is synced; tapping it opens the sync page. In the browser Google asks for confirmation once an hour: when needed, the cloud changes colour and you just tap it.\n\nOn your other devices connect the same Google account. If there is already a different library there, Katáloga asks whether to merge the two (recommended), use the one in your Drive or the one on the device. If you change the same book on two devices, the changes are merged. If many items that are on the device are missing from the Drive, Katáloga asks you what to do before removing them.\n\nYou can disconnect Drive whenever you like, from the same page: the books stay both on the device and in your Drive.';
 
   @override
   String get guideImportTitle => 'Importing from another app';
@@ -2260,7 +2260,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get guideLanguage =>
-      'Katáloga is in Italian and English, and usually follows your device\'s language. To change it, tap one of the flags at the top of the Library, or open ⋮ › Language, where you can also go back to “Same as the device”. The choice applies only to the device you make it on.';
+      'Katáloga is in Italian and English, and usually follows your device\'s language. To change it, tap one of the flags at the top of “Books”, or open ⋮ › Language, where you can also go back to “Same as the device”. The choice applies only to the device you make it on.';
 
   @override
   String get guideDevicesTitle => 'Website, Android app and computer';
@@ -2274,7 +2274,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get guideInfo =>
-      'In the Library\'s ⋮ menu you will also find:\n• ⋮ › Privacy: what data Katáloga uses and who sees it, with the online search switch;\n• ⋮ › Legal notice: the disclaimer of warranty and the limits of liability;\n• ⋮ › About and version: the version number (useful if you report a problem), the source code and the licences.\n\nFor suggestions and reports write to giaflogit@gmail.com.';
+      'In the ⋮ menu of “Books” you will also find:\n• ⋮ › Privacy: what data Katáloga uses and who sees it, with the online search switch;\n• ⋮ › Legal notice: the disclaimer of warranty and the limits of liability;\n• ⋮ › About and version: the version number (useful if you report a problem), the source code and the licences.\n\nFor suggestions and reports write to giaflogit@gmail.com.';
 
   @override
   String sideWallShelfName(String side, String index) {
@@ -2417,4 +2417,255 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get defaultWallShelvesName => 'Wall shelves';
+
+  @override
+  String get peopleMenu => 'Readers';
+
+  @override
+  String get peopleIntro =>
+      'If the library belongs to more than one person, for example a couple or a family, write the readers\' names here. On each volume\'s page you can then say, if you like, whose it is and who has read it, with the date.\n\nIt\'s all optional: while the list is empty, the rest of Katáloga stays as it is.';
+
+  @override
+  String get peoplePrivacy =>
+      'The names stay in your library, like those in “Lent to”: on the device, in the backups you save and, if you connect it, in your Google Drive. They never go to the online catalogues.';
+
+  @override
+  String get peopleSyncHint =>
+      'To have the same library on everyone\'s devices, connect ⋮ › Cloud sync with the same Google account.';
+
+  @override
+  String get peopleEmpty =>
+      'No readers yet: the library belongs to one person.';
+
+  @override
+  String get peopleAdd => 'Add a reader';
+
+  @override
+  String get peopleName => 'Name';
+
+  @override
+  String get peopleNameHint => 'For example “Anna” or “Grandma Pia”';
+
+  @override
+  String get peopleRename => 'Rename';
+
+  @override
+  String get peopleRenameHint => 'The name changes in all volumes too.';
+
+  @override
+  String get peopleRemove => 'Remove from the list';
+
+  @override
+  String peopleRemoveTitle(String name) {
+    return 'Remove $name?';
+  }
+
+  @override
+  String get peopleRemoveText =>
+      'The name will be removed from the list and from all volumes (“Belongs to” and “Read by”). The volumes stay in the library.';
+
+  @override
+  String peopleExists(String name) {
+    return '$name is already in the list.';
+  }
+
+  @override
+  String peopleCounts(int owned, int read) {
+    return 'Theirs: $owned · Read: $read';
+  }
+
+  @override
+  String get fieldOwners => 'Belongs to';
+
+  @override
+  String get fieldReadBy => 'Read by';
+
+  @override
+  String get householdSection => 'Whose it is and who has read it';
+
+  @override
+  String get ownersHelper =>
+      'None chosen: not specified. You can choose more than one person.';
+
+  @override
+  String get readByHelper =>
+      'Tap who has read it and, if you like, choose when. The volume counts as “Read” if at least one person has read it.';
+
+  @override
+  String get notSpecified => 'Not specified';
+
+  @override
+  String get readNobodySaid => 'Marked as read, without saying by whom.';
+
+  @override
+  String get filterPeople => 'Readers';
+
+  @override
+  String get peopleFilterTitle => 'Show only the volumes';
+
+  @override
+  String filterOwnedBy(String name) {
+    return 'Belonging to $name';
+  }
+
+  @override
+  String filterReadBy(String name) {
+    return 'Read by $name';
+  }
+
+  @override
+  String filterNotReadBy(String name) {
+    return 'Not yet read by $name';
+  }
+
+  @override
+  String get bulkOwners => 'Belongs to';
+
+  @override
+  String get bulkOwnersHint => 'The same person (or people) for all';
+
+  @override
+  String get bulkReadBy => 'Read by';
+
+  @override
+  String get bulkReadByHint => 'Add or remove a person who has read them';
+
+  @override
+  String bulkOwnersTitle(int count) {
+    return 'Whose are the $count chosen volumes?';
+  }
+
+  @override
+  String bulkReadByTitle(int count) {
+    return 'Who has read the $count chosen volumes?';
+  }
+
+  @override
+  String bulkReadByAdd(String name) {
+    return 'Mark as read by $name';
+  }
+
+  @override
+  String bulkReadByRemove(String name) {
+    return 'Remove $name from “Read by”';
+  }
+
+  @override
+  String get guidePeopleTitle => 'Shared library: the readers';
+
+  @override
+  String get guidePeople =>
+      'If the library at home belongs to more than one person, open the “Readers” section and write their names. It\'s optional: while the list is empty nothing changes.\n\nWith at least one reader:\n• each volume\'s page shows “Belongs to” (one or more people, or nobody if you don\'t want to say) and “Read by”, with a button for each reader: tap it to mark that they have read it, then “Add the date” if you want to say when. The volume counts as “Read” if at least one person has read it;\n• the edit form has the section “Whose it is and who has read it”, with each person\'s reading date;\n• in “Books” the “Readers” button shows only one person\'s volumes, those they have read or those they haven\'t read yet;\n• in “Editing several items at once” you can set whose they are or who has read them, for all the chosen ones.\n\nIn the “Readers” section you can rename a reader (the name changes in the volumes too) or remove them (they disappear from the volumes, which stay in the library).\n\nTo have the same library on everyone\'s devices, connect ⋮ › Cloud sync with the same Google account. The names stay in the library: on the device, in backups and in your Google Drive, never in the online catalogues.';
+
+  @override
+  String get readersTab => 'Readers';
+
+  @override
+  String readByOn(String name, String date) {
+    return '$name, $date';
+  }
+
+  @override
+  String readByDate(String name) {
+    return 'Read by $name on';
+  }
+
+  @override
+  String get readByNoDate => 'when? (optional)';
+
+  @override
+  String readMarked(String name) {
+    return 'Marked as read by $name.';
+  }
+
+  @override
+  String get readAddDate => 'Add the date';
+
+  @override
+  String readNobodySaidOn(String date) {
+    return 'Marked as read on $date, without saying by whom.';
+  }
+
+  @override
+  String get viewButton => 'View';
+
+  @override
+  String get viewTitle => 'How do you want to see the books?';
+
+  @override
+  String get viewList => 'List';
+
+  @override
+  String get viewRows => 'With covers';
+
+  @override
+  String get viewCompact => 'Compact';
+
+  @override
+  String get viewTable => 'Table';
+
+  @override
+  String get viewGrid => 'Covers';
+
+  @override
+  String get viewSort => 'Sort by';
+
+  @override
+  String get sortTitle => 'Title';
+
+  @override
+  String get sortAuthor => 'Author';
+
+  @override
+  String get sortYear => 'Year';
+
+  @override
+  String get sortAdded => 'Date added';
+
+  @override
+  String get sortReverse => 'Reverse order';
+
+  @override
+  String get viewDetail => 'Book page';
+
+  @override
+  String get detailRight => 'On the right';
+
+  @override
+  String get detailBottom => 'Below';
+
+  @override
+  String get detailFull => 'Full screen';
+
+  @override
+  String get viewDetailHint =>
+      'On wide screens, like a computer. With “On the right” and “Below” you can also drag the border between the list and the page to give more room to one or the other.';
+
+  @override
+  String get viewDeviceNote => 'The choice applies only to this device.';
+
+  @override
+  String get colTitle => 'Title';
+
+  @override
+  String get colAuthor => 'Author';
+
+  @override
+  String get colPublisher => 'Publisher';
+
+  @override
+  String get colYear => 'Year';
+
+  @override
+  String get colPlace => 'Place';
+
+  @override
+  String get resizeTooltip => 'Drag to widen or narrow';
+
+  @override
+  String get guideViewTitle => 'Choosing how to see the books';
+
+  @override
+  String get guideView =>
+      'In “Books” tap “View” to choose:\n• the list: “With covers” (as before), “Compact” (one line per book, to see more of them), “Table” (columns with title, author, publisher, year, place and, if there are readers, who has read it: tap a column name to sort) or “Covers” (a grid of covers);\n• the order: by title, author, year or date added, also reversed;\n• where the book page opens on wide screens: “On the right”, “Below” or “Full screen”, so the list uses the whole window.\n\nWith the page on the right or below you can drag the border between the list and the page. The choices apply only to the device you make them on.';
 }

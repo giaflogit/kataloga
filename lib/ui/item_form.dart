@@ -33,6 +33,7 @@ import '../models/purchase.dart';
 import 'bookcase_view.dart';
 import 'item_cover.dart';
 import 'online_consent.dart';
+import 'people_page.dart';
 import 'place_picker.dart';
 import 'purchase_fields.dart';
 import 'scan_code.dart';
@@ -112,6 +113,9 @@ class _ItemFormState extends State<ItemForm> {
       defaultCurrency(widget.library.items.where((i) => i.purchasePrice != null).map((i) => i.purchaseCurrency),
           deviceLocale: View.of(context).platformDispatcher.locale);
   late DateTime? _purchaseDate = _item.purchaseDate;
+  late List<String> _owners = [..._item.owners];
+  late List<String> _readBy = [..._item.readBy];
+  late final Map<String, DateTime> _readOn = {..._item.readOn};
   final _storeFocus = FocusNode();
   Uint8List? _newCover;
 
@@ -373,7 +377,14 @@ class _ItemFormState extends State<ItemForm> {
       ..purchasePrice = parsePrice(_v(_F.price))
       ..purchaseCurrency = parsePrice(_v(_F.price)) == null ? null : _currency
       ..purchaseDate = _purchaseDate
-      ..purchaseStore = _v(_F.store);
+      ..purchaseStore = _v(_F.store)
+      ..owners = _owners;
+    if (!_sameList(_readBy, _item.readBy) || !_sameDates(_readOn, _item.readOn)) {
+      _item
+        ..readBy = _readBy
+        ..readOn = {for (final n in _readBy) n: ?_readOn[n]}
+        ..read = _readBy.isNotEmpty;
+    }
     final library = widget.library;
     final saved = await library.save(_item, cover: _newCover, removeCover: _removeCover && _newCover == null);
     var position = int.tryParse(_v(_F.position) ?? '');
@@ -599,6 +610,32 @@ class _ItemFormState extends State<ItemForm> {
             focusNode: _storeFocus,
             stores: widget.library.purchaseStores,
           ),
+          if (widget.library.shared) ...[
+            const SizedBox(height: 8),
+            Text(t.householdSection, style: Theme.of(context).textTheme.titleMedium),
+            const SizedBox(height: 8),
+            _PeopleChoice(
+              label: t.fieldOwners,
+              helper: t.ownersHelper,
+              people: widget.library.people,
+              chosen: _owners,
+              onChanged: (v) => setState(() => _owners = v),
+            ),
+            _PeopleChoice(
+              label: t.fieldReadBy,
+              helper: t.readByHelper,
+              people: widget.library.people,
+              chosen: _readBy,
+              onChanged: (v) => setState(() => _readBy = v),
+            ),
+            for (final name in widget.library.inPeopleOrder(_readBy))
+              _ReadDateField(
+                name: name,
+                people: widget.library.people,
+                date: _readOn[name],
+                onChanged: (d) => setState(() => d == null ? _readOn.remove(name) : _readOn[name] = d),
+              ),
+          ],
           const SizedBox(height: 8),
           _field(_F.loanedTo, t.fieldLentTo),
           _field(_F.description, t.fieldDescription, lines: 3),
@@ -642,6 +679,104 @@ class _ItemFormState extends State<ItemForm> {
             ),
         ]),
       ),
+    );
+  }
+}
+
+bool _sameList(List<String> a, List<String> b) => a.length == b.length && a.toSet().containsAll(b);
+
+bool _sameDates(Map<String, DateTime> a, Map<String, DateTime> b) =>
+    a.length == b.length && a.entries.every((e) => b[e.key] == e.value);
+
+/// La data in cui un lettore ha letto il volume (facoltativa).
+class _ReadDateField extends StatelessWidget {
+  const _ReadDateField({required this.name, required this.people, required this.date, required this.onChanged});
+
+  final String name;
+  final List<String> people;
+  final DateTime? date;
+  final ValueChanged<DateTime?> onChanged;
+
+  @override
+  Widget build(BuildContext context) {
+    final t = context.l10n;
+    Future<void> pick() async {
+      final today = DateTime.now();
+      final picked = await showDatePicker(
+        context: context,
+        initialDate: date ?? today,
+        firstDate: DateTime(1900),
+        lastDate: today,
+        helpText: t.readByDate(name),
+      );
+      if (picked != null) onChanged(picked);
+    }
+
+    return Padding(
+      padding: const EdgeInsets.only(bottom: 12),
+      child: InkWell(
+        onTap: pick,
+        borderRadius: BorderRadius.circular(4),
+        child: InputDecorator(
+          decoration: InputDecoration(
+            labelText: t.readByDate(name),
+            prefixIcon: Padding(
+              padding: const EdgeInsets.all(12),
+              child: PersonAvatar(name: name, radius: 12, people: people),
+            ),
+            suffixIcon: date == null
+                ? const Icon(Icons.calendar_today_outlined)
+                : IconButton(tooltip: t.clear, icon: const Icon(Icons.close), onPressed: () => onChanged(null)),
+          ),
+          child: Text(
+            date == null ? t.readByNoDate : context.formatDate(date!),
+            style: date == null ? TextStyle(color: Theme.of(context).colorScheme.onSurfaceVariant) : null,
+          ),
+        ),
+      ),
+    );
+  }
+}
+
+/// Scelta di uno o più lettori, con un pulsante per ognuno.
+class _PeopleChoice extends StatelessWidget {
+  const _PeopleChoice({
+    required this.label,
+    required this.helper,
+    required this.people,
+    required this.chosen,
+    required this.onChanged,
+  });
+
+  final String label;
+  final String helper;
+  final List<String> people;
+  final List<String> chosen;
+  final ValueChanged<List<String>> onChanged;
+
+  @override
+  Widget build(BuildContext context) {
+    final text = Theme.of(context).textTheme;
+    final scheme = Theme.of(context).colorScheme;
+    // Anche chi non è più nell'elenco, se il volume lo nomina.
+    final all = [...people, ...chosen.where((n) => !people.contains(n))];
+    return Padding(
+      padding: const EdgeInsets.only(bottom: 16),
+      child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+        Text(label, style: text.bodyMedium?.copyWith(color: scheme.onSurfaceVariant)),
+        const SizedBox(height: 6),
+        Wrap(spacing: 8, runSpacing: 8, children: [
+          for (final name in all)
+            PersonChip(
+              name: name,
+              people: people,
+              selected: chosen.contains(name),
+              onSelected: (v) => onChanged([...chosen.where((n) => n != name), if (v) name]),
+            ),
+        ]),
+        const SizedBox(height: 4),
+        Text(helper, style: text.bodySmall?.copyWith(color: scheme.onSurfaceVariant)),
+      ]),
     );
   }
 }

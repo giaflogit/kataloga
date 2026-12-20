@@ -25,11 +25,12 @@ import '../models/book_size.dart';
 import '../models/item.dart';
 import '../models/purchase.dart';
 import 'online_consent.dart';
+import 'people_page.dart';
 import 'place_picker.dart';
 import 'purchase_fields.dart';
 import 'spine_style.dart';
 
-enum _Action { move, color, size, lookup, purchase, addTag, removeTag, read, unread, delete }
+enum _Action { move, color, size, lookup, purchase, owners, readBy, addTag, removeTag, read, unread, delete }
 
 /// Le modifiche che si possono fare in un colpo solo su più volumi scelti
 /// nella Biblioteca. Restituisce il messaggio da mostrare quando qualcosa è
@@ -64,10 +65,17 @@ Future<String?> bulkEdit(BuildContext context, Library library, List<Item> items
               tile(_Action.size, Icons.straighten, t.bulkSize),
               tile(_Action.lookup, Icons.travel_explore, t.bulkLookupSizes, subtitle: t.bulkLookupSizesHint),
               tile(_Action.purchase, Icons.shopping_bag_outlined, t.bulkPurchase, subtitle: t.bulkPurchaseHint),
+              if (library.shared) ...[
+                tile(_Action.owners, Icons.person_outline, t.bulkOwners, subtitle: t.bulkOwnersHint),
+                tile(_Action.readBy, Icons.how_to_reg_outlined, t.bulkReadBy, subtitle: t.bulkReadByHint),
+              ],
               tile(_Action.addTag, Icons.sell_outlined, t.bulkAddTag),
               if (hasTags) tile(_Action.removeTag, Icons.label_off_outlined, t.bulkRemoveTag),
-              tile(_Action.read, Icons.done_all, t.bulkMarkRead),
-              tile(_Action.unread, Icons.remove_done, t.bulkMarkUnread),
+              // Con i lettori «Letto» si segna per persona (sopra).
+              if (!library.shared) ...[
+                tile(_Action.read, Icons.done_all, t.bulkMarkRead),
+                tile(_Action.unread, Icons.remove_done, t.bulkMarkUnread),
+              ],
               tile(_Action.delete, Icons.delete_outline, t.delete, color: scheme.error),
             ],
           ),
@@ -150,6 +158,44 @@ Future<String?> bulkEdit(BuildContext context, Library library, List<Item> items
           ..purchaseDate = purchase.date ?? i.purchaseDate
           ..purchaseStore = purchase.store ?? i.purchaseStore;
       });
+    case _Action.owners:
+      final owners = await showDialog<List<String>>(
+        context: context,
+        builder: (_) => _OwnersDialog(people: library.people, count: items.length),
+      );
+      if (owners == null) return null;
+      return saveAll((i) => i.owners = owners);
+    case _Action.readBy:
+      final choice = await showDialog<(String, bool)>(
+        context: context,
+        builder: (context) => SimpleDialog(
+          title: Text(t.bulkReadByTitle(items.length)),
+          children: [
+            for (final name in library.people) ...[
+              SimpleDialogOption(
+                onPressed: () => Navigator.pop(context, (name, true)),
+                child: Row(children: [
+                  PersonAvatar(name: name, radius: 14, people: library.people),
+                  const SizedBox(width: 12),
+                  Expanded(child: Text(t.bulkReadByAdd(name))),
+                ]),
+              ),
+              if (items.any((i) => i.readBy.contains(name)))
+                SimpleDialogOption(
+                  onPressed: () => Navigator.pop(context, (name, false)),
+                  child: Padding(
+                    padding: const EdgeInsets.only(left: 40),
+                    child: Text(t.bulkReadByRemove(name)),
+                  ),
+                ),
+            ],
+          ],
+        ),
+      );
+      if (choice == null) return null;
+      return saveAll((i) {
+        if (choice.$2 || i.readBy.contains(choice.$1)) i.setReadBy(choice.$1, choice.$2);
+      });
     case _Action.addTag:
       final tag = await showDialog<String>(
         context: context,
@@ -192,6 +238,46 @@ Future<String?> bulkEdit(BuildContext context, Library library, List<Item> items
       if (ok != true) return null;
       await library.deleteAll(items);
       return t.bulkDeleted(items.length);
+  }
+}
+
+/// Di chi sono i volumi scelti: una o più persone, o nessuna (non indicato).
+class _OwnersDialog extends StatefulWidget {
+  const _OwnersDialog({required this.people, required this.count});
+
+  final List<String> people;
+  final int count;
+
+  @override
+  State<_OwnersDialog> createState() => _OwnersDialogState();
+}
+
+class _OwnersDialogState extends State<_OwnersDialog> {
+  final _chosen = <String>[];
+
+  @override
+  Widget build(BuildContext context) {
+    final t = context.l10n;
+    return AlertDialog(
+      title: Text(t.bulkOwnersTitle(widget.count)),
+      content: Column(mainAxisSize: MainAxisSize.min, crossAxisAlignment: CrossAxisAlignment.start, children: [
+        Wrap(spacing: 8, runSpacing: 8, children: [
+          for (final name in widget.people)
+            PersonChip(
+              name: name,
+              people: widget.people,
+              selected: _chosen.contains(name),
+              onSelected: (v) => setState(() => v ? _chosen.add(name) : _chosen.remove(name)),
+            ),
+        ]),
+        const SizedBox(height: 12),
+        Text(t.ownersHelper, style: Theme.of(context).textTheme.bodySmall),
+      ]),
+      actions: [
+        TextButton(onPressed: () => Navigator.pop(context), child: Text(t.cancel)),
+        FilledButton(onPressed: () => Navigator.pop(context, [..._chosen]), child: Text(t.save)),
+      ],
+    );
   }
 }
 

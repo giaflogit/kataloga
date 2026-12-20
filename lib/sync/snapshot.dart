@@ -39,12 +39,17 @@ typedef SyncRecord = Map<String, Object?>;
 /// copertina) al posto di `locationId` e `hasCover`; un luogo ha `parent`
 /// al posto di `parentId`.
 class SyncSnapshot {
-  SyncSnapshot({Map<String, SyncRecord>? items, Map<String, SyncRecord>? locations})
+  SyncSnapshot({Map<String, SyncRecord>? items, Map<String, SyncRecord>? locations, this.people})
     : items = items ?? {},
       locations = locations ?? {};
 
   final Map<String, SyncRecord> items;
   final Map<String, SyncRecord> locations;
+
+  /// I lettori (scheda «Lettori»), nell'ordine scelto. null: chi ha scritto
+  /// questa biblioteca non li conosceva (un'app fino alla 1.1.6), quindi non
+  /// può averli cambiati; una lista vuota vuol dire che non ce ne sono.
+  List<String>? people;
 
   bool get isEmpty => items.isEmpty && locations.isEmpty;
 
@@ -56,18 +61,24 @@ class SyncSnapshot {
       if (m['cover'] is String) m['cover'] as String,
   };
 
-  Map<String, Object?> toJson() => {'items': items, 'locations': locations};
+  Map<String, Object?> toJson() => {'items': items, 'locations': locations, 'people': ?people};
 
   factory SyncSnapshot.fromJson(Map<String, Object?> json) {
     Map<String, SyncRecord> read(Object? v) => {
       for (final e in ((v as Map?) ?? const {}).entries) e.key as String: (e.value as Map).cast<String, Object?>(),
     };
-    return SyncSnapshot(items: read(json['items']), locations: read(json['locations']));
+    final people = json['people'];
+    return SyncSnapshot(
+      items: read(json['items']),
+      locations: read(json['locations']),
+      people: people is List ? [for (final n in people) if (n is String) n] : null,
+    );
   }
 
   SyncSnapshot copy() => SyncSnapshot.fromJson(jsonDecode(jsonEncode(toJson())) as Map<String, Object?>);
 
-  bool sameAs(SyncSnapshot other) => deepEquals(items, other.items) && deepEquals(locations, other.locations);
+  bool sameAs(SyncSnapshot other) =>
+      deepEquals(items, other.items) && deepEquals(locations, other.locations) && deepEquals(people, other.people);
 
   /// Il file da mettere nel cloud: JSON compresso.
   Uint8List encode({DateTime? now}) {
@@ -104,7 +115,7 @@ String coverHash(Uint8List bytes) => sha256.convert(bytes).toString().substring(
 /// Quali campi dei volumi conosce questa versione dell'app: ogni volume
 /// sincronizzato lo porta scritto in `fv`. Va aumentato di uno quando si
 /// aggiunge un campo, segnandolo in [itemFieldsSince].
-const itemFieldsVersion = 2;
+const itemFieldsVersion = 3;
 
 /// I campi dei volumi aggiunti dopo la prima versione, con il numero di
 /// [itemFieldsVersion] da cui esistono. Un'app più vecchia non li conosce
@@ -114,6 +125,9 @@ const itemFieldsSince = {
   'purchaseCurrency': 2,
   'purchaseDate': 2,
   'purchaseStore': 2,
+  'owners': 3,
+  'readBy': 3,
+  'readOn': 3,
 };
 
 /// Come [itemFieldsVersion], per i luoghi: quali campi dei luoghi conosce
@@ -126,7 +140,8 @@ const locationFieldsSince = {
 };
 
 /// Il valore di `fv` di un volume o luogo sincronizzato (1 se non c'è:
-/// volumi scritti da un'app fino a 1.1.1, luoghi fino a 1.1.3).
+/// volumi scritti da un'app fino a 1.1.1, luoghi fino a 1.1.3). I volumi
+/// scritti dalla 1.1.2 alla 1.1.6 hanno 2.
 int fieldsVersionOf(SyncRecord r) => (r['fv'] as num?)?.toInt() ?? 1;
 
 /// [r] come se l'avesse scritto questa versione dell'app: i campi che chi

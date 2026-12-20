@@ -40,6 +40,9 @@ enum FirstSyncChoice {
 /// abbinamento della prima volta) tiene i campi del cloud, completati con
 /// quelli che ha solo il dispositivo.
 ///
+/// Gli elenchi di nomi (lettori, «Di chi è», «Letto da») si uniscono nome
+/// per nome: vedi [mergeNames].
+///
 /// [localKnew]: quali campi conosceva l'app che ha fatto qui l'ultima
 /// sincronizzazione (vedi [withMissingFieldsFrom]).
 SyncSnapshot mergeSnapshots(
@@ -65,6 +68,7 @@ SyncSnapshot mergeSnapshots(
       since: locationFieldsSince,
       localKnew: localKnew.locations,
     ),
+    people: mergePeople(base.people, local.people, remote.people),
   );
   repairReferences(merged, [local, remote, base]);
   return merged;
@@ -112,18 +116,111 @@ SyncRecord _mergeFields(SyncRecord b, SyncRecord l, SyncRecord r) {
   final out = <String, Object?>{};
   for (final k in {...b.keys, ...l.keys, ...r.keys}) {
     final bv = b[k], lv = l[k], rv = r[k];
-    final v = deepEquals(lv, bv) ? rv : lv;
+    final v = switch (k) {
+      'owners' || 'readBy' => mergeNames(bv, lv, rv),
+      'readOn' => _mergeDates(bv, lv, rv),
+      _ => deepEquals(lv, bv) ? rv : lv,
+    };
     if (v != null) out[k] = v;
   }
+  _fixReaders(out, [b, l, r]);
   return out;
 }
 
-SyncRecord _combine({required SyncRecord prefer, required SyncRecord other}) => {...other, ...prefer};
+SyncRecord _combine({required SyncRecord prefer, required SyncRecord other}) {
+  final out = {...other, ...prefer};
+  for (final k in ['owners', 'readBy']) {
+    final names = _union(prefer[k], other[k]);
+    if (names != null) out[k] = names;
+  }
+  final dates = {...?(other['readOn'] as Map?), ...?(prefer['readOn'] as Map?)};
+  if (dates.isNotEmpty) out['readOn'] = dates;
+  _fixReaders(out, [prefer, other]);
+  return out;
+}
+
+/// Unione a tre vie di un elenco di nomi (i lettori, «Di chi è» o «Letto
+/// da» di un volume): se una parte non l'ha cambiato vale l'altra; se
+/// l'hanno cambiato tutte e due si tengono i nomi aggiunti da ciascuna e si
+/// tolgono quelli tolti da ciascuna, nell'ordine di questo dispositivo.
+/// Così se in due segnano lo stesso libro come letto, ciascuno dal suo
+/// telefono, restano tutti e due. null se non resta nessun nome.
+List<Object?>? mergeNames(Object? base, Object? local, Object? remote) {
+  List<Object?> list(Object? v) => v is List ? v : const [];
+  final b = list(base), l = list(local), r = list(remote);
+  if (deepEquals(l, b)) return r.isEmpty ? null : [...r];
+  if (deepEquals(r, b)) return l.isEmpty ? null : [...l];
+  final out = [
+    for (final n in l)
+      if (!b.contains(n) || r.contains(n)) n,
+  ];
+  for (final n in r) {
+    if (!b.contains(n) && !out.contains(n)) out.add(n);
+  }
+  return out.isEmpty ? null : out;
+}
+
+/// I lettori di tutta la biblioteca (vedi [SyncSnapshot.people]): chi non li
+/// conosceva (null) non può averli cambiati; senza un'ultima sincronizzazione
+/// che li avesse, si tengono quelli di tutte e due le parti.
+List<String>? mergePeople(List<String>? base, List<String>? local, List<String>? remote) {
+  if (remote == null) return local == null ? null : [...local];
+  if (local == null) return [...remote];
+  final names = base == null ? _union(local, remote) : mergeNames(base, local, remote);
+  return [...?names?.cast<String>()];
+}
+
+/// I nomi di [a] e poi quelli di [b] che non ci sono già; null se nessuno.
+List<Object?>? _union(Object? a, Object? b) {
+  final out = [...?(a as List?)];
+  for (final n in [...?(b as List?)]) {
+    if (!out.contains(n)) out.add(n);
+  }
+  return out.isEmpty ? null : out;
+}
+
+/// Le date di lettura (chi → quando): nome per nome, come i campi.
+Map<String, Object?>? _mergeDates(Object? base, Object? local, Object? remote) {
+  Map<Object?, Object?> map(Object? v) => v is Map ? v : const {};
+  final b = map(base), l = map(local), r = map(remote);
+  final out = <String, Object?>{};
+  for (final name in {...b.keys, ...l.keys, ...r.keys}) {
+    final v = deepEquals(l[name], b[name]) ? r[name] : l[name];
+    if (v != null) out['$name'] = v;
+  }
+  return out.isEmpty ? null : out;
+}
+
+/// Tiene d'accordo i campi dei lettori di un volume appena unito: una data
+/// di lettura solo per chi è in «Letto da», e «letto» quando qualcuno l'ha
+/// letto (o non letto, se dopo l'unione non ne resta nessuno). Un volume che
+/// nessuno ha mai segnato con un lettore ([sources]) tiene il suo «letto».
+void _fixReaders(SyncRecord m, List<SyncRecord> sources) {
+  final readers = (m['readBy'] as List?) ?? const [];
+  final dates = m['readOn'];
+  if (dates is Map) {
+    final kept = {
+      for (final e in dates.entries)
+        if (readers.contains(e.key)) e.key: e.value,
+    };
+    if (kept.isEmpty) {
+      m.remove('readOn');
+    } else {
+      m['readOn'] = kept;
+    }
+  }
+  if (readers.isNotEmpty) {
+    m['read'] = true;
+  } else if (sources.any((s) => (s['readBy'] as List?)?.isNotEmpty ?? false)) {
+    m['read'] = false;
+  }
+}
 
 /// Sistema i riferimenti dopo un'unione: un volume messo in un luogo che
 /// dall'altra parte è stato eliminato fa tornare quel luogo (e quelli che
 /// lo contengono), prendendolo da [sources]; un luogo che non si trova più
-/// toglie il riferimento. Due ripiani della stessa libreria nati in due
+/// toglie il riferimento. Allo stesso modo un lettore scritto in un volume
+/// torna nell'elenco dei lettori. Due ripiani della stessa libreria nati in due
 /// dispositivi diversi diventano uno solo. Toglie anche i cicli fra luoghi.
 void repairReferences(SyncSnapshot s, List<SyncSnapshot> sources) {
   bool restore(String uid) {
@@ -138,6 +235,18 @@ void repairReferences(SyncSnapshot s, List<SyncSnapshot> sources) {
     return false;
   }
 
+  // Un nome scritto in un volume fa tornare quel lettore, se nel frattempo
+  // dall'altra parte era stato tolto dall'elenco.
+  final people = s.people;
+  if (people != null) {
+    for (final item in s.items.values) {
+      for (final k in ['owners', 'readBy']) {
+        for (final n in [...?(item[k] as List?)]) {
+          if (n is String && !people.contains(n)) people.add(n);
+        }
+      }
+    }
+  }
   // Luoghi che servono ai volumi.
   for (final item in s.items.values) {
     final loc = item['location'];
@@ -266,6 +375,7 @@ void repairReferences(SyncSnapshot s, List<SyncSnapshot> sources) {
   if (renames.isEmpty) return (local, renames);
   String rename(String uid) => renames[uid] ?? uid;
   final renamed = SyncSnapshot(
+    people: local.people,
     items: {
       for (final e in local.items.entries)
         rename(e.key): {

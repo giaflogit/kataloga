@@ -78,6 +78,9 @@ class Item {
     this.purchaseCurrency,
     this.purchaseDate,
     this.purchaseStore,
+    this.owners = const [],
+    this.readBy = const [],
+    this.readOn = const {},
     this.legacyId,
     this.legacyPlacement,
   }) : addedOn = addedOn ?? DateTime.now();
@@ -152,11 +155,33 @@ class Item {
   DateTime? purchaseDate;
   String? purchaseStore;
 
+  /// Biblioteca condivisa in famiglia, tutto facoltativo: di chi è il volume
+  /// (uno o più lettori; vuoto: non indicato) e chi l'ha letto.
+  /// Sono nomi, gli stessi della scheda «Lettori».
+  List<String> owners;
+  List<String> readBy;
+
+  /// Quando l'ha letto ciascuno di [readBy], se lo si sa (solo la data).
+  Map<String, DateTime> readOn;
+
   /// Id nell'archivio di un'altra app, se importato da lì.
   int? legacyId;
 
   /// Posizione testuale arrivata da un import; diventa un luogo al salvataggio.
   String? legacyPlacement;
+
+  /// Segna se [name] ha letto il volume, e quando se [date] è dato. Il
+  /// volume è «letto» se l'ha letto almeno una persona; togliendo l'ultima
+  /// torna «da leggere». Il primo lettore di un volume già segnato come letto
+  /// in una data (per esempio da un'importazione) prende quella data.
+  void setReadBy(String name, bool value, {DateTime? date}) {
+    final first = readBy.isEmpty && read && readDate != null;
+    readBy = [...readBy.where((n) => n != name), if (value) name];
+    readOn = {...readOn}..remove(name);
+    final d = date ?? (first ? readDate : null);
+    if (value && d != null) readOn[name] = d;
+    read = readBy.isNotEmpty;
+  }
 
   bool get isMagazine => kind == ItemKind.magazine;
   String get authorsLabel => authors.join(', ');
@@ -209,6 +234,9 @@ class Item {
         'purchaseCurrency': purchasePrice == null ? null : purchaseCurrency,
         'purchaseDate': purchaseDate == null ? null : isoDate(purchaseDate!),
         'purchaseStore': purchaseStore,
+        'owners': owners.isEmpty ? null : owners,
+        'readBy': readBy.isEmpty ? null : readBy,
+        'readOn': readOn.isEmpty ? null : {for (final e in readOn.entries) e.key: isoDate(e.value)},
         'legacyId': legacyId,
       }..removeWhere((_, v) => v == null);
 
@@ -250,6 +278,12 @@ class Item {
         purchaseCurrency: normalizeCurrency(m['purchaseCurrency']),
         purchaseDate: _date(m['purchaseDate']),
         purchaseStore: m['purchaseStore'] as String?,
+        owners: (m['owners'] as List?)?.cast<String>().toList() ?? [],
+        readBy: (m['readBy'] as List?)?.cast<String>().toList() ?? [],
+        readOn: {
+          for (final e in ((m['readOn'] as Map?) ?? const {}).entries)
+            e.key as String: ?_date(e.value),
+        },
         legacyId: (m['legacyId'] as num?)?.toInt(),
       );
 

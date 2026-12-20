@@ -155,7 +155,8 @@ void main() {
 
     expect(find.text('My library'), findsOneWidget);
     expect(find.text('Your library is empty'), findsOneWidget);
-    expect(find.text('Shelves'), findsOneWidget);
+    expect(find.text('Bookcases'), findsOneWidget);
+    expect(find.text('Readers'), findsOneWidget);
     expect(tr.myLibrary, 'My library', reason: 'anche i testi fuori dalle schermate');
 
     await tester.tap(find.byTooltip('More'));
@@ -168,7 +169,8 @@ void main() {
     await settleLanguage(tester, library, 'it');
 
     expect(find.text('La mia biblioteca'), findsOneWidget);
-    expect(find.text('Scaffali'), findsOneWidget);
+    expect(find.text('Librerie'), findsOneWidget);
+    expect(find.text('Lettori'), findsOneWidget);
     // Le note legali dal menu, ora in italiano.
     await tester.tap(find.byTooltip('Altro'));
     await tester.pumpAndSettle();

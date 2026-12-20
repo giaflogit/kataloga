@@ -38,7 +38,9 @@ List<GuideSection> guideSections(AppLocalizations t) => [
   (id: 'edit', icon: Icons.edit_outlined, title: t.guideEditTitle, body: t.guideEdit),
   (id: 'duplicate', icon: Icons.content_copy, title: t.guideDuplicateTitle, body: t.guideDuplicate),
   (id: 'search', icon: Icons.search, title: t.guideSearchTitle, body: t.guideSearch),
+  (id: 'view', icon: Icons.view_quilt_outlined, title: t.guideViewTitle, body: t.guideView),
   (id: 'bulk', icon: Icons.checklist, title: t.guideBulkTitle, body: t.guideBulk),
+  (id: 'people', icon: Icons.group_outlined, title: t.guidePeopleTitle, body: t.guidePeople),
   (id: 'places', icon: Icons.meeting_room_outlined, title: t.guidePlacesTitle, body: t.guidePlaces),
   (id: 'bookcase', icon: Icons.shelves, title: t.guideBookcaseTitle, body: t.guideBookcase),
   (id: 'move', icon: Icons.open_with, title: t.guideMoveTitle, body: t.guideMove),
@@ -58,7 +60,7 @@ List<GuideSection> guideSections(AppLocalizations t) => [
   (id: 'info', icon: Icons.info_outline, title: t.guideInfoTitle, body: t.guideInfo),
 ];
 
-/// La sezione «Guida», accanto a Biblioteca e Scaffali: come si usa ogni
+/// La sezione «Guida», accanto a Libri, Librerie e Lettori: come si usa ogni
 /// funzione, un argomento alla volta. Gli argomenti si aprono con un tocco;
 /// nei testi le voci del menu citate come «⋮ › Privacy» e gli indirizzi si
 /// possono toccare.

@@ -25,6 +25,7 @@ import '../models/purchase.dart';
 import 'bookcase_view.dart';
 import 'item_cover.dart';
 import 'item_form.dart';
+import 'people_page.dart';
 import 'shelf_strip.dart';
 
 /// Apre la scheda a tutto schermo (telefono).
@@ -111,7 +112,8 @@ class ItemDetail extends StatelessWidget {
           (t.fieldFormat, item.format),
           (t.fieldSeries, item.series),
           (t.fieldGenre, item.genre),
-          (t.fieldReadOn, date(item.readDate)),
+          // Con i lettori la data di lettura è di ciascuno (in «Letto da»).
+          if (!library.shared) (t.fieldReadOn, date(item.readDate)),
           (t.fieldPurchaseDate, date(item.purchaseDate)),
           (t.fieldPurchaseStore, item.purchaseStore),
           (
@@ -143,11 +145,14 @@ class ItemDetail extends StatelessWidget {
           _WhereCard(library: library, item: item),
           const SizedBox(height: 16),
           Wrap(spacing: 8, runSpacing: 8, children: [
-            FilterChip(
-              label: Text(item.read ? t.read : t.toRead),
-              selected: item.read,
-              onSelected: (v) => library.save(item.copy()..read = v),
-            ),
+            // Con i lettori, «Letto» si segna persona per persona
+            // (sotto, in «Letto da»).
+            if (!library.shared)
+              FilterChip(
+                label: Text(item.read ? t.read : t.toRead),
+                selected: item.read,
+                onSelected: (v) => library.save(item.copy()..read = v),
+              ),
             FilterChip(
               label: Text(t.wishlist),
               selected: item.wishlist,
@@ -156,6 +161,10 @@ class ItemDetail extends StatelessWidget {
             if (item.isLoaned) Chip(label: Text(t.lentTo(item.loanedTo!))),
             for (final t in item.tags) Chip(avatar: const Icon(Icons.sell_outlined, size: 16), label: Text(t)),
           ]),
+          if (library.shared) ...[
+            const SizedBox(height: 16),
+            _HouseholdCard(library: library, item: item),
+          ],
           const SizedBox(height: 16),
           for (final (label, value) in facts)
             Padding(
@@ -283,6 +292,109 @@ class _WhereCard extends StatelessWidget {
               },
             ),
           ],
+        ]),
+      ),
+    );
+  }
+}
+
+/// Segna (o toglie) un lettore con un tocco; un avviso offre di aggiungere
+/// la data di lettura.
+/// «Di chi è» e «Letto da», quando la biblioteca è condivisa in casa
+/// (scheda «Lettori»). «Letto da» si cambia con un tocco, come «Letto».
+class _HouseholdCard extends StatelessWidget {
+  const _HouseholdCard({required this.library, required this.item});
+
+  final Library library;
+  final Item item;
+
+  Future<void> _markRead(BuildContext context, String name, bool value) async {
+    final t = context.l10n;
+    final messenger = ScaffoldMessenger.of(context);
+    await library.save(item.copy()..setReadBy(name, value));
+    if (!value || !context.mounted) return;
+    messenger
+      ..hideCurrentSnackBar()
+      ..showSnackBar(SnackBar(
+        content: Text(t.readMarked(name)),
+        persist: false,
+        duration: const Duration(seconds: 8),
+        action: SnackBarAction(
+          label: t.readAddDate,
+          onPressed: () async {
+            final today = DateTime.now();
+            final picked = await showDatePicker(
+              context: context,
+              initialDate: today,
+              firstDate: DateTime(1900),
+              lastDate: today,
+              helpText: t.readByDate(name),
+            );
+            final latest = library.byId(item.id!);
+            if (picked != null && latest != null) await library.save(latest.copy()..setReadBy(name, true, date: picked));
+          },
+        ),
+      ));
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final t = context.l10n;
+    final text = Theme.of(context).textTheme;
+    final scheme = Theme.of(context).colorScheme;
+    final label = text.bodyMedium?.copyWith(color: scheme.onSurfaceVariant);
+    // Anche chi non è (più) nell'elenco, se il volume lo nomina.
+    final readers = [...library.people, ...item.readBy.where((n) => !library.people.contains(n))];
+
+    return Card(
+      child: Padding(
+        padding: const EdgeInsets.fromLTRB(16, 14, 16, 14),
+        child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+          Row(crossAxisAlignment: CrossAxisAlignment.center, children: [
+            SizedBox(width: 90, child: Text(t.fieldOwners, style: label)),
+            Expanded(
+              child: item.owners.isEmpty
+                  ? Text(t.notSpecified, style: label?.copyWith(fontStyle: FontStyle.italic))
+                  : Wrap(spacing: 12, runSpacing: 6, children: [
+                      for (final name in library.inPeopleOrder(item.owners))
+                        Row(mainAxisSize: MainAxisSize.min, children: [
+                          PersonAvatar(name: name, radius: 12, people: library.people),
+                          const SizedBox(width: 6),
+                          Text(name, style: text.bodyLarge),
+                        ]),
+                    ]),
+            ),
+            IconButton(
+              tooltip: t.edit,
+              visualDensity: VisualDensity.compact,
+              icon: const Icon(Icons.edit_outlined, size: 20),
+              onPressed: () => editItem(context, library, item),
+            ),
+          ]),
+          const SizedBox(height: 8),
+          Row(crossAxisAlignment: CrossAxisAlignment.start, children: [
+            SizedBox(width: 90, child: Padding(padding: const EdgeInsets.only(top: 8), child: Text(t.fieldReadBy, style: label))),
+            Expanded(
+              child: Wrap(spacing: 8, runSpacing: 8, children: [
+                for (final name in readers)
+                  PersonChip(
+                    name: name,
+                    label: item.readOn[name] == null ? null : t.readByOn(name, context.formatDate(item.readOn[name]!)),
+                    people: library.people,
+                    selected: item.readBy.contains(name),
+                    onSelected: (v) => _markRead(context, name, v),
+                  ),
+              ]),
+            ),
+          ]),
+          if (item.read && item.readBy.isEmpty)
+            Padding(
+              padding: const EdgeInsets.only(top: 8, left: 90),
+              child: Text(
+                item.readDate == null ? t.readNobodySaid : t.readNobodySaidOn(context.formatDate(item.readDate!)),
+                style: text.bodySmall?.copyWith(color: scheme.onSurfaceVariant),
+              ),
+            ),
         ]),
       ),
     );

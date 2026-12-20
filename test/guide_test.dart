@@ -100,11 +100,11 @@ void main() {
     return library;
   }
 
-  testWidgets('la Guida è la terza sezione, sotto Biblioteca e Scaffali', (tester) async {
+  testWidgets('la Guida è la quarta sezione, sotto Libri, Librerie e Lettori', (tester) async {
     await openApp(tester, 'guida', const Size(1200, 900));
     // Sugli schermi larghi le sezioni stanno una sotto l'altra, a sinistra.
     final rail = find.byType(NavigationRail);
-    final labels = ['Biblioteca', 'Scaffali', 'Guida'];
+    final labels = ['Libri', 'Librerie', 'Lettori', 'Guida'];
     final tops = [for (final l in labels) tester.getTopLeft(find.descendant(of: rail, matching: find.text(l))).dy];
     expect(tops, orderedEquals([...tops]..sort()));
 
@@ -113,7 +113,7 @@ void main() {
     expect(find.textContaining('Katáloga ti aiuta a catalogare'), findsOneWidget);
     final list = find.descendant(of: find.byType(GuidePage), matching: find.byType(Scrollable)).first;
     // «Per cominciare» è già aperto, gli altri argomenti si aprono con un tocco.
-    expect(find.textContaining('Katáloga ha tre sezioni', findRichText: true), findsOneWidget);
+    expect(find.textContaining('Katáloga ha quattro sezioni', findRichText: true), findsOneWidget);
     expect(find.textContaining('Per inserire in fretta i volumi', findRichText: true), findsNothing);
     Future<void> openTopic(String title) async {
       await tester.scrollUntilVisible(find.text(title), 200, scrollable: list);
@@ -148,7 +148,7 @@ void main() {
     expect(find.text('La ricerca online nei cataloghi'), findsOneWidget);
   });
 
-  testWidgets('sul dispositivo stretto la Guida è in basso, accanto agli Scaffali, e in inglese «Guide»', (
+  testWidgets('sul dispositivo stretto la Guida è in basso, accanto ai Lettori, e in inglese «Guide»', (
     tester,
   ) async {
     final library = await openApp(tester, 'guida-stretta', const Size(412, 860));

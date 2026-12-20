@@ -100,7 +100,8 @@ Future<void> restoreBackup(BuildContext context, Library library) async {
       ),
     );
     if (ok != true) return;
-    await library.replaceAll(items: contents.items, locations: contents.locations, covers: contents.covers);
+    await library.replaceAll(
+        items: contents.items, locations: contents.locations, covers: contents.covers, people: contents.people);
     await library.markBackedUp();
     messenger.showSnackBar(SnackBar(content: Text(t.restored(contents.items.length))));
   } on BackupException catch (e) {

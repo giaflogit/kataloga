@@ -123,7 +123,7 @@ void main() {
       tester.platformDispatcher.localesTestValue = const [Locale('it', 'IT')];
       addTearDown(tester.platformDispatcher.clearLocalesTestValue);
       await tester.pumpWidget(KatalogaApp(library: library));
-      await tester.tap(find.text('Scaffali'));
+      await tester.tap(find.text('Librerie'));
       await tester.pumpAndSettle();
       return library;
     }

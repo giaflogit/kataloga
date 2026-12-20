@@ -58,6 +58,7 @@ Item duplicateOf(Item original, {int? shelfPosition, int? spineColor}) {
     purchaseCurrency: original.purchaseCurrency,
     purchaseDate: original.purchaseDate,
     purchaseStore: original.purchaseStore,
+    owners: [...original.owners],
   );
 }
 

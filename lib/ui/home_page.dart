@@ -35,10 +35,13 @@ import 'item_detail.dart';
 import 'language.dart';
 import 'legal.dart';
 import 'linked_text.dart';
+import 'people_page.dart';
 import 'privacy.dart';
 import 'shelves_page.dart';
 import 'sync_page.dart';
 import 'theme.dart';
+import 'view_settings.dart';
+import 'view_styles.dart';
 
 enum ItemFilter {
   all,
@@ -64,6 +67,26 @@ enum ItemFilter {
     toRead => !b.read && !b.wishlist,
     loaned => b.isLoaned,
     wishlist => b.wishlist,
+  };
+}
+
+/// Filtro per lettore (scheda «Lettori»): i volumi di una
+/// persona, quelli che ha letto o quelli che non ha ancora letto.
+enum PersonFilterKind { owned, read, notRead }
+
+typedef PersonFilter = ({String name, PersonFilterKind kind});
+
+extension on PersonFilter {
+  String label(AppLocalizations t) => switch (kind) {
+    PersonFilterKind.owned => t.filterOwnedBy(name),
+    PersonFilterKind.read => t.filterReadBy(name),
+    PersonFilterKind.notRead => t.filterNotReadBy(name),
+  };
+
+  bool matches(Item b) => switch (kind) {
+    PersonFilterKind.owned => b.owners.contains(name),
+    PersonFilterKind.read => b.readBy.contains(name),
+    PersonFilterKind.notRead => !b.readBy.contains(name) && !b.wishlist,
   };
 }
 
@@ -155,11 +178,13 @@ class _HomePageState extends State<HomePage> {
     final pages = [
       LibraryTab(library: widget.library, sync: widget.sync),
       ShelvesPage(library: widget.library),
+      PeoplePage(library: widget.library),
       const GuidePage(),
     ];
     final destinations = [
       (Icons.menu_book_outlined, Icons.menu_book, context.l10n.libraryTab),
       (Icons.shelves, Icons.shelves, context.l10n.shelvesTab),
+      (Icons.group_outlined, Icons.group, context.l10n.readersTab),
       (Icons.help_outline, Icons.help, context.l10n.guideTab),
     ];
     final body = IndexedStack(index: _tab, children: pages);
@@ -212,7 +237,14 @@ class _LibraryTabState extends State<LibraryTab> {
   final _searchFocus = FocusNode();
   ItemFilter _filter = ItemFilter.all;
   String? _tag;
+  PersonFilter? _person;
   int? _selectedId;
+  late ViewSettings _view = ViewSettings.decode(widget.library.viewSettings);
+
+  void _setView(ViewSettings v) {
+    setState(() => _view = v);
+    library.setViewSettings(v.encode());
+  }
 
   /// Scelta di più volumi da modificare insieme: attiva o no, e quali
   /// (nell'ordine in cui sono stati scelti).
@@ -254,11 +286,13 @@ class _LibraryTabState extends State<LibraryTab> {
 
   List<Item> _visible() {
     final terms = _search.text.toLowerCase().split(RegExp(r'\s+')).where((t) => t.isNotEmpty).toList();
-    return library.items
+    final found = library.items
         .where(_filter.matches)
         .where((b) => _tag == null || b.tags.contains(_tag))
+        .where((b) => _person == null || !library.people.contains(_person!.name) || _person!.matches(b))
         .where((b) => terms.every(b.searchText.contains))
         .toList();
+    return sortItems(found, _view);
   }
 
   Future<void> _add() async {
@@ -315,8 +349,47 @@ class _LibraryTabState extends State<LibraryTab> {
     if (picked != null) setState(() => _tag = picked);
   }
 
+  Future<void> _pickPerson() async {
+    final t = context.l10n;
+    final picked = await showModalBottomSheet<PersonFilter>(
+      context: context,
+      showDragHandle: true,
+      isScrollControlled: true,
+      builder: (context) => SafeArea(
+        child: ListView(
+          shrinkWrap: true,
+          children: [
+            Padding(
+              padding: const EdgeInsets.fromLTRB(24, 0, 24, 8),
+              child: Text(t.peopleFilterTitle, style: Theme.of(context).textTheme.titleMedium),
+            ),
+            for (final name in library.people) ...[
+              ListTile(
+                leading: PersonAvatar(name: name, radius: 16, people: library.people),
+                title: Text(name, style: Theme.of(context).textTheme.titleMedium),
+                dense: true,
+              ),
+              for (final kind in PersonFilterKind.values)
+                Builder(builder: (context) {
+                  final f = (name: name, kind: kind);
+                  return ListTile(
+                    contentPadding: const EdgeInsets.only(left: 72, right: 24),
+                    title: Text(f.label(t)),
+                    trailing: Text('${library.items.where((b) => (kind == PersonFilterKind.owned ? !b.wishlist : true) && f.matches(b)).length}'),
+                    selected: _person == f,
+                    onTap: () => Navigator.pop(context, f),
+                  );
+                }),
+            ],
+          ],
+        ),
+      ),
+    );
+    if (picked != null) setState(() => _person = picked);
+  }
+
   void _open(Item item, bool wide) {
-    if (wide) {
+    if (wide && _view.detail != DetailPlacement.full) {
       setState(() => _selectedId = item.id);
     } else {
       openItem(context, library, item);
@@ -359,22 +432,25 @@ class _LibraryTabState extends State<LibraryTab> {
                         label: Text(context.l10n.add),
                       ),
                 body: SafeArea(
-                  child: wide
-                      ? Row(
-                          children: [
-                            SizedBox(width: 420, child: list),
-                            const VerticalDivider(width: 1),
-                            Expanded(
-                              child: _selectedId != null && library.byId(_selectedId!) != null
-                                  ? ItemDetail(
-                                      key: ValueKey(_selectedId),
-                                      library: library,
-                                      itemId: _selectedId!,
-                                      onOpen: (item) => setState(() => _selectedId = item.id),
-                                    )
-                                  : Center(child: Text(context.l10n.selectItem)),
-                            ),
-                          ],
+                  child: wide && _view.detail != DetailPlacement.full
+                      ? SplitView(
+                          vertical: _view.detail == DetailPlacement.bottom,
+                          fraction: _view.detail == DetailPlacement.bottom
+                              ? (_view.splitBottom ?? 0.62)
+                              : (_view.splitRight ?? 420 / constraints.maxWidth),
+                          onChanged: (f) => setState(() => _view = _view.detail == DetailPlacement.bottom
+                              ? _view.copyWith(splitBottom: f)
+                              : _view.copyWith(splitRight: f)),
+                          onChangeEnd: () => library.setViewSettings(_view.encode()),
+                          first: list,
+                          second: _selectedId != null && library.byId(_selectedId!) != null
+                              ? ItemDetail(
+                                  key: ValueKey(_selectedId),
+                                  library: library,
+                                  itemId: _selectedId!,
+                                  onOpen: (item) => setState(() => _selectedId = item.id),
+                                )
+                              : Center(child: Text(context.l10n.selectItem)),
                         )
                       : list,
                 ),
@@ -485,6 +561,12 @@ class _LibraryTabState extends State<LibraryTab> {
                 ),
                 if (library.items.isNotEmpty)
                   TextButton.icon(
+                    onPressed: () => showViewSettings(context, _view, _setView, wide: wide),
+                    icon: const Icon(Icons.view_quilt_outlined, size: 20),
+                    label: Text(t.viewButton),
+                  ),
+                if (library.items.isNotEmpty)
+                  TextButton.icon(
                     onPressed: _startSelecting,
                     icon: const Icon(Icons.checklist, size: 20),
                     label: Text(t.selectItems),
@@ -544,6 +626,30 @@ class _LibraryTabState extends State<LibraryTab> {
                     onPressed: _pickTag,
                   ),
                 ),
+              if (_person != null && library.people.contains(_person!.name))
+                Padding(
+                  padding: const EdgeInsets.only(right: 8),
+                  child: InputChip(
+                    avatar: const Icon(Icons.person, size: 16, color: Palette.paperLight),
+                    labelStyle: const TextStyle(color: Palette.paperLight),
+                    deleteIconColor: Palette.paperLight,
+                    label: Text(_person!.label(t)),
+                    selected: true,
+                    showCheckmark: false,
+                    onPressed: _pickPerson,
+                    onDeleted: () => setState(() => _person = null),
+                    deleteButtonTooltipMessage: t.removeFilter,
+                  ),
+                )
+              else if (library.shared)
+                Padding(
+                  padding: const EdgeInsets.only(right: 8),
+                  child: ActionChip(
+                    avatar: const Icon(Icons.group_outlined, size: 16),
+                    label: Text(t.filterPeople),
+                    onPressed: _pickPerson,
+                  ),
+                ),
               for (final f in ItemFilter.values)
                 Padding(
                   padding: const EdgeInsets.only(right: 8),
@@ -562,17 +668,24 @@ class _LibraryTabState extends State<LibraryTab> {
               ? _EmptyLibrary(onImport: () => importBackup(context, library), onAdd: _add)
               : items.isEmpty
               ? Center(child: Text(t.noResults))
-              : ListView.separated(
-                  padding: const EdgeInsets.fromLTRB(20, 0, 20, 96),
-                  itemCount: items.length,
-                  separatorBuilder: (_, _) => const Divider(),
-                  itemBuilder: (context, i) => _ItemRow(
+              : ItemsView(
+                  library: library,
+                  items: items,
+                  view: _view,
+                  onSort: (sort) => _setView(
+                    _view.sort == sort ? _view.copyWith(reverse: !_view.reverse) : _view.copyWith(sort: sort, reverse: false),
+                  ),
+                  selectedId: wide && !_selecting && _view.detail != DetailPlacement.full ? _selectedId : null,
+                  picked: _selecting ? _picked : null,
+                  onTap: (item) => _selecting ? _toggle(item) : _open(item, wide),
+                  onLongPress: (item) => _selecting ? _toggle(item) : _startSelecting(item),
+                  rowBuilder: (item, selected, checked) => _ItemRow(
                     library: library,
-                    item: items[i],
-                    selected: wide && !_selecting && items[i].id == _selectedId,
-                    checked: _selecting ? _picked.contains(items[i].id) : null,
-                    onTap: () => _selecting ? _toggle(items[i]) : _open(items[i], wide),
-                    onLongPress: () => _selecting ? _toggle(items[i]) : _startSelecting(items[i]),
+                    item: item,
+                    selected: selected,
+                    checked: checked,
+                    onTap: () => _selecting ? _toggle(item) : _open(item, wide),
+                    onLongPress: () => _selecting ? _toggle(item) : _startSelecting(item),
                   ),
                 ),
         ),
@@ -692,7 +805,24 @@ class _ItemRow extends StatelessWidget {
                   ],
                 ),
               ),
-              if (tag.isNotEmpty) Text(tag, style: text.labelSmall?.copyWith(color: scheme.onSurfaceVariant)),
+              // Con i lettori: chi l'ha letto, con le iniziali.
+              if (library.shared && item.readBy.isNotEmpty && !item.isMagazine)
+                Tooltip(
+                  message: '${t.fieldReadBy} ${item.readBy.join(', ')}',
+                  child: Column(crossAxisAlignment: CrossAxisAlignment.end, children: [
+                    Text(t.read, style: text.labelSmall?.copyWith(color: scheme.onSurfaceVariant)),
+                    const SizedBox(height: 4),
+                    Row(mainAxisSize: MainAxisSize.min, children: [
+                      for (final name in library.inPeopleOrder(item.readBy))
+                        Padding(
+                          padding: const EdgeInsets.only(left: 2),
+                          child: PersonAvatar(name: name, radius: 9, people: library.people),
+                        ),
+                    ]),
+                  ]),
+                )
+              else if (tag.isNotEmpty)
+                Text(tag, style: text.labelSmall?.copyWith(color: scheme.onSurfaceVariant)),
             ],
           ),
         ),
