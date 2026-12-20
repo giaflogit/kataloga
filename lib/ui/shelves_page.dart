@@ -293,6 +293,7 @@ class _ShelvesPageState extends State<ShelvesPage> {
                             items: items,
                             height: 150,
                             thicknessFactor: library.thicknessFactor,
+                            align: current.align,
                             onTap: (item) => openItem(context, library, item),
                             onReorder: _move,
                             onAccept: (item, slot) => _drop(item, current, slot),

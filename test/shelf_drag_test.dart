@@ -43,7 +43,11 @@ Future<(Library, Location)> shelfWithBooks(String name) async {
 List<String> titles(Library library, Location shelf) => library.itemsAt(shelf.id!).map((i) => i.title).toList();
 
 void main() {
-  Future<List<(String, int)>> pumpStrip(WidgetTester tester, List<Item> items) async {
+  Future<List<(String, int)>> pumpStrip(
+    WidgetTester tester,
+    List<Item> items, {
+    ShelfAlign align = ShelfAlign.left,
+  }) async {
     final moves = <(String, int)>[];
     await tester.pumpWidget(
       MaterialApp(
@@ -51,7 +55,12 @@ void main() {
           body: Center(
             child: SizedBox(
               width: 500,
-              child: ShelfStrip(items: items, height: 150, onReorder: (item, i) => moves.add((item.title, i))),
+              child: ShelfStrip(
+                items: items,
+                height: 150,
+                align: align,
+                onReorder: (item, i) => moves.add((item.title, i)),
+              ),
             ),
           ),
         ),
@@ -75,6 +84,27 @@ void main() {
     await tester.pumpAndSettle();
     expect(moves, [('Alfa', 2)]);
   });
+
+  for (final align in [ShelfAlign.center, ShelfAlign.right]) {
+    testWidgets(
+      'con i libri allineati ${align.name == 'center' ? 'al centro' : 'a destra'} si trascinano al posto giusto',
+      (tester) async {
+        final (library, shelf) = (await tester.runAsync(() => shelfWithBooks('allineati-${align.name}')))!;
+        final moves = await pumpStrip(tester, library.itemsAt(shelf.id!), align: align);
+        final from = tester.getCenter(find.text('Alfa'));
+        final to = tester.getCenter(find.text('Charlie'));
+        final gesture = await tester.startGesture(from, kind: PointerDeviceKind.mouse);
+        await tester.pump();
+        for (var i = 1; i <= 10; i++) {
+          await gesture.moveTo(Offset.lerp(from, to + const Offset(12, 0), i / 10)!);
+          await tester.pump(const Duration(milliseconds: 16));
+        }
+        await gesture.up();
+        await tester.pumpAndSettle();
+        expect(moves, [('Alfa', 2)]);
+      },
+    );
+  }
 
   testWidgets('col dito uno scorrimento veloce non sposta nulla, la pressione lunga sì', (tester) async {
     final (library, shelf) = (await tester.runAsync(() => shelfWithBooks('dito')))!;

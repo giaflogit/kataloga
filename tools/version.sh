@@ -19,4 +19,12 @@
 # Il numero di versione di Katáloga, lo stesso per il sito e per l'app Android:
 # 1.1.0 per la prima versione, poi l'ultimo numero cresce di uno a ogni
 # modifica del codice (1.1.1, 1.1.2...).
-echo "1.1.$(( $(git rev-list --count HEAD) - 1 ))"
+#
+# Il numero 1.1.5 è già stato dato a un'app di prova che non è mai arrivata
+# sul sito: non si usa più, per non confondere due versioni diverse con lo
+# stesso numero. Dopo la 1.1.4 si passa direttamente alla 1.1.6.
+n=$(( $(git rev-list --count HEAD) - 1 ))
+if [ "$n" -ge 5 ]; then
+  n=$(( n + 1 ))
+fi
+echo "1.1.$n"

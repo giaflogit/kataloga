@@ -363,6 +363,121 @@ void main() {
     });
   });
 
+  group('un dispositivo che si aggiorna dopo essersi sincronizzato con l\'app di prima', () {
+    /// Come l'app di prima quando riceve dal cloud dati che non conosce: li
+    /// ha nella «base» ma non li salva, e non segna quali campi conosce.
+    Future<void> phoneHadOldApp() async {
+      await phone.applySync((w) async {
+        for (final l in phone.locations) {
+          await w.putLocation(l.id!, l.toMap()..removeWhere((k, _) => locationFieldsSince.containsKey(k)));
+        }
+        for (final i in phone.items) {
+          await w.putItem(i.id!, i.toMap()..removeWhere((k, _) => itemFieldsSince.containsKey(k)));
+        }
+      });
+      await phone.setSyncValue('fields', null);
+    }
+
+    Location wallShelves(Library l) => l.locations.singleWhere((x) => x.isBookcase);
+
+    Future<Location> coloredWallShelves() async {
+      final b = await laptop.saveBookcase(Location(name: 'Mensole', sides: Location.wallShelves(count: 2, widthCm: 60)));
+      await laptopSync.sync();
+      await phoneSync.sync();
+      // Sul computer (app nuova) sceglie i colori, il telefono ha l'app di prima.
+      await laptop.saveLocation(laptop.location(b.id)!
+        ..colors = BookcaseColors({BookcasePart.wallShelves: 0xF4F1EA, BookcasePart.wall: 0xC9DCE6}));
+      await laptopSync.sync();
+      await phoneSync.sync();
+      await phoneHadOldApp();
+      expect(wallShelves(phone).colors, isNull);
+      return b;
+    }
+
+    test('i colori di mensole e muro arrivano appena si aggiorna, e non si cancellano', () async {
+      await coloredWallShelves();
+
+      // Alla prima sincronizzazione con l'app nuova arrivano, anche se nel
+      // frattempo nessuno ha cambiato niente...
+      final first = await phoneSync.sync();
+      expect(first.updated, greaterThan(0));
+      expect(wallShelves(phone).colors?[BookcasePart.wallShelves], 0xF4F1EA);
+      expect(wallShelves(phone).colors?[BookcasePart.wall], 0xC9DCE6);
+
+      // ...e dopo altre modifiche da tutte e due le parti restano ovunque.
+      await laptop.save(Item(title: 'Dal computer'));
+      await phone.save(Item(title: 'Dal telefono'));
+      await laptopSync.sync();
+      await phoneSync.sync();
+      await laptopSync.sync();
+      for (final l in [phone, laptop]) {
+        expect(wallShelves(l).colors?[BookcasePart.wall], 0xC9DCE6);
+        expect(l.items.map((i) => i.title).toSet(), {'Dal computer', 'Dal telefono'});
+      }
+      expect(SyncSnapshot.decode(cloud.library!).locations.values.where((m) => m['colors'] != null), hasLength(1));
+    });
+
+    test('colori cambiati sul computer intanto arrivano', () async {
+      final b = await coloredWallShelves();
+      await laptop.saveLocation(laptop.location(b.id)!..colors = BookcaseColors({BookcasePart.wall: 0x223344}));
+      await laptopSync.sync();
+      await phoneSync.sync();
+      expect(wallShelves(phone).colors?.values, {BookcasePart.wall: 0x223344});
+    });
+
+    test('dopo l\'aggiornamento i colori tolti sul telefono restano tolti', () async {
+      await coloredWallShelves();
+      await phoneSync.sync();
+      await phone.saveLocation(wallShelves(phone)..colors = null);
+      await phoneSync.sync();
+      await laptopSync.sync();
+      expect(wallShelves(laptop).colors, isNull);
+      expect(wallShelves(phone).colors, isNull);
+    });
+
+    test('le mensole eliminate sul computer spariscono anche dal telefono', () async {
+      final b = await coloredWallShelves();
+      await laptop.deleteLocation(laptop.location(b.id)!);
+      await laptopSync.sync();
+      await phoneSync.sync();
+      expect(phone.locations.where((x) => x.isBookcase), isEmpty);
+      expect(SyncSnapshot.decode(cloud.library!).locations, isEmpty);
+    });
+
+    test('vale anche per i dati di acquisto (app fino alla 1.1.1)', () async {
+      await laptop.save(Item(title: 'Comprato'));
+      await laptopSync.sync();
+      await phoneSync.sync();
+      await laptop.save(byTitle(laptop, 'Comprato').copy()
+        ..purchasePrice = 12.5
+        ..purchaseStore = 'Libreria di prova');
+      await laptopSync.sync();
+      await phoneSync.sync();
+      await phoneHadOldApp();
+      expect(byTitle(phone, 'Comprato').purchasePrice, isNull);
+
+      await phoneSync.sync();
+      await phone.save(byTitle(phone, 'Comprato').copy()..notes = 'dal telefono');
+      await phoneSync.sync();
+      await laptopSync.sync();
+      for (final l in [phone, laptop]) {
+        final i = byTitle(l, 'Comprato');
+        expect(i.purchasePrice, 12.5);
+        expect(i.purchaseStore, 'Libreria di prova');
+        expect(i.notes, 'dal telefono');
+      }
+    });
+
+    test('un valore che c\'è sul dispositivo non viene sostituito', () {
+      final base = {'name': 'Mensole', 'colors': {'wall': '#C9DCE6'}};
+      final mine = {'name': 'Mensole', 'colors': {'wall': '#112233'}, 'fv': locationFieldsVersion};
+      expect(withMissingFieldsFrom(mine, base, knew: 1, since: locationFieldsSince)['colors'], {'wall': '#112233'});
+      final without = {'name': 'Mensole', 'fv': locationFieldsVersion};
+      expect(withMissingFieldsFrom(without, base, knew: 1, since: locationFieldsSince)['colors'], {'wall': '#C9DCE6'});
+      expect(withMissingFieldsFrom(without, base, knew: 2, since: locationFieldsSince).containsKey('colors'), isFalse);
+    });
+  });
+
   test('una copertina cambiata arriva e quella vecchia sparisce dal cloud', () async {
     final a = await phone.save(Item(title: 'Con copertina'), cover: Uint8List.fromList([1, 1, 1]));
     await phoneSync.sync();
