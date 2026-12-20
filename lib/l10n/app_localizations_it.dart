@@ -166,10 +166,10 @@ class AppLocalizationsIt extends AppLocalizations {
   String get restoreBackup => 'Ripristina da un backup';
 
   @override
-  String get libraryTab => 'Biblioteca';
+  String get libraryTab => 'Libri';
 
   @override
-  String get shelvesTab => 'Scaffali';
+  String get shelvesTab => 'Librerie';
 
   @override
   String issueTitle(String title, String number) {
@@ -539,7 +539,7 @@ class AppLocalizationsIt extends AppLocalizations {
 
   @override
   String get handylibRules =>
-      '• Ogni riga del file diventa un libro. Titolo, sottotitolo, editore, formato, pagine, lingua, ISBN, trama e genere vanno nei campi con lo stesso nome.\n• Autori: HandyLib li scrive «Cognome, Nome», separati da «;». Katáloga li scrive «Nome Cognome»: «Rossi, Anna; Bianchi, Marco» diventano due autori, «Anna Rossi» e «Marco Bianchi».\n• Collana e volume diventano una sola collana, con il numero dopo la virgola, per esempio «Collana, 12». Così «Duplica» sa passare al volume successivo.\n• Data di pubblicazione: una data completa diventa anno-mese-giorno, per esempio «2019-05-02»; un anno da solo resta com\'è.\n• Le altre date (aggiunta, lettura, prestito) vengono lette nel formato scelto in HandyLib, che è scritto nel file stesso (per esempio mese/giorno/anno).\n• Valutazione: HandyLib usa i decimali, Katáloga le stelle intere, quindi il voto si arrotonda: 4,1 diventa 4 stelle, 4,5 diventa 5.\n• Etichette: «#saggistica #giardini» diventano le etichette «saggistica» e «giardini», senza il «#».\n• Letto: il libro risulta letto se in HandyLib è segnato come letto o ha una data di fine lettura, che diventa la data di lettura.\n• Posizione: il luogo (colonna «Location») e lo scaffale (colonna «BookShelf») diventano luoghi in «Scaffali», uno dentro l\'altro, per esempio «Studio › Ripiano A»; se ce n\'è solo uno, diventa un luogo a sé. Poi puoi spostarli dentro la stanza o il mobile giusto.\n• Prestiti: un libro che avevi prestato risulta prestato, alla stessa persona e con la stessa data di restituzione; un libro che avevi preso in prestito lo trovi scritto nelle note.\n• Quello che in Katáloga non ha un campo apposito finisce nelle note del libro, una cosa per riga: commenti, pagina a cui eri arrivato, inizio della lettura, preferito, prezzo, edizione, collaboratori, classificazione Dewey, codice interno.\n• Non si importano le copertine (nel file ci sono solo i link ai siti da cui HandyLib le aveva prese, e le foto restano nel dispositivo), i link ai negozi online e le impostazioni di HandyLib. Le copertine puoi cercarle dopo con ⋮ › Cerca le copertine mancanti.\n• I libri che hai già (stesso ISBN, oppure stesso titolo e autori) non vengono aggiunti una seconda volta: puoi importare di nuovo lo stesso file senza creare doppioni.';
+      '• Ogni riga del file diventa un libro. Titolo, sottotitolo, editore, formato, pagine, lingua, ISBN, trama e genere vanno nei campi con lo stesso nome.\n• Autori: HandyLib li scrive «Cognome, Nome», separati da «;». Katáloga li scrive «Nome Cognome»: «Rossi, Anna; Bianchi, Marco» diventano due autori, «Anna Rossi» e «Marco Bianchi».\n• Collana e volume diventano una sola collana, con il numero dopo la virgola, per esempio «Collana, 12». Così «Duplica» sa passare al volume successivo.\n• Data di pubblicazione: una data completa diventa anno-mese-giorno, per esempio «2019-05-02»; un anno da solo resta com\'è.\n• Le altre date (aggiunta, lettura, prestito) vengono lette nel formato scelto in HandyLib, che è scritto nel file stesso (per esempio mese/giorno/anno).\n• Valutazione: HandyLib usa i decimali, Katáloga le stelle intere, quindi il voto si arrotonda: 4,1 diventa 4 stelle, 4,5 diventa 5.\n• Etichette: «#saggistica #giardini» diventano le etichette «saggistica» e «giardini», senza il «#».\n• Letto: il libro risulta letto se in HandyLib è segnato come letto o ha una data di fine lettura, che diventa la data di lettura.\n• Posizione: il luogo (colonna «Location») e lo scaffale (colonna «BookShelf») diventano luoghi in «Librerie», uno dentro l\'altro, per esempio «Studio › Ripiano A»; se ce n\'è solo uno, diventa un luogo a sé. Poi puoi spostarli dentro la stanza o il mobile giusto.\n• Prestiti: un libro che avevi prestato risulta prestato, alla stessa persona e con la stessa data di restituzione; un libro che avevi preso in prestito lo trovi scritto nelle note.\n• Quello che in Katáloga non ha un campo apposito finisce nelle note del libro, una cosa per riga: commenti, pagina a cui eri arrivato, inizio della lettura, preferito, prezzo, edizione, collaboratori, classificazione Dewey, codice interno.\n• Non si importano le copertine (nel file ci sono solo i link ai siti da cui HandyLib le aveva prese, e le foto restano nel dispositivo), i link ai negozi online e le impostazioni di HandyLib. Le copertine puoi cercarle dopo con ⋮ › Cerca le copertine mancanti.\n• I libri che hai già (stesso ISBN, oppure stesso titolo e autori) non vengono aggiunti una seconda volta: puoi importare di nuovo lo stesso file senza creare doppioni.';
 
   @override
   String get importConfirm => 'Importa';
@@ -2152,14 +2152,14 @@ class AppLocalizationsIt extends AppLocalizations {
 
   @override
   String get guideStart =>
-      'Katáloga ha tre sezioni, in basso (sugli schermi larghi a sinistra):\n• «Biblioteca»: l\'elenco di tutti i tuoi libri e riviste, con la ricerca e i filtri;\n• «Scaffali»: le stanze, i mobili e i ripiani della tua casa, con le librerie disegnate in scala e i libri sopra;\n• «Guida»: questa guida.\n\nIn alto nella Biblioteca ci sono le bandierine per cambiare lingua e il menu ⋮, con il backup, la sincronizzazione, l\'importazione da altre app, la privacy e le informazioni sulla versione. Se attivi la sincronizzazione, accanto compare anche una nuvola che ne mostra lo stato.\n\nPuoi cominciare dai libri o dagli scaffali: i luoghi che mancano si possono creare anche mentre aggiungi un libro.\n\nI dati restano su questo dispositivo: salva spesso un backup (vedi «Backup e ripristino»).';
+      'Katáloga ha quattro sezioni, in basso (sugli schermi larghi a sinistra):\n• «Libri»: l\'elenco di tutti i tuoi libri e riviste, con la ricerca, i filtri e la scelta della vista;\n• «Librerie»: le stanze, i mobili e i ripiani della tua casa, con le librerie disegnate in scala e i libri sopra;\n• «Lettori»: facoltativa, per una biblioteca condivisa in famiglia (di chi è ogni libro e chi l\'ha letto);\n• «Guida»: questa guida.\n\nIn alto in «Libri» ci sono le bandierine per cambiare lingua e il menu ⋮, con il backup, la sincronizzazione, l\'importazione da altre app, la privacy e le informazioni sulla versione. Se attivi la sincronizzazione, accanto compare anche una nuvola che ne mostra lo stato.\n\nPuoi cominciare dai libri o dalle librerie: i luoghi che mancano si possono creare anche mentre aggiungi un libro.\n\nI dati restano su questo dispositivo: salva spesso un backup (vedi «Backup e ripristino»).';
 
   @override
   String get guideAddTitle => 'Aggiungere un libro o una rivista';
 
   @override
   String get guideAdd =>
-      'Nella Biblioteca tocca «Aggiungi», in basso a destra, e scegli come:\n• «Leggi il codice a barre»: inquadra con la fotocamera il codice a barre, di solito sul retro;\n• «Scrivi il codice ISBN»: scrivi le cifre che trovi sotto il codice a barre o nelle prime pagine (13, o 10 nei libri più vecchi);\n• «Compila a mano»: scrivi tu i dati.\n\nCon l\'ISBN, se la ricerca online è accesa, Katáloga cerca il libro nei cataloghi appena l\'ISBN è completo e compila da sola titolo, autori, editore, anno, copertina e, quando le trova, le misure (vedi «La ricerca online nei cataloghi»). Controlla i dati e premi «Salva»: l\'unico campo obbligatorio è il titolo.\n\nDopo un libro letto con la fotocamera, tocca «Leggi un altro» per passare subito al successivo: così catalogare una pila di libri è più veloce.\n\nSe hai già lo stesso libro, Katáloga te lo segnala prima del salvataggio; se vuoi, puoi comunque registrare un\'altra copia.';
+      'In «Libri» tocca «Aggiungi», in basso a destra, e scegli come:\n• «Leggi il codice a barre»: inquadra con la fotocamera il codice a barre, di solito sul retro;\n• «Scrivi il codice ISBN»: scrivi le cifre che trovi sotto il codice a barre o nelle prime pagine (13, o 10 nei libri più vecchi);\n• «Compila a mano»: scrivi tu i dati.\n\nCon l\'ISBN, se la ricerca online è accesa, Katáloga cerca il libro nei cataloghi appena l\'ISBN è completo e compila da sola titolo, autori, editore, anno, copertina e, quando le trova, le misure (vedi «La ricerca online nei cataloghi»). Controlla i dati e premi «Salva»: l\'unico campo obbligatorio è il titolo.\n\nDopo un libro letto con la fotocamera, tocca «Leggi un altro» per passare subito al successivo: così catalogare una pila di libri è più veloce.\n\nSe hai già lo stesso libro, Katáloga te lo segnala prima del salvataggio; se vuoi, puoi comunque registrare un\'altra copia.';
 
   @override
   String get guideOnlineTitle => 'La ricerca online nei cataloghi';
@@ -2208,21 +2208,21 @@ class AppLocalizationsIt extends AppLocalizations {
 
   @override
   String get guideSearch =>
-      'Nella casella di ricerca, in cima alla Biblioteca, scrivi una o più parole: Katáloga cerca in titolo, sottotitolo, numero, autori, editore, ISBN, ISSN, collana, genere, tag, note e negozio, e mostra i volumi che contengono tutte le parole. La X svuota la casella.\n\nSotto la ricerca ci sono i filtri:\n• «Tutti»: tutti i volumi, tranne quelli della lista desideri;\n• «Libri» e «Riviste»;\n• «Da leggere»: quelli non ancora segnati come letti;\n• «In prestito»: quelli prestati a qualcuno;\n• «Desideri»: la lista desideri.\n\nSe usi i tag, il pulsante «Tag» mostra solo i volumi con il tag che scegli; tocca la X sul tag per togliere il filtro. Ricerca, filtri e tag si possono usare insieme.';
+      'Nella casella di ricerca, in cima a «Libri», scrivi una o più parole: Katáloga cerca in titolo, sottotitolo, numero, autori, editore, ISBN, ISSN, collana, genere, tag, note e negozio, e mostra i volumi che contengono tutte le parole. La X svuota la casella.\n\nSotto la ricerca ci sono i filtri:\n• «Tutti»: tutti i volumi, tranne quelli della lista desideri;\n• «Libri» e «Riviste»;\n• «Da leggere»: quelli non ancora segnati come letti;\n• «In prestito»: quelli prestati a qualcuno;\n• «Desideri»: la lista desideri.\n\nSe usi i tag, il pulsante «Tag» mostra solo i volumi con il tag che scegli; tocca la X sul tag per togliere il filtro. Ricerca, filtri e tag si possono usare insieme.';
 
   @override
   String get guideBulkTitle => 'Modificare più volumi insieme';
 
   @override
   String get guideBulk =>
-      'Nella Biblioteca tocca «Seleziona», oppure tieni premuto un volume, e tocca i volumi da scegliere. «Seleziona tutti» sceglie tutti quelli che vedi nell\'elenco: puoi prima cercare o filtrare. Poi tocca «Modifica» in basso e scegli cosa fare:\n• «Sposta in un ripiano o luogo»: i volumi vanno in fondo a destra, nell\'ordine in cui li hai scelti;\n• «Colore del dorso» e «Altezza e spessore»;\n• «Cerca le misure nei cataloghi», per i libri con ISBN di cui manca l\'altezza;\n• «Dati di acquisto»: lo stesso negozio, la stessa data o lo stesso prezzo per tutti (quello che lasci vuoto non cambia), oppure «Cancella i dati di acquisto da tutti»;\n• «Aggiungi un tag» o «Togli un tag»;\n• «Segna come letti» o «Segna come da leggere»;\n• «Elimina», che non si può annullare.\n\nPer uscire dalla selezione tocca la X in alto (o premi Esc).';
+      'In «Libri» tocca «Seleziona», oppure tieni premuto un volume, e tocca i volumi da scegliere. «Seleziona tutti» sceglie tutti quelli che vedi nell\'elenco: puoi prima cercare o filtrare. Poi tocca «Modifica» in basso e scegli cosa fare:\n• «Sposta in un ripiano o luogo»: i volumi vanno in fondo a destra, nell\'ordine in cui li hai scelti;\n• «Colore del dorso» e «Altezza e spessore»;\n• «Cerca le misure nei cataloghi», per i libri con ISBN di cui manca l\'altezza;\n• «Dati di acquisto»: lo stesso negozio, la stessa data o lo stesso prezzo per tutti (quello che lasci vuoto non cambia), oppure «Cancella i dati di acquisto da tutti»;\n• «Aggiungi un tag» o «Togli un tag»;\n• «Segna come letti» o «Segna come da leggere»;\n• «Elimina», che non si può annullare.\n\nPer uscire dalla selezione tocca la X in alto (o premi Esc).';
 
   @override
   String get guidePlacesTitle => 'Descrivere la casa: stanze, mobili e ripiani';
 
   @override
   String get guidePlaces =>
-      'Nella sezione «Scaffali» si scende di livello: stanza › mobile › ripiano. Il pulsante in basso a destra aggiunge quello che serve dove ti trovi: all\'inizio le stanze («Aggiungi stanza»), poi in ogni stanza i mobili.\n\nQuando aggiungi un mobile, scegli che cos\'è:\n• «Libreria»: un mobile con colonne e ripiani; indica quante colonne e quanti ripiani ha, e le misure di massima;\n• «Mensole»: mensole appese a una parete, senza un mobile intorno;\n• «Altro»: una scatola, un armadio o un altro luogo, senza disegno.\n\nIl nome puoi scriverlo o toccarne uno pronto (Soggiorno, Studio, Libreria, Scrivania…); se c\'è già un luogo con quel nome, Katáloga aggiunge un numero. Per una libreria o delle mensole il nome è già scritto («Libreria», «Libreria 2», «Mensole»…): puoi tenerlo e andare avanti, oppure scriverci sopra.\n\nPer librerie e mensole si apre subito la schermata delle misure: per ogni ripiano la larghezza, l\'altezza libera sopra il piano e la posizione (da sinistra o da destra, e da terra), in centimetri. Il ripiano su cui stai scrivendo è evidenziato nel disegno. Puoi aggiungere o togliere ripiani e, per una libreria ad angolo, «Aggiungi un lato ad angolo». Le misure si cambiano quando vuoi con «Misure e posizione dei ripiani».\n\nI ripiani hanno un nome automatico: «Ripiano 1», «Ripiano 2»… dall\'alto in basso, e «Mensola 1», «Mensola 2»… per le mensole a parete. Nella stessa schermata delle misure puoi dare a ogni ripiano un nome tuo, tutti insieme, nel campo «Nome (facoltativo)»; se lo lasci vuoto resta quello automatico.\n\nPer cambiare il nome di un luogo tocca il nome in cima alla pagina, o la matita accanto. Il menu ⋮ accanto al nome serve anche a cambiarne le misure (o a disegnarlo come libreria, se è un «Altro»), a sceglierne i colori e a eliminarlo. Eliminando un luogo si eliminano anche quelli che contiene; i volumi che c\'erano passano al luogo di sopra, o restano senza posizione se elimini una stanza. Il percorso sotto il titolo ti riporta ai livelli di sopra.';
+      'Nella sezione «Librerie» si scende di livello: stanza › mobile › ripiano. Il pulsante in basso a destra aggiunge quello che serve dove ti trovi: all\'inizio le stanze («Aggiungi stanza»), poi in ogni stanza i mobili.\n\nQuando aggiungi un mobile, scegli che cos\'è:\n• «Libreria»: un mobile con colonne e ripiani; indica quante colonne e quanti ripiani ha, e le misure di massima;\n• «Mensole»: mensole appese a una parete, senza un mobile intorno;\n• «Altro»: una scatola, un armadio o un altro luogo, senza disegno.\n\nIl nome puoi scriverlo o toccarne uno pronto (Soggiorno, Studio, Libreria, Scrivania…); se c\'è già un luogo con quel nome, Katáloga aggiunge un numero. Per una libreria o delle mensole il nome è già scritto («Libreria», «Libreria 2», «Mensole»…): puoi tenerlo e andare avanti, oppure scriverci sopra.\n\nPer librerie e mensole si apre subito la schermata delle misure: per ogni ripiano la larghezza, l\'altezza libera sopra il piano e la posizione (da sinistra o da destra, e da terra), in centimetri. Il ripiano su cui stai scrivendo è evidenziato nel disegno. Puoi aggiungere o togliere ripiani e, per una libreria ad angolo, «Aggiungi un lato ad angolo». Le misure si cambiano quando vuoi con «Misure e posizione dei ripiani».\n\nI ripiani hanno un nome automatico: «Ripiano 1», «Ripiano 2»… dall\'alto in basso, e «Mensola 1», «Mensola 2»… per le mensole a parete. Nella stessa schermata delle misure puoi dare a ogni ripiano un nome tuo, tutti insieme, nel campo «Nome (facoltativo)»; se lo lasci vuoto resta quello automatico.\n\nPer cambiare il nome di un luogo tocca il nome in cima alla pagina, o la matita accanto. Il menu ⋮ accanto al nome serve anche a cambiarne le misure (o a disegnarlo come libreria, se è un «Altro»), a sceglierne i colori e a eliminarlo. Eliminando un luogo si eliminano anche quelli che contiene; i volumi che c\'erano passano al luogo di sopra, o restano senza posizione se elimini una stanza. Il percorso sotto il titolo ti riporta ai livelli di sopra.';
 
   @override
   String get guideBookcaseTitle =>
@@ -2251,14 +2251,14 @@ class AppLocalizationsIt extends AppLocalizations {
 
   @override
   String get guideBackup =>
-      'I tuoi dati stanno su questo dispositivo. Per non perderli salva spesso un backup con ⋮ › Salva un backup: è un file .zip con tutti i libri, le riviste, i luoghi e le copertine. Scegli dove salvarlo (dal sito, il browser lo scarica tra i download) e tienine una copia anche fuori dal dispositivo, per esempio su una chiavetta o nel cloud. Quando ci sono modifiche non ancora salvate in un backup, in cima alla Biblioteca compare un promemoria con il pulsante «Salva backup»: appena il backup è salvato, sparisce.\n\nPer tornare a un backup usa ⋮ › Ripristina da un backup e scegli il file .zip. Katáloga ti mostra cosa contiene e chiede conferma, perché il ripristino sostituisce tutto quello che c\'è ora nell\'app.\n\nCon un backup puoi anche portare la biblioteca su un altro dispositivo, o dal sito all\'app Android e viceversa. Il backup automatico di Android non copia Katáloga: per passare a un nuovo dispositivo usa un backup di Katáloga o la sincronizzazione con Google Drive.';
+      'I tuoi dati stanno su questo dispositivo. Per non perderli salva spesso un backup con ⋮ › Salva un backup: è un file .zip con tutti i libri, le riviste, i luoghi e le copertine. Scegli dove salvarlo (dal sito, il browser lo scarica tra i download) e tienine una copia anche fuori dal dispositivo, per esempio su una chiavetta o nel cloud. Quando ci sono modifiche non ancora salvate in un backup, in cima a «Libri» compare un promemoria con il pulsante «Salva backup»: appena il backup è salvato, sparisce.\n\nPer tornare a un backup usa ⋮ › Ripristina da un backup e scegli il file .zip. Katáloga ti mostra cosa contiene e chiede conferma, perché il ripristino sostituisce tutto quello che c\'è ora nell\'app.\n\nCon un backup puoi anche portare la biblioteca su un altro dispositivo, o dal sito all\'app Android e viceversa. Il backup automatico di Android non copia Katáloga: per passare a un nuovo dispositivo usa un backup di Katáloga o la sincronizzazione con Google Drive.';
 
   @override
   String get guideSyncTitle => 'Sincronizzazione con Google Drive';
 
   @override
   String get guideSync =>
-      'Per avere la stessa biblioteca su tutti i tuoi dispositivi, apri ⋮ › Sincronizzazione nel cloud e tocca «Collega Google Drive»: scegli il tuo account Google e consenti l\'accesso ai file creati da Katáloga. La biblioteca viene copiata nel tuo Drive, in una cartella «Katáloga»; Katáloga non vede gli altri tuoi file.\n\nDa quel momento si sincronizza da sola: all\'apertura, pochi secondi dopo ogni modifica e quando torni nell\'app. La nuvola in alto nella Biblioteca mostra se è tutto sincronizzato; toccandola apri la pagina della sincronizzazione. Nel browser Google chiede conferma una volta ogni ora: quando serve, la nuvola si colora e basta toccarla.\n\nSugli altri dispositivi collega lo stesso account Google. Se lì c\'è già una biblioteca diversa, Katáloga ti chiede se unire le due (consigliato), usare quella del Drive o quella del dispositivo. Se cambi lo stesso libro su due dispositivi, le modifiche si uniscono. Se nel Drive mancano molti volumi che sul dispositivo ci sono, Katáloga ti chiede cosa fare prima di toglierli.\n\nPuoi scollegare il Drive quando vuoi, dalla stessa pagina: i libri restano sia sul dispositivo sia nel Drive.';
+      'Per avere la stessa biblioteca su tutti i tuoi dispositivi, apri ⋮ › Sincronizzazione nel cloud e tocca «Collega Google Drive»: scegli il tuo account Google e consenti l\'accesso ai file creati da Katáloga. La biblioteca viene copiata nel tuo Drive, in una cartella «Katáloga»; Katáloga non vede gli altri tuoi file.\n\nDa quel momento si sincronizza da sola: all\'apertura, pochi secondi dopo ogni modifica e quando torni nell\'app. La nuvola in alto in «Libri» mostra se è tutto sincronizzato; toccandola apri la pagina della sincronizzazione. Nel browser Google chiede conferma una volta ogni ora: quando serve, la nuvola si colora e basta toccarla.\n\nSugli altri dispositivi collega lo stesso account Google. Se lì c\'è già una biblioteca diversa, Katáloga ti chiede se unire le due (consigliato), usare quella del Drive o quella del dispositivo. Se cambi lo stesso libro su due dispositivi, le modifiche si uniscono. Se nel Drive mancano molti volumi che sul dispositivo ci sono, Katáloga ti chiede cosa fare prima di toglierli.\n\nPuoi scollegare il Drive quando vuoi, dalla stessa pagina: i libri restano sia sul dispositivo sia nel Drive.';
 
   @override
   String get guideImportTitle => 'Importare da un\'altra app';
@@ -2279,7 +2279,7 @@ class AppLocalizationsIt extends AppLocalizations {
 
   @override
   String get guideLanguage =>
-      'Katáloga è in italiano e in inglese, e di solito segue la lingua del dispositivo. Per cambiarla tocca una delle bandierine in alto nella Biblioteca, oppure apri ⋮ › Lingua, dove puoi anche tornare a «Come il dispositivo». La scelta vale solo per il dispositivo su cui la fai.';
+      'Katáloga è in italiano e in inglese, e di solito segue la lingua del dispositivo. Per cambiarla tocca una delle bandierine in alto in «Libri», oppure apri ⋮ › Lingua, dove puoi anche tornare a «Come il dispositivo». La scelta vale solo per il dispositivo su cui la fai.';
 
   @override
   String get guideDevicesTitle => 'Sito, app Android e computer';
@@ -2293,7 +2293,7 @@ class AppLocalizationsIt extends AppLocalizations {
 
   @override
   String get guideInfo =>
-      'Nel menu ⋮ della Biblioteca trovi anche:\n• ⋮ › Privacy: quali dati usa Katáloga e chi li vede, con l\'interruttore della ricerca online;\n• ⋮ › Note legali: l\'esclusione di garanzia e i limiti di responsabilità;\n• ⋮ › Informazioni e versione: il numero di versione (utile se segnali un problema), il codice sorgente e le licenze.\n\nPer suggerimenti e segnalazioni scrivi a giaflogit@gmail.com.';
+      'Nel menu ⋮ di «Libri» trovi anche:\n• ⋮ › Privacy: quali dati usa Katáloga e chi li vede, con l\'interruttore della ricerca online;\n• ⋮ › Note legali: l\'esclusione di garanzia e i limiti di responsabilità;\n• ⋮ › Informazioni e versione: il numero di versione (utile se segnali un problema), il codice sorgente e le licenze.\n\nPer suggerimenti e segnalazioni scrivi a giaflogit@gmail.com.';
 
   @override
   String sideWallShelfName(String side, String index) {
@@ -2435,4 +2435,255 @@ class AppLocalizationsIt extends AppLocalizations {
 
   @override
   String get defaultWallShelvesName => 'Mensole';
+
+  @override
+  String get peopleMenu => 'Lettori';
+
+  @override
+  String get peopleIntro =>
+      'Se la biblioteca è di più persone, per esempio una coppia o una famiglia, scrivi qui i nomi dei lettori. Nella scheda di ogni volume potrai indicare, se vuoi, di chi è e chi l\'ha letto, con la data.\n\nÈ tutto facoltativo: finché l\'elenco è vuoto, il resto di Katáloga resta com\'è.';
+
+  @override
+  String get peoplePrivacy =>
+      'I nomi restano nella tua biblioteca, come quelli di «Prestato a»: sul dispositivo, nei backup che salvi tu e, se la colleghi, nel tuo Google Drive. Non vanno mai ai cataloghi online.';
+
+  @override
+  String get peopleSyncHint =>
+      'Per avere la stessa biblioteca sui dispositivi di tutti, collegate ⋮ › Sincronizzazione nel cloud con lo stesso account Google.';
+
+  @override
+  String get peopleEmpty =>
+      'Nessun lettore: la biblioteca è di una persona sola.';
+
+  @override
+  String get peopleAdd => 'Aggiungi un lettore';
+
+  @override
+  String get peopleName => 'Nome';
+
+  @override
+  String get peopleNameHint => 'Per esempio «Anna» o «Nonna Pia»';
+
+  @override
+  String get peopleRename => 'Cambia nome';
+
+  @override
+  String get peopleRenameHint => 'Il nome cambia anche in tutti i volumi.';
+
+  @override
+  String get peopleRemove => 'Togli dall\'elenco';
+
+  @override
+  String peopleRemoveTitle(String name) {
+    return 'Togliere $name?';
+  }
+
+  @override
+  String get peopleRemoveText =>
+      'Il nome sarà tolto dall\'elenco e da tutti i volumi («Di chi è» e «Letto da»). I volumi restano in biblioteca.';
+
+  @override
+  String peopleExists(String name) {
+    return '$name è già nell\'elenco.';
+  }
+
+  @override
+  String peopleCounts(int owned, int read) {
+    return 'Suoi: $owned · Letti: $read';
+  }
+
+  @override
+  String get fieldOwners => 'Di chi è';
+
+  @override
+  String get fieldReadBy => 'Letto da';
+
+  @override
+  String get householdSection => 'Di chi è e chi l\'ha letto';
+
+  @override
+  String get ownersHelper =>
+      'Nessuno scelto: non indicato. Si possono scegliere anche più persone.';
+
+  @override
+  String get readByHelper =>
+      'Tocca chi l\'ha letto e, se vuoi, scegli quando. Il volume conta come «Letto» se l\'ha letto almeno una persona.';
+
+  @override
+  String get notSpecified => 'Non indicato';
+
+  @override
+  String get readNobodySaid => 'Segnato come letto, senza dire da chi.';
+
+  @override
+  String get filterPeople => 'Lettori';
+
+  @override
+  String get peopleFilterTitle => 'Mostra solo i volumi';
+
+  @override
+  String filterOwnedBy(String name) {
+    return 'Di $name';
+  }
+
+  @override
+  String filterReadBy(String name) {
+    return 'Letti da $name';
+  }
+
+  @override
+  String filterNotReadBy(String name) {
+    return 'Non ancora letti da $name';
+  }
+
+  @override
+  String get bulkOwners => 'Di chi è';
+
+  @override
+  String get bulkOwnersHint => 'La stessa persona (o le stesse) per tutti';
+
+  @override
+  String get bulkReadBy => 'Letto da';
+
+  @override
+  String get bulkReadByHint => 'Aggiungi o togli una persona che li ha letti';
+
+  @override
+  String bulkOwnersTitle(int count) {
+    return 'Di chi sono i $count volumi scelti?';
+  }
+
+  @override
+  String bulkReadByTitle(int count) {
+    return 'Chi ha letto i $count volumi scelti?';
+  }
+
+  @override
+  String bulkReadByAdd(String name) {
+    return 'Segna come letti da $name';
+  }
+
+  @override
+  String bulkReadByRemove(String name) {
+    return 'Togli $name da «Letto da»';
+  }
+
+  @override
+  String get guidePeopleTitle => 'Biblioteca condivisa: i lettori';
+
+  @override
+  String get guidePeople =>
+      'Se in casa la biblioteca è di più persone, apri la sezione «Lettori» e scrivi i loro nomi. È facoltativo: finché l\'elenco è vuoto non cambia nulla.\n\nCon almeno un lettore:\n• nella scheda di ogni volume compaiono «Di chi è» (una o più persone, oppure nessuna se non vuoi indicarlo) e «Letto da», con un pulsante per ogni lettore: toccalo per segnare che l\'ha letto, poi «Aggiungi la data» se vuoi dire quando. Il volume conta come «Letto» se l\'ha letto almeno una persona;\n• nel modulo di modifica c\'è la sezione «Di chi è e chi l\'ha letto», con la data di lettura di ciascuno;\n• in «Libri» il pulsante «Lettori» mostra solo i volumi di una persona, quelli che ha letto o quelli che non ha ancora letto;\n• in «Modificare più volumi insieme» puoi indicare di chi sono o chi li ha letti, per tutti quelli scelti.\n\nNella sezione «Lettori» puoi cambiare il nome di un lettore (cambia anche nei volumi) o toglierlo (sparisce dai volumi, che restano in biblioteca).\n\nPer avere la stessa biblioteca sui dispositivi di tutti, collegate ⋮ › Sincronizzazione nel cloud con lo stesso account Google. I nomi restano nella biblioteca: sul dispositivo, nei backup e nel tuo Google Drive, mai nei cataloghi online.';
+
+  @override
+  String get readersTab => 'Lettori';
+
+  @override
+  String readByOn(String name, String date) {
+    return '$name, $date';
+  }
+
+  @override
+  String readByDate(String name) {
+    return 'Letto da $name il';
+  }
+
+  @override
+  String get readByNoDate => 'quando? (facoltativo)';
+
+  @override
+  String readMarked(String name) {
+    return 'Segnato come letto da $name.';
+  }
+
+  @override
+  String get readAddDate => 'Aggiungi la data';
+
+  @override
+  String readNobodySaidOn(String date) {
+    return 'Segnato come letto il $date, senza dire da chi.';
+  }
+
+  @override
+  String get viewButton => 'Vista';
+
+  @override
+  String get viewTitle => 'Come vuoi vedere i libri?';
+
+  @override
+  String get viewList => 'Elenco';
+
+  @override
+  String get viewRows => 'Con copertina';
+
+  @override
+  String get viewCompact => 'Compatto';
+
+  @override
+  String get viewTable => 'Tabella';
+
+  @override
+  String get viewGrid => 'Copertine';
+
+  @override
+  String get viewSort => 'Ordina per';
+
+  @override
+  String get sortTitle => 'Titolo';
+
+  @override
+  String get sortAuthor => 'Autore';
+
+  @override
+  String get sortYear => 'Anno';
+
+  @override
+  String get sortAdded => 'Data di aggiunta';
+
+  @override
+  String get sortReverse => 'Ordine inverso';
+
+  @override
+  String get viewDetail => 'Scheda del libro';
+
+  @override
+  String get detailRight => 'A destra';
+
+  @override
+  String get detailBottom => 'Sotto';
+
+  @override
+  String get detailFull => 'A tutto schermo';
+
+  @override
+  String get viewDetailHint =>
+      'Sugli schermi larghi, come il computer. Con «A destra» e «Sotto» puoi anche trascinare il bordo tra l\'elenco e la scheda per dare più spazio all\'uno o all\'altra.';
+
+  @override
+  String get viewDeviceNote => 'La scelta vale solo per questo dispositivo.';
+
+  @override
+  String get colTitle => 'Titolo';
+
+  @override
+  String get colAuthor => 'Autore';
+
+  @override
+  String get colPublisher => 'Editore';
+
+  @override
+  String get colYear => 'Anno';
+
+  @override
+  String get colPlace => 'Posto';
+
+  @override
+  String get resizeTooltip => 'Trascina per allargare o stringere';
+
+  @override
+  String get guideViewTitle => 'Scegliere come vedere i libri';
+
+  @override
+  String get guideView =>
+      'In «Libri» tocca «Vista» per scegliere:\n• l\'elenco: «Con copertina» (com\'era finora), «Compatto» (una riga per libro, per vederne di più), «Tabella» (colonne con titolo, autore, editore, anno, posto e, se ci sono i lettori, chi l\'ha letto: tocca il nome di una colonna per ordinare) o «Copertine» (una griglia di copertine);\n• l\'ordine: per titolo, autore, anno o data di aggiunta, anche al contrario;\n• dove si apre la scheda del libro sugli schermi larghi: «A destra», «Sotto» oppure «A tutto schermo», così l\'elenco usa tutta la finestra.\n\nCon la scheda a destra o sotto puoi trascinare il bordo tra l\'elenco e la scheda. Le scelte valgono solo per il dispositivo su cui le fai.';
 }

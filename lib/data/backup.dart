@@ -50,6 +50,7 @@ Future<Uint8List> buildBackup(Library library) async {
     'exportedAt': DateTime.now().toIso8601String(),
     'items': data.items,
     'locations': data.locations,
+    if (library.people.isNotEmpty) 'people': library.people,
   });
   final archive = Archive()..add(ArchiveFile.string('kataloga.json', json));
   for (final e in data.covers.entries) {
@@ -73,6 +74,7 @@ typedef BackupContents = ({
   List<Map<String, Object?>> locations,
   Map<int, Uint8List> covers,
   DateTime? exportedAt,
+  List<String> people,
 });
 
 BackupContents readBackup(Uint8List bytes) {
@@ -107,5 +109,6 @@ BackupContents readBackup(Uint8List bytes) {
     locations: list(json['locations']),
     covers: covers,
     exportedAt: DateTime.tryParse(json['exportedAt'] as String? ?? ''),
+    people: [for (final n in (json['people'] as List? ?? const [])) if (n is String) n],
   );
 }

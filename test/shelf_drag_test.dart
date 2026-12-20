@@ -140,7 +140,7 @@ void main() {
     // L'app vera: lì anche il mouse fa scorrere le file di lato, e non deve
     // rubare il trascinamento dei libri.
     await tester.pumpWidget(KatalogaApp(library: library));
-    await tester.tap(find.text('Scaffali'));
+    await tester.tap(find.text('Librerie'));
     await tester.pumpAndSettle();
     await tester.tap(find.text('Ripiano di prova'));
     await tester.pumpAndSettle();

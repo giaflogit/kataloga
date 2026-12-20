@@ -337,13 +337,13 @@ abstract class AppLocalizations {
   /// No description provided for @libraryTab.
   ///
   /// In it, this message translates to:
-  /// **'Biblioteca'**
+  /// **'Libri'**
   String get libraryTab;
 
   /// No description provided for @shelvesTab.
   ///
   /// In it, this message translates to:
-  /// **'Scaffali'**
+  /// **'Librerie'**
   String get shelvesTab;
 
   /// Titolo di una rivista con il numero del fascicolo
@@ -859,7 +859,7 @@ abstract class AppLocalizations {
   /// Come si importa il CSV di HandyLib: nella finestra prima dell'import e nella Guida
   ///
   /// In it, this message translates to:
-  /// **'• Ogni riga del file diventa un libro. Titolo, sottotitolo, editore, formato, pagine, lingua, ISBN, trama e genere vanno nei campi con lo stesso nome.\n• Autori: HandyLib li scrive «Cognome, Nome», separati da «;». Katáloga li scrive «Nome Cognome»: «Rossi, Anna; Bianchi, Marco» diventano due autori, «Anna Rossi» e «Marco Bianchi».\n• Collana e volume diventano una sola collana, con il numero dopo la virgola, per esempio «Collana, 12». Così «Duplica» sa passare al volume successivo.\n• Data di pubblicazione: una data completa diventa anno-mese-giorno, per esempio «2019-05-02»; un anno da solo resta com\'è.\n• Le altre date (aggiunta, lettura, prestito) vengono lette nel formato scelto in HandyLib, che è scritto nel file stesso (per esempio mese/giorno/anno).\n• Valutazione: HandyLib usa i decimali, Katáloga le stelle intere, quindi il voto si arrotonda: 4,1 diventa 4 stelle, 4,5 diventa 5.\n• Etichette: «#saggistica #giardini» diventano le etichette «saggistica» e «giardini», senza il «#».\n• Letto: il libro risulta letto se in HandyLib è segnato come letto o ha una data di fine lettura, che diventa la data di lettura.\n• Posizione: il luogo (colonna «Location») e lo scaffale (colonna «BookShelf») diventano luoghi in «Scaffali», uno dentro l\'altro, per esempio «Studio › Ripiano A»; se ce n\'è solo uno, diventa un luogo a sé. Poi puoi spostarli dentro la stanza o il mobile giusto.\n• Prestiti: un libro che avevi prestato risulta prestato, alla stessa persona e con la stessa data di restituzione; un libro che avevi preso in prestito lo trovi scritto nelle note.\n• Quello che in Katáloga non ha un campo apposito finisce nelle note del libro, una cosa per riga: commenti, pagina a cui eri arrivato, inizio della lettura, preferito, prezzo, edizione, collaboratori, classificazione Dewey, codice interno.\n• Non si importano le copertine (nel file ci sono solo i link ai siti da cui HandyLib le aveva prese, e le foto restano nel dispositivo), i link ai negozi online e le impostazioni di HandyLib. Le copertine puoi cercarle dopo con ⋮ › Cerca le copertine mancanti.\n• I libri che hai già (stesso ISBN, oppure stesso titolo e autori) non vengono aggiunti una seconda volta: puoi importare di nuovo lo stesso file senza creare doppioni.'**
+  /// **'• Ogni riga del file diventa un libro. Titolo, sottotitolo, editore, formato, pagine, lingua, ISBN, trama e genere vanno nei campi con lo stesso nome.\n• Autori: HandyLib li scrive «Cognome, Nome», separati da «;». Katáloga li scrive «Nome Cognome»: «Rossi, Anna; Bianchi, Marco» diventano due autori, «Anna Rossi» e «Marco Bianchi».\n• Collana e volume diventano una sola collana, con il numero dopo la virgola, per esempio «Collana, 12». Così «Duplica» sa passare al volume successivo.\n• Data di pubblicazione: una data completa diventa anno-mese-giorno, per esempio «2019-05-02»; un anno da solo resta com\'è.\n• Le altre date (aggiunta, lettura, prestito) vengono lette nel formato scelto in HandyLib, che è scritto nel file stesso (per esempio mese/giorno/anno).\n• Valutazione: HandyLib usa i decimali, Katáloga le stelle intere, quindi il voto si arrotonda: 4,1 diventa 4 stelle, 4,5 diventa 5.\n• Etichette: «#saggistica #giardini» diventano le etichette «saggistica» e «giardini», senza il «#».\n• Letto: il libro risulta letto se in HandyLib è segnato come letto o ha una data di fine lettura, che diventa la data di lettura.\n• Posizione: il luogo (colonna «Location») e lo scaffale (colonna «BookShelf») diventano luoghi in «Librerie», uno dentro l\'altro, per esempio «Studio › Ripiano A»; se ce n\'è solo uno, diventa un luogo a sé. Poi puoi spostarli dentro la stanza o il mobile giusto.\n• Prestiti: un libro che avevi prestato risulta prestato, alla stessa persona e con la stessa data di restituzione; un libro che avevi preso in prestito lo trovi scritto nelle note.\n• Quello che in Katáloga non ha un campo apposito finisce nelle note del libro, una cosa per riga: commenti, pagina a cui eri arrivato, inizio della lettura, preferito, prezzo, edizione, collaboratori, classificazione Dewey, codice interno.\n• Non si importano le copertine (nel file ci sono solo i link ai siti da cui HandyLib le aveva prese, e le foto restano nel dispositivo), i link ai negozi online e le impostazioni di HandyLib. Le copertine puoi cercarle dopo con ⋮ › Cerca le copertine mancanti.\n• I libri che hai già (stesso ISBN, oppure stesso titolo e autori) non vengono aggiunti una seconda volta: puoi importare di nuovo lo stesso file senza creare doppioni.'**
   String get handylibRules;
 
   /// No description provided for @importConfirm.
@@ -3124,7 +3124,7 @@ abstract class AppLocalizations {
   /// **'Copia di «{title}»: i dati della testata ci sono già. Controlla il numero e aggiungi la data di uscita.'**
   String copyNoticeMagazine(String title);
 
-  /// La terza sezione, sotto Biblioteca e Scaffali: la guida all'utilizzo.
+  /// La quarta sezione, dopo Libri, Librerie e Lettori: la guida all'utilizzo.
   ///
   /// In it, this message translates to:
   /// **'Guida'**
@@ -3151,7 +3151,7 @@ abstract class AppLocalizations {
   /// No description provided for @guideStart.
   ///
   /// In it, this message translates to:
-  /// **'Katáloga ha tre sezioni, in basso (sugli schermi larghi a sinistra):\n• «Biblioteca»: l\'elenco di tutti i tuoi libri e riviste, con la ricerca e i filtri;\n• «Scaffali»: le stanze, i mobili e i ripiani della tua casa, con le librerie disegnate in scala e i libri sopra;\n• «Guida»: questa guida.\n\nIn alto nella Biblioteca ci sono le bandierine per cambiare lingua e il menu ⋮, con il backup, la sincronizzazione, l\'importazione da altre app, la privacy e le informazioni sulla versione. Se attivi la sincronizzazione, accanto compare anche una nuvola che ne mostra lo stato.\n\nPuoi cominciare dai libri o dagli scaffali: i luoghi che mancano si possono creare anche mentre aggiungi un libro.\n\nI dati restano su questo dispositivo: salva spesso un backup (vedi «Backup e ripristino»).'**
+  /// **'Katáloga ha quattro sezioni, in basso (sugli schermi larghi a sinistra):\n• «Libri»: l\'elenco di tutti i tuoi libri e riviste, con la ricerca, i filtri e la scelta della vista;\n• «Librerie»: le stanze, i mobili e i ripiani della tua casa, con le librerie disegnate in scala e i libri sopra;\n• «Lettori»: facoltativa, per una biblioteca condivisa in famiglia (di chi è ogni libro e chi l\'ha letto);\n• «Guida»: questa guida.\n\nIn alto in «Libri» ci sono le bandierine per cambiare lingua e il menu ⋮, con il backup, la sincronizzazione, l\'importazione da altre app, la privacy e le informazioni sulla versione. Se attivi la sincronizzazione, accanto compare anche una nuvola che ne mostra lo stato.\n\nPuoi cominciare dai libri o dalle librerie: i luoghi che mancano si possono creare anche mentre aggiungi un libro.\n\nI dati restano su questo dispositivo: salva spesso un backup (vedi «Backup e ripristino»).'**
   String get guideStart;
 
   /// No description provided for @guideAddTitle.
@@ -3163,7 +3163,7 @@ abstract class AppLocalizations {
   /// No description provided for @guideAdd.
   ///
   /// In it, this message translates to:
-  /// **'Nella Biblioteca tocca «Aggiungi», in basso a destra, e scegli come:\n• «Leggi il codice a barre»: inquadra con la fotocamera il codice a barre, di solito sul retro;\n• «Scrivi il codice ISBN»: scrivi le cifre che trovi sotto il codice a barre o nelle prime pagine (13, o 10 nei libri più vecchi);\n• «Compila a mano»: scrivi tu i dati.\n\nCon l\'ISBN, se la ricerca online è accesa, Katáloga cerca il libro nei cataloghi appena l\'ISBN è completo e compila da sola titolo, autori, editore, anno, copertina e, quando le trova, le misure (vedi «La ricerca online nei cataloghi»). Controlla i dati e premi «Salva»: l\'unico campo obbligatorio è il titolo.\n\nDopo un libro letto con la fotocamera, tocca «Leggi un altro» per passare subito al successivo: così catalogare una pila di libri è più veloce.\n\nSe hai già lo stesso libro, Katáloga te lo segnala prima del salvataggio; se vuoi, puoi comunque registrare un\'altra copia.'**
+  /// **'In «Libri» tocca «Aggiungi», in basso a destra, e scegli come:\n• «Leggi il codice a barre»: inquadra con la fotocamera il codice a barre, di solito sul retro;\n• «Scrivi il codice ISBN»: scrivi le cifre che trovi sotto il codice a barre o nelle prime pagine (13, o 10 nei libri più vecchi);\n• «Compila a mano»: scrivi tu i dati.\n\nCon l\'ISBN, se la ricerca online è accesa, Katáloga cerca il libro nei cataloghi appena l\'ISBN è completo e compila da sola titolo, autori, editore, anno, copertina e, quando le trova, le misure (vedi «La ricerca online nei cataloghi»). Controlla i dati e premi «Salva»: l\'unico campo obbligatorio è il titolo.\n\nDopo un libro letto con la fotocamera, tocca «Leggi un altro» per passare subito al successivo: così catalogare una pila di libri è più veloce.\n\nSe hai già lo stesso libro, Katáloga te lo segnala prima del salvataggio; se vuoi, puoi comunque registrare un\'altra copia.'**
   String get guideAdd;
 
   /// No description provided for @guideOnlineTitle.
@@ -3247,7 +3247,7 @@ abstract class AppLocalizations {
   /// No description provided for @guideSearch.
   ///
   /// In it, this message translates to:
-  /// **'Nella casella di ricerca, in cima alla Biblioteca, scrivi una o più parole: Katáloga cerca in titolo, sottotitolo, numero, autori, editore, ISBN, ISSN, collana, genere, tag, note e negozio, e mostra i volumi che contengono tutte le parole. La X svuota la casella.\n\nSotto la ricerca ci sono i filtri:\n• «Tutti»: tutti i volumi, tranne quelli della lista desideri;\n• «Libri» e «Riviste»;\n• «Da leggere»: quelli non ancora segnati come letti;\n• «In prestito»: quelli prestati a qualcuno;\n• «Desideri»: la lista desideri.\n\nSe usi i tag, il pulsante «Tag» mostra solo i volumi con il tag che scegli; tocca la X sul tag per togliere il filtro. Ricerca, filtri e tag si possono usare insieme.'**
+  /// **'Nella casella di ricerca, in cima a «Libri», scrivi una o più parole: Katáloga cerca in titolo, sottotitolo, numero, autori, editore, ISBN, ISSN, collana, genere, tag, note e negozio, e mostra i volumi che contengono tutte le parole. La X svuota la casella.\n\nSotto la ricerca ci sono i filtri:\n• «Tutti»: tutti i volumi, tranne quelli della lista desideri;\n• «Libri» e «Riviste»;\n• «Da leggere»: quelli non ancora segnati come letti;\n• «In prestito»: quelli prestati a qualcuno;\n• «Desideri»: la lista desideri.\n\nSe usi i tag, il pulsante «Tag» mostra solo i volumi con il tag che scegli; tocca la X sul tag per togliere il filtro. Ricerca, filtri e tag si possono usare insieme.'**
   String get guideSearch;
 
   /// No description provided for @guideBulkTitle.
@@ -3259,7 +3259,7 @@ abstract class AppLocalizations {
   /// No description provided for @guideBulk.
   ///
   /// In it, this message translates to:
-  /// **'Nella Biblioteca tocca «Seleziona», oppure tieni premuto un volume, e tocca i volumi da scegliere. «Seleziona tutti» sceglie tutti quelli che vedi nell\'elenco: puoi prima cercare o filtrare. Poi tocca «Modifica» in basso e scegli cosa fare:\n• «Sposta in un ripiano o luogo»: i volumi vanno in fondo a destra, nell\'ordine in cui li hai scelti;\n• «Colore del dorso» e «Altezza e spessore»;\n• «Cerca le misure nei cataloghi», per i libri con ISBN di cui manca l\'altezza;\n• «Dati di acquisto»: lo stesso negozio, la stessa data o lo stesso prezzo per tutti (quello che lasci vuoto non cambia), oppure «Cancella i dati di acquisto da tutti»;\n• «Aggiungi un tag» o «Togli un tag»;\n• «Segna come letti» o «Segna come da leggere»;\n• «Elimina», che non si può annullare.\n\nPer uscire dalla selezione tocca la X in alto (o premi Esc).'**
+  /// **'In «Libri» tocca «Seleziona», oppure tieni premuto un volume, e tocca i volumi da scegliere. «Seleziona tutti» sceglie tutti quelli che vedi nell\'elenco: puoi prima cercare o filtrare. Poi tocca «Modifica» in basso e scegli cosa fare:\n• «Sposta in un ripiano o luogo»: i volumi vanno in fondo a destra, nell\'ordine in cui li hai scelti;\n• «Colore del dorso» e «Altezza e spessore»;\n• «Cerca le misure nei cataloghi», per i libri con ISBN di cui manca l\'altezza;\n• «Dati di acquisto»: lo stesso negozio, la stessa data o lo stesso prezzo per tutti (quello che lasci vuoto non cambia), oppure «Cancella i dati di acquisto da tutti»;\n• «Aggiungi un tag» o «Togli un tag»;\n• «Segna come letti» o «Segna come da leggere»;\n• «Elimina», che non si può annullare.\n\nPer uscire dalla selezione tocca la X in alto (o premi Esc).'**
   String get guideBulk;
 
   /// No description provided for @guidePlacesTitle.
@@ -3271,7 +3271,7 @@ abstract class AppLocalizations {
   /// No description provided for @guidePlaces.
   ///
   /// In it, this message translates to:
-  /// **'Nella sezione «Scaffali» si scende di livello: stanza › mobile › ripiano. Il pulsante in basso a destra aggiunge quello che serve dove ti trovi: all\'inizio le stanze («Aggiungi stanza»), poi in ogni stanza i mobili.\n\nQuando aggiungi un mobile, scegli che cos\'è:\n• «Libreria»: un mobile con colonne e ripiani; indica quante colonne e quanti ripiani ha, e le misure di massima;\n• «Mensole»: mensole appese a una parete, senza un mobile intorno;\n• «Altro»: una scatola, un armadio o un altro luogo, senza disegno.\n\nIl nome puoi scriverlo o toccarne uno pronto (Soggiorno, Studio, Libreria, Scrivania…); se c\'è già un luogo con quel nome, Katáloga aggiunge un numero. Per una libreria o delle mensole il nome è già scritto («Libreria», «Libreria 2», «Mensole»…): puoi tenerlo e andare avanti, oppure scriverci sopra.\n\nPer librerie e mensole si apre subito la schermata delle misure: per ogni ripiano la larghezza, l\'altezza libera sopra il piano e la posizione (da sinistra o da destra, e da terra), in centimetri. Il ripiano su cui stai scrivendo è evidenziato nel disegno. Puoi aggiungere o togliere ripiani e, per una libreria ad angolo, «Aggiungi un lato ad angolo». Le misure si cambiano quando vuoi con «Misure e posizione dei ripiani».\n\nI ripiani hanno un nome automatico: «Ripiano 1», «Ripiano 2»… dall\'alto in basso, e «Mensola 1», «Mensola 2»… per le mensole a parete. Nella stessa schermata delle misure puoi dare a ogni ripiano un nome tuo, tutti insieme, nel campo «Nome (facoltativo)»; se lo lasci vuoto resta quello automatico.\n\nPer cambiare il nome di un luogo tocca il nome in cima alla pagina, o la matita accanto. Il menu ⋮ accanto al nome serve anche a cambiarne le misure (o a disegnarlo come libreria, se è un «Altro»), a sceglierne i colori e a eliminarlo. Eliminando un luogo si eliminano anche quelli che contiene; i volumi che c\'erano passano al luogo di sopra, o restano senza posizione se elimini una stanza. Il percorso sotto il titolo ti riporta ai livelli di sopra.'**
+  /// **'Nella sezione «Librerie» si scende di livello: stanza › mobile › ripiano. Il pulsante in basso a destra aggiunge quello che serve dove ti trovi: all\'inizio le stanze («Aggiungi stanza»), poi in ogni stanza i mobili.\n\nQuando aggiungi un mobile, scegli che cos\'è:\n• «Libreria»: un mobile con colonne e ripiani; indica quante colonne e quanti ripiani ha, e le misure di massima;\n• «Mensole»: mensole appese a una parete, senza un mobile intorno;\n• «Altro»: una scatola, un armadio o un altro luogo, senza disegno.\n\nIl nome puoi scriverlo o toccarne uno pronto (Soggiorno, Studio, Libreria, Scrivania…); se c\'è già un luogo con quel nome, Katáloga aggiunge un numero. Per una libreria o delle mensole il nome è già scritto («Libreria», «Libreria 2», «Mensole»…): puoi tenerlo e andare avanti, oppure scriverci sopra.\n\nPer librerie e mensole si apre subito la schermata delle misure: per ogni ripiano la larghezza, l\'altezza libera sopra il piano e la posizione (da sinistra o da destra, e da terra), in centimetri. Il ripiano su cui stai scrivendo è evidenziato nel disegno. Puoi aggiungere o togliere ripiani e, per una libreria ad angolo, «Aggiungi un lato ad angolo». Le misure si cambiano quando vuoi con «Misure e posizione dei ripiani».\n\nI ripiani hanno un nome automatico: «Ripiano 1», «Ripiano 2»… dall\'alto in basso, e «Mensola 1», «Mensola 2»… per le mensole a parete. Nella stessa schermata delle misure puoi dare a ogni ripiano un nome tuo, tutti insieme, nel campo «Nome (facoltativo)»; se lo lasci vuoto resta quello automatico.\n\nPer cambiare il nome di un luogo tocca il nome in cima alla pagina, o la matita accanto. Il menu ⋮ accanto al nome serve anche a cambiarne le misure (o a disegnarlo come libreria, se è un «Altro»), a sceglierne i colori e a eliminarlo. Eliminando un luogo si eliminano anche quelli che contiene; i volumi che c\'erano passano al luogo di sopra, o restano senza posizione se elimini una stanza. Il percorso sotto il titolo ti riporta ai livelli di sopra.'**
   String get guidePlaces;
 
   /// No description provided for @guideBookcaseTitle.
@@ -3319,7 +3319,7 @@ abstract class AppLocalizations {
   /// No description provided for @guideBackup.
   ///
   /// In it, this message translates to:
-  /// **'I tuoi dati stanno su questo dispositivo. Per non perderli salva spesso un backup con ⋮ › Salva un backup: è un file .zip con tutti i libri, le riviste, i luoghi e le copertine. Scegli dove salvarlo (dal sito, il browser lo scarica tra i download) e tienine una copia anche fuori dal dispositivo, per esempio su una chiavetta o nel cloud. Quando ci sono modifiche non ancora salvate in un backup, in cima alla Biblioteca compare un promemoria con il pulsante «Salva backup»: appena il backup è salvato, sparisce.\n\nPer tornare a un backup usa ⋮ › Ripristina da un backup e scegli il file .zip. Katáloga ti mostra cosa contiene e chiede conferma, perché il ripristino sostituisce tutto quello che c\'è ora nell\'app.\n\nCon un backup puoi anche portare la biblioteca su un altro dispositivo, o dal sito all\'app Android e viceversa. Il backup automatico di Android non copia Katáloga: per passare a un nuovo dispositivo usa un backup di Katáloga o la sincronizzazione con Google Drive.'**
+  /// **'I tuoi dati stanno su questo dispositivo. Per non perderli salva spesso un backup con ⋮ › Salva un backup: è un file .zip con tutti i libri, le riviste, i luoghi e le copertine. Scegli dove salvarlo (dal sito, il browser lo scarica tra i download) e tienine una copia anche fuori dal dispositivo, per esempio su una chiavetta o nel cloud. Quando ci sono modifiche non ancora salvate in un backup, in cima a «Libri» compare un promemoria con il pulsante «Salva backup»: appena il backup è salvato, sparisce.\n\nPer tornare a un backup usa ⋮ › Ripristina da un backup e scegli il file .zip. Katáloga ti mostra cosa contiene e chiede conferma, perché il ripristino sostituisce tutto quello che c\'è ora nell\'app.\n\nCon un backup puoi anche portare la biblioteca su un altro dispositivo, o dal sito all\'app Android e viceversa. Il backup automatico di Android non copia Katáloga: per passare a un nuovo dispositivo usa un backup di Katáloga o la sincronizzazione con Google Drive.'**
   String get guideBackup;
 
   /// No description provided for @guideSyncTitle.
@@ -3331,7 +3331,7 @@ abstract class AppLocalizations {
   /// No description provided for @guideSync.
   ///
   /// In it, this message translates to:
-  /// **'Per avere la stessa biblioteca su tutti i tuoi dispositivi, apri ⋮ › Sincronizzazione nel cloud e tocca «Collega Google Drive»: scegli il tuo account Google e consenti l\'accesso ai file creati da Katáloga. La biblioteca viene copiata nel tuo Drive, in una cartella «Katáloga»; Katáloga non vede gli altri tuoi file.\n\nDa quel momento si sincronizza da sola: all\'apertura, pochi secondi dopo ogni modifica e quando torni nell\'app. La nuvola in alto nella Biblioteca mostra se è tutto sincronizzato; toccandola apri la pagina della sincronizzazione. Nel browser Google chiede conferma una volta ogni ora: quando serve, la nuvola si colora e basta toccarla.\n\nSugli altri dispositivi collega lo stesso account Google. Se lì c\'è già una biblioteca diversa, Katáloga ti chiede se unire le due (consigliato), usare quella del Drive o quella del dispositivo. Se cambi lo stesso libro su due dispositivi, le modifiche si uniscono. Se nel Drive mancano molti volumi che sul dispositivo ci sono, Katáloga ti chiede cosa fare prima di toglierli.\n\nPuoi scollegare il Drive quando vuoi, dalla stessa pagina: i libri restano sia sul dispositivo sia nel Drive.'**
+  /// **'Per avere la stessa biblioteca su tutti i tuoi dispositivi, apri ⋮ › Sincronizzazione nel cloud e tocca «Collega Google Drive»: scegli il tuo account Google e consenti l\'accesso ai file creati da Katáloga. La biblioteca viene copiata nel tuo Drive, in una cartella «Katáloga»; Katáloga non vede gli altri tuoi file.\n\nDa quel momento si sincronizza da sola: all\'apertura, pochi secondi dopo ogni modifica e quando torni nell\'app. La nuvola in alto in «Libri» mostra se è tutto sincronizzato; toccandola apri la pagina della sincronizzazione. Nel browser Google chiede conferma una volta ogni ora: quando serve, la nuvola si colora e basta toccarla.\n\nSugli altri dispositivi collega lo stesso account Google. Se lì c\'è già una biblioteca diversa, Katáloga ti chiede se unire le due (consigliato), usare quella del Drive o quella del dispositivo. Se cambi lo stesso libro su due dispositivi, le modifiche si uniscono. Se nel Drive mancano molti volumi che sul dispositivo ci sono, Katáloga ti chiede cosa fare prima di toglierli.\n\nPuoi scollegare il Drive quando vuoi, dalla stessa pagina: i libri restano sia sul dispositivo sia nel Drive.'**
   String get guideSync;
 
   /// No description provided for @guideImportTitle.
@@ -3367,7 +3367,7 @@ abstract class AppLocalizations {
   /// No description provided for @guideLanguage.
   ///
   /// In it, this message translates to:
-  /// **'Katáloga è in italiano e in inglese, e di solito segue la lingua del dispositivo. Per cambiarla tocca una delle bandierine in alto nella Biblioteca, oppure apri ⋮ › Lingua, dove puoi anche tornare a «Come il dispositivo». La scelta vale solo per il dispositivo su cui la fai.'**
+  /// **'Katáloga è in italiano e in inglese, e di solito segue la lingua del dispositivo. Per cambiarla tocca una delle bandierine in alto in «Libri», oppure apri ⋮ › Lingua, dove puoi anche tornare a «Come il dispositivo». La scelta vale solo per il dispositivo su cui la fai.'**
   String get guideLanguage;
 
   /// No description provided for @guideDevicesTitle.
@@ -3391,7 +3391,7 @@ abstract class AppLocalizations {
   /// No description provided for @guideInfo.
   ///
   /// In it, this message translates to:
-  /// **'Nel menu ⋮ della Biblioteca trovi anche:\n• ⋮ › Privacy: quali dati usa Katáloga e chi li vede, con l\'interruttore della ricerca online;\n• ⋮ › Note legali: l\'esclusione di garanzia e i limiti di responsabilità;\n• ⋮ › Informazioni e versione: il numero di versione (utile se segnali un problema), il codice sorgente e le licenze.\n\nPer suggerimenti e segnalazioni scrivi a giaflogit@gmail.com.'**
+  /// **'Nel menu ⋮ di «Libri» trovi anche:\n• ⋮ › Privacy: quali dati usa Katáloga e chi li vede, con l\'interruttore della ricerca online;\n• ⋮ › Note legali: l\'esclusione di garanzia e i limiti di responsabilità;\n• ⋮ › Informazioni e versione: il numero di versione (utile se segnali un problema), il codice sorgente e le licenze.\n\nPer suggerimenti e segnalazioni scrivi a giaflogit@gmail.com.'**
   String get guideInfo;
 
   /// No description provided for @sideWallShelfName.
@@ -3645,6 +3645,432 @@ abstract class AppLocalizations {
   /// In it, this message translates to:
   /// **'Mensole'**
   String get defaultWallShelvesName;
+
+  /// No description provided for @peopleMenu.
+  ///
+  /// In it, this message translates to:
+  /// **'Lettori'**
+  String get peopleMenu;
+
+  /// No description provided for @peopleIntro.
+  ///
+  /// In it, this message translates to:
+  /// **'Se la biblioteca è di più persone, per esempio una coppia o una famiglia, scrivi qui i nomi dei lettori. Nella scheda di ogni volume potrai indicare, se vuoi, di chi è e chi l\'ha letto, con la data.\n\nÈ tutto facoltativo: finché l\'elenco è vuoto, il resto di Katáloga resta com\'è.'**
+  String get peopleIntro;
+
+  /// No description provided for @peoplePrivacy.
+  ///
+  /// In it, this message translates to:
+  /// **'I nomi restano nella tua biblioteca, come quelli di «Prestato a»: sul dispositivo, nei backup che salvi tu e, se la colleghi, nel tuo Google Drive. Non vanno mai ai cataloghi online.'**
+  String get peoplePrivacy;
+
+  /// No description provided for @peopleSyncHint.
+  ///
+  /// In it, this message translates to:
+  /// **'Per avere la stessa biblioteca sui dispositivi di tutti, collegate ⋮ › Sincronizzazione nel cloud con lo stesso account Google.'**
+  String get peopleSyncHint;
+
+  /// No description provided for @peopleEmpty.
+  ///
+  /// In it, this message translates to:
+  /// **'Nessun lettore: la biblioteca è di una persona sola.'**
+  String get peopleEmpty;
+
+  /// No description provided for @peopleAdd.
+  ///
+  /// In it, this message translates to:
+  /// **'Aggiungi un lettore'**
+  String get peopleAdd;
+
+  /// No description provided for @peopleName.
+  ///
+  /// In it, this message translates to:
+  /// **'Nome'**
+  String get peopleName;
+
+  /// No description provided for @peopleNameHint.
+  ///
+  /// In it, this message translates to:
+  /// **'Per esempio «Anna» o «Nonna Pia»'**
+  String get peopleNameHint;
+
+  /// No description provided for @peopleRename.
+  ///
+  /// In it, this message translates to:
+  /// **'Cambia nome'**
+  String get peopleRename;
+
+  /// No description provided for @peopleRenameHint.
+  ///
+  /// In it, this message translates to:
+  /// **'Il nome cambia anche in tutti i volumi.'**
+  String get peopleRenameHint;
+
+  /// No description provided for @peopleRemove.
+  ///
+  /// In it, this message translates to:
+  /// **'Togli dall\'elenco'**
+  String get peopleRemove;
+
+  /// No description provided for @peopleRemoveTitle.
+  ///
+  /// In it, this message translates to:
+  /// **'Togliere {name}?'**
+  String peopleRemoveTitle(String name);
+
+  /// No description provided for @peopleRemoveText.
+  ///
+  /// In it, this message translates to:
+  /// **'Il nome sarà tolto dall\'elenco e da tutti i volumi («Di chi è» e «Letto da»). I volumi restano in biblioteca.'**
+  String get peopleRemoveText;
+
+  /// No description provided for @peopleExists.
+  ///
+  /// In it, this message translates to:
+  /// **'{name} è già nell\'elenco.'**
+  String peopleExists(String name);
+
+  /// No description provided for @peopleCounts.
+  ///
+  /// In it, this message translates to:
+  /// **'Suoi: {owned} · Letti: {read}'**
+  String peopleCounts(int owned, int read);
+
+  /// No description provided for @fieldOwners.
+  ///
+  /// In it, this message translates to:
+  /// **'Di chi è'**
+  String get fieldOwners;
+
+  /// No description provided for @fieldReadBy.
+  ///
+  /// In it, this message translates to:
+  /// **'Letto da'**
+  String get fieldReadBy;
+
+  /// No description provided for @householdSection.
+  ///
+  /// In it, this message translates to:
+  /// **'Di chi è e chi l\'ha letto'**
+  String get householdSection;
+
+  /// No description provided for @ownersHelper.
+  ///
+  /// In it, this message translates to:
+  /// **'Nessuno scelto: non indicato. Si possono scegliere anche più persone.'**
+  String get ownersHelper;
+
+  /// No description provided for @readByHelper.
+  ///
+  /// In it, this message translates to:
+  /// **'Tocca chi l\'ha letto e, se vuoi, scegli quando. Il volume conta come «Letto» se l\'ha letto almeno una persona.'**
+  String get readByHelper;
+
+  /// No description provided for @notSpecified.
+  ///
+  /// In it, this message translates to:
+  /// **'Non indicato'**
+  String get notSpecified;
+
+  /// No description provided for @readNobodySaid.
+  ///
+  /// In it, this message translates to:
+  /// **'Segnato come letto, senza dire da chi.'**
+  String get readNobodySaid;
+
+  /// No description provided for @filterPeople.
+  ///
+  /// In it, this message translates to:
+  /// **'Lettori'**
+  String get filterPeople;
+
+  /// No description provided for @peopleFilterTitle.
+  ///
+  /// In it, this message translates to:
+  /// **'Mostra solo i volumi'**
+  String get peopleFilterTitle;
+
+  /// No description provided for @filterOwnedBy.
+  ///
+  /// In it, this message translates to:
+  /// **'Di {name}'**
+  String filterOwnedBy(String name);
+
+  /// No description provided for @filterReadBy.
+  ///
+  /// In it, this message translates to:
+  /// **'Letti da {name}'**
+  String filterReadBy(String name);
+
+  /// No description provided for @filterNotReadBy.
+  ///
+  /// In it, this message translates to:
+  /// **'Non ancora letti da {name}'**
+  String filterNotReadBy(String name);
+
+  /// No description provided for @bulkOwners.
+  ///
+  /// In it, this message translates to:
+  /// **'Di chi è'**
+  String get bulkOwners;
+
+  /// No description provided for @bulkOwnersHint.
+  ///
+  /// In it, this message translates to:
+  /// **'La stessa persona (o le stesse) per tutti'**
+  String get bulkOwnersHint;
+
+  /// No description provided for @bulkReadBy.
+  ///
+  /// In it, this message translates to:
+  /// **'Letto da'**
+  String get bulkReadBy;
+
+  /// No description provided for @bulkReadByHint.
+  ///
+  /// In it, this message translates to:
+  /// **'Aggiungi o togli una persona che li ha letti'**
+  String get bulkReadByHint;
+
+  /// No description provided for @bulkOwnersTitle.
+  ///
+  /// In it, this message translates to:
+  /// **'Di chi sono i {count} volumi scelti?'**
+  String bulkOwnersTitle(int count);
+
+  /// No description provided for @bulkReadByTitle.
+  ///
+  /// In it, this message translates to:
+  /// **'Chi ha letto i {count} volumi scelti?'**
+  String bulkReadByTitle(int count);
+
+  /// No description provided for @bulkReadByAdd.
+  ///
+  /// In it, this message translates to:
+  /// **'Segna come letti da {name}'**
+  String bulkReadByAdd(String name);
+
+  /// No description provided for @bulkReadByRemove.
+  ///
+  /// In it, this message translates to:
+  /// **'Togli {name} da «Letto da»'**
+  String bulkReadByRemove(String name);
+
+  /// No description provided for @guidePeopleTitle.
+  ///
+  /// In it, this message translates to:
+  /// **'Biblioteca condivisa: i lettori'**
+  String get guidePeopleTitle;
+
+  /// No description provided for @guidePeople.
+  ///
+  /// In it, this message translates to:
+  /// **'Se in casa la biblioteca è di più persone, apri la sezione «Lettori» e scrivi i loro nomi. È facoltativo: finché l\'elenco è vuoto non cambia nulla.\n\nCon almeno un lettore:\n• nella scheda di ogni volume compaiono «Di chi è» (una o più persone, oppure nessuna se non vuoi indicarlo) e «Letto da», con un pulsante per ogni lettore: toccalo per segnare che l\'ha letto, poi «Aggiungi la data» se vuoi dire quando. Il volume conta come «Letto» se l\'ha letto almeno una persona;\n• nel modulo di modifica c\'è la sezione «Di chi è e chi l\'ha letto», con la data di lettura di ciascuno;\n• in «Libri» il pulsante «Lettori» mostra solo i volumi di una persona, quelli che ha letto o quelli che non ha ancora letto;\n• in «Modificare più volumi insieme» puoi indicare di chi sono o chi li ha letti, per tutti quelli scelti.\n\nNella sezione «Lettori» puoi cambiare il nome di un lettore (cambia anche nei volumi) o toglierlo (sparisce dai volumi, che restano in biblioteca).\n\nPer avere la stessa biblioteca sui dispositivi di tutti, collegate ⋮ › Sincronizzazione nel cloud con lo stesso account Google. I nomi restano nella biblioteca: sul dispositivo, nei backup e nel tuo Google Drive, mai nei cataloghi online.'**
+  String get guidePeople;
+
+  /// No description provided for @readersTab.
+  ///
+  /// In it, this message translates to:
+  /// **'Lettori'**
+  String get readersTab;
+
+  /// No description provided for @readByOn.
+  ///
+  /// In it, this message translates to:
+  /// **'{name}, {date}'**
+  String readByOn(String name, String date);
+
+  /// No description provided for @readByDate.
+  ///
+  /// In it, this message translates to:
+  /// **'Letto da {name} il'**
+  String readByDate(String name);
+
+  /// No description provided for @readByNoDate.
+  ///
+  /// In it, this message translates to:
+  /// **'quando? (facoltativo)'**
+  String get readByNoDate;
+
+  /// No description provided for @readMarked.
+  ///
+  /// In it, this message translates to:
+  /// **'Segnato come letto da {name}.'**
+  String readMarked(String name);
+
+  /// No description provided for @readAddDate.
+  ///
+  /// In it, this message translates to:
+  /// **'Aggiungi la data'**
+  String get readAddDate;
+
+  /// No description provided for @readNobodySaidOn.
+  ///
+  /// In it, this message translates to:
+  /// **'Segnato come letto il {date}, senza dire da chi.'**
+  String readNobodySaidOn(String date);
+
+  /// No description provided for @viewButton.
+  ///
+  /// In it, this message translates to:
+  /// **'Vista'**
+  String get viewButton;
+
+  /// No description provided for @viewTitle.
+  ///
+  /// In it, this message translates to:
+  /// **'Come vuoi vedere i libri?'**
+  String get viewTitle;
+
+  /// No description provided for @viewList.
+  ///
+  /// In it, this message translates to:
+  /// **'Elenco'**
+  String get viewList;
+
+  /// No description provided for @viewRows.
+  ///
+  /// In it, this message translates to:
+  /// **'Con copertina'**
+  String get viewRows;
+
+  /// No description provided for @viewCompact.
+  ///
+  /// In it, this message translates to:
+  /// **'Compatto'**
+  String get viewCompact;
+
+  /// No description provided for @viewTable.
+  ///
+  /// In it, this message translates to:
+  /// **'Tabella'**
+  String get viewTable;
+
+  /// No description provided for @viewGrid.
+  ///
+  /// In it, this message translates to:
+  /// **'Copertine'**
+  String get viewGrid;
+
+  /// No description provided for @viewSort.
+  ///
+  /// In it, this message translates to:
+  /// **'Ordina per'**
+  String get viewSort;
+
+  /// No description provided for @sortTitle.
+  ///
+  /// In it, this message translates to:
+  /// **'Titolo'**
+  String get sortTitle;
+
+  /// No description provided for @sortAuthor.
+  ///
+  /// In it, this message translates to:
+  /// **'Autore'**
+  String get sortAuthor;
+
+  /// No description provided for @sortYear.
+  ///
+  /// In it, this message translates to:
+  /// **'Anno'**
+  String get sortYear;
+
+  /// No description provided for @sortAdded.
+  ///
+  /// In it, this message translates to:
+  /// **'Data di aggiunta'**
+  String get sortAdded;
+
+  /// No description provided for @sortReverse.
+  ///
+  /// In it, this message translates to:
+  /// **'Ordine inverso'**
+  String get sortReverse;
+
+  /// No description provided for @viewDetail.
+  ///
+  /// In it, this message translates to:
+  /// **'Scheda del libro'**
+  String get viewDetail;
+
+  /// No description provided for @detailRight.
+  ///
+  /// In it, this message translates to:
+  /// **'A destra'**
+  String get detailRight;
+
+  /// No description provided for @detailBottom.
+  ///
+  /// In it, this message translates to:
+  /// **'Sotto'**
+  String get detailBottom;
+
+  /// No description provided for @detailFull.
+  ///
+  /// In it, this message translates to:
+  /// **'A tutto schermo'**
+  String get detailFull;
+
+  /// No description provided for @viewDetailHint.
+  ///
+  /// In it, this message translates to:
+  /// **'Sugli schermi larghi, come il computer. Con «A destra» e «Sotto» puoi anche trascinare il bordo tra l\'elenco e la scheda per dare più spazio all\'uno o all\'altra.'**
+  String get viewDetailHint;
+
+  /// No description provided for @viewDeviceNote.
+  ///
+  /// In it, this message translates to:
+  /// **'La scelta vale solo per questo dispositivo.'**
+  String get viewDeviceNote;
+
+  /// No description provided for @colTitle.
+  ///
+  /// In it, this message translates to:
+  /// **'Titolo'**
+  String get colTitle;
+
+  /// No description provided for @colAuthor.
+  ///
+  /// In it, this message translates to:
+  /// **'Autore'**
+  String get colAuthor;
+
+  /// No description provided for @colPublisher.
+  ///
+  /// In it, this message translates to:
+  /// **'Editore'**
+  String get colPublisher;
+
+  /// No description provided for @colYear.
+  ///
+  /// In it, this message translates to:
+  /// **'Anno'**
+  String get colYear;
+
+  /// No description provided for @colPlace.
+  ///
+  /// In it, this message translates to:
+  /// **'Posto'**
+  String get colPlace;
+
+  /// No description provided for @resizeTooltip.
+  ///
+  /// In it, this message translates to:
+  /// **'Trascina per allargare o stringere'**
+  String get resizeTooltip;
+
+  /// No description provided for @guideViewTitle.
+  ///
+  /// In it, this message translates to:
+  /// **'Scegliere come vedere i libri'**
+  String get guideViewTitle;
+
+  /// No description provided for @guideView.
+  ///
+  /// In it, this message translates to:
+  /// **'In «Libri» tocca «Vista» per scegliere:\n• l\'elenco: «Con copertina» (com\'era finora), «Compatto» (una riga per libro, per vederne di più), «Tabella» (colonne con titolo, autore, editore, anno, posto e, se ci sono i lettori, chi l\'ha letto: tocca il nome di una colonna per ordinare) o «Copertine» (una griglia di copertine);\n• l\'ordine: per titolo, autore, anno o data di aggiunta, anche al contrario;\n• dove si apre la scheda del libro sugli schermi larghi: «A destra», «Sotto» oppure «A tutto schermo», così l\'elenco usa tutta la finestra.\n\nCon la scheda a destra o sotto puoi trascinare il bordo tra l\'elenco e la scheda. Le scelte valgono solo per il dispositivo su cui le fai.'**
+  String get guideView;
 }
 
 class _AppLocalizationsDelegate

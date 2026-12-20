@@ -73,12 +73,17 @@ class Library extends ChangeNotifier {
     _lastBackup = DateTime.tryParse(await _meta.record('lastBackup').get(_db) ?? '');
     _lastChange = DateTime.tryParse(await _meta.record('lastChange').get(_db) ?? '');
     _legalNotesAccepted = int.tryParse(await _meta.record('legalNotesAccepted').get(_db) ?? '') ?? 0;
+    _people = _cleanNames([
+      for (final n in (jsonDecode(await _meta.record('people').get(_db) ?? '[]') as List))
+        if (n is String) n,
+    ]);
     final records = await _itemsStore.find(_db);
     _items = [for (final r in records) Item.fromMap(r.value, id: r.key)];
     final locs = await _locationsStore.find(_db);
     _locations = [for (final r in locs) Location.fromMap(r.value, id: r.key)];
     await _assignMissingUids();
     language.value = await _meta.record('language').get(_db);
+    _viewSettings = await _meta.record('view').get(_db);
     // La ricerca online è accesa solo con il consenso, dato con la domanda
     // alla prima ricerca o con l'interruttore in ⋮ › Privacy.
     _onlineLookupConsent = OnlineLookupConsent.decode(await _meta.record('onlineLookupConsent').get(_db));
@@ -153,7 +158,9 @@ class Library extends ChangeNotifier {
     required List<Map<String, Object?>> items,
     required List<Map<String, Object?>> locations,
     required Map<int, Uint8List> covers,
+    List<String> people = const [],
   }) async {
+    await _meta.record('people').put(_db, jsonEncode(_cleanNames(people)));
     await _db.transaction((txn) async {
       await _itemsStore.delete(txn);
       await _covers.delete(txn);
@@ -203,6 +210,81 @@ class Library extends ChangeNotifier {
   }
 
   Item? byId(int id) => _items.where((b) => b.id == id).firstOrNull;
+
+  // ----------------------------------------------------------------- vista
+
+  String? _viewSettings;
+
+  /// Come si vedono i volumi in «Libri» su questo dispositivo (vedi
+  /// ViewSettings in lib/ui/view_settings.dart). Non si sincronizza.
+  String? get viewSettings => _viewSettings;
+
+  Future<void> setViewSettings(String value) async {
+    _viewSettings = value;
+    await _meta.record('view').put(_db, value);
+  }
+
+  // ---------------------------------------------------------------- lettori
+
+  List<String> _people = [];
+
+  /// I lettori (scheda «Lettori»), nell'ordine scelto. Vuoto: la biblioteca
+  /// è di una persona sola e i campi «Di chi è» e «Letto da» non compaiono.
+  /// Si sincronizzano con il resto della biblioteca.
+  List<String> get people => List.unmodifiable(_people);
+  bool get shared => _people.isNotEmpty;
+
+  /// [names] senza spazi in più, nomi vuoti o ripetuti.
+  static List<String> _cleanNames(Iterable<String> names) => {
+        for (final n in names)
+          if (n.trim().isNotEmpty) n.trim(),
+      }.toList();
+
+  Future<void> setPeople(List<String> names) async {
+    _people = _cleanNames(names);
+    await _meta.record('people').put(_db, jsonEncode(_people));
+    _changed();
+  }
+
+  Future<void> addPerson(String name) => setPeople([..._people, name]);
+
+  /// Cambia il nome di una persona, anche in tutti i volumi.
+  Future<void> renamePerson(String from, String to) async {
+    to = to.trim();
+    if (to.isEmpty || to == from) return;
+    List<String> swap(List<String> l) => {for (final n in l) n == from ? to : n}.toList();
+    await saveAll([
+      for (final i in _items)
+        if (i.owners.contains(from) || i.readBy.contains(from))
+          i.copy()
+            ..owners = swap(i.owners)
+            ..readBy = swap(i.readBy)
+            ..readOn = {for (final e in i.readOn.entries) e.key == from ? to : e.key: e.value},
+    ]);
+    await setPeople([for (final n in _people) n == from ? to : n]);
+  }
+
+  /// Toglie una persona dall'elenco e da tutti i volumi (i volumi restano).
+  Future<void> removePerson(String name) async {
+    await saveAll([
+      for (final i in _items)
+        if (i.owners.contains(name) || i.readBy.contains(name))
+          i.copy()
+            ..owners = ([...i.owners]..remove(name))
+            ..setReadBy(name, false),
+    ]);
+    await setPeople([..._people]..remove(name));
+  }
+
+  /// [names] nell'ordine dell'elenco dei lettori (chi non c'è va in fondo).
+  List<String> inPeopleOrder(List<String> names) {
+    int pos(String n) => _people.contains(n) ? _people.indexOf(n) : _people.length;
+    return [...names]..sort((a, b) => pos(a).compareTo(pos(b)));
+  }
+
+  /// Quanti volumi ha (o ha letto) [name].
+  int ownedBy(String name) => _items.where((i) => !i.wishlist && i.owners.contains(name)).length;
+  int readByCount(String name) => _items.where((i) => !i.wishlist && i.readBy.contains(name)).length;
 
   // ---------------------------------------------------------------- oggetti
 
@@ -828,6 +910,10 @@ class SyncWriter {
     await _library._itemsStore.record(id).delete(_txn);
     await _library._covers.record(id).delete(_txn);
   }
+
+  /// I lettori arrivati dal cloud (vedi [Library.people]).
+  Future<void> putPeople(List<String> names) =>
+      _library._meta.record('people').put(_txn, jsonEncode(Library._cleanNames(names)));
 
   Future<void> putCover(int itemId, Uint8List bytes) => _library._covers.record(itemId).put(_txn, base64Encode(bytes));
   Future<void> deleteCover(int itemId) => _library._covers.record(itemId).delete(_txn);

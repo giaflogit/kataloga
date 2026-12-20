@@ -19,7 +19,7 @@ import 'package:material_ui/material_ui.dart';
 
 import 'theme.dart';
 
-/// Colore oro del marchio (l'arco interno e "ál" nel nome).
+/// Colore oro del marchio (l'arco interno e «loga» nel nome).
 const brandGold = Color(0xFFB8893A);
 
 /// Marchio e nome di Katáloga, come nel logo.
@@ -32,7 +32,7 @@ class KatalogaLogo extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final dark = Theme.of(context).brightness == Brightness.dark;
-    final ink = dark ? Palette.nightInk : Palette.ink;
+    final green = dark ? Palette.nightGreen : Palette.green;
     Widget mark = Image.asset('assets/logo/marchio.png', height: size, semanticLabel: '');
     if (dark) {
       // Su fondo scuro il verde del marchio si perde: lo si appoggia su un tassello di carta.
@@ -48,7 +48,6 @@ class KatalogaLogo extends StatelessWidget {
       fontSize: size * 0.82,
       height: 1,
       letterSpacing: 0.2,
-      color: ink,
     );
     return Semantics(
       label: 'Katáloga',
@@ -60,10 +59,11 @@ class KatalogaLogo extends StatelessWidget {
             mark,
             SizedBox(width: size * 0.3),
             Text.rich(
-              TextSpan(style: style, children: const [
-                TextSpan(text: 'Kat'),
-                TextSpan(text: 'ál', style: TextStyle(color: brandGold)),
-                TextSpan(text: 'oga'),
+              // Il nome in due colori, come le sue due metà: «Katá» nel verde
+              // del marchio, «loga» nell'oro dell'arco.
+              TextSpan(style: style, children: [
+                TextSpan(text: 'Katá', style: TextStyle(color: green)),
+                const TextSpan(text: 'loga', style: TextStyle(color: brandGold)),
               ]),
             ),
           ],

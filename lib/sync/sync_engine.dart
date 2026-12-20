@@ -152,7 +152,8 @@ class SyncEngine {
           case FirstSyncChoice.useLocal:
             merged = local.snapshot.copy();
           case FirstSyncChoice.useRemote:
-            merged = remote!.copy();
+            // I lettori, se il cloud non li conosce (un'app più vecchia), restano quelli di qui.
+            merged = remote!.copy()..people ??= local.snapshot.people;
           case FirstSyncChoice.merge:
             final (renamed, renames) = matchFirstSync(local.snapshot, remote!);
             local.rename(renamed, renames);
@@ -266,7 +267,7 @@ class SyncEngine {
     final newCache = <String, Object?>{};
     final raw = await library.rawCovers();
     final locUid = {for (final l in library.locations) l.id: l.uid};
-    final state = _LocalState();
+    final state = _LocalState()..snapshot.people = [...library.people];
     for (final l in library.locations) {
       if (l.uid == null) continue;
       state.snapshot.locations[l.uid!] = locationRecord(l, parentUid: locUid[l.parentId]);
@@ -322,6 +323,8 @@ class SyncEngine {
     }
     var added = 0, updated = 0, removed = 0;
     await library.applySync((w) async {
+      final people = merged.people;
+      if (people != null && !deepEquals(people, local.snapshot.people)) await w.putPeople(people);
       final locIds = {...local.locationIds};
       for (final uid in merged.locations.keys) {
         if (!locIds.containsKey(uid)) {
