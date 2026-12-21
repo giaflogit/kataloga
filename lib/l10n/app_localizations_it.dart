@@ -1218,6 +1218,22 @@ class AppLocalizationsIt extends AppLocalizations {
   String get shelvesSubtitle => 'Stanze, mobili e ripiani della tua casa';
 
   @override
+  String get shelvesViewList => 'Elenco';
+
+  @override
+  String get shelvesViewHouse => 'Tutta la casa';
+
+  @override
+  String get shelvesViewRoom => 'Tutta la stanza';
+
+  @override
+  String get shelvesViewHelp =>
+      'Tutti i mobili disegnati alla stessa scala. Tocca un ripiano per vederlo da vicino, o il nome di un mobile per aprirlo.';
+
+  @override
+  String get notDrawn => 'Non disegnato';
+
+  @override
   String get emptyShelf => 'Ripiano vuoto';
 
   @override
@@ -2312,7 +2328,7 @@ class AppLocalizationsIt extends AppLocalizations {
 
   @override
   String get guidePlaces =>
-      'Nella sezione «Librerie» si scende di livello: stanza › mobile › ripiano. Il pulsante in basso a destra aggiunge quello che serve dove ti trovi: all\'inizio le stanze («Aggiungi stanza»), poi in ogni stanza i mobili.\n\nQuando aggiungi un mobile, scegli che cos\'è:\n• «Libreria»: un mobile con colonne e ripiani; indica quante colonne e quanti ripiani ha, e le misure di massima;\n• «Mensole»: mensole appese a una parete, senza un mobile intorno;\n• «Altro»: una scatola, un armadio o un altro luogo, senza disegno.\n\nIl nome puoi scriverlo o toccarne uno pronto (Soggiorno, Studio, Libreria, Scrivania…); se c\'è già un luogo con quel nome, Katáloga aggiunge un numero. Per una libreria o delle mensole il nome è già scritto («Libreria», «Libreria 2», «Mensole»…): puoi tenerlo e andare avanti, oppure scriverci sopra.\n\nPer librerie e mensole si apre subito la schermata delle misure: per ogni ripiano la larghezza, l\'altezza libera sopra il piano e la posizione (da sinistra o da destra, e da terra), in centimetri. Il ripiano su cui stai scrivendo è evidenziato nel disegno. Puoi aggiungere o togliere ripiani e, per una libreria ad angolo, «Aggiungi un lato ad angolo». Le misure si cambiano quando vuoi con «Misure e posizione dei ripiani».\n\nI ripiani hanno un nome automatico: «Ripiano 1», «Ripiano 2»… dall\'alto in basso, e «Mensola 1», «Mensola 2»… per le mensole a parete. Nella stessa schermata delle misure puoi dare a ogni ripiano un nome tuo, tutti insieme, nel campo «Nome (facoltativo)»; se lo lasci vuoto resta quello automatico.\n\nPer cambiare il nome di un luogo tocca il nome in cima alla pagina, o la matita accanto. Il menu ⋮ accanto al nome serve anche a cambiarne le misure (o a disegnarlo come libreria, se è un «Altro»), a sceglierne i colori e a eliminarlo. Eliminando un luogo si eliminano anche quelli che contiene; i volumi che c\'erano passano al luogo di sopra, o restano senza posizione se elimini una stanza. Il percorso sotto il titolo ti riporta ai livelli di sopra.';
+      'Nella sezione «Librerie» si scende di livello: stanza › mobile › ripiano. Il pulsante «Aggiungi» aggiunge quello che serve dove ti trovi: all\'inizio le stanze («Aggiungi stanza»), poi in ogni stanza i mobili. Su uno schermo piccolo è in basso a destra; su uno schermo grande è in alto, accanto al titolo, e c\'è anche il riquadro tratteggiato in fondo all\'elenco.\n\nIn cima a «Librerie», e dentro ogni stanza, scegli come vedere i luoghi: «Elenco», oppure «Tutta la casa» («Tutta la stanza» dentro una stanza), con i mobili di ogni stanza disegnati uno accanto all\'altro, tutti alla stessa scala. Tocca un ripiano per vederlo da vicino, o il nome di un mobile per aprirlo. La scelta resta salvata su questo dispositivo.\n\nQuando aggiungi un mobile, scegli che cos\'è:\n• «Libreria»: un mobile con colonne e ripiani; indica quante colonne e quanti ripiani ha, e le misure di massima;\n• «Mensole»: mensole appese a una parete, senza un mobile intorno;\n• «Altro»: una scatola, un armadio o un altro luogo, senza disegno.\n\nIl nome puoi scriverlo o toccarne uno pronto (Soggiorno, Studio, Libreria, Scrivania…); se c\'è già un luogo con quel nome, Katáloga aggiunge un numero. Per una libreria o delle mensole il nome è già scritto («Libreria», «Libreria 2», «Mensole»…): puoi tenerlo e andare avanti, oppure scriverci sopra.\n\nPer librerie e mensole si apre subito la schermata delle misure: per ogni ripiano la larghezza, l\'altezza libera sopra il piano e la posizione (da sinistra o da destra, e da terra), in centimetri. Il ripiano su cui stai scrivendo è evidenziato nel disegno. Puoi aggiungere o togliere ripiani e, per una libreria ad angolo, «Aggiungi un lato ad angolo». Le misure si cambiano quando vuoi con «Misure e posizione dei ripiani».\n\nI ripiani hanno un nome automatico: «Ripiano 1», «Ripiano 2»… dall\'alto in basso, e «Mensola 1», «Mensola 2»… per le mensole a parete. Nella stessa schermata delle misure puoi dare a ogni ripiano un nome tuo, tutti insieme, nel campo «Nome (facoltativo)»; se lo lasci vuoto resta quello automatico.\n\nPer cambiare il nome di un luogo tocca il nome in cima alla pagina, o la matita accanto. Il menu ⋮ accanto al nome serve anche a cambiarne le misure (o a disegnarlo come libreria, se è un «Altro»), a sceglierne i colori e a eliminarlo. Eliminando un luogo si eliminano anche quelli che contiene; i volumi che c\'erano passano al luogo di sopra, o restano senza posizione se elimini una stanza. Il percorso sotto il titolo ti riporta ai livelli di sopra.';
 
   @override
   String get guideBookcaseTitle =>

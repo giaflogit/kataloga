@@ -140,7 +140,8 @@ void main() {
 
       await tester.tap(find.text('Studio'));
       await tester.pumpAndSettle();
-      await tester.tap(find.text('Aggiungi mobile'));
+      // Sul computer «Aggiungi mobile» c'è in alto e in fondo all'elenco.
+      await tester.tap(find.text('Aggiungi mobile').first);
       await tester.pumpAndSettle();
       expect(find.widgetWithText(TextFormField, 'Libreria'), findsOneWidget);
       await tester.tap(find.text('Avanti'));

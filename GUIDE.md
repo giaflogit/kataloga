@@ -163,7 +163,9 @@ Per avere la stessa biblioteca sui dispositivi di tutti, collegate ⋮ › Sincr
 
 ### Descrivere la casa: stanze, mobili e ripiani
 
-Nella sezione «Librerie» si scende di livello: stanza › mobile › ripiano. Il pulsante in basso a destra aggiunge quello che serve dove ti trovi: all'inizio le stanze («Aggiungi stanza»), poi in ogni stanza i mobili.
+Nella sezione «Librerie» si scende di livello: stanza › mobile › ripiano. Il pulsante «Aggiungi» aggiunge quello che serve dove ti trovi: all'inizio le stanze («Aggiungi stanza»), poi in ogni stanza i mobili. Su uno schermo piccolo è in basso a destra; su uno schermo grande è in alto, accanto al titolo, e c'è anche il riquadro tratteggiato in fondo all'elenco.
+
+In cima a «Librerie», e dentro ogni stanza, scegli come vedere i luoghi: «Elenco», oppure «Tutta la casa» («Tutta la stanza» dentro una stanza), con i mobili di ogni stanza disegnati uno accanto all'altro, tutti alla stessa scala. Tocca un ripiano per vederlo da vicino, o il nome di un mobile per aprirlo. La scelta resta salvata su questo dispositivo.
 
 Quando aggiungi un mobile, scegli che cos'è:
 - «Libreria»: un mobile con colonne e ripiani; indica quante colonne e quanti ripiani ha, e le misure di massima;
@@ -431,7 +433,9 @@ To have the same library on everyone's devices, connect ⋮ › Cloud sync with 
 
 ### Describing your home: rooms, furniture and shelves
 
-In the “Bookcases” section you go down level by level: room › furniture › shelf. The button at the bottom right adds what fits where you are: rooms first (“Add room”), then the furniture in each room.
+In the “Bookcases” section you go down level by level: room › furniture › shelf. The “Add” button adds what fits where you are: rooms first (“Add room”), then the furniture in each room. On a small screen it is at the bottom right; on a large screen it is at the top, next to the title, and there is also the dashed box at the end of the list.
+
+At the top of “Bookcases”, and inside each room, choose how to see your places: “List”, or “Whole house” (“Whole room” inside a room), with the furniture of each room drawn side by side, all to the same scale. Tap a shelf to see it up close, or the name of a piece of furniture to open it. Your choice is saved on this device.
 
 When you add a piece of furniture, choose what it is:
 - “Bookcase”: a piece of furniture with columns and shelves; set how many columns and shelves it has, and its rough measurements;

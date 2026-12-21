@@ -1216,6 +1216,22 @@ class AppLocalizationsEn extends AppLocalizations {
   String get shelvesSubtitle => 'Rooms, furniture and shelves in your home';
 
   @override
+  String get shelvesViewList => 'List';
+
+  @override
+  String get shelvesViewHouse => 'Whole house';
+
+  @override
+  String get shelvesViewRoom => 'Whole room';
+
+  @override
+  String get shelvesViewHelp =>
+      'All furniture drawn to the same scale. Tap a shelf to see it up close, or the name of a piece of furniture to open it.';
+
+  @override
+  String get notDrawn => 'Not drawn';
+
+  @override
   String get emptyShelf => 'Empty shelf';
 
   @override
@@ -2292,7 +2308,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get guidePlaces =>
-      'In the “Bookcases” section you go down level by level: room › furniture › shelf. The button at the bottom right adds what fits where you are: rooms first (“Add room”), then the furniture in each room.\n\nWhen you add a piece of furniture, choose what it is:\n• “Bookcase”: a piece of furniture with columns and shelves; set how many columns and shelves it has, and its rough measurements;\n• “Wall shelves”: shelves hung on a wall, with no furniture around them;\n• “Other”: a box, a wardrobe or another place, with no drawing.\n\nYou can type the name or tap a ready-made one (Living room, Study, Bookcase, Desk…); if there is already a place with that name, Katáloga adds a number. For a bookcase or wall shelves the name is already filled in (“Bookcase”, “Bookcase 2”, “Wall shelves”…): you can keep it and go on, or type over it.\n\nFor bookcases and wall shelves the measurements screen opens straight away: for each shelf its width, the clear height above it and its position (from the left or from the right, and from the floor), in centimetres. The shelf you are typing in is highlighted in the drawing. You can add or remove shelves and, for a corner bookcase, “Add a corner side”. You can change the measurements whenever you like with “Shelf measurements and positions”.\n\nShelves get a name automatically: “Shelf 1”, “Shelf 2”… from top to bottom. In the same measurements screen you can give each shelf a name of your own, all at once, in the “Name (optional)” field; if you leave it empty the automatic name stays.\n\nTo change a place\'s name tap the name at the top of the page, or the pencil next to it. The ⋮ menu next to the name also lets you change its measurements (or draw it as a bookcase, if it\'s an “Other”), choose its colours and delete it. Deleting a place also deletes the places inside it; the items that were there move to the place above, or are left without a place if you delete a room. The path under the title takes you back to the levels above.';
+      'In the “Bookcases” section you go down level by level: room › furniture › shelf. The “Add” button adds what fits where you are: rooms first (“Add room”), then the furniture in each room. On a small screen it is at the bottom right; on a large screen it is at the top, next to the title, and there is also the dashed box at the end of the list.\n\nAt the top of “Bookcases”, and inside each room, choose how to see your places: “List”, or “Whole house” (“Whole room” inside a room), with the furniture of each room drawn side by side, all to the same scale. Tap a shelf to see it up close, or the name of a piece of furniture to open it. Your choice is saved on this device.\n\nWhen you add a piece of furniture, choose what it is:\n• “Bookcase”: a piece of furniture with columns and shelves; set how many columns and shelves it has, and its rough measurements;\n• “Wall shelves”: shelves hung on a wall, with no furniture around them;\n• “Other”: a box, a wardrobe or another place, with no drawing.\n\nYou can type the name or tap a ready-made one (Living room, Study, Bookcase, Desk…); if there is already a place with that name, Katáloga adds a number. For a bookcase or wall shelves the name is already filled in (“Bookcase”, “Bookcase 2”, “Wall shelves”…): you can keep it and go on, or type over it.\n\nFor bookcases and wall shelves the measurements screen opens straight away: for each shelf its width, the clear height above it and its position (from the left or from the right, and from the floor), in centimetres. The shelf you are typing in is highlighted in the drawing. You can add or remove shelves and, for a corner bookcase, “Add a corner side”. You can change the measurements whenever you like with “Shelf measurements and positions”.\n\nShelves get a name automatically: “Shelf 1”, “Shelf 2”… from top to bottom. In the same measurements screen you can give each shelf a name of your own, all at once, in the “Name (optional)” field; if you leave it empty the automatic name stays.\n\nTo change a place\'s name tap the name at the top of the page, or the pencil next to it. The ⋮ menu next to the name also lets you change its measurements (or draw it as a bookcase, if it\'s an “Other”), choose its colours and delete it. Deleting a place also deletes the places inside it; the items that were there move to the place above, or are left without a place if you delete a room. The path under the title takes you back to the levels above.';
 
   @override
   String get guideBookcaseTitle =>
