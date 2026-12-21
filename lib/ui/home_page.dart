@@ -38,6 +38,7 @@ import 'legal.dart';
 import 'linked_text.dart';
 import 'people_page.dart';
 import 'privacy.dart';
+import 'readers_icon.dart';
 import 'scroll_row.dart';
 import 'shelves_page.dart';
 import 'sync_page.dart';
@@ -199,10 +200,10 @@ class _HomePageState extends State<HomePage> {
       const GuidePage(),
     ];
     final destinations = [
-      (Icons.menu_book_outlined, Icons.menu_book, context.l10n.libraryTab),
-      (Icons.shelves, Icons.shelves, context.l10n.shelvesTab),
-      (Icons.group_outlined, Icons.group, context.l10n.readersTab),
-      (Icons.help_outline, Icons.help, context.l10n.guideTab),
+      (const Icon(Icons.menu_book_outlined), const Icon(Icons.menu_book), context.l10n.libraryTab),
+      (const Icon(Icons.shelves), const Icon(Icons.shelves), context.l10n.shelvesTab),
+      (const ReadersIcon(), const ReadersIcon(filled: true), context.l10n.readersTab),
+      (const Icon(Icons.help_outline), const Icon(Icons.help), context.l10n.guideTab),
     ];
     final body = IndexedStack(index: _tab, children: pages);
     if (wide) {
@@ -215,7 +216,7 @@ class _HomePageState extends State<HomePage> {
               labelType: NavigationRailLabelType.all,
               destinations: [
                 for (final (icon, selected, label) in destinations)
-                  NavigationRailDestination(icon: Icon(icon), selectedIcon: Icon(selected), label: Text(label)),
+                  NavigationRailDestination(icon: icon, selectedIcon: selected, label: Text(label)),
               ],
             ),
             const VerticalDivider(width: 1),
@@ -231,7 +232,7 @@ class _HomePageState extends State<HomePage> {
         onDestinationSelected: (i) => setState(() => _tab = i),
         destinations: [
           for (final (icon, selected, label) in destinations)
-            NavigationDestination(icon: Icon(icon), selectedIcon: Icon(selected), label: label),
+            NavigationDestination(icon: icon, selectedIcon: selected, label: label),
         ],
       ),
     );
@@ -664,7 +665,7 @@ class _LibraryTabState extends State<LibraryTab> {
               Padding(
                 padding: const EdgeInsets.only(right: 8),
                 child: ActionChip(
-                  avatar: const Icon(Icons.group_outlined, size: 16),
+                  avatar: const ReadersIcon(size: 16),
                   label: Text(t.filterPeople),
                   onPressed: _pickPerson,
                 ),

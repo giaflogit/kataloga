@@ -1,9 +1,19 @@
-<manifest xmlns:android="http://schemas.android.com/apk/res/android">
+<manifest xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools">
     <!-- Ricerca dei libri per ISBN nei cataloghi online. -->
     <uses-permission android:name="android.permission.INTERNET"/>
     <!-- Lettura dei codici a barre; l'app si installa anche senza fotocamera. -->
     <uses-permission android:name="android.permission.CAMERA"/>
     <uses-feature android:name="android.hardware.camera" android:required="false"/>
+    <!-- Il componente della fotocamera chiede anche una fotocamera qualsiasi come
+         obbligatoria: qui diventa facoltativa, così il Play Store offre l'app anche
+         ai dispositivi senza fotocamera (alcuni Chromebook e tablet). -->
+    <uses-feature android:name="android.hardware.camera.any" android:required="false"
+        tools:node="replace"/>
+    <!-- Il microfono non serve: lo aggiunge il componente della fotocamera per
+         registrare video, che Katáloga non fa. Lo si toglie, così l'app non lo
+         dichiara affatto. -->
+    <uses-permission android:name="android.permission.RECORD_AUDIO" tools:node="remove"/>
     <!-- allowBackup="false": la biblioteca non finisce nel backup automatico
          di Android sull'account Google. Esce dal dispositivo solo con i backup
          salvati da Katáloga o con la sincronizzazione con Google Drive, come

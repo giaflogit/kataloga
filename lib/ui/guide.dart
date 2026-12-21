@@ -19,46 +19,47 @@ import 'package:material_ui/material_ui.dart';
 
 import '../l10n/l10n.dart';
 import 'linked_text.dart';
+import 'readers_icon.dart';
 
 /// Un argomento della guida: un nome fisso (per i test e per ricordare quali
 /// argomenti sono aperti), l'icona, il titolo e il testo.
-typedef GuideSection = ({String id, IconData icon, String title, String body});
+typedef GuideSection = ({String id, Widget icon, String title, String body});
 
 /// Gli argomenti della guida, nell'ordine in cui si leggono. I testi sono nei
 /// file delle traduzioni (lib/l10n, chiavi `guide…`); lo stesso testo, in
 /// italiano e in inglese, è in GUIDE.md, che si rigenera con
 /// `UPDATE_GUIDE=1 flutter test test/guide_test.dart`.
 List<GuideSection> guideSections(AppLocalizations t) => [
-  (id: 'start', icon: Icons.waving_hand_outlined, title: t.guideStartTitle, body: t.guideStart),
-  (id: 'add', icon: Icons.add_circle_outline, title: t.guideAddTitle, body: t.guideAdd),
-  (id: 'online', icon: Icons.travel_explore, title: t.guideOnlineTitle, body: t.guideOnline),
-  (id: 'covers', icon: Icons.image_search, title: t.guideCoversTitle, body: t.guideCovers),
-  (id: 'magazines', icon: Icons.newspaper, title: t.guideMagazinesTitle, body: t.guideMagazines),
-  (id: 'item', icon: Icons.menu_book_outlined, title: t.guideItemTitle, body: t.guideItem),
-  (id: 'edit', icon: Icons.edit_outlined, title: t.guideEditTitle, body: t.guideEdit),
-  (id: 'duplicate', icon: Icons.content_copy, title: t.guideDuplicateTitle, body: t.guideDuplicate),
-  (id: 'status', icon: Icons.local_library_outlined, title: t.guideStatusTitle, body: t.guideStatus),
-  (id: 'search', icon: Icons.search, title: t.guideSearchTitle, body: t.guideSearch),
-  (id: 'view', icon: Icons.view_quilt_outlined, title: t.guideViewTitle, body: t.guideView),
-  (id: 'bulk', icon: Icons.checklist, title: t.guideBulkTitle, body: t.guideBulk),
-  (id: 'people', icon: Icons.group_outlined, title: t.guidePeopleTitle, body: t.guidePeople),
-  (id: 'places', icon: Icons.meeting_room_outlined, title: t.guidePlacesTitle, body: t.guidePlaces),
-  (id: 'bookcase', icon: Icons.shelves, title: t.guideBookcaseTitle, body: t.guideBookcase),
-  (id: 'move', icon: Icons.open_with, title: t.guideMoveTitle, body: t.guideMove),
-  (id: 'spines', icon: Icons.straighten, title: t.guideSpinesTitle, body: t.guideSpines),
-  (id: 'backup', icon: Icons.save_outlined, title: t.guideBackupTitle, body: t.guideBackup),
-  (id: 'sync', icon: Icons.cloud_outlined, title: t.guideSyncTitle, body: t.guideSync),
-  (id: 'import', icon: Icons.upload_file, title: t.guideImportTitle, body: t.guideImport),
+  (id: 'start', icon: const Icon(Icons.waving_hand_outlined), title: t.guideStartTitle, body: t.guideStart),
+  (id: 'add', icon: const Icon(Icons.add_circle_outline), title: t.guideAddTitle, body: t.guideAdd),
+  (id: 'online', icon: const Icon(Icons.travel_explore), title: t.guideOnlineTitle, body: t.guideOnline),
+  (id: 'covers', icon: const Icon(Icons.image_search), title: t.guideCoversTitle, body: t.guideCovers),
+  (id: 'magazines', icon: const Icon(Icons.newspaper), title: t.guideMagazinesTitle, body: t.guideMagazines),
+  (id: 'item', icon: const Icon(Icons.menu_book_outlined), title: t.guideItemTitle, body: t.guideItem),
+  (id: 'edit', icon: const Icon(Icons.edit_outlined), title: t.guideEditTitle, body: t.guideEdit),
+  (id: 'duplicate', icon: const Icon(Icons.content_copy), title: t.guideDuplicateTitle, body: t.guideDuplicate),
+  (id: 'status', icon: const Icon(Icons.local_library_outlined), title: t.guideStatusTitle, body: t.guideStatus),
+  (id: 'search', icon: const Icon(Icons.search), title: t.guideSearchTitle, body: t.guideSearch),
+  (id: 'view', icon: const Icon(Icons.view_quilt_outlined), title: t.guideViewTitle, body: t.guideView),
+  (id: 'bulk', icon: const Icon(Icons.checklist), title: t.guideBulkTitle, body: t.guideBulk),
+  (id: 'people', icon: const ReadersIcon(), title: t.guidePeopleTitle, body: t.guidePeople),
+  (id: 'places', icon: const Icon(Icons.meeting_room_outlined), title: t.guidePlacesTitle, body: t.guidePlaces),
+  (id: 'bookcase', icon: const Icon(Icons.shelves), title: t.guideBookcaseTitle, body: t.guideBookcase),
+  (id: 'move', icon: const Icon(Icons.open_with), title: t.guideMoveTitle, body: t.guideMove),
+  (id: 'spines', icon: const Icon(Icons.straighten), title: t.guideSpinesTitle, body: t.guideSpines),
+  (id: 'backup', icon: const Icon(Icons.save_outlined), title: t.guideBackupTitle, body: t.guideBackup),
+  (id: 'sync', icon: const Icon(Icons.cloud_outlined), title: t.guideSyncTitle, body: t.guideSync),
+  (id: 'import', icon: const Icon(Icons.upload_file), title: t.guideImportTitle, body: t.guideImport),
   (
     id: 'handylib',
-    icon: Icons.table_view_outlined,
+    icon: const Icon(Icons.table_view_outlined),
     title: t.guideHandyLibTitle,
     // Le stesse regole che si leggono nella finestra prima dell'importazione.
     body: '${t.guideHandyLib}\n${t.handylibRules}',
   ),
-  (id: 'language', icon: Icons.translate, title: t.guideLanguageTitle, body: t.guideLanguage),
-  (id: 'devices', icon: Icons.devices, title: t.guideDevicesTitle, body: t.guideDevices),
-  (id: 'info', icon: Icons.info_outline, title: t.guideInfoTitle, body: t.guideInfo),
+  (id: 'language', icon: const Icon(Icons.translate), title: t.guideLanguageTitle, body: t.guideLanguage),
+  (id: 'devices', icon: const Icon(Icons.devices), title: t.guideDevicesTitle, body: t.guideDevices),
+  (id: 'info', icon: const Icon(Icons.info_outline), title: t.guideInfoTitle, body: t.guideInfo),
 ];
 
 /// La sezione «Guida», accanto a Libri, Librerie e Lettori: come si usa ogni
@@ -96,7 +97,7 @@ class GuidePage extends StatelessWidget {
                     clipBehavior: Clip.antiAlias,
                     child: ExpansionTile(
                       key: PageStorageKey('guide-${s.id}'),
-                      leading: Icon(s.icon, color: scheme.primary),
+                      leading: IconTheme.merge(data: IconThemeData(color: scheme.primary), child: s.icon),
                       title: Text(s.title, style: text.titleMedium),
                       initiallyExpanded: s.id == 'start',
                       shape: const Border(),
