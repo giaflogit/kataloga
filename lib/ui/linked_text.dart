@@ -15,6 +15,9 @@
 // You should have received a copy of the GNU General Public License along with
 // Katáloga. If not, see <https://www.gnu.org/licenses/>.
 
+import 'dart:math';
+
+import 'package:flutter/foundation.dart';
 import 'package:flutter/gestures.dart';
 import 'package:flutter/services.dart';
 import 'package:material_ui/material_ui.dart';
@@ -66,6 +69,7 @@ Map<String, String> menuLabels(AppLocalizations t) => {
   t.importFromOtherApp: 'import',
   t.findMissingCovers: 'covers',
   t.languageMenu: 'language',
+  t.feedbackMenu: 'feedback',
   t.aboutMenu: 'about',
   t.privacy: 'privacy',
   t.legalNotes: 'legal',
@@ -80,18 +84,20 @@ Iterable<({int start, int end, String item})> findMenuLinks(String text, AppLoca
 }
 
 /// Apre un link: nel browser una nuova scheda, nell'app Android il browser o
-/// l'app della posta. Si può sostituire nei test.
-@visibleForTesting
+/// l'app della posta. Si sostituisce solo nei test.
 Future<bool> Function(Uri uri) openLink = (uri) => launchUrl(uri, mode: LaunchMode.externalApplication);
 
 /// Un testo in cui gli indirizzi web ed email e le voci del menu citate come
-/// «⋮ › Privacy» si possono toccare, e le parti tra **due asterischi** sono in
-/// grassetto.
+/// «⋮ › Privacy» si possono toccare, le parti tra **due asterischi** sono in
+/// grassetto e quelle indicate da [marks] sono evidenziate.
 class LinkedText extends StatefulWidget {
-  const LinkedText(this.text, {super.key, this.style});
+  const LinkedText(this.text, {super.key, this.style, this.marks = const []});
 
   final String text;
   final TextStyle? style;
+
+  /// Le parole da evidenziare, in ordine, come posizioni in [text].
+  final List<({int start, int end})> marks;
 
   @override
   State<LinkedText> createState() => _LinkedTextState();
@@ -110,7 +116,7 @@ class _LinkedTextState extends State<LinkedText> {
   @override
   void didUpdateWidget(LinkedText old) {
     super.didUpdateWidget(old);
-    if (old.text != widget.text) _span = _build();
+    if (old.text != widget.text || !listEquals(old.marks, widget.marks)) _span = _build();
   }
 
   @override
@@ -143,9 +149,29 @@ class _LinkedTextState extends State<LinkedText> {
   TextSpan _build() {
     _clear();
     final t = context.l10n;
-    final link = TextStyle(color: Theme.of(context).colorScheme.primary, decoration: TextDecoration.underline);
+    final scheme = Theme.of(context).colorScheme;
+    final mark = scheme.tertiary.withValues(alpha: scheme.brightness == Brightness.dark ? 0.35 : 0.5);
+    final link = TextStyle(color: scheme.primary, decoration: TextDecoration.underline);
     final parts = widget.text.split('**');
     final spans = <InlineSpan>[];
+    // Dove comincia, nel testo intero, la parte che si sta scrivendo.
+    var offset = 0;
+    void addSpan(String part, int start, int end, TextStyle? style, [GestureRecognizer? recognizer]) {
+      var at = start;
+      void piece(int to, TextStyle? style) {
+        if (to > at) spans.add(TextSpan(text: part.substring(at, to), style: style, recognizer: recognizer));
+        at = max(at, to);
+      }
+
+      for (final m in widget.marks) {
+        final from = max(m.start - offset, start), to = min(m.end - offset, end);
+        if (from >= to) continue;
+        piece(from, style);
+        piece(to, (style ?? const TextStyle()).copyWith(backgroundColor: mark));
+      }
+      piece(end, style);
+    }
+
     for (var i = 0; i < parts.length; i++) {
       final part = parts[i];
       final bold = i.isOdd ? const TextStyle(fontWeight: FontWeight.bold) : null;
@@ -158,13 +184,14 @@ class _LinkedTextState extends State<LinkedText> {
       var at = 0;
       for (final l in targets) {
         if (l.start < at) continue;
-        if (l.start > at) spans.add(TextSpan(text: part.substring(at, l.start), style: bold));
+        if (l.start > at) addSpan(part, at, l.start, bold);
         final recognizer = TapGestureRecognizer()..onTap = l.onTap;
         _recognizers.add(recognizer);
-        spans.add(TextSpan(text: part.substring(l.start, l.end), style: link.merge(bold), recognizer: recognizer));
+        addSpan(part, l.start, l.end, link.merge(bold), recognizer);
         at = l.end;
       }
-      if (at < part.length) spans.add(TextSpan(text: part.substring(at), style: bold));
+      if (at < part.length) addSpan(part, at, part.length, bold);
+      offset += part.length + 2;
     }
     return TextSpan(children: spans);
   }

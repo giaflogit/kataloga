@@ -26,6 +26,7 @@ import '../import/handylib_importer.dart';
 import '../import/old_app_importer.dart';
 import '../import/sqlite_loader.dart';
 import '../l10n/l10n.dart';
+import 'feedback.dart';
 
 /// Chiede un file di backup e lo importa nella biblioteca.
 Future<void> importBackup(BuildContext context, Library library) async {
@@ -66,9 +67,22 @@ Future<void> importBackup(BuildContext context, Library library) async {
         content: Text(skipped > 0 ? t.importDoneSkipped(added, skipped) : t.importDone(added)),
       ));
   } on ImportException catch (e) {
+    // Un file che Katáloga non sa leggere: con un tocco lo si può segnalare.
     messenger
       ..hideCurrentSnackBar()
-      ..showSnackBar(SnackBar(content: Text(e.message)));
+      ..showSnackBar(
+        SnackBar(
+          content: Text(e.message),
+          persist: false,
+          duration: const Duration(seconds: 10),
+          action: SnackBarAction(
+            label: t.feedbackReport,
+            onPressed: () {
+              if (context.mounted) openFeedback(context, kind: FeedbackKind.import);
+            },
+          ),
+        ),
+      );
   } catch (e) {
     messenger
       ..hideCurrentSnackBar()

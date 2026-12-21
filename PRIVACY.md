@@ -16,7 +16,7 @@ conservare il contenuto delle ricerche e per non far vedere il tuo indirizzo
 IP ai cataloghi; Google Drive si usa solo se lo colleghi tu; e il codice di
 Katáloga e del proxy è pubblico, così chiunque può controllare come funziona.
 
-Ultimo aggiornamento: 6 dicembre 2026.
+Ultimo aggiornamento: 21 dicembre 2026.
 
 Katáloga è un'app libera (GPLv3) per catalogare i libri e le riviste di casa.
 Non richiede registrazione né account e non propone pubblicità né utilizza
@@ -322,18 +322,23 @@ protezione dei dati personali).
 ### Se scrivi al titolare
 
 Se scrivi al titolare (per esempio a <giaflogit@gmail.com>, per esercitare i
-tuoi diritti o per una domanda), riceve il tuo indirizzo email, il nome se lo
-indichi e il contenuto del messaggio. Indicare il nome è facoltativo: per
-risponderti basta l'indirizzo email. Li usa solo per risponderti e, se serve,
-per dimostrare di averti risposto; non li usa per altri scopi e non li passa a
-nessuno. Base giuridica: per le richieste sui tuoi diritti, l'obbligo di legge
-di rispondere (art. 6, par. 1, lett. c e articoli 12-22 GDPR); per le altre
-domande, il legittimo interesse a rispondere a chi scrive (art. 6, par. 1,
-lett. f). I messaggi passano da Gmail e restano nella casella Gmail del
-titolare: Google li tratta come fornitore del servizio di posta, secondo la
-propria informativa (<https://policies.google.com/privacy>). I messaggi
-vengono **cancellati entro 2 anni** dalla chiusura della richiesta: il tempo
-che serve per poter dimostrare di aver risposto in caso di contestazioni.
+tuoi diritti, per una domanda o con ⋮ › Suggerimenti), riceve il tuo indirizzo
+email, il nome se lo indichi e il contenuto del messaggio. ⋮ › Suggerimenti
+prepara il messaggio sul tuo dispositivo e lo passa alla tua app di posta,
+aggiungendo in fondo solo la versione di Katáloga e se usi l'app o il sito:
+parte solo se lo invii tu. Indicare il nome è facoltativo: per risponderti
+basta l'indirizzo email. Li usa solo per risponderti, per migliorare Katáloga
+se mandi un suggerimento o una segnalazione e, se serve, per dimostrare di
+averti risposto; non li usa per altri scopi e non li passa a nessuno. Base
+giuridica: per le richieste sui tuoi diritti, l'obbligo di legge di rispondere
+(art. 6, par. 1, lett. c e articoli 12-22 GDPR); per le altre domande, i
+suggerimenti e le segnalazioni, il legittimo interesse a rispondere a chi
+scrive e a migliorare Katáloga (art. 6, par. 1, lett. f). I messaggi passano
+da Gmail e restano nella casella Gmail del titolare: Google li tratta come
+fornitore del servizio di posta, secondo la propria informativa
+(<https://policies.google.com/privacy>). I messaggi vengono **cancellati entro
+2 anni** dalla chiusura della richiesta: il tempo che serve per poter
+dimostrare di aver risposto in caso di contestazioni.
 
 ### I tuoi diritti
 
@@ -421,7 +426,7 @@ and not to show your IP address to the catalogues; Google Drive is used only
 if you connect it; and the code of Katáloga and of its proxy is public, so
 anyone can check how it works.
 
-Last updated: 6 December 2026.
+Last updated: 21 December 2026.
 
 Katáloga is a free (GPLv3) app for cataloguing the books and magazines you
 have at home. It requires no registration or account, shows no ads and uses no
@@ -724,14 +729,19 @@ Data Protection Code).
 ### If you write to the controller
 
 If you write to the controller (for example at <giaflogit@gmail.com>, to exercise
-your rights or to ask a question), the controller receives your email address,
-your name if you give it and the content of the message. Giving your name is
-optional: your email address is enough for an answer. They are used only
-to answer you and, if needed, to show that you were answered; they are not
-used for anything else and are not passed on to anyone. Legal basis: for
+your rights, to ask a question or with ⋮ › Feedback), the controller receives
+your email address, your name if you give it and the content of the message.
+⋮ › Feedback prepares the message on your device and hands it to your mail app,
+adding at the end only the version of Katáloga and whether you use the app or
+the website: it is sent only if you send it yourself. Giving your name is
+optional: your email address is enough for an answer. They are used only to
+answer you, to improve Katáloga if you send a suggestion or a report and, if
+needed, to show that you were answered; they are not used for anything else
+and are not passed on to anyone. Legal basis: for
 requests about your rights, the legal obligation to answer (Article 6(1)(c)
-and Articles 12-22 GDPR); for other questions, the legitimate interest in
-answering whoever writes (Article 6(1)(f)). Messages go through Gmail and stay
+and Articles 12-22 GDPR); for other questions, suggestions and reports, the
+legitimate interest in answering whoever writes and in improving Katáloga
+(Article 6(1)(f)). Messages go through Gmail and stay
 in the controller's Gmail inbox: Google processes them as the email service
 provider, under its own privacy policy
 (<https://policies.google.com/privacy>). Messages are

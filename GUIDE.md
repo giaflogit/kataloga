@@ -14,7 +14,7 @@ Katáloga ha quattro sezioni, in basso (sugli schermi larghi a sinistra):
 - «Libri»: l'elenco di tutti i tuoi libri e riviste, con la ricerca, i filtri e la scelta della vista;
 - «Librerie»: le stanze, i mobili e i ripiani della tua casa, con le librerie disegnate in scala e i libri sopra;
 - «Lettori»: facoltativa, per una biblioteca condivisa in famiglia (di chi è ogni libro e chi l'ha letto);
-- «Guida»: questa guida.
+- «Guida»: questa guida. Nella casella in cima cerchi una spiegazione con parole tue; quello che scrivi resta sul dispositivo.
 
 In alto in «Libri» ci sono le bandierine per cambiare lingua e il menu ⋮, con il backup, la sincronizzazione, l'importazione da altre app, la privacy e le informazioni sulla versione. Se attivi la sincronizzazione, accanto compare anche una nuvola che ne mostra lo stato.
 
@@ -224,7 +224,7 @@ Puoi scollegare il Drive quando vuoi, dalla stessa pagina: i libri restano sia s
 
 ### Importare da un'altra app
 
-Se prima usavi un'altra app per catalogare i libri, esporta da lì i tuoi dati, poi in Katáloga scegli ⋮ › Importa da un'altra app (o il pulsante che compare quando la biblioteca è vuota) e indica il file. Se Katáloga ne conosce il formato, aggiunge i libri e, se ci sono, le loro copertine e i posti in cui si trovano; se no, te lo dice. I libri che hai già non vengono aggiunti una seconda volta.
+Se prima usavi un'altra app per catalogare i libri, esporta da lì i tuoi dati, poi in Katáloga scegli ⋮ › Importa da un'altra app (o il pulsante che compare quando la biblioteca è vuota) e indica il file. Se Katáloga ne conosce il formato, aggiunge i libri e, se ci sono, le loro copertine e i posti in cui si trovano; se no, te lo dice, e con «Segnala» puoi chiedere di aggiungere quel formato. I libri che hai già non vengono aggiunti una seconda volta.
 
 Oggi Katáloga sa leggere:
 - il backup di Bibliophilia (file .zip o .sqlite) e i suoi dati recuperati (.json);
@@ -268,9 +268,10 @@ Sugli schermi larghi (tablet, Chromebook, computer) l'elenco e la scheda del vol
 Nel menu ⋮ di «Libri» trovi anche:
 - ⋮ › Privacy: quali dati usa Katáloga e chi li vede, con l'interruttore della ricerca online;
 - ⋮ › Note legali: l'esclusione di garanzia e i limiti di responsabilità;
+- ⋮ › Suggerimenti: per mandare un'idea, segnalare un problema o chiedere di importare i libri da un'altra app;
 - ⋮ › Informazioni e versione: il numero di versione (utile se segnali un problema), il codice sorgente e le licenze.
 
-Per suggerimenti e segnalazioni scrivi a giaflogit@gmail.com.
+⋮ › Suggerimenti prepara il messaggio e lo apre nella tua app di posta: lo rileggi e lo invii tu. Se preferisci, scrivi direttamente a giaflogit@gmail.com.
 
 ## English
 
@@ -284,7 +285,7 @@ Katáloga has four sections, at the bottom (on wide screens, on the left):
 - “Books”: the list of all your books and magazines, with search, filters and the choice of view;
 - “Bookcases”: the rooms, furniture and shelves of your home, with the bookcases drawn to scale and the books on them;
 - “Readers”: optional, for a library shared at home (whose each book is and who has read it);
-- “Guide”: this guide.
+- “Guide”: this guide. In the box at the top you can search for an explanation in your own words; what you type stays on the device.
 
 At the top of “Books” there are the flags to change language and the ⋮ menu, with backup, sync, import from other apps, privacy and version information. If you turn on sync, a cloud next to them shows its status.
 
@@ -494,7 +495,7 @@ You can disconnect Drive whenever you like, from the same page: the books stay b
 
 ### Importing from another app
 
-If you used another app to catalogue your books, export your data from it, then in Katáloga choose ⋮ › Import from another app (or the button shown when the library is empty) and pick the file. If Katáloga knows the format, it adds the books and, where available, their covers and the places where they are; if not, it tells you. Books you already have are not added a second time.
+If you used another app to catalogue your books, export your data from it, then in Katáloga choose ⋮ › Import from another app (or the button shown when the library is empty) and pick the file. If Katáloga knows the format, it adds the books and, where available, their covers and the places where they are; if not, it tells you, and with “Report it” you can ask for that format to be added. Books you already have are not added a second time.
 
 Today Katáloga can read:
 - the Bibliophilia backup (.zip or .sqlite file) and its recovered data (.json);
@@ -538,6 +539,7 @@ On wide screens (tablets, Chromebooks, computers) the list and the item's page s
 In the ⋮ menu of “Books” you will also find:
 - ⋮ › Privacy: what data Katáloga uses and who sees it, with the online search switch;
 - ⋮ › Legal notice: the disclaimer of warranty and the limits of liability;
+- ⋮ › Feedback: to send an idea, report a problem or ask to import your books from another app;
 - ⋮ › About and version: the version number (useful if you report a problem), the source code and the licences.
 
-For suggestions and reports write to giaflogit@gmail.com.
+⋮ › Feedback prepares the message and opens it in your mail app: you read it again and send it yourself. If you prefer, write directly to giaflogit@gmail.com.
