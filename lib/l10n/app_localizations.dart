@@ -652,6 +652,114 @@ abstract class AppLocalizations {
   /// **'Informazioni e versione'**
   String get aboutMenu;
 
+  /// No description provided for @feedbackMenu.
+  ///
+  /// In it, this message translates to:
+  /// **'Suggerimenti'**
+  String get feedbackMenu;
+
+  /// No description provided for @feedbackIntro.
+  ///
+  /// In it, this message translates to:
+  /// **'Hai un\'idea, qualcosa non funziona o vorresti importare i libri da un\'altra app? Scrivilo qui.'**
+  String get feedbackIntro;
+
+  /// No description provided for @feedbackIdea.
+  ///
+  /// In it, this message translates to:
+  /// **'Un\'idea'**
+  String get feedbackIdea;
+
+  /// No description provided for @feedbackProblem.
+  ///
+  /// In it, this message translates to:
+  /// **'Un problema'**
+  String get feedbackProblem;
+
+  /// No description provided for @feedbackImport.
+  ///
+  /// In it, this message translates to:
+  /// **'Importare da un\'altra app'**
+  String get feedbackImport;
+
+  /// No description provided for @feedbackIdeaHint.
+  ///
+  /// In it, this message translates to:
+  /// **'Che cosa ti piacerebbe trovare in Katáloga?'**
+  String get feedbackIdeaHint;
+
+  /// No description provided for @feedbackProblemHint.
+  ///
+  /// In it, this message translates to:
+  /// **'Che cosa stavi facendo, e che cosa è successo?'**
+  String get feedbackProblemHint;
+
+  /// No description provided for @feedbackImportHint.
+  ///
+  /// In it, this message translates to:
+  /// **'Che tipo di file esporta l\'app (per esempio CSV)? Non serve allegarlo: se occorre, te lo chiede l\'autore.'**
+  String get feedbackImportHint;
+
+  /// No description provided for @feedbackAppName.
+  ///
+  /// In it, this message translates to:
+  /// **'Nome dell\'app'**
+  String get feedbackAppName;
+
+  /// No description provided for @feedbackFromApp.
+  ///
+  /// In it, this message translates to:
+  /// **'app Android'**
+  String get feedbackFromApp;
+
+  /// No description provided for @feedbackFromSite.
+  ///
+  /// In it, this message translates to:
+  /// **'sito'**
+  String get feedbackFromSite;
+
+  /// No description provided for @feedbackAdded.
+  ///
+  /// In it, this message translates to:
+  /// **'In fondo al messaggio Katáloga aggiunge solo: «{line}».'**
+  String feedbackAdded(String line);
+
+  /// No description provided for @feedbackHow.
+  ///
+  /// In it, this message translates to:
+  /// **'Si apre la tua app di posta con il messaggio già scritto: lo rileggi e lo invii tu. L\'autore di Katáloga vede il tuo indirizzo email, e così può risponderti. La tua biblioteca non viene inviata. Vedi ⋮ › Privacy.'**
+  String get feedbackHow;
+
+  /// No description provided for @feedbackOpenMail.
+  ///
+  /// In it, this message translates to:
+  /// **'Apri la posta'**
+  String get feedbackOpenMail;
+
+  /// No description provided for @feedbackCopy.
+  ///
+  /// In it, this message translates to:
+  /// **'Copia il messaggio'**
+  String get feedbackCopy;
+
+  /// No description provided for @feedbackCopied.
+  ///
+  /// In it, this message translates to:
+  /// **'Messaggio e indirizzo copiati: incollali in una nuova email.'**
+  String get feedbackCopied;
+
+  /// No description provided for @feedbackNoMailApp.
+  ///
+  /// In it, this message translates to:
+  /// **'Non trovo un\'app di posta: copia il messaggio e incollalo in una nuova email.'**
+  String get feedbackNoMailApp;
+
+  /// No description provided for @feedbackReport.
+  ///
+  /// In it, this message translates to:
+  /// **'Segnala'**
+  String get feedbackReport;
+
   /// No description provided for @languageMenu.
   ///
   /// In it, this message translates to:
@@ -1189,7 +1297,7 @@ abstract class AppLocalizations {
   /// No description provided for @privacyEmail.
   ///
   /// In it, this message translates to:
-  /// **'Il tuo indirizzo email e il messaggio servono solo a risponderti; indicare il nome è facoltativo. Base giuridica: per le richieste sui tuoi diritti, l\'obbligo di legge di rispondere (art. 6.1.c GDPR); per le altre domande, il legittimo interesse a rispondere (art. 6.1.f). I messaggi restano nella casella Gmail del titolare (Google li tratta come fornitore del servizio di posta) e vengono cancellati entro 2 anni dalla chiusura della richiesta, per poter dimostrare di aver risposto in caso di contestazioni.'**
+  /// **'Il tuo indirizzo email e il messaggio servono solo a risponderti e, se mandi un suggerimento o una segnalazione, a migliorare Katáloga; indicare il nome è facoltativo. Base giuridica: per le richieste sui tuoi diritti, l\'obbligo di legge di rispondere (art. 6.1.c GDPR); per le altre domande, i suggerimenti e le segnalazioni, il legittimo interesse a rispondere e a migliorare Katáloga (art. 6.1.f). I messaggi restano nella casella Gmail del titolare (Google li tratta come fornitore del servizio di posta) e vengono cancellati entro 2 anni dalla chiusura della richiesta, per poter dimostrare di aver risposto in caso di contestazioni.'**
   String get privacyEmail;
 
   /// No description provided for @privacyRightsTitle.
@@ -3325,8 +3433,50 @@ abstract class AppLocalizations {
   /// No description provided for @guideIntroHint.
   ///
   /// In it, this message translates to:
-  /// **'Tocca un argomento per leggere come funziona.'**
+  /// **'Scrivi qui sopra cosa vuoi sapere, con parole tue, oppure tocca un argomento per leggere come funziona.'**
   String get guideIntroHint;
+
+  /// No description provided for @guideSearchHint.
+  ///
+  /// In it, this message translates to:
+  /// **'Cerca nella Guida'**
+  String get guideSearchHint;
+
+  /// No description provided for @guideSearchBest.
+  ///
+  /// In it, this message translates to:
+  /// **'Il paragrafo più adatto'**
+  String get guideSearchBest;
+
+  /// No description provided for @guideSearchOthers.
+  ///
+  /// In it, this message translates to:
+  /// **'Altri paragrafi che possono servirti'**
+  String get guideSearchOthers;
+
+  /// No description provided for @guideSearchWhole.
+  ///
+  /// In it, this message translates to:
+  /// **'Leggi tutto l\'argomento'**
+  String get guideSearchWhole;
+
+  /// No description provided for @guideSearchLess.
+  ///
+  /// In it, this message translates to:
+  /// **'Mostra solo il paragrafo'**
+  String get guideSearchLess;
+
+  /// No description provided for @guideSearchNothing.
+  ///
+  /// In it, this message translates to:
+  /// **'Nella Guida non trovo un paragrafo per «{query}».'**
+  String guideSearchNothing(String query);
+
+  /// No description provided for @guideSearchNothingHint.
+  ///
+  /// In it, this message translates to:
+  /// **'Prova con altre parole, oppure tocca la X per vedere tutti gli argomenti. Se manca una spiegazione, scrivilo all\'autore:'**
+  String get guideSearchNothingHint;
 
   /// No description provided for @guideStartTitle.
   ///
@@ -3337,7 +3487,7 @@ abstract class AppLocalizations {
   /// No description provided for @guideStart.
   ///
   /// In it, this message translates to:
-  /// **'Katáloga ha quattro sezioni, in basso (sugli schermi larghi a sinistra):\n• «Libri»: l\'elenco di tutti i tuoi libri e riviste, con la ricerca, i filtri e la scelta della vista;\n• «Librerie»: le stanze, i mobili e i ripiani della tua casa, con le librerie disegnate in scala e i libri sopra;\n• «Lettori»: facoltativa, per una biblioteca condivisa in famiglia (di chi è ogni libro e chi l\'ha letto);\n• «Guida»: questa guida.\n\nIn alto in «Libri» ci sono le bandierine per cambiare lingua e il menu ⋮, con il backup, la sincronizzazione, l\'importazione da altre app, la privacy e le informazioni sulla versione. Se attivi la sincronizzazione, accanto compare anche una nuvola che ne mostra lo stato.\n\nPuoi cominciare dai libri o dalle librerie: i luoghi che mancano si possono creare anche mentre aggiungi un libro.\n\nI dati restano su questo dispositivo: salva spesso un backup (vedi «Backup e ripristino»).'**
+  /// **'Katáloga ha quattro sezioni, in basso (sugli schermi larghi a sinistra):\n• «Libri»: l\'elenco di tutti i tuoi libri e riviste, con la ricerca, i filtri e la scelta della vista;\n• «Librerie»: le stanze, i mobili e i ripiani della tua casa, con le librerie disegnate in scala e i libri sopra;\n• «Lettori»: facoltativa, per una biblioteca condivisa in famiglia (di chi è ogni libro e chi l\'ha letto);\n• «Guida»: questa guida. Nella casella in cima cerchi una spiegazione con parole tue; quello che scrivi resta sul dispositivo.\n\nIn alto in «Libri» ci sono le bandierine per cambiare lingua e il menu ⋮, con il backup, la sincronizzazione, l\'importazione da altre app, la privacy e le informazioni sulla versione. Se attivi la sincronizzazione, accanto compare anche una nuvola che ne mostra lo stato.\n\nPuoi cominciare dai libri o dalle librerie: i luoghi che mancano si possono creare anche mentre aggiungi un libro.\n\nI dati restano su questo dispositivo: salva spesso un backup (vedi «Backup e ripristino»).'**
   String get guideStart;
 
   /// No description provided for @guideAddTitle.
@@ -3541,7 +3691,7 @@ abstract class AppLocalizations {
   /// No description provided for @guideImport.
   ///
   /// In it, this message translates to:
-  /// **'Se prima usavi un\'altra app per catalogare i libri, esporta da lì i tuoi dati, poi in Katáloga scegli ⋮ › Importa da un\'altra app (o il pulsante che compare quando la biblioteca è vuota) e indica il file. Se Katáloga ne conosce il formato, aggiunge i libri e, se ci sono, le loro copertine e i posti in cui si trovano; se no, te lo dice. I libri che hai già non vengono aggiunti una seconda volta.\n\nOggi Katáloga sa leggere:\n• il backup di Bibliophilia (file .zip o .sqlite) e i suoi dati recuperati (.json);\n• l\'esportazione in CSV di HandyLib (file .csv): vedi «Importare da HandyLib».\n\nAlcuni backup si possono importare solo dall\'app Android e non dal sito: in quel caso Katáloga te lo dice.\n\nPer un backup di Katáloga usa invece ⋮ › Ripristina da un backup.'**
+  /// **'Se prima usavi un\'altra app per catalogare i libri, esporta da lì i tuoi dati, poi in Katáloga scegli ⋮ › Importa da un\'altra app (o il pulsante che compare quando la biblioteca è vuota) e indica il file. Se Katáloga ne conosce il formato, aggiunge i libri e, se ci sono, le loro copertine e i posti in cui si trovano; se no, te lo dice, e con «Segnala» puoi chiedere di aggiungere quel formato. I libri che hai già non vengono aggiunti una seconda volta.\n\nOggi Katáloga sa leggere:\n• il backup di Bibliophilia (file .zip o .sqlite) e i suoi dati recuperati (.json);\n• l\'esportazione in CSV di HandyLib (file .csv): vedi «Importare da HandyLib».\n\nAlcuni backup si possono importare solo dall\'app Android e non dal sito: in quel caso Katáloga te lo dice.\n\nPer un backup di Katáloga usa invece ⋮ › Ripristina da un backup.'**
   String get guideImport;
 
   /// No description provided for @guideHandyLibTitle.
@@ -3589,7 +3739,7 @@ abstract class AppLocalizations {
   /// No description provided for @guideInfo.
   ///
   /// In it, this message translates to:
-  /// **'Nel menu ⋮ di «Libri» trovi anche:\n• ⋮ › Privacy: quali dati usa Katáloga e chi li vede, con l\'interruttore della ricerca online;\n• ⋮ › Note legali: l\'esclusione di garanzia e i limiti di responsabilità;\n• ⋮ › Informazioni e versione: il numero di versione (utile se segnali un problema), il codice sorgente e le licenze.\n\nPer suggerimenti e segnalazioni scrivi a giaflogit@gmail.com.'**
+  /// **'Nel menu ⋮ di «Libri» trovi anche:\n• ⋮ › Privacy: quali dati usa Katáloga e chi li vede, con l\'interruttore della ricerca online;\n• ⋮ › Note legali: l\'esclusione di garanzia e i limiti di responsabilità;\n• ⋮ › Suggerimenti: per mandare un\'idea, segnalare un problema o chiedere di importare i libri da un\'altra app;\n• ⋮ › Informazioni e versione: il numero di versione (utile se segnali un problema), il codice sorgente e le licenze.\n\n⋮ › Suggerimenti prepara il messaggio e lo apre nella tua app di posta: lo rileggi e lo invii tu. Se preferisci, scrivi direttamente a giaflogit@gmail.com.'**
   String get guideInfo;
 
   /// No description provided for @sideWallShelfName.

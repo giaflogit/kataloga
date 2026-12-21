@@ -16,11 +16,13 @@
 // Katáloga. If not, see <https://www.gnu.org/licenses/>.
 import 'dart:io';
 
+import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:kataloga/data/library.dart';
 import 'package:kataloga/l10n/app_localizations.dart';
 import 'package:kataloga/main.dart';
 import 'package:kataloga/ui/guide.dart';
+import 'package:kataloga/ui/home_page.dart';
 import 'package:kataloga/ui/legal.dart';
 import 'package:kataloga/ui/linked_text.dart';
 import 'package:material_ui/material_ui.dart';
@@ -80,7 +82,7 @@ void main() {
         expect(s, isNot(matches(RegExp(r'telefon|ponte|\bphone|bridge', caseSensitive: false))), reason: s);
       }
       final items = {for (final s in texts) ...findMenuLinks(s, t).map((m) => m.item)};
-      expect(items, {'sync', 'backup', 'restore', 'import', 'covers', 'language', 'about', 'privacy', 'legal'});
+      expect(items, {'sync', 'backup', 'restore', 'import', 'covers', 'language', 'feedback', 'about', 'privacy', 'legal'});
       final links = {for (final s in texts) ...findLinks(s).map((l) => '${l.uri}')};
       expect(links, {'https://giaflogit.github.io/kataloga/', 'mailto:giaflogit@gmail.com'}, reason: '$locale');
     }
@@ -111,7 +113,10 @@ void main() {
     await tester.tap(find.descendant(of: rail, matching: find.text('Guida')));
     await tester.pumpAndSettle();
     expect(find.textContaining('Katáloga ti aiuta a catalogare'), findsOneWidget);
-    final list = find.descendant(of: find.byType(GuidePage), matching: find.byType(Scrollable)).first;
+    final list = find.descendant(
+      of: find.descendant(of: find.byType(GuidePage), matching: find.byType(ListView)),
+      matching: find.byType(Scrollable),
+    ).first;
     // «Per cominciare» è già aperto, gli altri argomenti si aprono con un tocco.
     expect(find.textContaining('Katáloga ha quattro sezioni', findRichText: true), findsOneWidget);
     expect(find.textContaining('Per inserire in fretta i volumi', findRichText: true), findsNothing);
@@ -161,5 +166,84 @@ void main() {
     await tester.pumpAndSettle();
     expect(find.descendant(of: bar, matching: find.text('Guide')), findsOneWidget);
     expect(find.text('Getting started'), findsOneWidget);
+  });
+
+  testWidgets('la casella in cima propone il paragrafo giusto e apre l\'argomento', (tester) async {
+    await openApp(tester, 'guida-cerca', const Size(412, 860));
+    await tester.tap(find.descendant(of: find.byType(NavigationBar), matching: find.text('Guida')));
+    await tester.pumpAndSettle();
+    final page = find.byType(GuidePage);
+    final box = find.descendant(of: page, matching: find.byType(TextField));
+
+    // Parole che nella Guida non ci sono: «cellulare».
+    await tester.enterText(box, 'ho cambiato cellulare');
+    await tester.pumpAndSettle();
+    expect(find.text('Il paragrafo più adatto'), findsOneWidget);
+    expect(find.text('Per cominciare'), findsNothing);
+    expect(find.textContaining('Con un backup puoi anche portare', findRichText: true), findsOneWidget);
+    expect(tester.takeException(), isNull);
+
+    // Una voce di un elenco si vede con la frase che la introduce, e le altre
+    // voci arrivano con «Leggi tutto l'argomento».
+    await tester.enterText(box, 'recensione');
+    await tester.pumpAndSettle();
+    expect(find.textContaining('Qui puoi:', findRichText: true), findsOneWidget);
+    expect(find.textContaining('dare un voto da 1 a 5 stelle', findRichText: true), findsOneWidget);
+    expect(find.textContaining('cambiargli posto con «Sposta»', findRichText: true), findsNothing);
+    await tester.tap(find.text('Leggi tutto l\'argomento').first);
+    await tester.pumpAndSettle();
+    expect(find.textContaining('cambiargli posto con «Sposta»', findRichText: true), findsOneWidget);
+    await tester.ensureVisible(find.text('Mostra solo il paragrafo'));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('Mostra solo il paragrafo'));
+    await tester.pumpAndSettle();
+    expect(find.textContaining('cambiargli posto con «Sposta»', findRichText: true), findsNothing);
+
+    // Se non trova niente lo dice, e indica dove chiedere.
+    await tester.enterText(box, 'ricetta della torta');
+    await tester.pumpAndSettle();
+    expect(find.textContaining('non trovo un paragrafo per «ricetta della torta»'), findsOneWidget);
+    expect(find.descendant(of: page, matching: find.text('Suggerimenti')), findsNWidgets(2));
+
+    // Con la X, o finché non c'è una parola da cercare, si vedono gli argomenti.
+    await tester.tap(find.descendant(of: page, matching: find.byIcon(Icons.close)));
+    await tester.pumpAndSettle();
+    expect(find.text('Per cominciare'), findsOneWidget);
+    await tester.enterText(box, 'come si fa');
+    await tester.pumpAndSettle();
+    expect(find.text('Per cominciare'), findsOneWidget);
+  });
+
+  testWidgets('Ctrl+F cerca nella Guida quando è aperta, nei libri quando si torna a Libri', (tester) async {
+    await openApp(tester, 'guida-tastiera', const Size(1200, 900));
+    Future<void> ctrlF() async {
+      await tester.sendKeyDownEvent(LogicalKeyboardKey.controlLeft);
+      await tester.sendKeyEvent(LogicalKeyboardKey.keyF);
+      await tester.sendKeyUpEvent(LogicalKeyboardKey.controlLeft);
+      await tester.pumpAndSettle();
+    }
+
+    bool writing(Type page) => tester
+        .widget<EditableText>(
+          find
+              .descendant(
+                of: find.byType(page, skipOffstage: false),
+                matching: find.byType(EditableText, skipOffstage: false),
+                skipOffstage: false,
+              )
+              .first,
+        )
+        .focusNode
+        .hasFocus;
+
+    final rail = find.byType(NavigationRail);
+    await tester.tap(find.descendant(of: rail, matching: find.text('Guida')));
+    await tester.pumpAndSettle();
+    await ctrlF();
+    expect((writing(GuidePage), writing(LibraryTab)), (true, false));
+    await tester.tap(find.descendant(of: rail, matching: find.text('Libri')));
+    await tester.pumpAndSettle();
+    await ctrlF();
+    expect((writing(GuidePage), writing(LibraryTab)), (false, true));
   });
 }

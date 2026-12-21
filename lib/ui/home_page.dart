@@ -28,6 +28,7 @@ import 'backup_actions.dart';
 import 'brand.dart';
 import 'bulk_edit.dart';
 import 'cover_search.dart';
+import 'feedback.dart';
 import 'guide.dart';
 import 'import_action.dart';
 import 'item_cover.dart';
@@ -129,6 +130,8 @@ void openMenuItem(BuildContext context, Library library, String item, {SyncContr
       findMissingCovers(context, library);
     case 'language':
       chooseLanguage(context, library);
+    case 'feedback':
+      openFeedback(context);
     case 'about':
       showAboutDialog(
         context: context,
@@ -172,6 +175,7 @@ class _HomePageState extends State<HomePage> {
       'import',
       'covers',
       'language',
+      'feedback',
       'about',
       'privacy',
       'legal',
@@ -197,7 +201,7 @@ class _HomePageState extends State<HomePage> {
       LibraryTab(library: widget.library, sync: widget.sync),
       ShelvesPage(library: widget.library),
       PeoplePage(library: widget.library),
-      const GuidePage(),
+      GuidePage(active: _tab == 3),
     ];
     final destinations = [
       (const Icon(Icons.menu_book_outlined), const Icon(Icons.menu_book), context.l10n.libraryTab),
@@ -551,6 +555,10 @@ class _LibraryTabState extends State<LibraryTab> {
                           child: ListTile(leading: const Icon(Icons.translate), title: Text(t.languageMenu)),
                         ),
                         const PopupMenuDivider(),
+                        PopupMenuItem(
+                          value: 'feedback',
+                          child: ListTile(leading: const Icon(Icons.rate_review_outlined), title: Text(t.feedbackMenu)),
+                        ),
                         PopupMenuItem(
                           value: 'about',
                           child: ListTile(leading: const Icon(Icons.info_outline), title: Text(t.aboutMenu)),

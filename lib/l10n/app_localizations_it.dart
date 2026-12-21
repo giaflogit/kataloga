@@ -343,6 +343,68 @@ class AppLocalizationsIt extends AppLocalizations {
   String get aboutMenu => 'Informazioni e versione';
 
   @override
+  String get feedbackMenu => 'Suggerimenti';
+
+  @override
+  String get feedbackIntro =>
+      'Hai un\'idea, qualcosa non funziona o vorresti importare i libri da un\'altra app? Scrivilo qui.';
+
+  @override
+  String get feedbackIdea => 'Un\'idea';
+
+  @override
+  String get feedbackProblem => 'Un problema';
+
+  @override
+  String get feedbackImport => 'Importare da un\'altra app';
+
+  @override
+  String get feedbackIdeaHint => 'Che cosa ti piacerebbe trovare in Katáloga?';
+
+  @override
+  String get feedbackProblemHint =>
+      'Che cosa stavi facendo, e che cosa è successo?';
+
+  @override
+  String get feedbackImportHint =>
+      'Che tipo di file esporta l\'app (per esempio CSV)? Non serve allegarlo: se occorre, te lo chiede l\'autore.';
+
+  @override
+  String get feedbackAppName => 'Nome dell\'app';
+
+  @override
+  String get feedbackFromApp => 'app Android';
+
+  @override
+  String get feedbackFromSite => 'sito';
+
+  @override
+  String feedbackAdded(String line) {
+    return 'In fondo al messaggio Katáloga aggiunge solo: «$line».';
+  }
+
+  @override
+  String get feedbackHow =>
+      'Si apre la tua app di posta con il messaggio già scritto: lo rileggi e lo invii tu. L\'autore di Katáloga vede il tuo indirizzo email, e così può risponderti. La tua biblioteca non viene inviata. Vedi ⋮ › Privacy.';
+
+  @override
+  String get feedbackOpenMail => 'Apri la posta';
+
+  @override
+  String get feedbackCopy => 'Copia il messaggio';
+
+  @override
+  String get feedbackCopied =>
+      'Messaggio e indirizzo copiati: incollali in una nuova email.';
+
+  @override
+  String get feedbackNoMailApp =>
+      'Non trovo un\'app di posta: copia il messaggio e incollalo in una nuova email.';
+
+  @override
+  String get feedbackReport => 'Segnala';
+
+  @override
   String get languageMenu => 'Lingua';
 
   @override
@@ -744,7 +806,7 @@ class AppLocalizationsIt extends AppLocalizations {
 
   @override
   String get privacyEmail =>
-      'Il tuo indirizzo email e il messaggio servono solo a risponderti; indicare il nome è facoltativo. Base giuridica: per le richieste sui tuoi diritti, l\'obbligo di legge di rispondere (art. 6.1.c GDPR); per le altre domande, il legittimo interesse a rispondere (art. 6.1.f). I messaggi restano nella casella Gmail del titolare (Google li tratta come fornitore del servizio di posta) e vengono cancellati entro 2 anni dalla chiusura della richiesta, per poter dimostrare di aver risposto in caso di contestazioni.';
+      'Il tuo indirizzo email e il messaggio servono solo a risponderti e, se mandi un suggerimento o una segnalazione, a migliorare Katáloga; indicare il nome è facoltativo. Base giuridica: per le richieste sui tuoi diritti, l\'obbligo di legge di rispondere (art. 6.1.c GDPR); per le altre domande, i suggerimenti e le segnalazioni, il legittimo interesse a rispondere e a migliorare Katáloga (art. 6.1.f). I messaggi restano nella casella Gmail del titolare (Google li tratta come fornitore del servizio di posta) e vengono cancellati entro 2 anni dalla chiusura della richiesta, per poter dimostrare di aver risposto in caso di contestazioni.';
 
   @override
   String get privacyRightsTitle => 'I tuoi diritti';
@@ -2244,14 +2306,39 @@ class AppLocalizationsIt extends AppLocalizations {
       'Katáloga ti aiuta a catalogare i libri e le riviste di casa e a sapere sempre dove si trovano: stanza, mobile, ripiano e posto sul ripiano.';
 
   @override
-  String get guideIntroHint => 'Tocca un argomento per leggere come funziona.';
+  String get guideIntroHint =>
+      'Scrivi qui sopra cosa vuoi sapere, con parole tue, oppure tocca un argomento per leggere come funziona.';
+
+  @override
+  String get guideSearchHint => 'Cerca nella Guida';
+
+  @override
+  String get guideSearchBest => 'Il paragrafo più adatto';
+
+  @override
+  String get guideSearchOthers => 'Altri paragrafi che possono servirti';
+
+  @override
+  String get guideSearchWhole => 'Leggi tutto l\'argomento';
+
+  @override
+  String get guideSearchLess => 'Mostra solo il paragrafo';
+
+  @override
+  String guideSearchNothing(String query) {
+    return 'Nella Guida non trovo un paragrafo per «$query».';
+  }
+
+  @override
+  String get guideSearchNothingHint =>
+      'Prova con altre parole, oppure tocca la X per vedere tutti gli argomenti. Se manca una spiegazione, scrivilo all\'autore:';
 
   @override
   String get guideStartTitle => 'Per cominciare';
 
   @override
   String get guideStart =>
-      'Katáloga ha quattro sezioni, in basso (sugli schermi larghi a sinistra):\n• «Libri»: l\'elenco di tutti i tuoi libri e riviste, con la ricerca, i filtri e la scelta della vista;\n• «Librerie»: le stanze, i mobili e i ripiani della tua casa, con le librerie disegnate in scala e i libri sopra;\n• «Lettori»: facoltativa, per una biblioteca condivisa in famiglia (di chi è ogni libro e chi l\'ha letto);\n• «Guida»: questa guida.\n\nIn alto in «Libri» ci sono le bandierine per cambiare lingua e il menu ⋮, con il backup, la sincronizzazione, l\'importazione da altre app, la privacy e le informazioni sulla versione. Se attivi la sincronizzazione, accanto compare anche una nuvola che ne mostra lo stato.\n\nPuoi cominciare dai libri o dalle librerie: i luoghi che mancano si possono creare anche mentre aggiungi un libro.\n\nI dati restano su questo dispositivo: salva spesso un backup (vedi «Backup e ripristino»).';
+      'Katáloga ha quattro sezioni, in basso (sugli schermi larghi a sinistra):\n• «Libri»: l\'elenco di tutti i tuoi libri e riviste, con la ricerca, i filtri e la scelta della vista;\n• «Librerie»: le stanze, i mobili e i ripiani della tua casa, con le librerie disegnate in scala e i libri sopra;\n• «Lettori»: facoltativa, per una biblioteca condivisa in famiglia (di chi è ogni libro e chi l\'ha letto);\n• «Guida»: questa guida. Nella casella in cima cerchi una spiegazione con parole tue; quello che scrivi resta sul dispositivo.\n\nIn alto in «Libri» ci sono le bandierine per cambiare lingua e il menu ⋮, con il backup, la sincronizzazione, l\'importazione da altre app, la privacy e le informazioni sulla versione. Se attivi la sincronizzazione, accanto compare anche una nuvola che ne mostra lo stato.\n\nPuoi cominciare dai libri o dalle librerie: i luoghi che mancano si possono creare anche mentre aggiungi un libro.\n\nI dati restano su questo dispositivo: salva spesso un backup (vedi «Backup e ripristino»).';
 
   @override
   String get guideAddTitle => 'Aggiungere un libro o una rivista';
@@ -2371,7 +2458,7 @@ class AppLocalizationsIt extends AppLocalizations {
 
   @override
   String get guideImport =>
-      'Se prima usavi un\'altra app per catalogare i libri, esporta da lì i tuoi dati, poi in Katáloga scegli ⋮ › Importa da un\'altra app (o il pulsante che compare quando la biblioteca è vuota) e indica il file. Se Katáloga ne conosce il formato, aggiunge i libri e, se ci sono, le loro copertine e i posti in cui si trovano; se no, te lo dice. I libri che hai già non vengono aggiunti una seconda volta.\n\nOggi Katáloga sa leggere:\n• il backup di Bibliophilia (file .zip o .sqlite) e i suoi dati recuperati (.json);\n• l\'esportazione in CSV di HandyLib (file .csv): vedi «Importare da HandyLib».\n\nAlcuni backup si possono importare solo dall\'app Android e non dal sito: in quel caso Katáloga te lo dice.\n\nPer un backup di Katáloga usa invece ⋮ › Ripristina da un backup.';
+      'Se prima usavi un\'altra app per catalogare i libri, esporta da lì i tuoi dati, poi in Katáloga scegli ⋮ › Importa da un\'altra app (o il pulsante che compare quando la biblioteca è vuota) e indica il file. Se Katáloga ne conosce il formato, aggiunge i libri e, se ci sono, le loro copertine e i posti in cui si trovano; se no, te lo dice, e con «Segnala» puoi chiedere di aggiungere quel formato. I libri che hai già non vengono aggiunti una seconda volta.\n\nOggi Katáloga sa leggere:\n• il backup di Bibliophilia (file .zip o .sqlite) e i suoi dati recuperati (.json);\n• l\'esportazione in CSV di HandyLib (file .csv): vedi «Importare da HandyLib».\n\nAlcuni backup si possono importare solo dall\'app Android e non dal sito: in quel caso Katáloga te lo dice.\n\nPer un backup di Katáloga usa invece ⋮ › Ripristina da un backup.';
 
   @override
   String get guideHandyLibTitle => 'Importare da HandyLib';
@@ -2399,7 +2486,7 @@ class AppLocalizationsIt extends AppLocalizations {
 
   @override
   String get guideInfo =>
-      'Nel menu ⋮ di «Libri» trovi anche:\n• ⋮ › Privacy: quali dati usa Katáloga e chi li vede, con l\'interruttore della ricerca online;\n• ⋮ › Note legali: l\'esclusione di garanzia e i limiti di responsabilità;\n• ⋮ › Informazioni e versione: il numero di versione (utile se segnali un problema), il codice sorgente e le licenze.\n\nPer suggerimenti e segnalazioni scrivi a giaflogit@gmail.com.';
+      'Nel menu ⋮ di «Libri» trovi anche:\n• ⋮ › Privacy: quali dati usa Katáloga e chi li vede, con l\'interruttore della ricerca online;\n• ⋮ › Note legali: l\'esclusione di garanzia e i limiti di responsabilità;\n• ⋮ › Suggerimenti: per mandare un\'idea, segnalare un problema o chiedere di importare i libri da un\'altra app;\n• ⋮ › Informazioni e versione: il numero di versione (utile se segnali un problema), il codice sorgente e le licenze.\n\n⋮ › Suggerimenti prepara il messaggio e lo apre nella tua app di posta: lo rileggi e lo invii tu. Se preferisci, scrivi direttamente a giaflogit@gmail.com.';
 
   @override
   String sideWallShelfName(String side, String index) {

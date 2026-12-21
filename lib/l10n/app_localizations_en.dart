@@ -343,6 +343,67 @@ class AppLocalizationsEn extends AppLocalizations {
   String get aboutMenu => 'About and version';
 
   @override
+  String get feedbackMenu => 'Feedback';
+
+  @override
+  String get feedbackIntro =>
+      'Do you have an idea, is something not working, or would you like to import your books from another app? Write it here.';
+
+  @override
+  String get feedbackIdea => 'An idea';
+
+  @override
+  String get feedbackProblem => 'A problem';
+
+  @override
+  String get feedbackImport => 'Import from another app';
+
+  @override
+  String get feedbackIdeaHint => 'What would you like to find in Katáloga?';
+
+  @override
+  String get feedbackProblemHint => 'What were you doing, and what happened?';
+
+  @override
+  String get feedbackImportHint =>
+      'What kind of file does the app export (for example CSV)? There is no need to attach it: if it is needed, the author will ask you.';
+
+  @override
+  String get feedbackAppName => 'Name of the app';
+
+  @override
+  String get feedbackFromApp => 'Android app';
+
+  @override
+  String get feedbackFromSite => 'website';
+
+  @override
+  String feedbackAdded(String line) {
+    return 'At the end of the message Katáloga adds only: “$line”.';
+  }
+
+  @override
+  String get feedbackHow =>
+      'Your mail app opens with the message already written: you read it again and send it yourself. The author of Katáloga sees your email address, and so can answer you. Your library is not sent. See ⋮ › Privacy.';
+
+  @override
+  String get feedbackOpenMail => 'Open mail';
+
+  @override
+  String get feedbackCopy => 'Copy the message';
+
+  @override
+  String get feedbackCopied =>
+      'Message and address copied: paste them into a new email.';
+
+  @override
+  String get feedbackNoMailApp =>
+      'I can\'t find a mail app: copy the message and paste it into a new email.';
+
+  @override
+  String get feedbackReport => 'Report it';
+
+  @override
   String get languageMenu => 'Language';
 
   @override
@@ -743,7 +804,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get privacyEmail =>
-      'Your email address and message are used only to answer you; giving your name is optional. Legal basis: for requests about your rights, the legal obligation to answer (GDPR Art. 6(1)(c)); for other questions, the legitimate interest in answering (Art. 6(1)(f)). Messages stay in the controller\'s Gmail inbox (Google processes them as the email service provider) and are deleted within 2 years of the request being closed, to be able to show that you were answered in case of disputes.';
+      'Your email address and message are used only to answer you and, if you send a suggestion or a report, to improve Katáloga; giving your name is optional. Legal basis: for requests about your rights, the legal obligation to answer (GDPR Art. 6(1)(c)); for other questions, suggestions and reports, the legitimate interest in answering and in improving Katáloga (Art. 6(1)(f)). Messages stay in the controller\'s Gmail inbox (Google processes them as the email service provider) and are deleted within 2 years of the request being closed, to be able to show that you were answered in case of disputes.';
 
   @override
   String get privacyRightsTitle => 'Your rights';
@@ -2223,14 +2284,39 @@ class AppLocalizationsEn extends AppLocalizations {
       'Katáloga helps you catalogue the books and magazines you have at home and always know where they are: room, piece of furniture, shelf and position on the shelf.';
 
   @override
-  String get guideIntroHint => 'Tap a topic to read how it works.';
+  String get guideIntroHint =>
+      'Type above what you want to know, in your own words, or tap a topic to read how it works.';
+
+  @override
+  String get guideSearchHint => 'Search the Guide';
+
+  @override
+  String get guideSearchBest => 'The best match';
+
+  @override
+  String get guideSearchOthers => 'Other paragraphs that may help';
+
+  @override
+  String get guideSearchWhole => 'Read the whole topic';
+
+  @override
+  String get guideSearchLess => 'Show only the paragraph';
+
+  @override
+  String guideSearchNothing(String query) {
+    return 'I can\'t find a paragraph in the Guide for “$query”.';
+  }
+
+  @override
+  String get guideSearchNothingHint =>
+      'Try other words, or tap the X to see all the topics. If an explanation is missing, tell the author:';
 
   @override
   String get guideStartTitle => 'Getting started';
 
   @override
   String get guideStart =>
-      'Katáloga has four sections, at the bottom (on wide screens, on the left):\n• “Books”: the list of all your books and magazines, with search, filters and the choice of view;\n• “Bookcases”: the rooms, furniture and shelves of your home, with the bookcases drawn to scale and the books on them;\n• “Readers”: optional, for a library shared at home (whose each book is and who has read it);\n• “Guide”: this guide.\n\nAt the top of “Books” there are the flags to change language and the ⋮ menu, with backup, sync, import from other apps, privacy and version information. If you turn on sync, a cloud next to them shows its status.\n\nYou can start from the books or from the bookcases: missing places can also be created while you add a book.\n\nYour data stays on this device: save a backup often (see “Backup and restore”).';
+      'Katáloga has four sections, at the bottom (on wide screens, on the left):\n• “Books”: the list of all your books and magazines, with search, filters and the choice of view;\n• “Bookcases”: the rooms, furniture and shelves of your home, with the bookcases drawn to scale and the books on them;\n• “Readers”: optional, for a library shared at home (whose each book is and who has read it);\n• “Guide”: this guide. In the box at the top you can search for an explanation in your own words; what you type stays on the device.\n\nAt the top of “Books” there are the flags to change language and the ⋮ menu, with backup, sync, import from other apps, privacy and version information. If you turn on sync, a cloud next to them shows its status.\n\nYou can start from the books or from the bookcases: missing places can also be created while you add a book.\n\nYour data stays on this device: save a backup often (see “Backup and restore”).';
 
   @override
   String get guideAddTitle => 'Adding a book or magazine';
@@ -2351,7 +2437,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get guideImport =>
-      'If you used another app to catalogue your books, export your data from it, then in Katáloga choose ⋮ › Import from another app (or the button shown when the library is empty) and pick the file. If Katáloga knows the format, it adds the books and, where available, their covers and the places where they are; if not, it tells you. Books you already have are not added a second time.\n\nToday Katáloga can read:\n• the Bibliophilia backup (.zip or .sqlite file) and its recovered data (.json);\n• the CSV export of HandyLib (.csv file): see “Importing from HandyLib”.\n\nSome backups can only be imported from the Android app and not from the website: in that case Katáloga tells you.\n\nFor a Katáloga backup use ⋮ › Restore from a backup instead.';
+      'If you used another app to catalogue your books, export your data from it, then in Katáloga choose ⋮ › Import from another app (or the button shown when the library is empty) and pick the file. If Katáloga knows the format, it adds the books and, where available, their covers and the places where they are; if not, it tells you, and with “Report it” you can ask for that format to be added. Books you already have are not added a second time.\n\nToday Katáloga can read:\n• the Bibliophilia backup (.zip or .sqlite file) and its recovered data (.json);\n• the CSV export of HandyLib (.csv file): see “Importing from HandyLib”.\n\nSome backups can only be imported from the Android app and not from the website: in that case Katáloga tells you.\n\nFor a Katáloga backup use ⋮ › Restore from a backup instead.';
 
   @override
   String get guideHandyLibTitle => 'Importing from HandyLib';
@@ -2379,7 +2465,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get guideInfo =>
-      'In the ⋮ menu of “Books” you will also find:\n• ⋮ › Privacy: what data Katáloga uses and who sees it, with the online search switch;\n• ⋮ › Legal notice: the disclaimer of warranty and the limits of liability;\n• ⋮ › About and version: the version number (useful if you report a problem), the source code and the licences.\n\nFor suggestions and reports write to giaflogit@gmail.com.';
+      'In the ⋮ menu of “Books” you will also find:\n• ⋮ › Privacy: what data Katáloga uses and who sees it, with the online search switch;\n• ⋮ › Legal notice: the disclaimer of warranty and the limits of liability;\n• ⋮ › Feedback: to send an idea, report a problem or ask to import your books from another app;\n• ⋮ › About and version: the version number (useful if you report a problem), the source code and the licences.\n\n⋮ › Feedback prepares the message and opens it in your mail app: you read it again and send it yourself. If you prefer, write directly to giaflogit@gmail.com.';
 
   @override
   String sideWallShelfName(String side, String index) {
