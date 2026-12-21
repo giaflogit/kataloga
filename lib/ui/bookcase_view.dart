@@ -49,6 +49,8 @@ class BookcaseView extends StatefulWidget {
     this.maxHeight = 460,
     this.cornerView = true,
     this.onDropItem,
+    this.scale,
+    this.details = true,
   });
 
   final Library library;
@@ -69,6 +71,36 @@ class BookcaseView extends StatefulWidget {
   /// Se c'è, i dorsi si possono prendere e lasciare su un ripiano: [slot] è
   /// il punto tra i volumi di quel ripiano (da 0, contando da sinistra).
   final DropItemCallback? onDropItem;
+
+  /// Se c'è, la scala del disegno (pixel per centimetro), uguale per tutti i
+  /// mobili di una pagina: così si vede quale è più grande. Si rimpicciolisce
+  /// solo se il mobile non ci sta in larghezza. Senza, il disegno riempie lo
+  /// spazio che ha, fino a [maxHeight].
+  final double? scale;
+
+  /// False: solo il disegno, senza le misure sotto e senza il pulsante per
+  /// aprire i lati di una libreria ad angolo (per la vista d'insieme).
+  final bool details;
+
+  /// Altezza in centimetri del disegno di [bookcase] come lo mostra questa
+  /// vista all'inizio: una libreria ad angolo, vista di sbieco, prende un po'
+  /// più spazio.
+  static double drawnHeightCm(Location bookcase) {
+    final sides = bookcase.sides ?? const <BookcaseSide>[];
+    if (sides.isEmpty) return 0;
+    final h = sides.map((s) => s.heightCm).reduce((a, b) => a > b ? a : b);
+    return sides.length > 1 ? h * 1.2 : h;
+  }
+
+  /// Larghezza in centimetri del disegno di [bookcase] come lo mostra questa
+  /// vista all'inizio (una libreria ad angolo, di sbieco).
+  static double drawnWidthCm(Location bookcase) {
+    final sides = bookcase.sides ?? const <BookcaseSide>[];
+    if (sides.isEmpty) return 0;
+    if (sides.length == 1) return sides.single.widthCm;
+    final angles = _BookcaseViewState._angles(sides.length);
+    return [for (final (i, side) in sides.indexed) side.widthCm * math.cos(angles[i]) * 1.3].reduce((a, b) => a + b);
+  }
 
   @override
   State<BookcaseView> createState() => _BookcaseViewState();
@@ -132,7 +164,7 @@ class _BookcaseViewState extends State<BookcaseView> {
 
     return LayoutBuilder(
       builder: (context, constraints) {
-        final s = [constraints.maxWidth / w, widget.maxHeight / h].reduce((a, b) => a < b ? a : b);
+        final s = [constraints.maxWidth / w, widget.scale ?? widget.maxHeight / h].reduce((a, b) => a < b ? a : b);
         final children = <Widget>[];
         for (final (i, side) in sides.indexed) {
           if (corner) {
@@ -196,33 +228,39 @@ class _BookcaseViewState extends State<BookcaseView> {
                 ),
               ),
             ),
-            const SizedBox(height: 6),
-            if (_highlightedShelfMeasures(t) case final measures?)
-              Padding(
-                padding: const EdgeInsets.only(bottom: 2),
-                child: Row(
-                  mainAxisSize: MainAxisSize.min,
-                  children: [
-                    Icon(Icons.straighten, size: 18, color: Theme.of(context).colorScheme.primary),
-                    const SizedBox(width: 6),
-                    Flexible(
-                      child: Text(measures, textAlign: TextAlign.center, style: Theme.of(context).textTheme.bodyMedium),
-                    ),
-                  ],
+            if (widget.details) ...[
+              const SizedBox(height: 6),
+              if (_highlightedShelfMeasures(t) case final measures?)
+                Padding(
+                  padding: const EdgeInsets.only(bottom: 2),
+                  child: Row(
+                    mainAxisSize: MainAxisSize.min,
+                    children: [
+                      Icon(Icons.straighten, size: 18, color: Theme.of(context).colorScheme.primary),
+                      const SizedBox(width: 6),
+                      Flexible(
+                        child: Text(
+                          measures,
+                          textAlign: TextAlign.center,
+                          style: Theme.of(context).textTheme.bodyMedium,
+                        ),
+                      ),
+                    ],
+                  ),
                 ),
+              Text(
+                [for (final side in sides) '${side.widthCm.round()} × ${side.heightCm.round()} cm'].join(' + ') +
+                    (sides.length > 1 && !corner ? ' · ${t.sidesOpenNote}' : ''),
+                textAlign: TextAlign.center,
+                style: muted,
               ),
-            Text(
-              [for (final side in sides) '${side.widthCm.round()} × ${side.heightCm.round()} cm'].join(' + ') +
-                  (sides.length > 1 && !corner ? ' · ${t.sidesOpenNote}' : ''),
-              textAlign: TextAlign.center,
-              style: muted,
-            ),
-            if (sides.length > 1 && widget.cornerView)
-              TextButton.icon(
-                onPressed: () => setState(() => _corner = !_corner),
-                icon: Icon(_corner ? Icons.view_week_outlined : Icons.view_in_ar_outlined, size: 18),
-                label: Text(_corner ? t.viewSidesOpen : t.viewCorner),
-              ),
+              if (sides.length > 1 && widget.cornerView)
+                TextButton.icon(
+                  onPressed: () => setState(() => _corner = !_corner),
+                  icon: Icon(_corner ? Icons.view_week_outlined : Icons.view_in_ar_outlined, size: 18),
+                  label: Text(_corner ? t.viewSidesOpen : t.viewCorner),
+                ),
+            ],
           ],
         );
       },
@@ -531,9 +569,13 @@ class _CompartmentState extends State<_Compartment> {
           : '${shelf!.label}: ${context.l10n.volumes(items.length)}'
                 '${items.isEmpty ? '' : ', ${context.l10n.shelfFull((fill * 100).round())}'}',
       button: widget.onShelfTap != null && shelf != null,
-      child: GestureDetector(
-        onTap: widget.onShelfTap == null || shelf == null ? null : () => widget.onShelfTap!(shelf!),
-        child: compartment,
+      child: MouseRegion(
+        // Col mouse si vede che il ripiano si può aprire.
+        cursor: widget.onShelfTap == null || shelf == null ? MouseCursor.defer : SystemMouseCursors.click,
+        child: GestureDetector(
+          onTap: widget.onShelfTap == null || shelf == null ? null : () => widget.onShelfTap!(shelf!),
+          child: compartment,
+        ),
       ),
     );
   }

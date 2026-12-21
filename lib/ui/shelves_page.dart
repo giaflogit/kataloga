@@ -26,6 +26,8 @@ import 'bookcase_colors.dart';
 import 'bookcase_editor.dart';
 import 'bookcase_view.dart';
 import 'drag.dart';
+import 'home_page.dart' show wideLayout;
+import 'house_view.dart';
 import 'item_cover.dart';
 import 'item_detail.dart';
 import 'place_dialog.dart';
@@ -47,9 +49,17 @@ class _ShelvesPageState extends State<ShelvesPage> {
 
   Library get library => widget.library;
 
-  Future<void> _add(int depth) async {
-    final saved = await addPlace(context, library, parentId: _currentId, depth: depth);
-    if (saved != null && saved.isBookcase) setState(() => _currentId = saved.id);
+  /// Aggiunge un luogo dentro [parentId] (di solito quello che si sta
+  /// guardando); [depth] è il suo livello: 0 stanza, 1 mobile, 2 ripiano.
+  /// Una libreria appena disegnata si apre subito.
+  Future<void> _add(int? parentId, int depth) async {
+    final saved = await addPlace(context, library, parentId: parentId, depth: depth);
+    if (saved != null && saved.isBookcase && mounted) setState(() => _currentId = saved.id);
+  }
+
+  void _setDrawings(bool on) {
+    library.setShelvesView(on ? 'drawings' : 'list');
+    setState(() {});
   }
 
   Future<void> _measures(Location bookcase) => editBookcase(context, library, bookcase);
@@ -157,6 +167,15 @@ class _ShelvesPageState extends State<ShelvesPage> {
         final bookcase = current != null && current.isBookcaseShelf && parent != null && parent.isBookcase
             ? parent
             : null;
+        // Sul computer il pulsante per aggiungere sta in alto, accanto al
+        // titolo, e in fondo all'elenco: non più nell'angolo in basso.
+        final wide = MediaQuery.sizeOf(context).width >= wideLayout;
+        final canAdd = current?.isBookcase != true;
+        final addLabel = t.addPlaceLevel(placeLevel(path.length));
+        // La vista d'insieme (i mobili disegnati) c'è per tutta la casa e per
+        // una stanza; si sceglie con i due pulsanti in cima.
+        final canDraw = path.length <= 1 && children.isNotEmpty;
+        final drawings = canDraw && library.shelvesView == 'drawings';
 
         return PopScope(
           canPop: current == null,
@@ -164,18 +183,21 @@ class _ShelvesPageState extends State<ShelvesPage> {
             if (!didPop) setState(() => _currentId = current?.parentId);
           },
           child: Scaffold(
-            floatingActionButton: current?.isBookcase == true
+            floatingActionButton: !canAdd || wide || drawings
                 ? null
                 : FloatingActionButton.extended(
                     // Anche la Biblioteca ha il suo pulsante: senza animazione condivisa
                     // tra i due, aprire una scheda non crea confusione.
                     heroTag: null,
-                    onPressed: () => _add(path.length),
+                    onPressed: () => _add(_currentId, path.length),
                     icon: const Icon(Icons.add),
-                    label: Text(t.addPlaceLevel(placeLevel(path.length))),
+                    label: Text(addLabel),
                   ),
             body: SafeArea(
               child: CustomScrollView(
+                // Ogni luogo si apre dall'inizio della pagina, anche se il
+                // precedente era stato fatto scorrere.
+                key: ValueKey(_currentId),
                 slivers: [
                   SliverPadding(
                     padding: const EdgeInsets.fromLTRB(20, 16, 20, 0),
@@ -193,21 +215,32 @@ class _ShelvesPageState extends State<ShelvesPage> {
                               child: current == null
                                   ? Text(t.shelvesTab, style: text.headlineMedium)
                                   // Il nome si cambia toccandolo, o con la matita accanto.
-                                  : Row(children: [
-                                      Flexible(
-                                        child: InkWell(
-                                          borderRadius: BorderRadius.circular(6),
-                                          onTap: () => _rename(current),
-                                          child: Text(current.label, style: text.headlineMedium),
+                                  : Row(
+                                      children: [
+                                        Flexible(
+                                          child: InkWell(
+                                            borderRadius: BorderRadius.circular(6),
+                                            onTap: () => _rename(current),
+                                            child: Text(current.label, style: text.headlineMedium),
+                                          ),
                                         ),
-                                      ),
-                                      IconButton(
-                                        tooltip: t.rename,
-                                        icon: const Icon(Icons.edit_outlined),
-                                        onPressed: () => _rename(current),
-                                      ),
-                                    ]),
+                                        IconButton(
+                                          tooltip: t.rename,
+                                          icon: const Icon(Icons.edit_outlined),
+                                          onPressed: () => _rename(current),
+                                        ),
+                                      ],
+                                    ),
                             ),
+                            if (wide && canAdd && !(current == null && children.isEmpty))
+                              Padding(
+                                padding: const EdgeInsets.only(left: 12),
+                                child: FilledButton.tonalIcon(
+                                  onPressed: () => _add(_currentId, path.length),
+                                  icon: const Icon(Icons.add),
+                                  label: Text(addLabel),
+                                ),
+                              ),
                             if (current != null)
                               PopupMenuButton<String>(
                                 tooltip: t.more,
@@ -236,6 +269,40 @@ class _ShelvesPageState extends State<ShelvesPage> {
                         const SizedBox(height: 4),
                         _Breadcrumbs(path: path, onTap: (id) => setState(() => _currentId = id)),
                         const SizedBox(height: 12),
+                        if (canDraw) ...[
+                          Align(
+                            alignment: Alignment.centerLeft,
+                            child: SegmentedButton<bool>(
+                              showSelectedIcon: false,
+                              segments: [
+                                ButtonSegment(
+                                  value: false,
+                                  icon: const Icon(Icons.view_agenda_outlined),
+                                  label: Text(t.shelvesViewList),
+                                ),
+                                ButtonSegment(
+                                  value: true,
+                                  icon: const Icon(Icons.shelves),
+                                  label: Text(current == null ? t.shelvesViewHouse : t.shelvesViewRoom),
+                                ),
+                              ],
+                              selected: {drawings},
+                              onSelectionChanged: (v) => _setDrawings(v.first),
+                            ),
+                          ),
+                          const SizedBox(height: 12),
+                        ],
+                        if (drawings) ...[
+                          Text(t.shelvesViewHelp, style: text.bodySmall),
+                          const SizedBox(height: 8),
+                          HouseView(
+                            library: library,
+                            roomId: current?.id,
+                            onOpen: (loc) => setState(() => _currentId = loc.id),
+                            onShelfTap: (shelf) => setState(() => _currentId = shelf.id),
+                            onAdd: _add,
+                          ),
+                        ],
                         if (current == null && children.isEmpty)
                           Padding(
                             padding: const EdgeInsets.symmetric(vertical: 32),
@@ -246,6 +313,14 @@ class _ShelvesPageState extends State<ShelvesPage> {
                                 Text(t.describeHomeTitle, style: text.titleLarge),
                                 const SizedBox(height: 8),
                                 Text(t.describeHomeText, textAlign: TextAlign.center),
+                                if (wide) ...[
+                                  const SizedBox(height: 20),
+                                  FilledButton.icon(
+                                    onPressed: () => _add(null, 0),
+                                    icon: const Icon(Icons.add),
+                                    label: Text(addLabel),
+                                  ),
+                                ],
                               ],
                             ),
                           ),
@@ -262,18 +337,22 @@ class _ShelvesPageState extends State<ShelvesPage> {
                           if (library.countIn(current.id!) > 0)
                             Text(t.dragBetweenShelvesHelp, textAlign: TextAlign.center, style: text.bodySmall),
                           const SizedBox(height: 4),
-                          Wrap(alignment: WrapAlignment.center, spacing: 8, children: [
-                            TextButton.icon(
-                              onPressed: () => _measures(current),
-                              icon: const Icon(Icons.straighten),
-                              label: Text(t.shelfMeasuresButton),
-                            ),
-                            TextButton.icon(
-                              onPressed: () => _colors(current),
-                              icon: const Icon(Icons.palette_outlined),
-                              label: Text(t.colorsButton),
-                            ),
-                          ]),
+                          Wrap(
+                            alignment: WrapAlignment.center,
+                            spacing: 8,
+                            children: [
+                              TextButton.icon(
+                                onPressed: () => _measures(current),
+                                icon: const Icon(Icons.straighten),
+                                label: Text(t.shelfMeasuresButton),
+                              ),
+                              TextButton.icon(
+                                onPressed: () => _colors(current),
+                                icon: const Icon(Icons.palette_outlined),
+                                label: Text(t.colorsButton),
+                              ),
+                            ],
+                          ),
                           const SizedBox(height: 16),
                         ],
                         if (bookcase != null) ...[
@@ -310,22 +389,32 @@ class _ShelvesPageState extends State<ShelvesPage> {
                           _ShelfStyle(library: library, shelf: current!),
                           const SizedBox(height: 16),
                         ],
-                        for (final loc in children.where(
-                          (l) => !(current?.isBookcase ?? false) || library.countIn(l.id!) > 0,
-                        ))
-                          Card(
-                            margin: const EdgeInsets.only(bottom: 8),
-                            child: ListTile(
-                              leading: Icon(
-                                path.isEmpty ? Icons.meeting_room_outlined : Icons.shelves,
-                                color: scheme.primary,
+                        if (!drawings)
+                          for (final loc in children.where(
+                            (l) => !(current?.isBookcase ?? false) || library.countIn(l.id!) > 0,
+                          ))
+                            Card(
+                              margin: const EdgeInsets.only(bottom: 8),
+                              child: ListTile(
+                                leading: Icon(
+                                  path.isEmpty ? Icons.meeting_room_outlined : Icons.shelves,
+                                  color: scheme.primary,
+                                ),
+                                title: Text(loc.label),
+                                subtitle: Text(_summary(t, loc)),
+                                trailing: const Icon(Icons.chevron_right),
+                                onTap: () => setState(() => _currentId = loc.id),
                               ),
-                              title: Text(loc.label),
-                              subtitle: Text(_summary(t, loc)),
-                              trailing: const Icon(Icons.chevron_right),
-                              onTap: () => setState(() => _currentId = loc.id),
                             ),
-                          ),
+                        // Sul computer, il riquadro per aggiungere subito sotto
+                        // stanze, mobili o ripiani.
+                        if (wide &&
+                            canAdd &&
+                            !drawings &&
+                            path.length <= 2 &&
+                            current?.isBookcaseShelf != true &&
+                            !(current == null && children.isEmpty))
+                          AddTile(label: addLabel, onTap: () => _add(_currentId, path.length)),
                         if (items.isNotEmpty) ...[
                           const SizedBox(height: 8),
                           Text(t.leftToRight, style: text.titleSmall),

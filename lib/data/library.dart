@@ -84,6 +84,7 @@ class Library extends ChangeNotifier {
     await _assignMissingUids();
     language.value = await _meta.record('language').get(_db);
     _viewSettings = await _meta.record('view').get(_db);
+    _shelvesView = await _meta.record('shelvesView').get(_db);
     // La ricerca online è accesa solo con il consenso, dato con la domanda
     // alla prima ricerca o con l'interruttore in ⋮ › Privacy.
     _onlineLookupConsent = OnlineLookupConsent.decode(await _meta.record('onlineLookupConsent').get(_db));
@@ -231,6 +232,18 @@ class Library extends ChangeNotifier {
   Future<void> setViewSettings(String value) async {
     _viewSettings = value;
     await _meta.record('view').put(_db, value);
+  }
+
+  String? _shelvesView;
+
+  /// Come si vedono stanze e mobili in «Librerie» su questo dispositivo:
+  /// 'list' (elenco, il modo di partenza) o 'drawings' (tutta la casa, o la
+  /// stanza, con i mobili disegnati). Non si sincronizza.
+  String? get shelvesView => _shelvesView;
+
+  Future<void> setShelvesView(String value) async {
+    _shelvesView = value;
+    await _meta.record('shelvesView').put(_db, value);
   }
 
   // ---------------------------------------------------------------- lettori
