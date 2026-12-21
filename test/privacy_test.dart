@@ -67,15 +67,24 @@ void main() {
       tester.getTopLeft(commitment).dy,
       lessThan(tester.getTopLeft(find.widgetWithText(SwitchListTile, 'Ricerca online nei cataloghi')).dy),
     );
-    expect(find.text('Il proxy di Katáloga'), findsOneWidget);
-    expect(find.text('Cosa ricevono i cataloghi'), findsOneWidget);
-    expect(find.text('Come trattano questi dati'), findsOneWidget);
+    // Le sezioni, nell'ordine: ogni cosa è detta una volta sola.
+    final sections = [
+      'Ricerca per ISBN',
+      'Il proxy di Katáloga',
+      'Google Drive',
+      'Sito, browser e fotocamera',
+      'Se scrivi al titolare',
+      'I tuoi diritti',
+    ];
+    for (var i = 0; i < sections.length; i++) {
+      final top = tester.getTopLeft(find.text(sections[i])).dy;
+      if (i > 0) expect(top, greaterThan(tester.getTopLeft(find.text(sections[i - 1])).dy));
+    }
     // Dall'app e dal sito tutto passa dal proxy: i cataloghi non vedono l'IP.
     expect(find.textContaining('tutte le richieste ai cataloghi passano dal proxy', findRichText: true), findsOneWidget);
     expect(find.textContaining('arrivare dal proxy e non vedono il tuo indirizzo IP', findRichText: true), findsOneWidget);
-    expect(find.text('Titolare e diritti'), findsOneWidget);
-    expect(find.text('Memoria del browser e cookie'), findsOneWidget);
-    expect(find.text('Sicurezza, minori e modifiche'), findsOneWidget);
+    // L'informativa completa è a un tocco, in fondo.
+    expect(find.textContaining('kataloga/blob/main/PRIVACY.md', findRichText: true), findsOneWidget);
 
     final bridge = find.textContaining('non vengono salvati', findRichText: true);
     expect(bridge, findsOneWidget);

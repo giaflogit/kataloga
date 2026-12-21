@@ -87,17 +87,17 @@ class _BookcaseViewState extends State<BookcaseView> {
       : [for (var i = 0; i < n; i++) i == 0 ? -math.pi / 3 : (i == n - 1 ? math.pi / 3 : 0.0)];
 
   Widget _side(BookcaseSide side, double s) => _SideView(
-        library: widget.library,
-        bookcase: widget.bookcase,
-        side: side,
-        scale: s,
-        highlightItemId: widget.highlightItemId,
-        highlightShelfId: widget.highlightShelfId,
-        highlightShelfKey: widget.highlightShelfKey,
-        onShelfTap: widget.onShelfTap,
-        onItemTap: widget.onItemTap,
-        onDropItem: widget.onDropItem,
-      );
+    library: widget.library,
+    bookcase: widget.bookcase,
+    side: side,
+    scale: s,
+    highlightItemId: widget.highlightItemId,
+    highlightShelfId: widget.highlightShelfId,
+    highlightShelfKey: widget.highlightShelfKey,
+    onShelfTap: widget.onShelfTap,
+    onItemTap: widget.onItemTap,
+    onDropItem: widget.onDropItem,
+  );
 
   /// Le misure del ripiano (o della mensola) evidenziato, cioè scelto:
   /// larghezza e altezza libera; per una mensola senza niente sopra solo la
@@ -123,86 +123,110 @@ class _BookcaseViewState extends State<BookcaseView> {
     final w = corner
         ? [for (final (i, side) in sides.indexed) side.widthCm * math.cos(angles[i]) * 1.3].reduce((a, b) => a + b)
         : sides.fold(0.0, (a, s) => a + s.widthCm) + (sides.length - 1) * _cornerGapCm;
-    final h = sides.map((s) => s.heightCm).reduce((a, b) => a > b ? a : b) * (corner ? 1.2 : 1);
+    final tallest = sides.map((s) => s.heightCm).reduce((a, b) => a > b ? a : b);
+    final h = tallest * (corner ? 1.2 : 1);
     final count = sides.fold(0, (n, s) => n + s.shelves.length);
-    final muted = Theme.of(context).textTheme.bodySmall?.copyWith(color: Theme.of(context).colorScheme.onSurfaceVariant);
+    final muted = Theme.of(context).textTheme.bodySmall
+        ?.copyWith(color: Theme.of(context).colorScheme.onSurfaceVariant);
     final t = context.l10n;
 
-    return LayoutBuilder(builder: (context, constraints) {
-      final s = [constraints.maxWidth / w, widget.maxHeight / h].reduce((a, b) => a < b ? a : b);
-      final children = <Widget>[];
-      for (final (i, side) in sides.indexed) {
-        if (corner) {
-          final angle = angles[i];
-          // Il lato ruota attorno allo spigolo che tocca il lato vicino.
-          final pivot = i == 0 ? Alignment.centerRight : (i == sides.length - 1 ? Alignment.centerLeft : Alignment.center);
-          children.add(SizedBox(
-            width: side.widthCm * math.cos(angle) * 1.3 * s,
-            height: h * s,
-            child: OverflowBox(
-              minWidth: 0,
-              minHeight: 0,
-              maxWidth: side.widthCm * s,
-              maxHeight: side.heightCm * s,
-              alignment: pivot,
-              child: Transform(
-                alignment: pivot,
-                transform: Matrix4.identity()
-                  ..setEntry(3, 2, 0.25 / (side.widthCm * s))
-                  ..rotateY(angle),
-                child: _side(side, s),
+    return LayoutBuilder(
+      builder: (context, constraints) {
+        final s = [constraints.maxWidth / w, widget.maxHeight / h].reduce((a, b) => a < b ? a : b);
+        final children = <Widget>[];
+        for (final (i, side) in sides.indexed) {
+          if (corner) {
+            final angle = angles[i];
+            // Il lato ruota attorno allo spigolo che tocca il lato vicino.
+            final pivotX = i == 0 ? 1.0 : (i == sides.length - 1 ? -1.0 : 0.0);
+            // Tutti i lati poggiano sullo stesso pavimento, anche se sono alti in
+            // modo diverso, e si guardano dalla stessa altezza (a metà del lato più
+            // alto), così le linee del pavimento si incontrano nell'angolo.
+            final eyeY = 1 - tallest / side.heightCm;
+            children.add(
+              SizedBox(
+                width: side.widthCm * math.cos(angle) * 1.3 * s,
+                height: h * s,
+                child: Padding(
+                  // Spazio sotto il pavimento per lo spigolo esterno, che in
+                  // prospettiva viene avanti e si allunga.
+                  padding: EdgeInsets.only(bottom: (h - tallest) / 2 * s),
+                  child: OverflowBox(
+                    minWidth: 0,
+                    minHeight: 0,
+                    maxWidth: side.widthCm * s,
+                    maxHeight: side.heightCm * s,
+                    alignment: Alignment(pivotX, 1),
+                    child: Transform(
+                      alignment: Alignment(pivotX, eyeY),
+                      transform: Matrix4.identity()
+                        ..setEntry(3, 2, 0.25 / (side.widthCm * s))
+                        ..rotateY(angle),
+                      child: _side(side, s),
+                    ),
+                  ),
+                ),
               ),
-            ),
-          ));
-        } else {
-          if (i > 0) {
-            children.add(SizedBox(
-              width: _cornerGapCm * s,
-              height: sides.map((s) => s.heightCm).reduce((a, b) => a > b ? a : b) * s,
-              child: CustomPaint(painter: _CornerPainter(color: Theme.of(context).colorScheme.outline)),
-            ));
+            );
+          } else {
+            if (i > 0) {
+              children.add(
+                SizedBox(
+                  width: _cornerGapCm * s,
+                  height: sides.map((s) => s.heightCm).reduce((a, b) => a > b ? a : b) * s,
+                  child: CustomPaint(painter: _CornerPainter(color: Theme.of(context).colorScheme.outline)),
+                ),
+              );
+            }
+            children.add(_side(side, s));
           }
-          children.add(_side(side, s));
         }
-      }
-      return Column(crossAxisAlignment: CrossAxisAlignment.center, children: [
-        Semantics(
-          label: '${widget.bookcase.label}: ${sides.length > 1 ? '${t.cornerSides(sides.length)}, ' : ''}'
-              '${t.shelvesCount(count)}',
-          child: ClipRect(
-            child: Row(
-              mainAxisSize: MainAxisSize.min,
-              crossAxisAlignment: corner ? CrossAxisAlignment.center : CrossAxisAlignment.end,
-              children: children,
-            ),
-          ),
-        ),
-        const SizedBox(height: 6),
-        if (_highlightedShelfMeasures(t) case final measures?)
-          Padding(
-            padding: const EdgeInsets.only(bottom: 2),
-            child: Row(mainAxisSize: MainAxisSize.min, children: [
-              Icon(Icons.straighten, size: 18, color: Theme.of(context).colorScheme.primary),
-              const SizedBox(width: 6),
-              Flexible(
-                child: Text(measures, textAlign: TextAlign.center, style: Theme.of(context).textTheme.bodyMedium),
+        return Column(
+          crossAxisAlignment: CrossAxisAlignment.center,
+          children: [
+            Semantics(
+              label:
+                  '${widget.bookcase.label}: ${sides.length > 1 ? '${t.cornerSides(sides.length)}, ' : ''}'
+                  '${t.shelvesCount(count)}',
+              child: ClipRect(
+                child: Row(
+                  mainAxisSize: MainAxisSize.min,
+                  crossAxisAlignment: corner ? CrossAxisAlignment.center : CrossAxisAlignment.end,
+                  children: children,
+                ),
               ),
-            ]),
-          ),
-        Text(
-          [for (final side in sides) '${side.widthCm.round()} × ${side.heightCm.round()} cm'].join(' + ') +
-              (sides.length > 1 && !corner ? ' · ${t.sidesOpenNote}' : ''),
-          textAlign: TextAlign.center,
-          style: muted,
-        ),
-        if (sides.length > 1 && widget.cornerView)
-          TextButton.icon(
-            onPressed: () => setState(() => _corner = !_corner),
-            icon: Icon(_corner ? Icons.view_week_outlined : Icons.view_in_ar_outlined, size: 18),
-            label: Text(_corner ? t.viewSidesOpen : t.viewCorner),
-          ),
-      ]);
-    });
+            ),
+            const SizedBox(height: 6),
+            if (_highlightedShelfMeasures(t) case final measures?)
+              Padding(
+                padding: const EdgeInsets.only(bottom: 2),
+                child: Row(
+                  mainAxisSize: MainAxisSize.min,
+                  children: [
+                    Icon(Icons.straighten, size: 18, color: Theme.of(context).colorScheme.primary),
+                    const SizedBox(width: 6),
+                    Flexible(
+                      child: Text(measures, textAlign: TextAlign.center, style: Theme.of(context).textTheme.bodyMedium),
+                    ),
+                  ],
+                ),
+              ),
+            Text(
+              [for (final side in sides) '${side.widthCm.round()} × ${side.heightCm.round()} cm'].join(' + ') +
+                  (sides.length > 1 && !corner ? ' · ${t.sidesOpenNote}' : ''),
+              textAlign: TextAlign.center,
+              style: muted,
+            ),
+            if (sides.length > 1 && widget.cornerView)
+              TextButton.icon(
+                onPressed: () => setState(() => _corner = !_corner),
+                icon: Icon(_corner ? Icons.view_week_outlined : Icons.view_in_ar_outlined, size: 18),
+                label: Text(_corner ? t.viewSidesOpen : t.viewCorner),
+              ),
+          ],
+        );
+      },
+    );
   }
 }
 
@@ -260,7 +284,9 @@ class _SideView extends StatelessWidget {
         // Il mobile, oppure il muro dietro le mensole.
         color: side.framed ? paint.frame : paint.wall,
         borderRadius: BorderRadius.circular(side.framed ? 3 : 0),
-        boxShadow: side.framed ? const [BoxShadow(color: Color(0x40000000), blurRadius: 10, offset: Offset(0, 4))] : null,
+        boxShadow: side.framed
+            ? const [BoxShadow(color: Color(0x40000000), blurRadius: 10, offset: Offset(0, 4))]
+            : null,
       ),
       // Un mobile chiaro (bianco, betulla...) ha un filo più scuro intorno,
       // così non si confonde con lo sfondo della pagina.
@@ -271,54 +297,56 @@ class _SideView extends StatelessWidget {
             )
           : null,
       child: ClipRect(
-        child: Stack(children: [
-          for (final spec in side.shelves) ...[
-            if (!side.framed)
-              // La mensola: una tavola di legno sotto i volumi.
-              Positioned(
-                left: spec.xCm * s,
-                top: (H - spec.yCm) * s,
-                width: spec.widthCm * s,
-                height: bookcasePlankCm * s < 3 ? 3 : bookcasePlankCm * s,
-                child: Container(
-                  decoration: BoxDecoration(
-                    color: paint.wallShelves,
-                    boxShadow: const [BoxShadow(color: Color(0x33000000), blurRadius: 3, offset: Offset(0, 2))],
+        child: Stack(
+          children: [
+            for (final spec in side.shelves) ...[
+              if (!side.framed)
+                // La mensola: una tavola di legno sotto i volumi.
+                Positioned(
+                  left: spec.xCm * s,
+                  top: (H - spec.yCm) * s,
+                  width: spec.widthCm * s,
+                  height: bookcasePlankCm * s < 3 ? 3 : bookcasePlankCm * s,
+                  child: Container(
+                    decoration: BoxDecoration(
+                      color: paint.wallShelves,
+                      boxShadow: const [BoxShadow(color: Color(0x33000000), blurRadius: 3, offset: Offset(0, 2))],
+                    ),
                   ),
+                )
+              else if (spec.yCm > bookcaseFrameCm + 0.5)
+                // Il ripiano: la tavola sotto i volumi (quello più in basso
+                // poggia sullo zoccolo, che è della struttura).
+                Positioned(
+                  left: spec.xCm * s,
+                  top: (H - spec.yCm) * s,
+                  width: spec.widthCm * s,
+                  height: bookcasePlankCm * s,
+                  child: ColoredBox(color: paint.shelves),
                 ),
-              )
-            else if (spec.yCm > bookcaseFrameCm + 0.5)
-              // Il ripiano: la tavola sotto i volumi (quello più in basso
-              // poggia sullo zoccolo, che è della struttura).
               Positioned(
                 left: spec.xCm * s,
-                top: (H - spec.yCm) * s,
+                top: (H - spec.yCm - spec.heightCm) * s,
                 width: spec.widthCm * s,
-                height: bookcasePlankCm * s,
-                child: ColoredBox(color: paint.shelves),
+                height: spec.heightCm * s,
+                child: _Compartment(
+                  library: library,
+                  shelf: bookcase.id == null ? null : library.shelfByKey(bookcase.id!, spec.key),
+                  widthCm: spec.widthCm,
+                  heightCm: spec.heightCm,
+                  scale: s,
+                  backPanel: side.framed ? paint.backGradient : null,
+                  highlightItemId: highlightItemId,
+                  highlightShelfId: highlightShelfId,
+                  highlighted: spec.key == highlightShelfKey,
+                  onShelfTap: onShelfTap,
+                  onItemTap: onItemTap,
+                  onDropItem: onDropItem,
+                ),
               ),
-            Positioned(
-              left: spec.xCm * s,
-              top: (H - spec.yCm - spec.heightCm) * s,
-              width: spec.widthCm * s,
-              height: spec.heightCm * s,
-              child: _Compartment(
-                library: library,
-                shelf: bookcase.id == null ? null : library.shelfByKey(bookcase.id!, spec.key),
-                widthCm: spec.widthCm,
-                heightCm: spec.heightCm,
-                scale: s,
-                backPanel: side.framed ? paint.backGradient : null,
-                highlightItemId: highlightItemId,
-                highlightShelfId: highlightShelfId,
-                highlighted: spec.key == highlightShelfKey,
-                onShelfTap: onShelfTap,
-                onItemTap: onItemTap,
-                onDropItem: onDropItem,
-              ),
-            ),
+            ],
           ],
-        ]),
+        ),
       ),
     );
   }
@@ -377,7 +405,8 @@ class _CompartmentState extends State<_Compartment> {
     final room = (widget.widthCm - 2 * shelfSideGapCm) * scale;
     final used = widths.fold(0.0, (a, w) => a + w);
     final free = math.max(0.0, room - used);
-    final left = shelfSideGapCm * scale +
+    final left =
+        shelfSideGapCm * scale +
         switch (shelf?.align ?? ShelfAlign.left) {
           ShelfAlign.left => 0.0,
           ShelfAlign.center => free / 2,
@@ -422,16 +451,14 @@ class _CompartmentState extends State<_Compartment> {
         // Il fondo della libreria, più chiaro del legno della struttura.
         gradient: widget.backPanel == null
             ? null
-            : LinearGradient(
-                begin: Alignment.topCenter,
-                end: Alignment.bottomCenter,
-                colors: widget.backPanel!,
-              ),
+            : LinearGradient(begin: Alignment.topCenter, end: Alignment.bottomCenter, colors: widget.backPanel!),
       ),
       // Il bordo del ripiano evidenziato si disegna sopra i libri, senza
       // togliere loro spazio: un ripiano pieno resta pieno.
       foregroundDecoration: shelfHighlighted || hovered
-          ? BoxDecoration(border: Border.all(color: Palette.highlight, width: hovered ? 2 : 3))
+          ? BoxDecoration(
+              border: Border.all(color: Palette.highlight, width: hovered ? 2 : 3),
+            )
           : null,
       child: ClipRect(
         child: Stack(
