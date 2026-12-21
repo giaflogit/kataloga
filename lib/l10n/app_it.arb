@@ -34,6 +34,56 @@
   },
   "toRead": "Da leggere",
   "wishlist": "Lista desideri",
+  "statusHave": "Ce l'ho",
+  "@statusHave": {
+    "description": "Stato di un volume che c'è in casa"
+  },
+  "statusNotMine": "Letto in prestito",
+  "@statusNotMine": {
+    "description": "Stato di un volume di altri, per esempio preso in biblioteca"
+  },
+  "statusGone": "Ceduto",
+  "@statusGone": {
+    "description": "Stato di un volume che non si ha più: regalato, venduto, perso…"
+  },
+  "fieldStatus": "Stato",
+  "statusTitle": "Stato del volume",
+  "statusHaveHint": "È in casa e ha un posto negli scaffali",
+  "statusNotMineHint": "Letto ma non tuo: preso in prestito da un amico o in biblioteca",
+  "statusGoneHint": "Non ce l'hai più: regalato, venduto, perso…",
+  "statusWishlistHint": "Non ce l'hai ma lo vorresti",
+  "statusLeavesShelf": "Lascerà il suo posto in {place}.",
+  "@statusLeavesShelf": {
+    "placeholders": {
+      "place": {
+        "type": "String"
+      }
+    }
+  },
+  "statusNoPlace": "I volumi «Letti in prestito» e «Ceduti» non hanno un posto negli scaffali.",
+  "fieldBorrowedFrom": "Preso da",
+  "borrowedFromHelper": "Per esempio «Biblioteca civica» o il nome di un amico",
+  "borrowedFromLine": "Preso da {from}",
+  "@borrowedFromLine": {
+    "description": "Nell'elenco, al posto della posizione, per un volume «Non è mio»",
+    "placeholders": {
+      "from": {
+        "type": "String"
+      }
+    }
+  },
+  "fieldGoneHow": "Come",
+  "fieldGoneOn": "Ceduto il",
+  "fieldGoneTo": "A chi",
+  "goneToHelper": "La persona, il negozio o l'associazione",
+  "goneHowNotSaid": "Non indicato",
+  "goneGift": "Regalato",
+  "goneSold": "Venduto",
+  "goneSwapped": "Scambiato",
+  "goneDonated": "Donato",
+  "goneLost": "Perso",
+  "goneNotReturned": "Prestato e mai restituito",
+  "goneOther": "Altro",
   "volumes": "{count, plural, =1{1 volume} other{{count} volumi}}",
   "@volumes": {
     "description": "Libri e riviste insieme",
@@ -151,6 +201,14 @@
   "filterMagazines": "Riviste",
   "filterLoaned": "In prestito",
   "filterWishlist": "Desideri",
+  "filterRead": "Letti",
+  "@filterRead": {
+    "description": "Filtro: tutti i volumi letti, anche non propri o ceduti"
+  },
+  "filterNotMine": "Letti in prestito",
+  "filterGone": "Ceduti",
+  "scrollLeft": "Altri filtri a sinistra",
+  "scrollRight": "Altri filtri a destra",
   "addedToLibrary": "«{title}» è in biblioteca",
   "@addedToLibrary": {
     "placeholders": {
@@ -386,7 +444,7 @@
     }
   },
   "handylibConfirmIntro": "Ecco come Katáloga tratta i dati di HandyLib. Trovi queste spiegazioni anche nella Guida, alla voce «Importare da HandyLib».",
-  "handylibRules": "• Ogni riga del file diventa un libro. Titolo, sottotitolo, editore, formato, pagine, lingua, ISBN, trama e genere vanno nei campi con lo stesso nome.\n• Autori: HandyLib li scrive «Cognome, Nome», separati da «;». Katáloga li scrive «Nome Cognome»: «Rossi, Anna; Bianchi, Marco» diventano due autori, «Anna Rossi» e «Marco Bianchi».\n• Collana e volume diventano una sola collana, con il numero dopo la virgola, per esempio «Collana, 12». Così «Duplica» sa passare al volume successivo.\n• Data di pubblicazione: una data completa diventa anno-mese-giorno, per esempio «2019-05-02»; un anno da solo resta com'è.\n• Le altre date (aggiunta, lettura, prestito) vengono lette nel formato scelto in HandyLib, che è scritto nel file stesso (per esempio mese/giorno/anno).\n• Valutazione: HandyLib usa i decimali, Katáloga le stelle intere, quindi il voto si arrotonda: 4,1 diventa 4 stelle, 4,5 diventa 5.\n• Etichette: «#saggistica #giardini» diventano le etichette «saggistica» e «giardini», senza il «#».\n• Letto: il libro risulta letto se in HandyLib è segnato come letto o ha una data di fine lettura, che diventa la data di lettura.\n• Posizione: il luogo (colonna «Location») e lo scaffale (colonna «BookShelf») diventano luoghi in «Librerie», uno dentro l'altro, per esempio «Studio › Ripiano A»; se ce n'è solo uno, diventa un luogo a sé. Poi puoi spostarli dentro la stanza o il mobile giusto.\n• Prestiti: un libro che avevi prestato risulta prestato, alla stessa persona e con la stessa data di restituzione; un libro che avevi preso in prestito lo trovi scritto nelle note.\n• Quello che in Katáloga non ha un campo apposito finisce nelle note del libro, una cosa per riga: commenti, pagina a cui eri arrivato, inizio della lettura, preferito, prezzo, edizione, collaboratori, classificazione Dewey, codice interno.\n• Non si importano le copertine (nel file ci sono solo i link ai siti da cui HandyLib le aveva prese, e le foto restano nel dispositivo), i link ai negozi online e le impostazioni di HandyLib. Le copertine puoi cercarle dopo con ⋮ › Cerca le copertine mancanti.\n• I libri che hai già (stesso ISBN, oppure stesso titolo e autori) non vengono aggiunti una seconda volta: puoi importare di nuovo lo stesso file senza creare doppioni.",
+  "handylibRules": "• Ogni riga del file diventa un libro. Titolo, sottotitolo, editore, formato, pagine, lingua, ISBN, trama e genere vanno nei campi con lo stesso nome.\n• Autori: HandyLib li scrive «Cognome, Nome», separati da «;». Katáloga li scrive «Nome Cognome»: «Rossi, Anna; Bianchi, Marco» diventano due autori, «Anna Rossi» e «Marco Bianchi».\n• Collana e volume diventano una sola collana, con il numero dopo la virgola, per esempio «Collana, 12». Così «Duplica» sa passare al volume successivo.\n• Data di pubblicazione: una data completa diventa anno-mese-giorno, per esempio «2019-05-02»; un anno da solo resta com'è.\n• Le altre date (aggiunta, lettura, prestito) vengono lette nel formato scelto in HandyLib, che è scritto nel file stesso (per esempio mese/giorno/anno).\n• Valutazione: HandyLib usa i decimali, Katáloga le stelle intere, quindi il voto si arrotonda: 4,1 diventa 4 stelle, 4,5 diventa 5.\n• Etichette: «#saggistica #giardini» diventano le etichette «saggistica» e «giardini», senza il «#».\n• Letto: il libro risulta letto se in HandyLib è segnato come letto o ha una data di fine lettura, che diventa la data di lettura.\n• Posizione: il luogo (colonna «Location») e lo scaffale (colonna «BookShelf») diventano luoghi in «Librerie», uno dentro l'altro, per esempio «Studio › Ripiano A»; se ce n'è solo uno, diventa un luogo a sé. Poi puoi spostarli dentro la stanza o il mobile giusto.\n• Prestiti: un libro che avevi prestato risulta prestato, alla stessa persona e con la stessa data di restituzione; un libro che avevi preso in prestito risulta «Letto in prestito», con il nome della persona in «Preso da»; la data di restituzione e la posizione che aveva in HandyLib vanno nelle note.\n• Quello che in Katáloga non ha un campo apposito finisce nelle note del libro, una cosa per riga: commenti, pagina a cui eri arrivato, inizio della lettura, preferito, prezzo, edizione, collaboratori, classificazione Dewey, codice interno.\n• Non si importano le copertine (nel file ci sono solo i link ai siti da cui HandyLib le aveva prese, e le foto restano nel dispositivo), i link ai negozi online e le impostazioni di HandyLib. Le copertine puoi cercarle dopo con ⋮ › Cerca le copertine mancanti.\n• I libri che hai già (stesso ISBN, oppure stesso titolo e autori) non vengono aggiunti una seconda volta: puoi importare di nuovo lo stesso file senza creare doppioni.",
   "@handylibRules": {
     "description": "Come si importa il CSV di HandyLib: nella finestra prima dell'import e nella Guida"
   },
@@ -463,11 +521,11 @@
       }
     }
   },
-  "handylibBorrowedFrom": "Preso in prestito da {person}",
-  "@handylibBorrowedFrom": {
-    "description": "Nelle note di un libro importato da HandyLib che era stato preso in prestito",
+  "handylibPlace": "Posizione in HandyLib: {place}",
+  "@handylibPlace": {
+    "description": "Nelle note di un libro preso in prestito importato da HandyLib: il posto che aveva lì",
     "placeholders": {
-      "person": {
+      "place": {
         "type": "String"
       }
     }
@@ -1247,6 +1305,9 @@
   "bulkRemoveTag": "Togli un tag",
   "bulkMarkRead": "Segna come letti",
   "bulkMarkUnread": "Segna come da leggere",
+  "bulkStatus": "Cambia stato",
+  "bulkStatusHint": "Ce l'ho, Letto in prestito, Ceduto o Lista desideri",
+  "bulkStatusDetails": "Quello che scrivi vale per tutti i volumi scelti. Quelli che hanno un posto negli scaffali lo lasciano.",
   "bulkDeleteTitle": "Eliminare {count, plural, =1{questo volume} other{questi {count} volumi}}?",
   "@bulkDeleteTitle": {
     "placeholders": {
@@ -1475,15 +1536,17 @@
   "guideMagazinesTitle": "Le riviste",
   "guideMagazines": "Per una rivista scegli «Rivista» in cima alla scheda: i campi diventano testata, numero, data di uscita, ISSN, titolo di copertina o tema, editore.\n\nSe leggi con la fotocamera il codice a barre di una rivista (comincia con 977), Katáloga capisce da sola che è una rivista. Se hai già un altro numero della stessa testata, ne riprende testata, editore, lingua, formato e genere: a te resta da scrivere il numero e la data di uscita. Per le riviste non c'è ricerca nei cataloghi.\n\nPer aggiungere il numero successivo di una rivista che hai già, usa «Duplica» (vedi «Duplicare un volume, per le collane»).",
   "guideItemTitle": "La scheda di un volume",
-  "guideItem": "Tocca un libro o una rivista nell'elenco per aprirne la scheda (sugli schermi larghi si apre accanto all'elenco). Qui puoi:\n• dare un voto da 1 a 5 stelle (tocca di nuovo la stessa stella per toglierlo);\n• segnare se l'hai letto, toccando «Da leggere» o «Letto»;\n• metterlo nella «Lista desideri», se è un libro che vorresti avere;\n• vedere dove si trova: il percorso stanza › mobile › ripiano, il posto contando da sinistra, il disegno della libreria con il volume evidenziato e i dorsi del suo ripiano. Tocca un altro dorso per aprire quel volume;\n• cambiargli posto con «Sposta» (o «Indica», se il posto non c'è ancora).\n\nVoto, lettura e lista desideri si salvano subito. In fondo alla scheda ci sono «Modifica», «Duplica» ed «Elimina».",
+  "guideItem": "Tocca un libro o una rivista nell'elenco per aprirne la scheda (sugli schermi larghi si apre accanto all'elenco). Qui puoi:\n• dare un voto da 1 a 5 stelle (tocca di nuovo la stessa stella per toglierlo);\n• segnare se l'hai letto, toccando «Da leggere» o «Letto»;\n• cambiarne lo stato: «Ce l'ho», «Letto in prestito», «Ceduto» o «Lista desideri» (vedi «Libri letti in prestito, ceduti e desiderati»);\n• vedere dove si trova: il percorso stanza › mobile › ripiano, il posto contando da sinistra, il disegno della libreria con il volume evidenziato e i dorsi del suo ripiano. Tocca un altro dorso per aprire quel volume;\n• cambiargli posto con «Sposta» (o «Indica», se il posto non c'è ancora).\n\nVoto, lettura e stato si salvano subito. In fondo alla scheda ci sono «Modifica», «Duplica» ed «Elimina».",
   "guideEditTitle": "Modificare i dati di un volume",
-  "guideEdit": "Tocca «Modifica» nella scheda di un volume. Oltre a titolo, autori, editore e agli altri dati del libro, puoi indicare:\n• «Collana o serie» e «Genere»;\n• i tag, cioè etichette libere come «da regalare» o «autografato»: scrivi il tag e premi Invio; Katáloga ti propone quelli che hai già usato;\n• «Dove si trova»: tocca «Scegli» e scendi stanza › mobile › ripiano; se un luogo non c'è ancora, puoi crearlo lì;\n• «Posto sul ripiano», contando da sinistra: se lo lasci vuoto, il volume va in fondo;\n• altezza, spessore e colore del dorso (vedi «Dorsi, misure e colori»);\n• «Prestato a»: il nome di chi ha il libro in prestito, che compare nell'elenco e nel filtro «In prestito»;\n• «Acquisto»: prezzo di acquisto, data di acquisto e negozio (anche online), tutti facoltativi. La valuta si cambia toccando il simbolo accanto al prezzo, la data si sceglie dal calendario e per il negozio Katáloga ti propone quelli che hai già scritto;\n• descrizione, note e copertina: con «Aggiungi copertina» scegli un'immagine dal dispositivo; con «Elimina copertina» la togli (sparisce quando premi «Salva», e fino ad allora puoi rimetterla).\n\nPremi «Salva» in alto per confermare, o la X per uscire senza salvare.",
+  "guideEdit": "Tocca «Modifica» nella scheda di un volume. Oltre a titolo, autori, editore e agli altri dati del libro, puoi indicare:\n• lo «Stato», subito sotto «Libro» e «Rivista»: «Ce l'ho», «Letto in prestito» (con «Preso da»), «Ceduto» (con come, quando e a chi) o «Lista desideri»;\n• «Collana o serie» e «Genere»;\n• i tag, cioè etichette libere come «da regalare» o «autografato»: scrivi il tag e premi Invio; Katáloga ti propone quelli che hai già usato;\n• «Dove si trova»: tocca «Scegli» e scendi stanza › mobile › ripiano; se un luogo non c'è ancora, puoi crearlo lì;\n• «Posto sul ripiano», contando da sinistra: se lo lasci vuoto, il volume va in fondo;\n• altezza, spessore e colore del dorso (vedi «Dorsi, misure e colori»);\n• «Prestato a»: il nome di chi ha il libro in prestito, che compare nell'elenco e nel filtro «In prestito»;\n• «Acquisto»: prezzo di acquisto, data di acquisto e negozio (anche online), tutti facoltativi. La valuta si cambia toccando il simbolo accanto al prezzo, la data si sceglie dal calendario e per il negozio Katáloga ti propone quelli che hai già scritto;\n• descrizione, note e copertina: con «Aggiungi copertina» scegli un'immagine dal dispositivo; con «Elimina copertina» la togli (sparisce quando premi «Salva», e fino ad allora puoi rimetterla).\n\nPremi «Salva» in alto per confermare, o la X per uscire senza salvare.",
   "guideDuplicateTitle": "Duplicare un volume, per le collane",
-  "guideDuplicate": "Per inserire in fretta i volumi di una collana o di un'opera in più volumi, apri la scheda di un volume e tocca «Duplica». Si apre un nuovo volume già compilato con i dati in comune: titolo, autori, editore, anno, lingua, formato, collana, genere, tag, posto, misure, colore del dorso e dati di acquisto. Sullo scaffale va subito a destra dell'originale.\n\nSe nel titolo o nella collana c'è un numero di volume, come «vol. 3», «n. 12» o «tomo II», o un numero in fondo alla collana dopo una virgola («Classici, 12»), passa da solo al successivo; in una rivista passa al successivo il numero.\n\nRestano vuoti ISBN, sottotitolo, copertina, pagine, descrizione, note, voto, lettura, prestito e, per le riviste, la data di uscita. Scrivi o leggi l'ISBN del nuovo volume: con la ricerca online accesa, titolo, autori e anno arrivano dal catalogo. Dopo il salvataggio, «Duplica ancora» prepara subito il volume successivo.",
+  "guideDuplicate": "Per inserire in fretta i volumi di una collana o di un'opera in più volumi, apri la scheda di un volume e tocca «Duplica». Si apre un nuovo volume già compilato con i dati in comune: titolo, autori, editore, anno, lingua, formato, collana, genere, tag, posto, misure, colore del dorso, dati di acquisto e stato (per esempio «Letto in prestito», con «Preso da»). Sullo scaffale va subito a destra dell'originale.\n\nSe nel titolo o nella collana c'è un numero di volume, come «vol. 3», «n. 12» o «tomo II», o un numero in fondo alla collana dopo una virgola («Classici, 12»), passa da solo al successivo; in una rivista passa al successivo il numero.\n\nRestano vuoti ISBN, sottotitolo, copertina, pagine, descrizione, note, voto, lettura, prestito e, per le riviste, la data di uscita. Scrivi o leggi l'ISBN del nuovo volume: con la ricerca online accesa, titolo, autori e anno arrivano dal catalogo. Dopo il salvataggio, «Duplica ancora» prepara subito il volume successivo.",
+  "guideStatusTitle": "Libri letti in prestito, ceduti e desiderati",
+  "guideStatus": "Ogni volume ha uno stato. Lo scegli nel modulo, subito sotto «Libro» e «Rivista», oppure nella scheda del volume, toccando il pulsante con lo stato:\n• «Ce l'ho»: lo stato normale, per i volumi che hai in casa;\n• «Letto in prestito»: un libro che hai letto ma non è tuo, per esempio preso in biblioteca o da un amico. Sceglierlo lo segna anche come letto (se non l'hai ancora finito, tocca «Letto» per toglierlo). In «Preso da» puoi scrivere da chi o da dove viene;\n• «Ceduto»: un volume che non hai più. Puoi indicare come se n'è andato (regalato, venduto, scambiato, donato, perso, prestato e mai restituito, altro), quando e a chi;\n• «Lista desideri»: un volume che non hai ma che vorresti.\n\nI volumi «Letti in prestito» e «Ceduti» non stanno negli scaffali: se ne scegli uno che aveva un posto, lo lascia. Se invece sposti su un ripiano un volume letto in prestito o ceduto, torna «Ce l'ho».\n\n«Tutti» e il numero dei volumi comprendono anche i volumi letti in prestito e ceduti (non la lista desideri); per vedere solo quelli usa i filtri «Letti in prestito» e «Ceduti». Il filtro «Letti» mostra tutto quello che hai letto, tuo, preso in prestito o ceduto: è il catalogo delle tue letture.\n\nPer aggiungere un libro preso in biblioteca, leggi il codice a barre come per gli altri, poi nel modulo tocca «Letto in prestito» prima di salvare. «Leggi un altro» prepara il libro successivo con lo stesso stato e lo stesso «Preso da»: comodo per una pila di libri della biblioteca. Se dopo lo compri, cambia lo stato in «Ce l'ho» e indica il posto.",
   "guideSearchTitle": "Cercare e filtrare",
-  "guideSearch": "Nella casella di ricerca, in cima a «Libri», scrivi una o più parole: Katáloga cerca in titolo, sottotitolo, numero, autori, editore, ISBN, ISSN, collana, genere, tag, note e negozio, e mostra i volumi che contengono tutte le parole. La X svuota la casella.\n\nSotto la ricerca ci sono i filtri:\n• «Tutti»: tutti i volumi, tranne quelli della lista desideri;\n• «Libri» e «Riviste»;\n• «Da leggere»: quelli non ancora segnati come letti;\n• «In prestito»: quelli prestati a qualcuno;\n• «Desideri»: la lista desideri.\n\nSe usi i tag, il pulsante «Tag» mostra solo i volumi con il tag che scegli; tocca la X sul tag per togliere il filtro. Ricerca, filtri e tag si possono usare insieme.",
+  "guideSearch": "Nella casella di ricerca, in cima a «Libri», scrivi una o più parole: Katáloga cerca in titolo, sottotitolo, numero, autori, editore, ISBN, ISSN, collana, genere, tag, note, negozio, «Preso da» e «A chi», e mostra i volumi che contengono tutte le parole. La X svuota la casella.\n\nSotto la ricerca ci sono i filtri, su una riga sola: se non ci stanno tutti, sul bordo compare una freccia; toccala, o trascina la riga di lato, per vedere gli altri.\n• «Tutti»: tutti i volumi, compresi quelli letti in prestito e ceduti, tranne quelli della lista desideri;\n• «Libri» e «Riviste»: lo stesso, solo libri o solo riviste;\n• «Da leggere»: quelli non ancora segnati come letti, tuoi o presi in prestito;\n• «Letti»: tutti quelli che hai letto, tuoi, presi in prestito o ceduti;\n• «In prestito»: quelli prestati a qualcuno;\n• «Desideri»: la lista desideri;\n• «Letti in prestito» e «Ceduti»: vedi «Libri letti in prestito, ceduti e desiderati».\n\nSe usi i tag, il pulsante «Tag» mostra solo i volumi con il tag che scegli; tocca la X sul tag per togliere il filtro. Ricerca, filtri e tag si possono usare insieme.",
   "guideBulkTitle": "Modificare più volumi insieme",
-  "guideBulk": "In «Libri» tocca «Seleziona», oppure tieni premuto un volume, e tocca i volumi da scegliere. «Seleziona tutti» sceglie tutti quelli che vedi nell'elenco: puoi prima cercare o filtrare. Poi tocca «Modifica» in basso e scegli cosa fare:\n• «Sposta in un ripiano o luogo»: i volumi vanno in fondo a destra, nell'ordine in cui li hai scelti;\n• «Colore del dorso» e «Altezza e spessore»;\n• «Cerca le misure nei cataloghi», per i libri con ISBN di cui manca l'altezza;\n• «Dati di acquisto»: lo stesso negozio, la stessa data o lo stesso prezzo per tutti (quello che lasci vuoto non cambia), oppure «Cancella i dati di acquisto da tutti»;\n• «Aggiungi un tag» o «Togli un tag»;\n• «Segna come letti» o «Segna come da leggere»;\n• «Elimina», che non si può annullare.\n\nPer uscire dalla selezione tocca la X in alto (o premi Esc).",
+  "guideBulk": "In «Libri» tocca «Seleziona», oppure tieni premuto un volume, e tocca i volumi da scegliere. «Seleziona tutti» sceglie tutti quelli che vedi nell'elenco: puoi prima cercare o filtrare. Poi tocca «Modifica» in basso e scegli cosa fare:\n• «Sposta in un ripiano o luogo»: i volumi vanno in fondo a destra, nell'ordine in cui li hai scelti;\n• «Colore del dorso» e «Altezza e spessore»;\n• «Cerca le misure nei cataloghi», per i libri con ISBN di cui manca l'altezza;\n• «Dati di acquisto»: lo stesso negozio, la stessa data o lo stesso prezzo per tutti (quello che lasci vuoto non cambia), oppure «Cancella i dati di acquisto da tutti»;\n• «Aggiungi un tag» o «Togli un tag»;\n• «Cambia stato»: «Ce l'ho», «Letto in prestito», «Ceduto» o «Lista desideri», per esempio per segnare come ceduta una scatola di libri regalati;\n• «Segna come letti» o «Segna come da leggere»;\n• «Elimina», che non si può annullare.\n\nPer uscire dalla selezione tocca la X in alto (o premi Esc).",
   "guidePlacesTitle": "Descrivere la casa: stanze, mobili e ripiani",
   "guidePlaces": "Nella sezione «Librerie» si scende di livello: stanza › mobile › ripiano. Il pulsante in basso a destra aggiunge quello che serve dove ti trovi: all'inizio le stanze («Aggiungi stanza»), poi in ogni stanza i mobili.\n\nQuando aggiungi un mobile, scegli che cos'è:\n• «Libreria»: un mobile con colonne e ripiani; indica quante colonne e quanti ripiani ha, e le misure di massima;\n• «Mensole»: mensole appese a una parete, senza un mobile intorno;\n• «Altro»: una scatola, un armadio o un altro luogo, senza disegno.\n\nIl nome puoi scriverlo o toccarne uno pronto (Soggiorno, Studio, Libreria, Scrivania…); se c'è già un luogo con quel nome, Katáloga aggiunge un numero. Per una libreria o delle mensole il nome è già scritto («Libreria», «Libreria 2», «Mensole»…): puoi tenerlo e andare avanti, oppure scriverci sopra.\n\nPer librerie e mensole si apre subito la schermata delle misure: per ogni ripiano la larghezza, l'altezza libera sopra il piano e la posizione (da sinistra o da destra, e da terra), in centimetri. Il ripiano su cui stai scrivendo è evidenziato nel disegno. Puoi aggiungere o togliere ripiani e, per una libreria ad angolo, «Aggiungi un lato ad angolo». Le misure si cambiano quando vuoi con «Misure e posizione dei ripiani».\n\nI ripiani hanno un nome automatico: «Ripiano 1», «Ripiano 2»… dall'alto in basso, e «Mensola 1», «Mensola 2»… per le mensole a parete. Nella stessa schermata delle misure puoi dare a ogni ripiano un nome tuo, tutti insieme, nel campo «Nome (facoltativo)»; se lo lasci vuoto resta quello automatico.\n\nPer cambiare il nome di un luogo tocca il nome in cima alla pagina, o la matita accanto. Il menu ⋮ accanto al nome serve anche a cambiarne le misure (o a disegnarlo come libreria, se è un «Altro»), a sceglierne i colori e a eliminarlo. Eliminando un luogo si eliminano anche quelli che contiene; i volumi che c'erano passano al luogo di sopra, o restano senza posizione se elimini una stanza. Il percorso sotto il titolo ti riporta ai livelli di sopra.",
   "guideBookcaseTitle": "La libreria disegnata e il ripiano da vicino",

@@ -66,15 +66,16 @@ Per aggiungere il numero successivo di una rivista che hai già, usa «Duplica»
 Tocca un libro o una rivista nell'elenco per aprirne la scheda (sugli schermi larghi si apre accanto all'elenco). Qui puoi:
 - dare un voto da 1 a 5 stelle (tocca di nuovo la stessa stella per toglierlo);
 - segnare se l'hai letto, toccando «Da leggere» o «Letto»;
-- metterlo nella «Lista desideri», se è un libro che vorresti avere;
+- cambiarne lo stato: «Ce l'ho», «Letto in prestito», «Ceduto» o «Lista desideri» (vedi «Libri letti in prestito, ceduti e desiderati»);
 - vedere dove si trova: il percorso stanza › mobile › ripiano, il posto contando da sinistra, il disegno della libreria con il volume evidenziato e i dorsi del suo ripiano. Tocca un altro dorso per aprire quel volume;
 - cambiargli posto con «Sposta» (o «Indica», se il posto non c'è ancora).
 
-Voto, lettura e lista desideri si salvano subito. In fondo alla scheda ci sono «Modifica», «Duplica» ed «Elimina».
+Voto, lettura e stato si salvano subito. In fondo alla scheda ci sono «Modifica», «Duplica» ed «Elimina».
 
 ### Modificare i dati di un volume
 
 Tocca «Modifica» nella scheda di un volume. Oltre a titolo, autori, editore e agli altri dati del libro, puoi indicare:
+- lo «Stato», subito sotto «Libro» e «Rivista»: «Ce l'ho», «Letto in prestito» (con «Preso da»), «Ceduto» (con come, quando e a chi) o «Lista desideri»;
 - «Collana o serie» e «Genere»;
 - i tag, cioè etichette libere come «da regalare» o «autografato»: scrivi il tag e premi Invio; Katáloga ti propone quelli che hai già usato;
 - «Dove si trova»: tocca «Scegli» e scendi stanza › mobile › ripiano; se un luogo non c'è ancora, puoi crearlo lì;
@@ -88,22 +89,38 @@ Premi «Salva» in alto per confermare, o la X per uscire senza salvare.
 
 ### Duplicare un volume, per le collane
 
-Per inserire in fretta i volumi di una collana o di un'opera in più volumi, apri la scheda di un volume e tocca «Duplica». Si apre un nuovo volume già compilato con i dati in comune: titolo, autori, editore, anno, lingua, formato, collana, genere, tag, posto, misure, colore del dorso e dati di acquisto. Sullo scaffale va subito a destra dell'originale.
+Per inserire in fretta i volumi di una collana o di un'opera in più volumi, apri la scheda di un volume e tocca «Duplica». Si apre un nuovo volume già compilato con i dati in comune: titolo, autori, editore, anno, lingua, formato, collana, genere, tag, posto, misure, colore del dorso, dati di acquisto e stato (per esempio «Letto in prestito», con «Preso da»). Sullo scaffale va subito a destra dell'originale.
 
 Se nel titolo o nella collana c'è un numero di volume, come «vol. 3», «n. 12» o «tomo II», o un numero in fondo alla collana dopo una virgola («Classici, 12»), passa da solo al successivo; in una rivista passa al successivo il numero.
 
 Restano vuoti ISBN, sottotitolo, copertina, pagine, descrizione, note, voto, lettura, prestito e, per le riviste, la data di uscita. Scrivi o leggi l'ISBN del nuovo volume: con la ricerca online accesa, titolo, autori e anno arrivano dal catalogo. Dopo il salvataggio, «Duplica ancora» prepara subito il volume successivo.
 
+### Libri letti in prestito, ceduti e desiderati
+
+Ogni volume ha uno stato. Lo scegli nel modulo, subito sotto «Libro» e «Rivista», oppure nella scheda del volume, toccando il pulsante con lo stato:
+- «Ce l'ho»: lo stato normale, per i volumi che hai in casa;
+- «Letto in prestito»: un libro che hai letto ma non è tuo, per esempio preso in biblioteca o da un amico. Sceglierlo lo segna anche come letto (se non l'hai ancora finito, tocca «Letto» per toglierlo). In «Preso da» puoi scrivere da chi o da dove viene;
+- «Ceduto»: un volume che non hai più. Puoi indicare come se n'è andato (regalato, venduto, scambiato, donato, perso, prestato e mai restituito, altro), quando e a chi;
+- «Lista desideri»: un volume che non hai ma che vorresti.
+
+I volumi «Letti in prestito» e «Ceduti» non stanno negli scaffali: se ne scegli uno che aveva un posto, lo lascia. Se invece sposti su un ripiano un volume letto in prestito o ceduto, torna «Ce l'ho».
+
+«Tutti» e il numero dei volumi comprendono anche i volumi letti in prestito e ceduti (non la lista desideri); per vedere solo quelli usa i filtri «Letti in prestito» e «Ceduti». Il filtro «Letti» mostra tutto quello che hai letto, tuo, preso in prestito o ceduto: è il catalogo delle tue letture.
+
+Per aggiungere un libro preso in biblioteca, leggi il codice a barre come per gli altri, poi nel modulo tocca «Letto in prestito» prima di salvare. «Leggi un altro» prepara il libro successivo con lo stesso stato e lo stesso «Preso da»: comodo per una pila di libri della biblioteca. Se dopo lo compri, cambia lo stato in «Ce l'ho» e indica il posto.
+
 ### Cercare e filtrare
 
-Nella casella di ricerca, in cima a «Libri», scrivi una o più parole: Katáloga cerca in titolo, sottotitolo, numero, autori, editore, ISBN, ISSN, collana, genere, tag, note e negozio, e mostra i volumi che contengono tutte le parole. La X svuota la casella.
+Nella casella di ricerca, in cima a «Libri», scrivi una o più parole: Katáloga cerca in titolo, sottotitolo, numero, autori, editore, ISBN, ISSN, collana, genere, tag, note, negozio, «Preso da» e «A chi», e mostra i volumi che contengono tutte le parole. La X svuota la casella.
 
-Sotto la ricerca ci sono i filtri:
-- «Tutti»: tutti i volumi, tranne quelli della lista desideri;
-- «Libri» e «Riviste»;
-- «Da leggere»: quelli non ancora segnati come letti;
+Sotto la ricerca ci sono i filtri, su una riga sola: se non ci stanno tutti, sul bordo compare una freccia; toccala, o trascina la riga di lato, per vedere gli altri.
+- «Tutti»: tutti i volumi, compresi quelli letti in prestito e ceduti, tranne quelli della lista desideri;
+- «Libri» e «Riviste»: lo stesso, solo libri o solo riviste;
+- «Da leggere»: quelli non ancora segnati come letti, tuoi o presi in prestito;
+- «Letti»: tutti quelli che hai letto, tuoi, presi in prestito o ceduti;
 - «In prestito»: quelli prestati a qualcuno;
-- «Desideri»: la lista desideri.
+- «Desideri»: la lista desideri;
+- «Letti in prestito» e «Ceduti»: vedi «Libri letti in prestito, ceduti e desiderati».
 
 Se usi i tag, il pulsante «Tag» mostra solo i volumi con il tag che scegli; tocca la X sul tag per togliere il filtro. Ricerca, filtri e tag si possono usare insieme.
 
@@ -124,6 +141,7 @@ In «Libri» tocca «Seleziona», oppure tieni premuto un volume, e tocca i volu
 - «Cerca le misure nei cataloghi», per i libri con ISBN di cui manca l'altezza;
 - «Dati di acquisto»: lo stesso negozio, la stessa data o lo stesso prezzo per tutti (quello che lasci vuoto non cambia), oppure «Cancella i dati di acquisto da tutti»;
 - «Aggiungi un tag» o «Togli un tag»;
+- «Cambia stato»: «Ce l'ho», «Letto in prestito», «Ceduto» o «Lista desideri», per esempio per segnare come ceduta una scatola di libri regalati;
 - «Segna come letti» o «Segna come da leggere»;
 - «Elimina», che non si può annullare.
 
@@ -226,7 +244,7 @@ Da HandyLib puoi portare in Katáloga tutti i tuoi libri. In HandyLib esporta la
 - Etichette: «#saggistica #giardini» diventano le etichette «saggistica» e «giardini», senza il «#».
 - Letto: il libro risulta letto se in HandyLib è segnato come letto o ha una data di fine lettura, che diventa la data di lettura.
 - Posizione: il luogo (colonna «Location») e lo scaffale (colonna «BookShelf») diventano luoghi in «Librerie», uno dentro l'altro, per esempio «Studio › Ripiano A»; se ce n'è solo uno, diventa un luogo a sé. Poi puoi spostarli dentro la stanza o il mobile giusto.
-- Prestiti: un libro che avevi prestato risulta prestato, alla stessa persona e con la stessa data di restituzione; un libro che avevi preso in prestito lo trovi scritto nelle note.
+- Prestiti: un libro che avevi prestato risulta prestato, alla stessa persona e con la stessa data di restituzione; un libro che avevi preso in prestito risulta «Letto in prestito», con il nome della persona in «Preso da»; la data di restituzione e la posizione che aveva in HandyLib vanno nelle note.
 - Quello che in Katáloga non ha un campo apposito finisce nelle note del libro, una cosa per riga: commenti, pagina a cui eri arrivato, inizio della lettura, preferito, prezzo, edizione, collaboratori, classificazione Dewey, codice interno.
 - Non si importano le copertine (nel file ci sono solo i link ai siti da cui HandyLib le aveva prese, e le foto restano nel dispositivo), i link ai negozi online e le impostazioni di HandyLib. Le copertine puoi cercarle dopo con ⋮ › Cerca le copertine mancanti.
 - I libri che hai già (stesso ISBN, oppure stesso titolo e autori) non vengono aggiunti una seconda volta: puoi importare di nuovo lo stesso file senza creare doppioni.
@@ -316,15 +334,16 @@ To add the next issue of a magazine you already have, use “Duplicate” (see �
 Tap a book or magazine in the list to open its page (on wide screens it opens next to the list). Here you can:
 - rate it from 1 to 5 stars (tap the same star again to remove the rating);
 - mark whether you have read it, by tapping “To read” or “Read”;
-- put it on the “Wishlist”, if it's a book you would like to have;
+- change its status: “I have it”, “Borrowed & read”, “Gone” or “Wishlist” (see “Books borrowed, gone and wished for”);
 - see where it is: the room › furniture › shelf path, the position counting from the left, the drawing of the bookcase with the item highlighted and the spines on its shelf. Tap another spine to open that item;
 - change its place with “Move” (or “Set”, if it has no place yet).
 
-Rating, read and wishlist are saved immediately. At the bottom of the page there are “Edit”, “Duplicate” and “Delete”.
+Rating, read and status are saved immediately. At the bottom of the page there are “Edit”, “Duplicate” and “Delete”.
 
 ### Editing an item
 
 Tap “Edit” on an item's page. Besides title, authors, publisher and the other details of the book, you can set:
+- the “Status”, just below “Book” and “Magazine”: “I have it”, “Borrowed & read” (with “Borrowed from”), “Gone” (with how, when and to whom) or “Wishlist”;
 - “Series” and “Genre”;
 - tags, free labels like “to give away” or “signed”: type the tag and press Enter; Katáloga suggests the ones you have already used;
 - “Where it is”: tap “Choose” and go down room › furniture › shelf; if a place doesn't exist yet, you can create it there;
@@ -338,22 +357,38 @@ Press “Save” at the top to confirm, or the X to leave without saving.
 
 ### Duplicating an item, for series
 
-To quickly add the volumes of a series or of a work in several volumes, open the page of one volume and tap “Duplicate”. A new item opens, already filled in with the shared details: title, authors, publisher, year, language, format, series, genre, tags, place, sizes, spine colour and purchase details. On the shelf it goes right after the original.
+To quickly add the volumes of a series or of a work in several volumes, open the page of one volume and tap “Duplicate”. A new item opens, already filled in with the shared details: title, authors, publisher, year, language, format, series, genre, tags, place, sizes, spine colour, purchase details and status (for example “Borrowed & read”, with “Borrowed from”). On the shelf it goes right after the original.
 
 If the title or the series contains a volume number, like “vol. 3”, “no. 12” or “Book II”, or a number after a comma at the end of the series (“Classics, 12”), it moves on to the next one by itself; in a magazine the issue number moves on.
 
 ISBN, subtitle, cover, pages, description, notes, rating, read, loan and, for magazines, the issue date are left empty. Type or scan the ISBN of the new volume: with online search on, title, authors and year come from the catalogue. After saving, “Duplicate again” prepares the next volume straight away.
 
+### Books borrowed, gone and wished for
+
+Every item has a status. You choose it in the form, just below “Book” and “Magazine”, or on the item's page, by tapping the button with the status:
+- “I have it”: the normal status, for the items you have at home;
+- “Borrowed & read”: a book you have read but isn't yours, for example borrowed from the library or a friend. Choosing it also marks it as read (if you haven't finished it yet, tap “Read” to remove that). In “Borrowed from” you can write who or where it comes from;
+- “Gone”: an item you no longer have. You can say how it went (given away, sold, swapped, donated, lost, lent and never returned, other), when and to whom;
+- “Wishlist”: an item you don't have but would like.
+
+“Borrowed & read” and “Gone” items are not on the shelves: if you choose one of these for an item that had a place, it leaves it. If instead you move an item that is borrowed or gone onto a shelf, it goes back to “I have it”.
+
+“All” and the number of items also include borrowed and gone items (not the wishlist); to see only those, use the “Borrowed & read” and “Gone” filters. The “Read” filter shows everything you have read, yours, borrowed or gone: it is the catalogue of your reading.
+
+To add a book borrowed from the library, scan its barcode as usual, then tap “Borrowed & read” in the form before saving. “Scan another” prepares the next book with the same status and the same “Borrowed from”: handy for a pile of library books. If you buy it later, change the status to “I have it” and set its place.
+
 ### Searching and filtering
 
-In the search box at the top of “Books”, type one or more words: Katáloga searches title, subtitle, issue number, authors, publisher, ISBN, ISSN, series, genre, tags, notes and shop, and shows the items that contain all the words. The X clears the box.
+In the search box at the top of “Books”, type one or more words: Katáloga searches title, subtitle, issue number, authors, publisher, ISBN, ISSN, series, genre, tags, notes, shop, “Borrowed from” and “To whom”, and shows the items that contain all the words. The X clears the box.
 
-Below the search box there are the filters:
-- “All”: all items except those on the wishlist;
-- “Books” and “Magazines”;
-- “To read”: those not yet marked as read;
+Below the search box there are the filters, on a single row: if they don't all fit, an arrow appears on the edge; tap it, or drag the row sideways, to see the others.
+- “All”: all items, including those borrowed and gone, except those on the wishlist;
+- “Books” and “Magazines”: the same, only books or only magazines;
+- “To read”: those not yet marked as read, yours or borrowed;
+- “Read”: all those you have read, yours, borrowed or gone;
 - “On loan”: those lent to someone;
-- “Wishlist”: the wishlist.
+- “Wishlist”: the wishlist;
+- “Borrowed & read” and “Gone”: see “Books borrowed, gone and wished for”.
 
 If you use tags, the “Tags” button shows only the items with the tag you choose; tap the X on the tag to remove the filter. Search, filters and tags can be used together.
 
@@ -374,6 +409,7 @@ In “Books” tap “Select”, or press and hold an item, then tap the items y
 - “Look up sizes in the catalogues”, for books with an ISBN but no height;
 - “Purchase details”: the same shop, date or price for all of them (whatever you leave empty doesn't change), or “Clear the purchase details from all”;
 - “Add a tag” or “Remove a tag”;
+- “Change status”: “I have it”, “Borrowed & read”, “Gone” or “Wishlist”, for example to mark a box of books you gave away as gone;
 - “Mark as read” or “Mark as to read”;
 - “Delete”, which cannot be undone.
 
@@ -476,7 +512,7 @@ You can bring all your books from HandyLib into Katáloga. In HandyLib, export y
 - Tags: "#essays #gardens" become the tags "essays" and "gardens", without the "#".
 - Read: the book is marked as read if HandyLib marks it as read or it has a date when you finished reading it, which becomes the read date.
 - Position: the location ("Location" column) and the shelf ("BookShelf" column) become places in “Bookcases”, one inside the other, for example "Study › Shelf A"; if there is only one, it becomes a place of its own. You can then move them into the right room or piece of furniture.
-- Loans: a book you had lent is marked as lent, to the same person and with the same return date; a book you had borrowed is written in the notes.
+- Loans: a book you had lent is marked as lent, to the same person and with the same return date; a book you had borrowed is marked “Borrowed & read”, with the person's name in “Borrowed from”; the return date and the position it had in HandyLib go into the notes.
 - Anything without a field of its own in Katáloga goes into the book's notes, one item per line: comments, the page you had reached, when you started reading, favourite, price, edition, contributors, Dewey classification, internal barcode.
 - Not imported: covers (the file only has links to the sites HandyLib took them from, and the photos stay on the device), links to online shops and HandyLib's settings. You can look for the covers afterwards with ⋮ › Find missing covers.
 - Books you already have (same ISBN, or same title and authors) are not added a second time: you can import the same file again without creating duplicates.

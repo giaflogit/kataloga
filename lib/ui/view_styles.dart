@@ -21,6 +21,7 @@ import '../data/library.dart';
 import '../l10n/l10n.dart';
 import '../models/item.dart';
 import 'item_cover.dart';
+import 'item_status.dart';
 import 'people_page.dart';
 import 'spine_style.dart';
 import 'view_settings.dart';
@@ -451,6 +452,7 @@ class _TableView extends StatelessWidget {
     Widget plain(String? s, {TextStyle? style}) =>
         Text(s ?? '', maxLines: 1, overflow: TextOverflow.ellipsis, style: style ?? text.bodyMedium);
     String place(Item i) {
+      if (statusLine(context, i) case final status?) return status;
       final path = library.pathOf(i.locationId);
       return path.length <= 2 ? path.map((l) => l.label).join(' › ') : path.skip(path.length - 2).map((l) => l.label).join(' › ');
     }

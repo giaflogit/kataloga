@@ -34,6 +34,59 @@ enum ItemKind {
       ItemKind.values.where((k) => k.name == name).firstOrNull ?? ItemKind.book;
 }
 
+/// Se il volume è in casa: «Ce l'ho» (lo stato normale), «Letto in prestito»
+/// (di altri, per esempio della biblioteca: letto o ancora da leggere),
+/// «Ceduto» (non c'è più: regalato, venduto, perso…) o nella «Lista
+/// desideri» (lo si vorrebbe avere).
+enum ItemStatus {
+  have,
+  notMine,
+  gone,
+  wishlist;
+
+  /// Il nome da mostrare, nella lingua dell'app.
+  String get label => switch (this) {
+        have => tr.statusHave,
+        notMine => tr.statusNotMine,
+        gone => tr.statusGone,
+        wishlist => tr.wishlist,
+      };
+
+  /// Un volume «Letto in prestito» o «Ceduto» non sta sugli scaffali e non è prestato
+  /// a nessuno: non ha un posto né un prestito.
+  bool get atHome => this == have || this == wishlist;
+
+  /// Il valore salvato in `ownership` (null: ce l'ho, o è tra i desideri).
+  static ItemStatus? ownershipFromName(Object? name) =>
+      name == notMine.name ? notMine : name == gone.name ? gone : null;
+}
+
+/// Come se n'è andato un volume ceduto (facoltativo).
+enum GoneHow {
+  gift,
+  sold,
+  swapped,
+  donated,
+  lost,
+  notReturned,
+  other;
+
+  String get label => switch (this) {
+        gift => tr.goneGift,
+        sold => tr.goneSold,
+        swapped => tr.goneSwapped,
+        donated => tr.goneDonated,
+        lost => tr.goneLost,
+        notReturned => tr.goneNotReturned,
+        other => tr.goneOther,
+      };
+
+  /// «A chi» ha senso per tutti tranne che per un volume perso.
+  bool get hasRecipient => this != lost;
+
+  static GoneHow? fromName(Object? name) => GoneHow.values.where((g) => g.name == name).firstOrNull;
+}
+
 /// Separatore tra i livelli di una posizione importata («Studio › Ripiano A»):
 /// la biblioteca crea un luogo per ogni livello, uno dentro l'altro.
 const placementSeparator = ' › ';
@@ -81,6 +134,11 @@ class Item {
     this.owners = const [],
     this.readBy = const [],
     this.readOn = const {},
+    this.ownership,
+    this.borrowedFrom,
+    this.goneHow,
+    this.goneOn,
+    this.goneTo,
     this.legacyId,
     this.legacyPlacement,
   }) : addedOn = addedOn ?? DateTime.now();
@@ -164,6 +222,19 @@ class Item {
   /// Quando l'ha letto ciascuno di [readBy], se lo si sa (solo la data).
   Map<String, DateTime> readOn;
 
+  /// «Letto in prestito» o «Ceduto»; null per un volume che c'è in casa o è nella
+  /// lista desideri ([wishlist]). Si legge e si cambia con [status].
+  ItemStatus? ownership;
+
+  /// Solo «Letto in prestito»: da chi o da dove viene, per esempio «Biblioteca
+  /// civica» o un amico (facoltativo).
+  String? borrowedFrom;
+
+  /// Solo «Ceduto», tutto facoltativo: come se n'è andato, quando e a chi.
+  GoneHow? goneHow;
+  DateTime? goneOn;
+  String? goneTo;
+
   /// Id nell'archivio di un'altra app, se importato da lì.
   int? legacyId;
 
@@ -183,6 +254,42 @@ class Item {
     read = readBy.isNotEmpty;
   }
 
+  /// Lo stato del volume: «Ce l'ho», «Letto in prestito», «Ceduto» o «Lista desideri».
+  ItemStatus get status => ownership ?? (wishlist ? ItemStatus.wishlist : ItemStatus.have);
+
+  /// Cambia lo stato e toglie i dati che con quello nuovo non valgono più:
+  /// i dettagli degli altri stati e, per un volume «Letto in prestito» o «Ceduto»,
+  /// il posto sullo scaffale e il prestito.
+  set status(ItemStatus value) {
+    wishlist = value == ItemStatus.wishlist;
+    ownership = value.atHome ? null : value;
+    _fixStatus();
+  }
+
+  void _fixStatus() {
+    final s = status;
+    if (ownership != null) wishlist = false;
+    if (s != ItemStatus.notMine) borrowedFrom = null;
+    if (s != ItemStatus.gone) {
+      goneHow = null;
+      goneOn = null;
+      goneTo = null;
+    } else if (goneHow != null && !goneHow!.hasRecipient) {
+      goneTo = null;
+    }
+    if (!s.atHome) {
+      locationId = null;
+      shelfPosition = null;
+      loanedTo = null;
+      loanDue = null;
+    }
+  }
+
+  /// Rimette in ordine lo stato dopo un'unione di modifiche fatte su
+  /// dispositivi diversi (per esempio «Ceduto» su uno e messo su un ripiano
+  /// sull'altro): «Letto in prestito» e «Ceduto» vincono, e il volume perde il posto.
+  void fixStatus() => _fixStatus();
+
   bool get isMagazine => kind == ItemKind.magazine;
   String get authorsLabel => authors.join(', ');
   bool get isLoaned => loanedTo != null && loanedTo!.isNotEmpty;
@@ -192,7 +299,7 @@ class Item {
       isMagazine && issueNumber != null && issueNumber!.isNotEmpty ? tr.issueTitle(title, issueNumber!) : title;
 
   /// Testo in minuscolo usato dalla ricerca.
-  String get searchText => [title, subtitle, issueNumber, ...authors, publisher, isbn, issn, series, genre, ...tags, notes, purchaseStore]
+  String get searchText => [title, subtitle, issueNumber, ...authors, publisher, isbn, issn, series, genre, ...tags, notes, purchaseStore, borrowedFrom, goneTo]
       .whereType<String>()
       .join(' ')
       .toLowerCase();
@@ -237,6 +344,11 @@ class Item {
         'owners': owners.isEmpty ? null : owners,
         'readBy': readBy.isEmpty ? null : readBy,
         'readOn': readOn.isEmpty ? null : {for (final e in readOn.entries) e.key: isoDate(e.value)},
+        'ownership': ownership?.name,
+        'borrowedFrom': borrowedFrom,
+        'goneHow': goneHow?.name,
+        'goneOn': goneOn == null ? null : isoDate(goneOn!),
+        'goneTo': goneTo,
         'legacyId': legacyId,
       }..removeWhere((_, v) => v == null);
 
@@ -284,8 +396,13 @@ class Item {
           for (final e in ((m['readOn'] as Map?) ?? const {}).entries)
             e.key as String: ?_date(e.value),
         },
+        ownership: ItemStatus.ownershipFromName(m['ownership']),
+        borrowedFrom: m['borrowedFrom'] as String?,
+        goneHow: GoneHow.fromName(m['goneHow']),
+        goneOn: _date(m['goneOn']),
+        goneTo: m['goneTo'] as String?,
         legacyId: (m['legacyId'] as num?)?.toInt(),
-      );
+      ).._fixStatus();
 
   Item copy() => Item.fromMap(toMap(), id: id);
 

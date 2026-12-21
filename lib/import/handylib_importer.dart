@@ -227,10 +227,14 @@ Item _toItem(
   final publishedOn = publishedDate(published);
 
   // Prestito: «Lent»/«Prestato» è un libro dato a qualcuno; «Borrowed» uno
-  // ricevuto, che va nelle note perché Katáloga segna solo i libri prestati.
+  // ricevuto, che diventa «Letto in prestito» con la persona in «Preso da». Un
+  // libro non proprio non ha un posto negli scaffali: quello che aveva in
+  // HandyLib va nelle note, con la data di restituzione.
   final person = r['person'];
   final borrowed = RegExp(r'borrow|preso|ricev', caseSensitive: false).hasMatch(r['transaction type'] ?? '');
   final lentTo = person != null && !borrowed ? person : null;
+  final notMine = person != null && borrowed;
+  final placement = [r['location'], r['bookshelf']].whereType<String>().toList();
 
   final extra = <String>[
     ?r['comments'],
@@ -244,11 +248,9 @@ Item _toItem(
     if (r['contributors'] case final c?) tr.handylibContributors(c),
     if (r['ddc'] case final c?) tr.handylibDdc(c),
     if (r['internal barcode'] case final c?) tr.handylibBarcode(c),
-    if (person != null && borrowed) tr.handylibBorrowedFrom(person),
-    if (date(r['due date']) case final d? when person != null && borrowed) tr.handylibReturnBy(d),
+    if (date(r['due date']) case final d? when notMine) tr.handylibReturnBy(d),
+    if (notMine && placement.isNotEmpty) tr.handylibPlace(placement.join(placementSeparator)),
   ];
-
-  final placement = [r['location'], r['bookshelf']].whereType<String>().toList();
 
   return Item(
     title: r['title'] ?? tr.untitled,
@@ -271,6 +273,8 @@ Item _toItem(
     readDate: finished,
     addedOn: date(r['added date']),
     description: r['summary'],
-    legacyPlacement: placement.isEmpty ? null : placement.join(placementSeparator),
+    legacyPlacement: placement.isEmpty || notMine ? null : placement.join(placementSeparator),
+    ownership: notMine ? ItemStatus.notMine : null,
+    borrowedFrom: notMine ? person : null,
   );
 }

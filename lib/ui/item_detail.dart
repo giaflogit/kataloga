@@ -25,6 +25,7 @@ import '../models/purchase.dart';
 import 'bookcase_view.dart';
 import 'item_cover.dart';
 import 'item_form.dart';
+import 'item_status.dart';
 import 'people_page.dart';
 import 'shelf_strip.dart';
 
@@ -142,7 +143,7 @@ class ItemDetail extends StatelessWidget {
             ),
           ]),
           const SizedBox(height: 20),
-          _WhereCard(library: library, item: item),
+          if (item.status.atHome) _WhereCard(library: library, item: item) else _StatusCard(library: library, item: item),
           const SizedBox(height: 16),
           Wrap(spacing: 8, runSpacing: 8, children: [
             // Con i lettori, «Letto» si segna persona per persona
@@ -153,11 +154,18 @@ class ItemDetail extends StatelessWidget {
                 selected: item.read,
                 onSelected: (v) => library.save(item.copy()..read = v),
               ),
-            FilterChip(
-              label: Text(t.wishlist),
-              selected: item.wishlist,
-              onSelected: (v) => library.save(item.copy()..wishlist = v),
-            ),
+            // Lo stato: «Ce l'ho» o «Lista desideri» (per «Letto in prestito» e
+            // «Ceduto» c'è il riquadro qui sopra, con «Cambia»).
+            if (item.status.atHome)
+              ActionChip(
+                avatar: Icon(statusIcon(item.status), size: 18),
+                label: Row(mainAxisSize: MainAxisSize.min, children: [
+                  Text(item.status.label),
+                  const Icon(Icons.arrow_drop_down, size: 18),
+                ]),
+                tooltip: t.fieldStatus,
+                onPressed: () => changeStatus(context, library, item),
+              ),
             if (item.isLoaned) Chip(label: Text(t.lentTo(item.loanedTo!))),
             for (final t in item.tags) Chip(avatar: const Icon(Icons.sell_outlined, size: 16), label: Text(t)),
           ]),
@@ -229,6 +237,54 @@ class ItemDetail extends StatelessWidget {
       await library.delete(item);
       if (context.mounted && Navigator.canPop(context)) Navigator.pop(context);
     }
+  }
+}
+
+/// Al posto di «Dove si trova», per un volume «Letto in prestito» o «Ceduto»: lo
+/// stato con i suoi dettagli e il pulsante per cambiarlo.
+class _StatusCard extends StatelessWidget {
+  const _StatusCard({required this.library, required this.item});
+
+  final Library library;
+  final Item item;
+
+  @override
+  Widget build(BuildContext context) {
+    final t = context.l10n;
+    final text = Theme.of(context).textTheme;
+    final scheme = Theme.of(context).colorScheme;
+    final details = <(String, String?)>[
+      if (item.status == ItemStatus.notMine) (t.fieldBorrowedFrom, item.borrowedFrom),
+      if (item.status == ItemStatus.gone) ...[
+        (t.fieldGoneHow, item.goneHow?.label),
+        (t.fieldGoneOn, item.goneOn == null ? null : context.formatDate(item.goneOn!)),
+        (t.fieldGoneTo, item.goneTo),
+      ],
+    ].where((d) => d.$2 != null && d.$2!.isNotEmpty);
+    return Card(
+      child: Padding(
+        padding: const EdgeInsets.all(16),
+        child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+          Row(children: [
+            Icon(statusIcon(item.status), color: scheme.primary),
+            const SizedBox(width: 8),
+            Expanded(child: Text(item.status.label, style: text.titleMedium)),
+            TextButton(onPressed: () => changeStatus(context, library, item), child: Text(t.change)),
+          ]),
+          const SizedBox(height: 4),
+          for (final (label, value) in details)
+            Padding(
+              padding: const EdgeInsets.symmetric(vertical: 2),
+              child: Row(crossAxisAlignment: CrossAxisAlignment.start, children: [
+                SizedBox(width: 100, child: Text(label, style: text.bodyMedium?.copyWith(color: scheme.onSurfaceVariant))),
+                Expanded(child: SelectableText(value!)),
+              ]),
+            ),
+          const SizedBox(height: 4),
+          Text(t.statusNoPlace, style: text.bodySmall?.copyWith(color: scheme.onSurfaceVariant)),
+        ]),
+      ),
+    );
   }
 }
 

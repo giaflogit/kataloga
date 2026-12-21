@@ -115,7 +115,7 @@ String coverHash(Uint8List bytes) => sha256.convert(bytes).toString().substring(
 /// Quali campi dei volumi conosce questa versione dell'app: ogni volume
 /// sincronizzato lo porta scritto in `fv`. Va aumentato di uno quando si
 /// aggiunge un campo, segnandolo in [itemFieldsSince].
-const itemFieldsVersion = 3;
+const itemFieldsVersion = 4;
 
 /// I campi dei volumi aggiunti dopo la prima versione, con il numero di
 /// [itemFieldsVersion] da cui esistono. Un'app più vecchia non li conosce
@@ -128,6 +128,11 @@ const itemFieldsSince = {
   'owners': 3,
   'readBy': 3,
   'readOn': 3,
+  'ownership': 4,
+  'borrowedFrom': 4,
+  'goneHow': 4,
+  'goneOn': 4,
+  'goneTo': 4,
 };
 
 /// Come [itemFieldsVersion], per i luoghi: quali campi dei luoghi conosce
@@ -141,7 +146,7 @@ const locationFieldsSince = {
 
 /// Il valore di `fv` di un volume o luogo sincronizzato (1 se non c'è:
 /// volumi scritti da un'app fino a 1.1.1, luoghi fino a 1.1.3). I volumi
-/// scritti dalla 1.1.2 alla 1.1.6 hanno 2.
+/// scritti dalla 1.1.2 alla 1.1.6 hanno 2, quelli della 1.1.7 hanno 3.
 int fieldsVersionOf(SyncRecord r) => (r['fv'] as num?)?.toInt() ?? 1;
 
 /// [r] come se l'avesse scritto questa versione dell'app: i campi che chi
@@ -252,6 +257,7 @@ Map<String, Object?> itemFromRecord(String uid, SyncRecord r, {required int? loc
     ..locationId = locationId
     ..hasCover = r['cover'] != null;
   if (locationId == null) item.shelfPosition = null;
+  item.fixStatus();
   return item.toMap();
 }
 

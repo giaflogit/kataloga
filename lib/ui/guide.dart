@@ -37,6 +37,7 @@ List<GuideSection> guideSections(AppLocalizations t) => [
   (id: 'item', icon: Icons.menu_book_outlined, title: t.guideItemTitle, body: t.guideItem),
   (id: 'edit', icon: Icons.edit_outlined, title: t.guideEditTitle, body: t.guideEdit),
   (id: 'duplicate', icon: Icons.content_copy, title: t.guideDuplicateTitle, body: t.guideDuplicate),
+  (id: 'status', icon: Icons.local_library_outlined, title: t.guideStatusTitle, body: t.guideStatus),
   (id: 'search', icon: Icons.search, title: t.guideSearchTitle, body: t.guideSearch),
   (id: 'view', icon: Icons.view_quilt_outlined, title: t.guideViewTitle, body: t.guideView),
   (id: 'bulk', icon: Icons.checklist, title: t.guideBulkTitle, body: t.guideBulk),

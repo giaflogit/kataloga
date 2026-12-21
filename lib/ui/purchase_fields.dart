@@ -54,12 +54,14 @@ class CurrencyButton extends StatelessWidget {
 }
 
 /// La data di acquisto: si sceglie dal calendario e si può togliere.
+/// Con [label] serve anche per altre date (per esempio «Ceduto il»).
 class PurchaseDateField extends StatelessWidget {
-  const PurchaseDateField({super.key, required this.date, required this.onTap, required this.onClear});
+  const PurchaseDateField({super.key, required this.date, required this.onTap, required this.onClear, this.label});
 
   final DateTime? date;
   final VoidCallback onTap;
   final VoidCallback onClear;
+  final String? label;
 
   @override
   Widget build(BuildContext context) {
@@ -72,7 +74,7 @@ class PurchaseDateField extends StatelessWidget {
         child: InputDecorator(
           isEmpty: date == null,
           decoration: InputDecoration(
-            labelText: t.fieldPurchaseDate,
+            labelText: label ?? t.fieldPurchaseDate,
             suffixIcon: date == null
                 ? const Icon(Icons.calendar_today_outlined)
                 : IconButton(tooltip: t.clear, icon: const Icon(Icons.close), onPressed: onClear),
@@ -85,12 +87,23 @@ class PurchaseDateField extends StatelessWidget {
 }
 
 /// Il negozio, con i suggerimenti dei negozi già scritti in biblioteca.
+/// Con [label] e [helper] serve anche per altri campi con suggerimenti
+/// (per esempio «Preso da» o «A chi»).
 class StoreField extends StatelessWidget {
-  const StoreField({super.key, required this.controller, required this.focusNode, required this.stores});
+  const StoreField({
+    super.key,
+    required this.controller,
+    required this.focusNode,
+    required this.stores,
+    this.label,
+    this.helper,
+  });
 
   final TextEditingController controller;
   final FocusNode focusNode;
   final List<String> stores;
+  final String? label;
+  final String? helper;
 
   @override
   Widget build(BuildContext context) {
@@ -109,7 +122,11 @@ class StoreField extends StatelessWidget {
           controller: controller,
           focusNode: focus,
           textInputAction: TextInputAction.next,
-          decoration: InputDecoration(labelText: t.fieldPurchaseStore, helperText: t.purchaseStoreHelper),
+          decoration: InputDecoration(
+            labelText: label ?? t.fieldPurchaseStore,
+            helperText: label == null ? t.purchaseStoreHelper : helper,
+            helperMaxLines: 2,
+          ),
         ),
       ),
     );

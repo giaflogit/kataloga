@@ -23,6 +23,7 @@ import '../lookup/isbn.dart';
 import '../lookup/online_lookup.dart';
 import '../models/item.dart';
 import 'item_form.dart';
+import 'item_status.dart';
 import 'privacy.dart';
 import 'scan_code.dart';
 
@@ -97,8 +98,9 @@ Future<AddMode?> pickAddMode(BuildContext context, Library library) {
 }
 
 /// Aggiunge un volume nel modo scelto. Restituisce il volume salvato, o
-/// null se l'utente ci ripensa.
-Future<Item?> addItem(BuildContext context, Library library, AddMode mode) async {
+/// null se l'utente ci ripensa. Con [like] un volume letto con la fotocamera
+/// parte con lo stesso stato di quello (vedi [draftFromCode]).
+Future<Item?> addItem(BuildContext context, Library library, AddMode mode, {Item? like}) async {
   switch (mode) {
     case AddMode.manual:
       return editItem(context, library, null);
@@ -107,14 +109,24 @@ Future<Item?> addItem(BuildContext context, Library library, AddMode mode) async
     case AddMode.scan:
       final code = await scanBookCode(context);
       if (code == null || !context.mounted) return null;
-      return editItem(context, library, null, draft: draftFromCode(library, code), search: code is IsbnCode);
+      return editItem(context, library, null,
+          draft: draftFromCode(library, code, like: like), search: code is IsbnCode);
   }
 }
 
 /// Il volume da completare a partire dal codice letto. Per un libro c'è
 /// solo l'ISBN (il resto arriva dai cataloghi); per una rivista si
 /// riprendono testata, editore e lingua da un numero già in biblioteca.
-Item draftFromCode(Library library, BookCode code) {
+/// Con [like] (il volume letto prima, con «Leggi un altro») il nuovo
+/// prende lo stesso stato con i suoi dettagli: così una pila di libri
+/// presi in biblioteca, ceduti o desiderati si cataloga di seguito.
+Item draftFromCode(Library library, BookCode code, {Item? like}) {
+  final draft = _draft(library, code);
+  if (like != null && like.status != ItemStatus.have) applyStatus(draft, like.status, statusDetailsOf(like));
+  return draft;
+}
+
+Item _draft(Library library, BookCode code) {
   switch (code) {
     case IsbnCode(:final isbn):
       return Item(title: '', isbn: isbn);
