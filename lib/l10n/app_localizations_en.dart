@@ -89,6 +89,91 @@ class AppLocalizationsEn extends AppLocalizations {
   String get wishlist => 'Wishlist';
 
   @override
+  String get statusHave => 'I have it';
+
+  @override
+  String get statusNotMine => 'Borrowed & read';
+
+  @override
+  String get statusGone => 'Gone';
+
+  @override
+  String get fieldStatus => 'Status';
+
+  @override
+  String get statusTitle => 'Item status';
+
+  @override
+  String get statusHaveHint => 'It\'s at home and has a place on the shelves';
+
+  @override
+  String get statusNotMineHint =>
+      'Read but not yours: borrowed from a friend or the library';
+
+  @override
+  String get statusGoneHint => 'You no longer have it: given away, sold, lost…';
+
+  @override
+  String get statusWishlistHint => 'You don\'t have it but would like to';
+
+  @override
+  String statusLeavesShelf(String place) {
+    return 'It will leave its place in $place.';
+  }
+
+  @override
+  String get statusNoPlace =>
+      '“Borrowed & read” and “Gone” items have no place on the shelves.';
+
+  @override
+  String get fieldBorrowedFrom => 'Borrowed from';
+
+  @override
+  String get borrowedFromHelper =>
+      'For example “City library” or a friend\'s name';
+
+  @override
+  String borrowedFromLine(String from) {
+    return 'Borrowed from $from';
+  }
+
+  @override
+  String get fieldGoneHow => 'How';
+
+  @override
+  String get fieldGoneOn => 'Gone on';
+
+  @override
+  String get fieldGoneTo => 'To whom';
+
+  @override
+  String get goneToHelper => 'The person, shop or charity';
+
+  @override
+  String get goneHowNotSaid => 'Not given';
+
+  @override
+  String get goneGift => 'Given away';
+
+  @override
+  String get goneSold => 'Sold';
+
+  @override
+  String get goneSwapped => 'Swapped';
+
+  @override
+  String get goneDonated => 'Donated';
+
+  @override
+  String get goneLost => 'Lost';
+
+  @override
+  String get goneNotReturned => 'Lent and never returned';
+
+  @override
+  String get goneOther => 'Other';
+
+  @override
   String volumes(int count) {
     String _temp0 = intl.Intl.pluralLogic(
       count,
@@ -203,6 +288,21 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get filterWishlist => 'Wishlist';
+
+  @override
+  String get filterRead => 'Read';
+
+  @override
+  String get filterNotMine => 'Borrowed & read';
+
+  @override
+  String get filterGone => 'Gone';
+
+  @override
+  String get scrollLeft => 'More filters on the left';
+
+  @override
+  String get scrollRight => 'More filters on the right';
 
   @override
   String addedToLibrary(String title) {
@@ -538,7 +638,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get handylibRules =>
-      '• Each row of the file becomes a book. Title, subtitle, publisher, format, pages, language, ISBN, summary and genre go into the fields with the same name.\n• Authors: HandyLib writes them as \"Last, First\", separated by \";\". Katáloga writes them as \"First Last\": \"Rossi, Anna; Bianchi, Marco\" become two authors, \"Anna Rossi\" and \"Marco Bianchi\".\n• Series and volume become a single series, with the number after a comma, for example \"Series, 12\". This way \"Duplicate\" can move on to the next volume.\n• Publication date: a full date becomes year-month-day, for example \"2019-05-02\"; a year on its own stays as it is.\n• The other dates (added, read, loans) are read in the format chosen in HandyLib, which is written in the file itself (for example month/day/year).\n• Rating: HandyLib uses decimals, Katáloga whole stars, so the rating is rounded: 4.1 becomes 4 stars, 4.5 becomes 5.\n• Tags: \"#essays #gardens\" become the tags \"essays\" and \"gardens\", without the \"#\".\n• Read: the book is marked as read if HandyLib marks it as read or it has a date when you finished reading it, which becomes the read date.\n• Position: the location (\"Location\" column) and the shelf (\"BookShelf\" column) become places in “Bookcases”, one inside the other, for example \"Study › Shelf A\"; if there is only one, it becomes a place of its own. You can then move them into the right room or piece of furniture.\n• Loans: a book you had lent is marked as lent, to the same person and with the same return date; a book you had borrowed is written in the notes.\n• Anything without a field of its own in Katáloga goes into the book\'s notes, one item per line: comments, the page you had reached, when you started reading, favourite, price, edition, contributors, Dewey classification, internal barcode.\n• Not imported: covers (the file only has links to the sites HandyLib took them from, and the photos stay on the device), links to online shops and HandyLib\'s settings. You can look for the covers afterwards with ⋮ › Find missing covers.\n• Books you already have (same ISBN, or same title and authors) are not added a second time: you can import the same file again without creating duplicates.';
+      '• Each row of the file becomes a book. Title, subtitle, publisher, format, pages, language, ISBN, summary and genre go into the fields with the same name.\n• Authors: HandyLib writes them as \"Last, First\", separated by \";\". Katáloga writes them as \"First Last\": \"Rossi, Anna; Bianchi, Marco\" become two authors, \"Anna Rossi\" and \"Marco Bianchi\".\n• Series and volume become a single series, with the number after a comma, for example \"Series, 12\". This way \"Duplicate\" can move on to the next volume.\n• Publication date: a full date becomes year-month-day, for example \"2019-05-02\"; a year on its own stays as it is.\n• The other dates (added, read, loans) are read in the format chosen in HandyLib, which is written in the file itself (for example month/day/year).\n• Rating: HandyLib uses decimals, Katáloga whole stars, so the rating is rounded: 4.1 becomes 4 stars, 4.5 becomes 5.\n• Tags: \"#essays #gardens\" become the tags \"essays\" and \"gardens\", without the \"#\".\n• Read: the book is marked as read if HandyLib marks it as read or it has a date when you finished reading it, which becomes the read date.\n• Position: the location (\"Location\" column) and the shelf (\"BookShelf\" column) become places in “Bookcases”, one inside the other, for example \"Study › Shelf A\"; if there is only one, it becomes a place of its own. You can then move them into the right room or piece of furniture.\n• Loans: a book you had lent is marked as lent, to the same person and with the same return date; a book you had borrowed is marked “Borrowed & read”, with the person\'s name in “Borrowed from”; the return date and the position it had in HandyLib go into the notes.\n• Anything without a field of its own in Katáloga goes into the book\'s notes, one item per line: comments, the page you had reached, when you started reading, favourite, price, edition, contributors, Dewey classification, internal barcode.\n• Not imported: covers (the file only has links to the sites HandyLib took them from, and the photos stay on the device), links to online shops and HandyLib\'s settings. You can look for the covers afterwards with ⋮ › Find missing covers.\n• Books you already have (same ISBN, or same title and authors) are not added a second time: you can import the same file again without creating duplicates.';
 
   @override
   String get importConfirm => 'Import';
@@ -590,8 +690,8 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
-  String handylibBorrowedFrom(String person) {
-    return 'Borrowed from $person';
+  String handylibPlace(String place) {
+    return 'Position in HandyLib: $place';
   }
 
   @override
@@ -1844,6 +1944,16 @@ class AppLocalizationsEn extends AppLocalizations {
   String get bulkMarkUnread => 'Mark as to read';
 
   @override
+  String get bulkStatus => 'Change status';
+
+  @override
+  String get bulkStatusHint => 'I have it, Borrowed & read, Gone or Wishlist';
+
+  @override
+  String get bulkStatusDetails =>
+      'What you write applies to all the chosen items. Those with a place on the shelves leave it.';
+
+  @override
   String bulkDeleteTitle(int count) {
     String _temp0 = intl.Intl.pluralLogic(
       count,
@@ -2167,35 +2277,42 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get guideItem =>
-      'Tap a book or magazine in the list to open its page (on wide screens it opens next to the list). Here you can:\n• rate it from 1 to 5 stars (tap the same star again to remove the rating);\n• mark whether you have read it, by tapping “To read” or “Read”;\n• put it on the “Wishlist”, if it\'s a book you would like to have;\n• see where it is: the room › furniture › shelf path, the position counting from the left, the drawing of the bookcase with the item highlighted and the spines on its shelf. Tap another spine to open that item;\n• change its place with “Move” (or “Set”, if it has no place yet).\n\nRating, read and wishlist are saved immediately. At the bottom of the page there are “Edit”, “Duplicate” and “Delete”.';
+      'Tap a book or magazine in the list to open its page (on wide screens it opens next to the list). Here you can:\n• rate it from 1 to 5 stars (tap the same star again to remove the rating);\n• mark whether you have read it, by tapping “To read” or “Read”;\n• change its status: “I have it”, “Borrowed & read”, “Gone” or “Wishlist” (see “Books borrowed, gone and wished for”);\n• see where it is: the room › furniture › shelf path, the position counting from the left, the drawing of the bookcase with the item highlighted and the spines on its shelf. Tap another spine to open that item;\n• change its place with “Move” (or “Set”, if it has no place yet).\n\nRating, read and status are saved immediately. At the bottom of the page there are “Edit”, “Duplicate” and “Delete”.';
 
   @override
   String get guideEditTitle => 'Editing an item';
 
   @override
   String get guideEdit =>
-      'Tap “Edit” on an item\'s page. Besides title, authors, publisher and the other details of the book, you can set:\n• “Series” and “Genre”;\n• tags, free labels like “to give away” or “signed”: type the tag and press Enter; Katáloga suggests the ones you have already used;\n• “Where it is”: tap “Choose” and go down room › furniture › shelf; if a place doesn\'t exist yet, you can create it there;\n• “Position on the shelf”, counting from the left: if you leave it empty, the item goes at the end;\n• height, thickness and spine colour (see “Spines, sizes and colours”);\n• “Lent to”: the name of the person who has borrowed the book, shown in the list and in the “On loan” filter;\n• “Purchase”: purchase price, purchase date and shop (online too), all optional. Change the currency by tapping the symbol next to the price, pick the date from the calendar; for the shop Katáloga suggests the ones you have already entered;\n• description, notes and cover: with “Add cover” you choose a picture from your device; with “Remove cover” you take it away (it goes when you press “Save”, and until then you can put it back).\n\nPress “Save” at the top to confirm, or the X to leave without saving.';
+      'Tap “Edit” on an item\'s page. Besides title, authors, publisher and the other details of the book, you can set:\n• the “Status”, just below “Book” and “Magazine”: “I have it”, “Borrowed & read” (with “Borrowed from”), “Gone” (with how, when and to whom) or “Wishlist”;\n• “Series” and “Genre”;\n• tags, free labels like “to give away” or “signed”: type the tag and press Enter; Katáloga suggests the ones you have already used;\n• “Where it is”: tap “Choose” and go down room › furniture › shelf; if a place doesn\'t exist yet, you can create it there;\n• “Position on the shelf”, counting from the left: if you leave it empty, the item goes at the end;\n• height, thickness and spine colour (see “Spines, sizes and colours”);\n• “Lent to”: the name of the person who has borrowed the book, shown in the list and in the “On loan” filter;\n• “Purchase”: purchase price, purchase date and shop (online too), all optional. Change the currency by tapping the symbol next to the price, pick the date from the calendar; for the shop Katáloga suggests the ones you have already entered;\n• description, notes and cover: with “Add cover” you choose a picture from your device; with “Remove cover” you take it away (it goes when you press “Save”, and until then you can put it back).\n\nPress “Save” at the top to confirm, or the X to leave without saving.';
 
   @override
   String get guideDuplicateTitle => 'Duplicating an item, for series';
 
   @override
   String get guideDuplicate =>
-      'To quickly add the volumes of a series or of a work in several volumes, open the page of one volume and tap “Duplicate”. A new item opens, already filled in with the shared details: title, authors, publisher, year, language, format, series, genre, tags, place, sizes, spine colour and purchase details. On the shelf it goes right after the original.\n\nIf the title or the series contains a volume number, like “vol. 3”, “no. 12” or “Book II”, or a number after a comma at the end of the series (“Classics, 12”), it moves on to the next one by itself; in a magazine the issue number moves on.\n\nISBN, subtitle, cover, pages, description, notes, rating, read, loan and, for magazines, the issue date are left empty. Type or scan the ISBN of the new volume: with online search on, title, authors and year come from the catalogue. After saving, “Duplicate again” prepares the next volume straight away.';
+      'To quickly add the volumes of a series or of a work in several volumes, open the page of one volume and tap “Duplicate”. A new item opens, already filled in with the shared details: title, authors, publisher, year, language, format, series, genre, tags, place, sizes, spine colour, purchase details and status (for example “Borrowed & read”, with “Borrowed from”). On the shelf it goes right after the original.\n\nIf the title or the series contains a volume number, like “vol. 3”, “no. 12” or “Book II”, or a number after a comma at the end of the series (“Classics, 12”), it moves on to the next one by itself; in a magazine the issue number moves on.\n\nISBN, subtitle, cover, pages, description, notes, rating, read, loan and, for magazines, the issue date are left empty. Type or scan the ISBN of the new volume: with online search on, title, authors and year come from the catalogue. After saving, “Duplicate again” prepares the next volume straight away.';
+
+  @override
+  String get guideStatusTitle => 'Books borrowed, gone and wished for';
+
+  @override
+  String get guideStatus =>
+      'Every item has a status. You choose it in the form, just below “Book” and “Magazine”, or on the item\'s page, by tapping the button with the status:\n• “I have it”: the normal status, for the items you have at home;\n• “Borrowed & read”: a book you have read but isn\'t yours, for example borrowed from the library or a friend. Choosing it also marks it as read (if you haven\'t finished it yet, tap “Read” to remove that). In “Borrowed from” you can write who or where it comes from;\n• “Gone”: an item you no longer have. You can say how it went (given away, sold, swapped, donated, lost, lent and never returned, other), when and to whom;\n• “Wishlist”: an item you don\'t have but would like.\n\n“Borrowed & read” and “Gone” items are not on the shelves: if you choose one of these for an item that had a place, it leaves it. If instead you move an item that is borrowed or gone onto a shelf, it goes back to “I have it”.\n\n“All” and the number of items also include borrowed and gone items (not the wishlist); to see only those, use the “Borrowed & read” and “Gone” filters. The “Read” filter shows everything you have read, yours, borrowed or gone: it is the catalogue of your reading.\n\nTo add a book borrowed from the library, scan its barcode as usual, then tap “Borrowed & read” in the form before saving. “Scan another” prepares the next book with the same status and the same “Borrowed from”: handy for a pile of library books. If you buy it later, change the status to “I have it” and set its place.';
 
   @override
   String get guideSearchTitle => 'Searching and filtering';
 
   @override
   String get guideSearch =>
-      'In the search box at the top of “Books”, type one or more words: Katáloga searches title, subtitle, issue number, authors, publisher, ISBN, ISSN, series, genre, tags, notes and shop, and shows the items that contain all the words. The X clears the box.\n\nBelow the search box there are the filters:\n• “All”: all items except those on the wishlist;\n• “Books” and “Magazines”;\n• “To read”: those not yet marked as read;\n• “On loan”: those lent to someone;\n• “Wishlist”: the wishlist.\n\nIf you use tags, the “Tags” button shows only the items with the tag you choose; tap the X on the tag to remove the filter. Search, filters and tags can be used together.';
+      'In the search box at the top of “Books”, type one or more words: Katáloga searches title, subtitle, issue number, authors, publisher, ISBN, ISSN, series, genre, tags, notes, shop, “Borrowed from” and “To whom”, and shows the items that contain all the words. The X clears the box.\n\nBelow the search box there are the filters, on a single row: if they don\'t all fit, an arrow appears on the edge; tap it, or drag the row sideways, to see the others.\n• “All”: all items, including those borrowed and gone, except those on the wishlist;\n• “Books” and “Magazines”: the same, only books or only magazines;\n• “To read”: those not yet marked as read, yours or borrowed;\n• “Read”: all those you have read, yours, borrowed or gone;\n• “On loan”: those lent to someone;\n• “Wishlist”: the wishlist;\n• “Borrowed & read” and “Gone”: see “Books borrowed, gone and wished for”.\n\nIf you use tags, the “Tags” button shows only the items with the tag you choose; tap the X on the tag to remove the filter. Search, filters and tags can be used together.';
 
   @override
   String get guideBulkTitle => 'Editing several items at once';
 
   @override
   String get guideBulk =>
-      'In “Books” tap “Select”, or press and hold an item, then tap the items you want. “Select all” picks all those you see in the list, so you can search or filter first. Then tap “Edit” at the bottom and choose what to do:\n• “Move to a shelf or place”: the items go at the right end, in the order you picked them;\n• “Spine colour” and “Height and thickness”;\n• “Look up sizes in the catalogues”, for books with an ISBN but no height;\n• “Purchase details”: the same shop, date or price for all of them (whatever you leave empty doesn\'t change), or “Clear the purchase details from all”;\n• “Add a tag” or “Remove a tag”;\n• “Mark as read” or “Mark as to read”;\n• “Delete”, which cannot be undone.\n\nTo stop selecting, tap the X at the top (or press Esc).';
+      'In “Books” tap “Select”, or press and hold an item, then tap the items you want. “Select all” picks all those you see in the list, so you can search or filter first. Then tap “Edit” at the bottom and choose what to do:\n• “Move to a shelf or place”: the items go at the right end, in the order you picked them;\n• “Spine colour” and “Height and thickness”;\n• “Look up sizes in the catalogues”, for books with an ISBN but no height;\n• “Purchase details”: the same shop, date or price for all of them (whatever you leave empty doesn\'t change), or “Clear the purchase details from all”;\n• “Add a tag” or “Remove a tag”;\n• “Change status”: “I have it”, “Borrowed & read”, “Gone” or “Wishlist”, for example to mark a box of books you gave away as gone;\n• “Mark as read” or “Mark as to read”;\n• “Delete”, which cannot be undone.\n\nTo stop selecting, tap the X at the top (or press Esc).';
 
   @override
   String get guidePlacesTitle =>

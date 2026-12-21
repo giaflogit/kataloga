@@ -23,6 +23,7 @@ import 'package:intl/date_symbol_data_local.dart';
 import 'package:kataloga/data/library.dart';
 import 'package:kataloga/import/handylib_importer.dart';
 import 'package:kataloga/import/old_app_importer.dart';
+import 'package:kataloga/models/item.dart';
 import 'package:sembast/sembast_memory.dart';
 
 /// Le colonne dell'esportazione CSV di HandyLib, nell'ordine in cui le scrive.
@@ -162,14 +163,16 @@ void main() {
     expect(importHandyLibCsv(csv).single.$1.addedOn, DateTime(2026, 3, 25));
   });
 
-  test('libro preso in prestito: nelle note, non tra i prestati', () {
+  test('libro preso in prestito: «Letto in prestito», non tra i prestati', () {
     final csv = [
       _header,
       _row({'Title': 'Uno', 'Transaction Type': 'Borrowed', 'Person': 'Elena', 'Due Date': '09/30/2026'}),
     ].join('\n');
     final book = importHandyLibCsv(csv).single.$1;
     expect(book.loanedTo, isNull);
-    expect(book.notes, 'Preso in prestito da Elena\nDa restituire entro il 30/09/2026');
+    expect(book.status, ItemStatus.notMine);
+    expect(book.borrowedFrom, 'Elena');
+    expect(book.notes, 'Da restituire entro il 30/09/2026');
   });
 
   test('legge anche un file Latin-1 o con BOM', () {

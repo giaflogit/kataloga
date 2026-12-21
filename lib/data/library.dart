@@ -196,10 +196,19 @@ class Library extends ChangeNotifier {
   /// I negozi già scritti nei dati di acquisto, in ordine alfabetico (per i
   /// suggerimenti nel modulo). Uno scritto con maiuscole diverse conta una
   /// volta, come lo si è scritto più spesso.
-  List<String> get purchaseStores {
+  List<String> get purchaseStores => _suggestions((i) => i.purchaseStore);
+
+  /// Da chi o da dove sono stati presi i volumi «Letti in prestito», e a chi sono
+  /// stati ceduti gli altri: i suggerimenti per i campi del modulo.
+  List<String> get borrowedFromSuggestions => _suggestions((i) => i.borrowedFrom);
+  List<String> get goneToSuggestions => _suggestions((i) => i.goneTo);
+
+  /// I valori già scritti in un campo, senza ripetizioni (maiuscole e
+  /// minuscole contano come uguali: vince la grafia più usata), in ordine.
+  List<String> _suggestions(String? Function(Item) field) {
     final counts = <String, Map<String, int>>{};
     for (final i in _items) {
-      final s = i.purchaseStore?.trim();
+      final s = field(i)?.trim();
       if (s == null || s.isEmpty) continue;
       final spellings = counts.putIfAbsent(s.toLowerCase(), () => {});
       spellings[s] = (spellings[s] ?? 0) + 1;
@@ -285,6 +294,10 @@ class Library extends ChangeNotifier {
   /// Quanti volumi ha (o ha letto) [name].
   int ownedBy(String name) => _items.where((i) => !i.wishlist && i.owners.contains(name)).length;
   int readByCount(String name) => _items.where((i) => !i.wishlist && i.readBy.contains(name)).length;
+
+  /// Quanti volumi ci sono, compresi quelli letti in prestito e ceduti:
+  /// tutti tranne la lista desideri (come il filtro «Tutti»).
+  int get volumeCount => _items.where((i) => !i.wishlist).length;
 
   // ---------------------------------------------------------------- oggetti
 
@@ -613,7 +626,9 @@ class Library extends ChangeNotifier {
 
   /// Mette [item] in [locationId] al posto [position] (da 1, contando da
   /// sinistra) e rinumera gli altri oggetti dello stesso ripiano.
+  /// Un volume «Letto in prestito» o «Ceduto» messo in un luogo torna «Ce l'ho».
   Future<void> placeItem(Item item, int? locationId, int? position) async {
+    if (locationId != null && !item.status.atHome) item.status = ItemStatus.have;
     item.locationId = locationId;
     final changed = <Item>{item};
     if (locationId == null || position == null) {
@@ -757,11 +772,13 @@ class Library extends ChangeNotifier {
   }
 
   /// Sposta più oggetti in [locationId] (null: senza posto). Su un ripiano
-  /// vanno in fondo a destra, uno dopo l'altro nell'ordine dato.
+  /// vanno in fondo a destra, uno dopo l'altro nell'ordine dato. I volumi
+  /// «Letti in prestito» o «Ceduti» messi in un luogo tornano «Ce l'ho».
   Future<void> moveAll(List<Item> items, int? locationId) async {
     final ids = {for (final i in items) i.id};
     final row = locationId == null ? <Item>[] : itemsAt(locationId).where((i) => !ids.contains(i.id)).toList();
     for (final item in items) {
+      if (locationId != null && !item.status.atHome) item.status = ItemStatus.have;
       item
         ..locationId = locationId
         ..shelfPosition = null;

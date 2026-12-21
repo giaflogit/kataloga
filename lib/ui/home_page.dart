@@ -32,41 +32,57 @@ import 'guide.dart';
 import 'import_action.dart';
 import 'item_cover.dart';
 import 'item_detail.dart';
+import 'item_status.dart';
 import 'language.dart';
 import 'legal.dart';
 import 'linked_text.dart';
 import 'people_page.dart';
 import 'privacy.dart';
+import 'scroll_row.dart';
 import 'shelves_page.dart';
 import 'sync_page.dart';
 import 'theme.dart';
 import 'view_settings.dart';
 import 'view_styles.dart';
 
+/// I filtri sotto la ricerca. «Tutti», «Libri» e «Riviste» mostrano tutti
+/// i volumi, anche letti in prestito o ceduti, tranne la lista desideri;
+/// «Letti» tutto quello che è stato letto (il catalogo delle letture).
 enum ItemFilter {
   all,
   books,
   magazines,
   toRead,
+  read,
   loaned,
-  wishlist;
+  wishlist,
+  notMine,
+  gone;
 
   String label(AppLocalizations t) => switch (this) {
     all => t.filterAll,
     books => t.filterBooks,
     magazines => t.filterMagazines,
     toRead => t.toRead,
+    read => t.filterRead,
     loaned => t.filterLoaned,
     wishlist => t.filterWishlist,
+    notMine => t.filterNotMine,
+    gone => t.filterGone,
   };
 
   bool matches(Item b) => switch (this) {
     all => !b.wishlist,
     books => !b.wishlist && b.kind == ItemKind.book,
     magazines => !b.wishlist && b.kind == ItemKind.magazine,
-    toRead => !b.read && !b.wishlist,
+    // Anche un libro preso in biblioteca può essere ancora da leggere;
+    // uno ceduto no.
+    toRead => !b.read && (b.status == ItemStatus.have || b.status == ItemStatus.notMine),
+    read => b.read && !b.wishlist,
     loaned => b.isLoaned,
     wishlist => b.wishlist,
+    notMine => b.status == ItemStatus.notMine,
+    gone => b.status == ItemStatus.gone,
   };
 }
 
@@ -84,9 +100,10 @@ extension on PersonFilter {
   };
 
   bool matches(Item b) => switch (kind) {
-    PersonFilterKind.owned => b.owners.contains(name),
-    PersonFilterKind.read => b.readBy.contains(name),
-    PersonFilterKind.notRead => !b.readBy.contains(name) && !b.wishlist,
+    PersonFilterKind.owned => b.owners.contains(name) && !b.wishlist,
+    PersonFilterKind.read => b.readBy.contains(name) && !b.wishlist,
+    PersonFilterKind.notRead =>
+      !b.readBy.contains(name) && (b.status == ItemStatus.have || b.status == ItemStatus.notMine),
   };
 }
 
@@ -301,9 +318,11 @@ class _LibraryTabState extends State<LibraryTab> {
     if (mode != null && mounted) await _addWith(mode);
   }
 
-  Future<void> _addWith(AddMode mode) async {
+  /// Con [like], il volume letto prima con «Leggi un altro»: il nuovo parte
+  /// con il suo stesso stato (per esempio una pila di libri della biblioteca).
+  Future<void> _addWith(AddMode mode, {Item? like}) async {
     ScaffoldMessenger.of(context).hideCurrentSnackBar();
-    final item = await addItem(context, library, mode);
+    final item = await addItem(context, library, mode, like: like);
     if (item == null || !mounted) return;
     setState(() => _selectedId = item.id);
     // Per catalogare una pila di libri: subito il prossimo codice.
@@ -315,7 +334,10 @@ class _LibraryTabState extends State<LibraryTab> {
             content: Text(context.l10n.addedToLibrary(item.displayTitle)),
             persist: false,
             duration: const Duration(seconds: 8),
-            action: SnackBarAction(label: context.l10n.scanAnother, onPressed: () => _addWith(AddMode.scan)),
+            action: SnackBarAction(
+              label: context.l10n.scanAnother,
+              onPressed: () => _addWith(AddMode.scan, like: item),
+            ),
           ),
         );
     }
@@ -375,7 +397,7 @@ class _LibraryTabState extends State<LibraryTab> {
                   return ListTile(
                     contentPadding: const EdgeInsets.only(left: 72, right: 24),
                     title: Text(f.label(t)),
-                    trailing: Text('${library.items.where((b) => (kind == PersonFilterKind.owned ? !b.wishlist : true) && f.matches(b)).length}'),
+                    trailing: Text('${library.items.where(f.matches).length}'),
                     selected: _person == f,
                     onTap: () => Navigator.pop(context, f),
                   );
@@ -555,7 +577,7 @@ class _LibraryTabState extends State<LibraryTab> {
               children: [
                 Expanded(
                   child: Text(
-                    t.itemsAndVersion(library.items.where((i) => !i.wishlist).length, appVersionLabelIn(t)),
+                    t.itemsAndVersion(library.volumeCount, appVersionLabelIn(t)),
                     style: text.bodyMedium?.copyWith(color: scheme.onSurfaceVariant),
                   ),
                 ),
@@ -594,74 +616,75 @@ class _LibraryTabState extends State<LibraryTab> {
             ),
           ),
         ),
-        // A capo invece che scorrevoli: con il mouse i filtri a destra
-        // restavano tagliati e non si potevano raggiungere.
-        Padding(
+        // Una riga sola che scorre: sul bordo dove ci sono altri filtri
+        // compaiono una sfumatura e una freccia, che con il mouse si clicca.
+        ScrollRow(
           padding: const EdgeInsets.fromLTRB(20, 10, 20, 6),
-          child: Wrap(
-            spacing: 0,
-            runSpacing: 8,
-            children: [
-              if (_tag != null && library.tags.containsKey(_tag))
-                Padding(
-                  padding: const EdgeInsets.only(right: 8),
-                  child: InputChip(
-                    avatar: const Icon(Icons.sell, size: 16, color: Palette.paperLight),
-                    labelStyle: const TextStyle(color: Palette.paperLight),
-                    deleteIconColor: Palette.paperLight,
-                    label: Text(_tag!),
-                    selected: true,
-                    showCheckmark: false,
-                    onPressed: _pickTag,
-                    onDeleted: () => setState(() => _tag = null),
-                    deleteButtonTooltipMessage: t.removeFilter,
-                  ),
-                )
-              else if (library.tags.isNotEmpty)
-                Padding(
-                  padding: const EdgeInsets.only(right: 8),
-                  child: ActionChip(
-                    avatar: const Icon(Icons.sell_outlined, size: 16),
-                    label: Text(t.tags),
-                    onPressed: _pickTag,
-                  ),
+          children: [
+            if (_tag != null && library.tags.containsKey(_tag))
+              Padding(
+                padding: const EdgeInsets.only(right: 8),
+                child: InputChip(
+                  avatar: const Icon(Icons.sell, size: 16, color: Palette.paperLight),
+                  labelStyle: const TextStyle(color: Palette.paperLight),
+                  deleteIconColor: Palette.paperLight,
+                  label: Text(_tag!),
+                  selected: true,
+                  showCheckmark: false,
+                  onPressed: _pickTag,
+                  onDeleted: () => setState(() => _tag = null),
+                  deleteButtonTooltipMessage: t.removeFilter,
                 ),
-              if (_person != null && library.people.contains(_person!.name))
-                Padding(
-                  padding: const EdgeInsets.only(right: 8),
-                  child: InputChip(
-                    avatar: const Icon(Icons.person, size: 16, color: Palette.paperLight),
-                    labelStyle: const TextStyle(color: Palette.paperLight),
-                    deleteIconColor: Palette.paperLight,
-                    label: Text(_person!.label(t)),
-                    selected: true,
-                    showCheckmark: false,
-                    onPressed: _pickPerson,
-                    onDeleted: () => setState(() => _person = null),
-                    deleteButtonTooltipMessage: t.removeFilter,
-                  ),
-                )
-              else if (library.shared)
-                Padding(
-                  padding: const EdgeInsets.only(right: 8),
-                  child: ActionChip(
-                    avatar: const Icon(Icons.group_outlined, size: 16),
-                    label: Text(t.filterPeople),
-                    onPressed: _pickPerson,
-                  ),
+              )
+            else if (library.tags.isNotEmpty)
+              Padding(
+                padding: const EdgeInsets.only(right: 8),
+                child: ActionChip(
+                  avatar: const Icon(Icons.sell_outlined, size: 16),
+                  label: Text(t.tags),
+                  onPressed: _pickTag,
                 ),
-              for (final f in ItemFilter.values)
-                Padding(
-                  padding: const EdgeInsets.only(right: 8),
-                  child: ChoiceChip(
+              ),
+            if (_person != null && library.people.contains(_person!.name))
+              Padding(
+                padding: const EdgeInsets.only(right: 8),
+                child: InputChip(
+                  avatar: const Icon(Icons.person, size: 16, color: Palette.paperLight),
+                  labelStyle: const TextStyle(color: Palette.paperLight),
+                  deleteIconColor: Palette.paperLight,
+                  label: Text(_person!.label(t)),
+                  selected: true,
+                  showCheckmark: false,
+                  onPressed: _pickPerson,
+                  onDeleted: () => setState(() => _person = null),
+                  deleteButtonTooltipMessage: t.removeFilter,
+                ),
+              )
+            else if (library.shared)
+              Padding(
+                padding: const EdgeInsets.only(right: 8),
+                child: ActionChip(
+                  avatar: const Icon(Icons.group_outlined, size: 16),
+                  label: Text(t.filterPeople),
+                  onPressed: _pickPerson,
+                ),
+              ),
+            for (final f in ItemFilter.values)
+              Padding(
+                padding: const EdgeInsets.only(right: 8),
+                child: Builder(
+                  builder: (chip) => ChoiceChip(
                     label: Text(f.label(t)),
                     selected: _filter == f,
                     showCheckmark: false,
-                    onSelected: (_) => setState(() => _filter = f),
+                    onSelected: (_) {
+                      setState(() => _filter = f);
+                      ScrollRow.reveal(chip);
+                    },
                   ),
                 ),
-            ],
-          ),
+              ),
+          ],
         ),
         Expanded(
           child: library.items.isEmpty
@@ -754,11 +777,13 @@ class _ItemRow extends StatelessWidget {
     final t = context.l10n;
     final text = Theme.of(context).textTheme;
     final scheme = Theme.of(context).colorScheme;
-    final where = item.isLoaned
-        ? t.lentTo(item.loanedTo!)
-        : library.pathLabel(item.locationId).isEmpty
-        ? t.noLocation
-        : library.pathLabel(item.locationId);
+    final status = statusLine(context, item);
+    final where = status ??
+        (item.isLoaned
+            ? t.lentTo(item.loanedTo!)
+            : library.pathLabel(item.locationId).isEmpty
+            ? t.noLocation
+            : library.pathLabel(item.locationId));
     final subtitle = item.isMagazine ? (item.published ?? t.magazine) : item.authorsLabel;
     final tag = item.isMagazine ? t.magazine : (item.read ? t.read : '');
     return Material(
@@ -790,7 +815,15 @@ class _ItemRow extends StatelessWidget {
                     const SizedBox(height: 2),
                     Row(
                       children: [
-                        Icon(item.isLoaned ? Icons.swap_horiz : Icons.shelves, size: 14, color: scheme.primary),
+                        Icon(
+                          status != null
+                              ? statusIcon(item.status)
+                              : item.isLoaned
+                              ? Icons.swap_horiz
+                              : Icons.shelves,
+                          size: 14,
+                          color: scheme.primary,
+                        ),
                         const SizedBox(width: 4),
                         Expanded(
                           child: Text(

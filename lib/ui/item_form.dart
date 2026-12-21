@@ -32,6 +32,7 @@ import '../models/item.dart';
 import '../models/purchase.dart';
 import 'bookcase_view.dart';
 import 'item_cover.dart';
+import 'item_status.dart';
 import 'online_consent.dart';
 import 'people_page.dart';
 import 'place_picker.dart';
@@ -63,7 +64,7 @@ Future<Item?> editItem(BuildContext context, Library library, Item? item,
 
 enum _F {
   title, subtitle, authors, publisher, isbn, published, pages, language, format, series, genre, issueNumber, issn,
-  loanedTo, description, notes, position, height, thickness, price, store,
+  loanedTo, description, notes, position, height, thickness, price, store, borrowedFrom, goneTo,
 }
 
 class ItemForm extends StatefulWidget {
@@ -116,7 +117,12 @@ class _ItemFormState extends State<ItemForm> {
   late List<String> _owners = [..._item.owners];
   late List<String> _readBy = [..._item.readBy];
   late final Map<String, DateTime> _readOn = {..._item.readOn};
+  late ItemStatus _status = _item.status;
+  late GoneHow? _goneHow = _item.goneHow;
+  late DateTime? _goneOn = _item.goneOn;
   final _storeFocus = FocusNode();
+  final _borrowedFocus = FocusNode();
+  final _goneToFocus = FocusNode();
   Uint8List? _newCover;
 
   /// L'utente ha tolto la copertina: si toglie davvero quando salva.
@@ -174,6 +180,8 @@ class _ItemFormState extends State<ItemForm> {
           _F.thickness => b.thicknessCm == null ? null : tr.cm(b.thicknessCm!),
           _F.price => b.purchasePrice == null ? null : priceInput(b.purchasePrice!, tr.localeName),
           _F.store => b.purchaseStore,
+          _F.borrowedFrom => b.borrowedFrom,
+          _F.goneTo => b.goneTo,
         };
     _c = {for (final f in _F.values) f: TextEditingController(text: text(f))};
     if (widget.copyOf != null) {
@@ -197,6 +205,8 @@ class _ItemFormState extends State<ItemForm> {
     }
     _isbnFocus.dispose();
     _storeFocus.dispose();
+    _borrowedFocus.dispose();
+    _goneToFocus.dispose();
     super.dispose();
   }
 
@@ -385,6 +395,14 @@ class _ItemFormState extends State<ItemForm> {
         ..readOn = {for (final n in _readBy) n: ?_readOn[n]}
         ..read = _readBy.isNotEmpty;
     }
+    // Per ultimo: «Letto in prestito» e «Ceduto» tolgono il posto e il prestito.
+    applyStatus(_item, _status, (
+      borrowedFrom: _v(_F.borrowedFrom),
+      goneHow: _goneHow,
+      goneOn: _goneOn,
+      goneTo: _v(_F.goneTo),
+    ));
+    if (!_status.atHome) _locationId = null;
     final library = widget.library;
     final saved = await library.save(_item, cover: _newCover, removeCover: _removeCover && _newCover == null);
     var position = int.tryParse(_v(_F.position) ?? '');
@@ -397,6 +415,58 @@ class _ItemFormState extends State<ItemForm> {
         widget.item!.shelfPosition == position;
     if (!samePlace) await library.placeItem(saved, _locationId, position);
     if (mounted) Navigator.pop(context, saved);
+  }
+
+  /// Sotto «Libro» e «Rivista»: lo stato del volume e, per «Letto in prestito» e
+  /// «Ceduto», i loro dettagli.
+  List<Widget> _statusSection(BuildContext context) {
+    final t = context.l10n;
+    final text = Theme.of(context).textTheme;
+    final scheme = Theme.of(context).colorScheme;
+    final place = widget.library.pathLabel(_locationId);
+    return [
+      Wrap(spacing: 8, runSpacing: 8, children: [
+        for (final s in ItemStatus.values)
+          ChoiceChip(
+            avatar: Icon(statusIcon(s), size: 18),
+            label: Text(s.label),
+            selected: _status == s,
+            showCheckmark: false,
+            onSelected: (_) => setState(() => _status = s),
+          ),
+      ]),
+      Padding(
+        padding: const EdgeInsets.only(top: 6, left: 4),
+        child: Text(statusHint(t, _status), style: text.bodySmall?.copyWith(color: scheme.onSurfaceVariant)),
+      ),
+      if (!_status.atHome && place.isNotEmpty)
+        Padding(
+          padding: const EdgeInsets.only(top: 2, left: 4),
+          child: Text(t.statusLeavesShelf(place), style: text.bodySmall?.copyWith(color: scheme.onSurfaceVariant)),
+        ),
+      if (_status == ItemStatus.notMine) ...[
+        const SizedBox(height: 12),
+        StoreField(
+          controller: _c[_F.borrowedFrom]!,
+          focusNode: _borrowedFocus,
+          stores: widget.library.borrowedFromSuggestions,
+          label: t.fieldBorrowedFrom,
+          helper: t.borrowedFromHelper,
+        ),
+      ],
+      if (_status == ItemStatus.gone) ...[
+        const SizedBox(height: 12),
+        GoneFields(
+          how: _goneHow,
+          on: _goneOn,
+          to: _c[_F.goneTo]!,
+          toFocus: _goneToFocus,
+          suggestions: widget.library.goneToSuggestions,
+          onHow: (h) => setState(() => _goneHow = h),
+          onDate: (d) => setState(() => _goneOn = d),
+        ),
+      ],
+    ];
   }
 
   Widget _field(_F f, String label,
@@ -475,6 +545,8 @@ class _ItemFormState extends State<ItemForm> {
             selected: {_kind},
             onSelectionChanged: (s) => setState(() => _kind = s.first),
           ),
+          const SizedBox(height: 12),
+          ..._statusSection(context),
           const SizedBox(height: 16),
           if (widget.copyOf case final original?)
             _CopyNotice(magazine ? t.copyNoticeMagazine(original.displayTitle) : t.copyNoticeBook(original.displayTitle)),
@@ -542,34 +614,37 @@ class _ItemFormState extends State<ItemForm> {
               onChanged: (t) => setState(() => _tags = t),
             ),
           ),
-          const SizedBox(height: 8),
-          Text(t.whereItIs, style: Theme.of(context).textTheme.titleMedium),
-          const SizedBox(height: 8),
-          Card(
-            margin: const EdgeInsets.only(bottom: 12),
-            child: ListTile(
-              leading: Icon(Icons.shelves, color: Theme.of(context).colorScheme.primary),
-              title: Text(_locationId == null ? t.placeNotSet : widget.library.pathLabel(_locationId)),
-              subtitle: _locationId == null ? Text(t.placeNotSetHint) : null,
-              trailing: Text(_locationId == null ? t.choose : t.change),
-              onTap: () async {
-                final picked = await pickPlace(context, widget.library, _locationId);
-                if (picked != null) setState(() => _locationId = picked.id);
-              },
-            ),
-          ),
-          if (shelfBookcase != null)
-            Padding(
-              padding: const EdgeInsets.only(bottom: 12),
-              child: BookcaseView(
-                library: widget.library,
-                bookcase: shelfBookcase,
-                highlightShelfId: _locationId,
-                maxHeight: 180,
+          // Un volume «Letto in prestito» o «Ceduto» non ha un posto negli scaffali.
+          if (_status.atHome) ...[
+            const SizedBox(height: 8),
+            Text(t.whereItIs, style: Theme.of(context).textTheme.titleMedium),
+            const SizedBox(height: 8),
+            Card(
+              margin: const EdgeInsets.only(bottom: 12),
+              child: ListTile(
+                leading: Icon(Icons.shelves, color: Theme.of(context).colorScheme.primary),
+                title: Text(_locationId == null ? t.placeNotSet : widget.library.pathLabel(_locationId)),
+                subtitle: _locationId == null ? Text(t.placeNotSetHint) : null,
+                trailing: Text(_locationId == null ? t.choose : t.change),
+                onTap: () async {
+                  final picked = await pickPlace(context, widget.library, _locationId);
+                  if (picked != null) setState(() => _locationId = picked.id);
+                },
               ),
             ),
-          if (_locationId != null)
-            _field(_F.position, t.fieldPosition, keyboard: TextInputType.number, helper: t.positionHelper),
+            if (shelfBookcase != null)
+              Padding(
+                padding: const EdgeInsets.only(bottom: 12),
+                child: BookcaseView(
+                  library: widget.library,
+                  bookcase: shelfBookcase,
+                  highlightShelfId: _locationId,
+                  maxHeight: 180,
+                ),
+              ),
+            if (_locationId != null)
+              _field(_F.position, t.fieldPosition, keyboard: TextInputType.number, helper: t.positionHelper),
+          ],
           const SizedBox(height: 8),
           Text(t.onTheShelf, style: Theme.of(context).textTheme.titleMedium),
           const SizedBox(height: 8),
@@ -637,7 +712,7 @@ class _ItemFormState extends State<ItemForm> {
               ),
           ],
           const SizedBox(height: 8),
-          _field(_F.loanedTo, t.fieldLentTo),
+          if (_status.atHome) _field(_F.loanedTo, t.fieldLentTo),
           _field(_F.description, t.fieldDescription, lines: 3),
           _field(_F.notes, t.fieldNotes, lines: 3),
           Wrap(spacing: 8, runSpacing: 8, crossAxisAlignment: WrapCrossAlignment.center, children: [

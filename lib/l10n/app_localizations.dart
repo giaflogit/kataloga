@@ -232,6 +232,162 @@ abstract class AppLocalizations {
   /// **'Lista desideri'**
   String get wishlist;
 
+  /// Stato di un volume che c'è in casa
+  ///
+  /// In it, this message translates to:
+  /// **'Ce l\'ho'**
+  String get statusHave;
+
+  /// Stato di un volume di altri, per esempio preso in biblioteca
+  ///
+  /// In it, this message translates to:
+  /// **'Letto in prestito'**
+  String get statusNotMine;
+
+  /// Stato di un volume che non si ha più: regalato, venduto, perso…
+  ///
+  /// In it, this message translates to:
+  /// **'Ceduto'**
+  String get statusGone;
+
+  /// No description provided for @fieldStatus.
+  ///
+  /// In it, this message translates to:
+  /// **'Stato'**
+  String get fieldStatus;
+
+  /// No description provided for @statusTitle.
+  ///
+  /// In it, this message translates to:
+  /// **'Stato del volume'**
+  String get statusTitle;
+
+  /// No description provided for @statusHaveHint.
+  ///
+  /// In it, this message translates to:
+  /// **'È in casa e ha un posto negli scaffali'**
+  String get statusHaveHint;
+
+  /// No description provided for @statusNotMineHint.
+  ///
+  /// In it, this message translates to:
+  /// **'Letto ma non tuo: preso in prestito da un amico o in biblioteca'**
+  String get statusNotMineHint;
+
+  /// No description provided for @statusGoneHint.
+  ///
+  /// In it, this message translates to:
+  /// **'Non ce l\'hai più: regalato, venduto, perso…'**
+  String get statusGoneHint;
+
+  /// No description provided for @statusWishlistHint.
+  ///
+  /// In it, this message translates to:
+  /// **'Non ce l\'hai ma lo vorresti'**
+  String get statusWishlistHint;
+
+  /// No description provided for @statusLeavesShelf.
+  ///
+  /// In it, this message translates to:
+  /// **'Lascerà il suo posto in {place}.'**
+  String statusLeavesShelf(String place);
+
+  /// No description provided for @statusNoPlace.
+  ///
+  /// In it, this message translates to:
+  /// **'I volumi «Letti in prestito» e «Ceduti» non hanno un posto negli scaffali.'**
+  String get statusNoPlace;
+
+  /// No description provided for @fieldBorrowedFrom.
+  ///
+  /// In it, this message translates to:
+  /// **'Preso da'**
+  String get fieldBorrowedFrom;
+
+  /// No description provided for @borrowedFromHelper.
+  ///
+  /// In it, this message translates to:
+  /// **'Per esempio «Biblioteca civica» o il nome di un amico'**
+  String get borrowedFromHelper;
+
+  /// Nell'elenco, al posto della posizione, per un volume «Non è mio»
+  ///
+  /// In it, this message translates to:
+  /// **'Preso da {from}'**
+  String borrowedFromLine(String from);
+
+  /// No description provided for @fieldGoneHow.
+  ///
+  /// In it, this message translates to:
+  /// **'Come'**
+  String get fieldGoneHow;
+
+  /// No description provided for @fieldGoneOn.
+  ///
+  /// In it, this message translates to:
+  /// **'Ceduto il'**
+  String get fieldGoneOn;
+
+  /// No description provided for @fieldGoneTo.
+  ///
+  /// In it, this message translates to:
+  /// **'A chi'**
+  String get fieldGoneTo;
+
+  /// No description provided for @goneToHelper.
+  ///
+  /// In it, this message translates to:
+  /// **'La persona, il negozio o l\'associazione'**
+  String get goneToHelper;
+
+  /// No description provided for @goneHowNotSaid.
+  ///
+  /// In it, this message translates to:
+  /// **'Non indicato'**
+  String get goneHowNotSaid;
+
+  /// No description provided for @goneGift.
+  ///
+  /// In it, this message translates to:
+  /// **'Regalato'**
+  String get goneGift;
+
+  /// No description provided for @goneSold.
+  ///
+  /// In it, this message translates to:
+  /// **'Venduto'**
+  String get goneSold;
+
+  /// No description provided for @goneSwapped.
+  ///
+  /// In it, this message translates to:
+  /// **'Scambiato'**
+  String get goneSwapped;
+
+  /// No description provided for @goneDonated.
+  ///
+  /// In it, this message translates to:
+  /// **'Donato'**
+  String get goneDonated;
+
+  /// No description provided for @goneLost.
+  ///
+  /// In it, this message translates to:
+  /// **'Perso'**
+  String get goneLost;
+
+  /// No description provided for @goneNotReturned.
+  ///
+  /// In it, this message translates to:
+  /// **'Prestato e mai restituito'**
+  String get goneNotReturned;
+
+  /// No description provided for @goneOther.
+  ///
+  /// In it, this message translates to:
+  /// **'Altro'**
+  String get goneOther;
+
   /// Libri e riviste insieme
   ///
   /// In it, this message translates to:
@@ -399,6 +555,36 @@ abstract class AppLocalizations {
   /// In it, this message translates to:
   /// **'Desideri'**
   String get filterWishlist;
+
+  /// Filtro: tutti i volumi letti, anche non propri o ceduti
+  ///
+  /// In it, this message translates to:
+  /// **'Letti'**
+  String get filterRead;
+
+  /// No description provided for @filterNotMine.
+  ///
+  /// In it, this message translates to:
+  /// **'Letti in prestito'**
+  String get filterNotMine;
+
+  /// No description provided for @filterGone.
+  ///
+  /// In it, this message translates to:
+  /// **'Ceduti'**
+  String get filterGone;
+
+  /// No description provided for @scrollLeft.
+  ///
+  /// In it, this message translates to:
+  /// **'Altri filtri a sinistra'**
+  String get scrollLeft;
+
+  /// No description provided for @scrollRight.
+  ///
+  /// In it, this message translates to:
+  /// **'Altri filtri a destra'**
+  String get scrollRight;
 
   /// No description provided for @addedToLibrary.
   ///
@@ -859,7 +1045,7 @@ abstract class AppLocalizations {
   /// Come si importa il CSV di HandyLib: nella finestra prima dell'import e nella Guida
   ///
   /// In it, this message translates to:
-  /// **'• Ogni riga del file diventa un libro. Titolo, sottotitolo, editore, formato, pagine, lingua, ISBN, trama e genere vanno nei campi con lo stesso nome.\n• Autori: HandyLib li scrive «Cognome, Nome», separati da «;». Katáloga li scrive «Nome Cognome»: «Rossi, Anna; Bianchi, Marco» diventano due autori, «Anna Rossi» e «Marco Bianchi».\n• Collana e volume diventano una sola collana, con il numero dopo la virgola, per esempio «Collana, 12». Così «Duplica» sa passare al volume successivo.\n• Data di pubblicazione: una data completa diventa anno-mese-giorno, per esempio «2019-05-02»; un anno da solo resta com\'è.\n• Le altre date (aggiunta, lettura, prestito) vengono lette nel formato scelto in HandyLib, che è scritto nel file stesso (per esempio mese/giorno/anno).\n• Valutazione: HandyLib usa i decimali, Katáloga le stelle intere, quindi il voto si arrotonda: 4,1 diventa 4 stelle, 4,5 diventa 5.\n• Etichette: «#saggistica #giardini» diventano le etichette «saggistica» e «giardini», senza il «#».\n• Letto: il libro risulta letto se in HandyLib è segnato come letto o ha una data di fine lettura, che diventa la data di lettura.\n• Posizione: il luogo (colonna «Location») e lo scaffale (colonna «BookShelf») diventano luoghi in «Librerie», uno dentro l\'altro, per esempio «Studio › Ripiano A»; se ce n\'è solo uno, diventa un luogo a sé. Poi puoi spostarli dentro la stanza o il mobile giusto.\n• Prestiti: un libro che avevi prestato risulta prestato, alla stessa persona e con la stessa data di restituzione; un libro che avevi preso in prestito lo trovi scritto nelle note.\n• Quello che in Katáloga non ha un campo apposito finisce nelle note del libro, una cosa per riga: commenti, pagina a cui eri arrivato, inizio della lettura, preferito, prezzo, edizione, collaboratori, classificazione Dewey, codice interno.\n• Non si importano le copertine (nel file ci sono solo i link ai siti da cui HandyLib le aveva prese, e le foto restano nel dispositivo), i link ai negozi online e le impostazioni di HandyLib. Le copertine puoi cercarle dopo con ⋮ › Cerca le copertine mancanti.\n• I libri che hai già (stesso ISBN, oppure stesso titolo e autori) non vengono aggiunti una seconda volta: puoi importare di nuovo lo stesso file senza creare doppioni.'**
+  /// **'• Ogni riga del file diventa un libro. Titolo, sottotitolo, editore, formato, pagine, lingua, ISBN, trama e genere vanno nei campi con lo stesso nome.\n• Autori: HandyLib li scrive «Cognome, Nome», separati da «;». Katáloga li scrive «Nome Cognome»: «Rossi, Anna; Bianchi, Marco» diventano due autori, «Anna Rossi» e «Marco Bianchi».\n• Collana e volume diventano una sola collana, con il numero dopo la virgola, per esempio «Collana, 12». Così «Duplica» sa passare al volume successivo.\n• Data di pubblicazione: una data completa diventa anno-mese-giorno, per esempio «2019-05-02»; un anno da solo resta com\'è.\n• Le altre date (aggiunta, lettura, prestito) vengono lette nel formato scelto in HandyLib, che è scritto nel file stesso (per esempio mese/giorno/anno).\n• Valutazione: HandyLib usa i decimali, Katáloga le stelle intere, quindi il voto si arrotonda: 4,1 diventa 4 stelle, 4,5 diventa 5.\n• Etichette: «#saggistica #giardini» diventano le etichette «saggistica» e «giardini», senza il «#».\n• Letto: il libro risulta letto se in HandyLib è segnato come letto o ha una data di fine lettura, che diventa la data di lettura.\n• Posizione: il luogo (colonna «Location») e lo scaffale (colonna «BookShelf») diventano luoghi in «Librerie», uno dentro l\'altro, per esempio «Studio › Ripiano A»; se ce n\'è solo uno, diventa un luogo a sé. Poi puoi spostarli dentro la stanza o il mobile giusto.\n• Prestiti: un libro che avevi prestato risulta prestato, alla stessa persona e con la stessa data di restituzione; un libro che avevi preso in prestito risulta «Letto in prestito», con il nome della persona in «Preso da»; la data di restituzione e la posizione che aveva in HandyLib vanno nelle note.\n• Quello che in Katáloga non ha un campo apposito finisce nelle note del libro, una cosa per riga: commenti, pagina a cui eri arrivato, inizio della lettura, preferito, prezzo, edizione, collaboratori, classificazione Dewey, codice interno.\n• Non si importano le copertine (nel file ci sono solo i link ai siti da cui HandyLib le aveva prese, e le foto restano nel dispositivo), i link ai negozi online e le impostazioni di HandyLib. Le copertine puoi cercarle dopo con ⋮ › Cerca le copertine mancanti.\n• I libri che hai già (stesso ISBN, oppure stesso titolo e autori) non vengono aggiunti una seconda volta: puoi importare di nuovo lo stesso file senza creare doppioni.'**
   String get handylibRules;
 
   /// No description provided for @importConfirm.
@@ -922,11 +1108,11 @@ abstract class AppLocalizations {
   /// **'Codice interno: {code}'**
   String handylibBarcode(String code);
 
-  /// Nelle note di un libro importato da HandyLib che era stato preso in prestito
+  /// Nelle note di un libro preso in prestito importato da HandyLib: il posto che aveva lì
   ///
   /// In it, this message translates to:
-  /// **'Preso in prestito da {person}'**
-  String handylibBorrowedFrom(String person);
+  /// **'Posizione in HandyLib: {place}'**
+  String handylibPlace(String place);
 
   /// No description provided for @handylibReturnBy.
   ///
@@ -2866,6 +3052,24 @@ abstract class AppLocalizations {
   /// **'Segna come da leggere'**
   String get bulkMarkUnread;
 
+  /// No description provided for @bulkStatus.
+  ///
+  /// In it, this message translates to:
+  /// **'Cambia stato'**
+  String get bulkStatus;
+
+  /// No description provided for @bulkStatusHint.
+  ///
+  /// In it, this message translates to:
+  /// **'Ce l\'ho, Letto in prestito, Ceduto o Lista desideri'**
+  String get bulkStatusHint;
+
+  /// No description provided for @bulkStatusDetails.
+  ///
+  /// In it, this message translates to:
+  /// **'Quello che scrivi vale per tutti i volumi scelti. Quelli che hanno un posto negli scaffali lo lasciano.'**
+  String get bulkStatusDetails;
+
   /// No description provided for @bulkDeleteTitle.
   ///
   /// In it, this message translates to:
@@ -3211,7 +3415,7 @@ abstract class AppLocalizations {
   /// No description provided for @guideItem.
   ///
   /// In it, this message translates to:
-  /// **'Tocca un libro o una rivista nell\'elenco per aprirne la scheda (sugli schermi larghi si apre accanto all\'elenco). Qui puoi:\n• dare un voto da 1 a 5 stelle (tocca di nuovo la stessa stella per toglierlo);\n• segnare se l\'hai letto, toccando «Da leggere» o «Letto»;\n• metterlo nella «Lista desideri», se è un libro che vorresti avere;\n• vedere dove si trova: il percorso stanza › mobile › ripiano, il posto contando da sinistra, il disegno della libreria con il volume evidenziato e i dorsi del suo ripiano. Tocca un altro dorso per aprire quel volume;\n• cambiargli posto con «Sposta» (o «Indica», se il posto non c\'è ancora).\n\nVoto, lettura e lista desideri si salvano subito. In fondo alla scheda ci sono «Modifica», «Duplica» ed «Elimina».'**
+  /// **'Tocca un libro o una rivista nell\'elenco per aprirne la scheda (sugli schermi larghi si apre accanto all\'elenco). Qui puoi:\n• dare un voto da 1 a 5 stelle (tocca di nuovo la stessa stella per toglierlo);\n• segnare se l\'hai letto, toccando «Da leggere» o «Letto»;\n• cambiarne lo stato: «Ce l\'ho», «Letto in prestito», «Ceduto» o «Lista desideri» (vedi «Libri letti in prestito, ceduti e desiderati»);\n• vedere dove si trova: il percorso stanza › mobile › ripiano, il posto contando da sinistra, il disegno della libreria con il volume evidenziato e i dorsi del suo ripiano. Tocca un altro dorso per aprire quel volume;\n• cambiargli posto con «Sposta» (o «Indica», se il posto non c\'è ancora).\n\nVoto, lettura e stato si salvano subito. In fondo alla scheda ci sono «Modifica», «Duplica» ed «Elimina».'**
   String get guideItem;
 
   /// No description provided for @guideEditTitle.
@@ -3223,7 +3427,7 @@ abstract class AppLocalizations {
   /// No description provided for @guideEdit.
   ///
   /// In it, this message translates to:
-  /// **'Tocca «Modifica» nella scheda di un volume. Oltre a titolo, autori, editore e agli altri dati del libro, puoi indicare:\n• «Collana o serie» e «Genere»;\n• i tag, cioè etichette libere come «da regalare» o «autografato»: scrivi il tag e premi Invio; Katáloga ti propone quelli che hai già usato;\n• «Dove si trova»: tocca «Scegli» e scendi stanza › mobile › ripiano; se un luogo non c\'è ancora, puoi crearlo lì;\n• «Posto sul ripiano», contando da sinistra: se lo lasci vuoto, il volume va in fondo;\n• altezza, spessore e colore del dorso (vedi «Dorsi, misure e colori»);\n• «Prestato a»: il nome di chi ha il libro in prestito, che compare nell\'elenco e nel filtro «In prestito»;\n• «Acquisto»: prezzo di acquisto, data di acquisto e negozio (anche online), tutti facoltativi. La valuta si cambia toccando il simbolo accanto al prezzo, la data si sceglie dal calendario e per il negozio Katáloga ti propone quelli che hai già scritto;\n• descrizione, note e copertina: con «Aggiungi copertina» scegli un\'immagine dal dispositivo; con «Elimina copertina» la togli (sparisce quando premi «Salva», e fino ad allora puoi rimetterla).\n\nPremi «Salva» in alto per confermare, o la X per uscire senza salvare.'**
+  /// **'Tocca «Modifica» nella scheda di un volume. Oltre a titolo, autori, editore e agli altri dati del libro, puoi indicare:\n• lo «Stato», subito sotto «Libro» e «Rivista»: «Ce l\'ho», «Letto in prestito» (con «Preso da»), «Ceduto» (con come, quando e a chi) o «Lista desideri»;\n• «Collana o serie» e «Genere»;\n• i tag, cioè etichette libere come «da regalare» o «autografato»: scrivi il tag e premi Invio; Katáloga ti propone quelli che hai già usato;\n• «Dove si trova»: tocca «Scegli» e scendi stanza › mobile › ripiano; se un luogo non c\'è ancora, puoi crearlo lì;\n• «Posto sul ripiano», contando da sinistra: se lo lasci vuoto, il volume va in fondo;\n• altezza, spessore e colore del dorso (vedi «Dorsi, misure e colori»);\n• «Prestato a»: il nome di chi ha il libro in prestito, che compare nell\'elenco e nel filtro «In prestito»;\n• «Acquisto»: prezzo di acquisto, data di acquisto e negozio (anche online), tutti facoltativi. La valuta si cambia toccando il simbolo accanto al prezzo, la data si sceglie dal calendario e per il negozio Katáloga ti propone quelli che hai già scritto;\n• descrizione, note e copertina: con «Aggiungi copertina» scegli un\'immagine dal dispositivo; con «Elimina copertina» la togli (sparisce quando premi «Salva», e fino ad allora puoi rimetterla).\n\nPremi «Salva» in alto per confermare, o la X per uscire senza salvare.'**
   String get guideEdit;
 
   /// No description provided for @guideDuplicateTitle.
@@ -3235,8 +3439,20 @@ abstract class AppLocalizations {
   /// No description provided for @guideDuplicate.
   ///
   /// In it, this message translates to:
-  /// **'Per inserire in fretta i volumi di una collana o di un\'opera in più volumi, apri la scheda di un volume e tocca «Duplica». Si apre un nuovo volume già compilato con i dati in comune: titolo, autori, editore, anno, lingua, formato, collana, genere, tag, posto, misure, colore del dorso e dati di acquisto. Sullo scaffale va subito a destra dell\'originale.\n\nSe nel titolo o nella collana c\'è un numero di volume, come «vol. 3», «n. 12» o «tomo II», o un numero in fondo alla collana dopo una virgola («Classici, 12»), passa da solo al successivo; in una rivista passa al successivo il numero.\n\nRestano vuoti ISBN, sottotitolo, copertina, pagine, descrizione, note, voto, lettura, prestito e, per le riviste, la data di uscita. Scrivi o leggi l\'ISBN del nuovo volume: con la ricerca online accesa, titolo, autori e anno arrivano dal catalogo. Dopo il salvataggio, «Duplica ancora» prepara subito il volume successivo.'**
+  /// **'Per inserire in fretta i volumi di una collana o di un\'opera in più volumi, apri la scheda di un volume e tocca «Duplica». Si apre un nuovo volume già compilato con i dati in comune: titolo, autori, editore, anno, lingua, formato, collana, genere, tag, posto, misure, colore del dorso, dati di acquisto e stato (per esempio «Letto in prestito», con «Preso da»). Sullo scaffale va subito a destra dell\'originale.\n\nSe nel titolo o nella collana c\'è un numero di volume, come «vol. 3», «n. 12» o «tomo II», o un numero in fondo alla collana dopo una virgola («Classici, 12»), passa da solo al successivo; in una rivista passa al successivo il numero.\n\nRestano vuoti ISBN, sottotitolo, copertina, pagine, descrizione, note, voto, lettura, prestito e, per le riviste, la data di uscita. Scrivi o leggi l\'ISBN del nuovo volume: con la ricerca online accesa, titolo, autori e anno arrivano dal catalogo. Dopo il salvataggio, «Duplica ancora» prepara subito il volume successivo.'**
   String get guideDuplicate;
+
+  /// No description provided for @guideStatusTitle.
+  ///
+  /// In it, this message translates to:
+  /// **'Libri letti in prestito, ceduti e desiderati'**
+  String get guideStatusTitle;
+
+  /// No description provided for @guideStatus.
+  ///
+  /// In it, this message translates to:
+  /// **'Ogni volume ha uno stato. Lo scegli nel modulo, subito sotto «Libro» e «Rivista», oppure nella scheda del volume, toccando il pulsante con lo stato:\n• «Ce l\'ho»: lo stato normale, per i volumi che hai in casa;\n• «Letto in prestito»: un libro che hai letto ma non è tuo, per esempio preso in biblioteca o da un amico. Sceglierlo lo segna anche come letto (se non l\'hai ancora finito, tocca «Letto» per toglierlo). In «Preso da» puoi scrivere da chi o da dove viene;\n• «Ceduto»: un volume che non hai più. Puoi indicare come se n\'è andato (regalato, venduto, scambiato, donato, perso, prestato e mai restituito, altro), quando e a chi;\n• «Lista desideri»: un volume che non hai ma che vorresti.\n\nI volumi «Letti in prestito» e «Ceduti» non stanno negli scaffali: se ne scegli uno che aveva un posto, lo lascia. Se invece sposti su un ripiano un volume letto in prestito o ceduto, torna «Ce l\'ho».\n\n«Tutti» e il numero dei volumi comprendono anche i volumi letti in prestito e ceduti (non la lista desideri); per vedere solo quelli usa i filtri «Letti in prestito» e «Ceduti». Il filtro «Letti» mostra tutto quello che hai letto, tuo, preso in prestito o ceduto: è il catalogo delle tue letture.\n\nPer aggiungere un libro preso in biblioteca, leggi il codice a barre come per gli altri, poi nel modulo tocca «Letto in prestito» prima di salvare. «Leggi un altro» prepara il libro successivo con lo stesso stato e lo stesso «Preso da»: comodo per una pila di libri della biblioteca. Se dopo lo compri, cambia lo stato in «Ce l\'ho» e indica il posto.'**
+  String get guideStatus;
 
   /// No description provided for @guideSearchTitle.
   ///
@@ -3247,7 +3463,7 @@ abstract class AppLocalizations {
   /// No description provided for @guideSearch.
   ///
   /// In it, this message translates to:
-  /// **'Nella casella di ricerca, in cima a «Libri», scrivi una o più parole: Katáloga cerca in titolo, sottotitolo, numero, autori, editore, ISBN, ISSN, collana, genere, tag, note e negozio, e mostra i volumi che contengono tutte le parole. La X svuota la casella.\n\nSotto la ricerca ci sono i filtri:\n• «Tutti»: tutti i volumi, tranne quelli della lista desideri;\n• «Libri» e «Riviste»;\n• «Da leggere»: quelli non ancora segnati come letti;\n• «In prestito»: quelli prestati a qualcuno;\n• «Desideri»: la lista desideri.\n\nSe usi i tag, il pulsante «Tag» mostra solo i volumi con il tag che scegli; tocca la X sul tag per togliere il filtro. Ricerca, filtri e tag si possono usare insieme.'**
+  /// **'Nella casella di ricerca, in cima a «Libri», scrivi una o più parole: Katáloga cerca in titolo, sottotitolo, numero, autori, editore, ISBN, ISSN, collana, genere, tag, note, negozio, «Preso da» e «A chi», e mostra i volumi che contengono tutte le parole. La X svuota la casella.\n\nSotto la ricerca ci sono i filtri, su una riga sola: se non ci stanno tutti, sul bordo compare una freccia; toccala, o trascina la riga di lato, per vedere gli altri.\n• «Tutti»: tutti i volumi, compresi quelli letti in prestito e ceduti, tranne quelli della lista desideri;\n• «Libri» e «Riviste»: lo stesso, solo libri o solo riviste;\n• «Da leggere»: quelli non ancora segnati come letti, tuoi o presi in prestito;\n• «Letti»: tutti quelli che hai letto, tuoi, presi in prestito o ceduti;\n• «In prestito»: quelli prestati a qualcuno;\n• «Desideri»: la lista desideri;\n• «Letti in prestito» e «Ceduti»: vedi «Libri letti in prestito, ceduti e desiderati».\n\nSe usi i tag, il pulsante «Tag» mostra solo i volumi con il tag che scegli; tocca la X sul tag per togliere il filtro. Ricerca, filtri e tag si possono usare insieme.'**
   String get guideSearch;
 
   /// No description provided for @guideBulkTitle.
@@ -3259,7 +3475,7 @@ abstract class AppLocalizations {
   /// No description provided for @guideBulk.
   ///
   /// In it, this message translates to:
-  /// **'In «Libri» tocca «Seleziona», oppure tieni premuto un volume, e tocca i volumi da scegliere. «Seleziona tutti» sceglie tutti quelli che vedi nell\'elenco: puoi prima cercare o filtrare. Poi tocca «Modifica» in basso e scegli cosa fare:\n• «Sposta in un ripiano o luogo»: i volumi vanno in fondo a destra, nell\'ordine in cui li hai scelti;\n• «Colore del dorso» e «Altezza e spessore»;\n• «Cerca le misure nei cataloghi», per i libri con ISBN di cui manca l\'altezza;\n• «Dati di acquisto»: lo stesso negozio, la stessa data o lo stesso prezzo per tutti (quello che lasci vuoto non cambia), oppure «Cancella i dati di acquisto da tutti»;\n• «Aggiungi un tag» o «Togli un tag»;\n• «Segna come letti» o «Segna come da leggere»;\n• «Elimina», che non si può annullare.\n\nPer uscire dalla selezione tocca la X in alto (o premi Esc).'**
+  /// **'In «Libri» tocca «Seleziona», oppure tieni premuto un volume, e tocca i volumi da scegliere. «Seleziona tutti» sceglie tutti quelli che vedi nell\'elenco: puoi prima cercare o filtrare. Poi tocca «Modifica» in basso e scegli cosa fare:\n• «Sposta in un ripiano o luogo»: i volumi vanno in fondo a destra, nell\'ordine in cui li hai scelti;\n• «Colore del dorso» e «Altezza e spessore»;\n• «Cerca le misure nei cataloghi», per i libri con ISBN di cui manca l\'altezza;\n• «Dati di acquisto»: lo stesso negozio, la stessa data o lo stesso prezzo per tutti (quello che lasci vuoto non cambia), oppure «Cancella i dati di acquisto da tutti»;\n• «Aggiungi un tag» o «Togli un tag»;\n• «Cambia stato»: «Ce l\'ho», «Letto in prestito», «Ceduto» o «Lista desideri», per esempio per segnare come ceduta una scatola di libri regalati;\n• «Segna come letti» o «Segna come da leggere»;\n• «Elimina», che non si può annullare.\n\nPer uscire dalla selezione tocca la X in alto (o premi Esc).'**
   String get guideBulk;
 
   /// No description provided for @guidePlacesTitle.

@@ -27,10 +27,11 @@ import '../models/purchase.dart';
 import 'online_consent.dart';
 import 'people_page.dart';
 import 'place_picker.dart';
+import 'item_status.dart';
 import 'purchase_fields.dart';
 import 'spine_style.dart';
 
-enum _Action { move, color, size, lookup, purchase, owners, readBy, addTag, removeTag, read, unread, delete }
+enum _Action { move, color, size, lookup, purchase, owners, readBy, addTag, removeTag, status, read, unread, delete }
 
 /// Le modifiche che si possono fare in un colpo solo su più volumi scelti
 /// nella Biblioteca. Restituisce il messaggio da mostrare quando qualcosa è
@@ -71,6 +72,7 @@ Future<String?> bulkEdit(BuildContext context, Library library, List<Item> items
               ],
               tile(_Action.addTag, Icons.sell_outlined, t.bulkAddTag),
               if (hasTags) tile(_Action.removeTag, Icons.label_off_outlined, t.bulkRemoveTag),
+              tile(_Action.status, Icons.local_library_outlined, t.bulkStatus, subtitle: t.bulkStatusHint),
               // Con i lettori «Letto» si segna per persona (sopra).
               if (!library.shared) ...[
                 tile(_Action.read, Icons.done_all, t.bulkMarkRead),
@@ -219,6 +221,16 @@ Future<String?> bulkEdit(BuildContext context, Library library, List<Item> items
       );
       if (tag == null) return null;
       return saveAll((i) => i.tags = [...i.tags]..remove(tag));
+    case _Action.status:
+      final status = await pickStatus(context);
+      if (status == null || !context.mounted) return null;
+      StatusDetails details = (borrowedFrom: null, goneHow: null, goneOn: null, goneTo: null);
+      if (!status.atHome) {
+        final asked = await askStatusDetails(context, library, status, bulk: true);
+        if (asked == null) return null;
+        details = asked;
+      }
+      return saveAll((i) => applyStatus(i, status, details));
     case _Action.read:
       return saveAll((i) => i.read = true);
     case _Action.unread:
