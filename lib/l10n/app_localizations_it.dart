@@ -219,6 +219,31 @@ class AppLocalizationsIt extends AppLocalizations {
   String get requiredField => 'Campo obbligatorio';
 
   @override
+  String get titleStillSearching =>
+      'Sto ancora cercando i dati: aspetta, oppure scrivi tu il titolo';
+
+  @override
+  String get unsavedTitle => 'Non hai ancora salvato';
+
+  @override
+  String get unsavedNew =>
+      'Se esci adesso, questo volume non entra in biblioteca.';
+
+  @override
+  String get unsavedChanges => 'Se esci adesso, le modifiche vanno perse.';
+
+  @override
+  String get leaveWithoutSaving => 'Esci senza salvare';
+
+  @override
+  String get keepEditing => 'Torna alla scheda';
+
+  @override
+  String saveFailed(String error) {
+    return 'Salvataggio non riuscito: $error';
+  }
+
+  @override
   String rangeError(String min, String max) {
     return 'Da $min a $max';
   }
