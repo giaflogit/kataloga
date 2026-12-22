@@ -129,6 +129,9 @@ class _ItemFormState extends State<ItemForm> {
   bool _removeCover = false;
   bool _saving = false;
 
+  /// Si è premuto «Salva» con un campo da correggere: il modulo lo segnala.
+  bool _corrections = false;
+
   /// Ricerca nei cataloghi online: in corso, ultimo ISBN cercato e risultato.
   bool _searching = false;
   String? _searchedIsbn;
@@ -137,7 +140,58 @@ class _ItemFormState extends State<ItemForm> {
   final _isbnFocus = FocusNode();
   String? _isbnError;
 
+  /// Il contenuto del modulo appena aperto (vedi [_contents]).
+  late final String _opened = _contents();
+
   bool get _isNew => widget.item == null;
+
+  /// Tutto quello che c'è nel modulo, per accorgersi se è cambiato qualcosa.
+  String _contents() => [
+        for (final f in _F.values) _c[f]!.text.trim(),
+        _kind,
+        _status,
+        _locationId,
+        _tags,
+        _spineColor,
+        _currency,
+        _purchaseDate,
+        _owners,
+        _readBy,
+        _readOn,
+        _goneHow,
+        _goneOn,
+        _newCover?.length,
+        _removeCover,
+      ].join('\u0000');
+
+  /// Uscendo adesso si perderebbe qualcosa: un campo compilato (dall'utente o
+  /// dai cataloghi) o un codice appena letto con la fotocamera.
+  bool get _unsaved => widget.draft != null || _contents() != _opened;
+
+  /// La X, il tasto Indietro o un clic fuori dalla finestra: se c'è qualcosa
+  /// di non salvato si chiede prima che cosa fare, altrimenti si esce.
+  Future<void> _leave() async {
+    if (_saving || !_unsaved) return Navigator.pop(context);
+    final t = context.l10n;
+    final save = await showDialog<bool>(
+      context: context,
+      builder: (context) => AlertDialog(
+        title: Text(t.unsavedTitle),
+        content: Text(_isNew ? t.unsavedNew : t.unsavedChanges),
+        actions: [
+          TextButton(onPressed: () => Navigator.pop(context, false), child: Text(t.leaveWithoutSaving)),
+          TextButton(onPressed: () => Navigator.pop(context), child: Text(t.keepEditing)),
+          FilledButton(onPressed: () => Navigator.pop(context, true), child: Text(t.save)),
+        ],
+      ),
+    );
+    if (save == null || !mounted) return;
+    if (save) {
+      await _save();
+    } else {
+      Navigator.pop(context);
+    }
+  }
 
   /// La copia di [original]: sullo stesso ripiano, subito alla sua destra,
   /// e con il dorso dello stesso colore.
@@ -252,6 +306,9 @@ class _ItemFormState extends State<ItemForm> {
       _result = result;
       _filled = _apply(result);
     });
+    // Se si era premuto «Salva» durante la ricerca: il titolo trovato non è
+    // più un campo da compilare, e quello non trovato va scritto a mano.
+    if (_corrections) _formKey.currentState?.validate();
     if (!_isNew && result.disabled) {
       _snack(context.l10n.onlineLookupOffNotice);
     } else if (!_isNew && result.found) {
@@ -359,8 +416,30 @@ class _ItemFormState extends State<ItemForm> {
   }
 
   Future<void> _save() async {
-    if (!_formKey.currentState!.validate()) return;
+    final wrong = _formKey.currentState!.validateGranularly();
+    _corrections = wrong.isNotEmpty;
+    if (_corrections) {
+      // Il campo da correggere può essere fuori dallo schermo: ci si va.
+      double top(FormFieldState<Object?> f) => (f.context.findRenderObject()! as RenderBox).localToGlobal(Offset.zero).dy;
+      final first = wrong.reduce((a, b) => top(b) < top(a) ? b : a);
+      await Scrollable.ensureVisible(first.context, alignment: 0.2, duration: const Duration(milliseconds: 250));
+      return;
+    }
     setState(() => _saving = true);
+    try {
+      final saved = await _store();
+      if (mounted) Navigator.pop(context, saved);
+    } catch (e) {
+      // Il modulo resta aperto con quello che c'è scritto: si può riprovare.
+      debugPrint('Volume non salvato: $e');
+      if (!mounted) return;
+      setState(() => _saving = false);
+      _snack(context.l10n.saveFailed('$e'));
+    }
+  }
+
+  /// Mette nel volume quello che c'è nel modulo e lo salva in biblioteca.
+  Future<Item> _store() async {
     final magazine = _kind == ItemKind.magazine;
     _item
       ..kind = _kind
@@ -414,7 +493,7 @@ class _ItemFormState extends State<ItemForm> {
         widget.item!.locationId == _locationId &&
         widget.item!.shelfPosition == position;
     if (!samePlace) await library.placeItem(saved, _locationId, position);
-    if (mounted) Navigator.pop(context, saved);
+    return saved;
   }
 
   /// Sotto «Libro» e «Rivista»: lo stato del volume e, per «Letto in prestito» e
@@ -494,7 +573,13 @@ class _ItemFormState extends State<ItemForm> {
         maxLines: lines == 1 ? 1 : null,
         keyboardType: keyboard,
         textInputAction: lines == 1 ? TextInputAction.next : TextInputAction.newline,
-        validator: required ? (v) => (v ?? '').trim().isEmpty ? context.l10n.requiredField : null : validator,
+        validator: required
+            ? (v) => (v ?? '').trim().isNotEmpty
+                ? null
+                : _searching
+                    ? context.l10n.titleStillSearching
+                    : context.l10n.requiredField
+            : validator,
       ),
     );
   }
@@ -514,6 +599,17 @@ class _ItemFormState extends State<ItemForm> {
 
   @override
   Widget build(BuildContext context) {
+    _opened; // Si ricorda com'è il modulo la prima volta che si disegna.
+    return PopScope(
+      canPop: false,
+      onPopInvokedWithResult: (didPop, _) {
+        if (!didPop) _leave();
+      },
+      child: _page(context),
+    );
+  }
+
+  Widget _page(BuildContext context) {
     final t = context.l10n;
     final magazine = _kind == ItemKind.magazine;
     final shelf = widget.library.location(_locationId);
@@ -521,7 +617,7 @@ class _ItemFormState extends State<ItemForm> {
     final shelfBookcase = shelf != null && shelf.isBookcaseShelf && parent != null && parent.isBookcase ? parent : null;
     return Scaffold(
       appBar: AppBar(
-        leading: IconButton(icon: const Icon(Icons.close), tooltip: t.cancel, onPressed: () => Navigator.pop(context)),
+        leading: IconButton(icon: const Icon(Icons.close), tooltip: t.cancel, onPressed: _leave),
         title: Text(switch ((widget.item == null, magazine)) {
           (true, true) => t.newMagazine,
           (true, false) => t.newBook,
@@ -537,7 +633,9 @@ class _ItemFormState extends State<ItemForm> {
       ),
       body: Form(
         key: _formKey,
-        child: ListView(padding: const EdgeInsets.all(16), children: [
+        // Tutti i campi insieme, non una ListView: quella toglie i campi fuori
+        // dallo schermo, e un errore in uno di quelli non si vedrebbe.
+        child: SingleChildScrollView(padding: const EdgeInsets.all(16), child: Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
           SegmentedButton<ItemKind>(
             segments: [
               for (final k in ItemKind.values) ButtonSegment(value: k, label: Text(k.label)),
@@ -752,7 +850,7 @@ class _ItemFormState extends State<ItemForm> {
               padding: const EdgeInsets.only(top: 8),
               child: Text(t.coverDeletedOnSave, style: Theme.of(context).textTheme.bodySmall),
             ),
-        ]),
+        ])),
       ),
     );
   }

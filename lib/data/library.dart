@@ -675,9 +675,14 @@ class Library extends ChangeNotifier {
   /// senza (nelle prove) i dorsi usano i colori di riserva.
   Future<int?> Function(Uint8List cover)? coverColorOf;
 
+  /// Quanto si aspetta il colore di una copertina: di solito bastano pochi
+  /// millesimi di secondo, e un volume non deve restare non salvato perché il
+  /// dispositivo tarda a leggere l'immagine.
+  static const _colorTimeout = Duration(seconds: 2);
+
   Future<int?> _colorOf(Uint8List cover) async {
     try {
-      return await coverColorOf?.call(cover);
+      return await coverColorOf?.call(cover).timeout(_colorTimeout);
     } catch (e) {
       debugPrint('Colore della copertina non ricavato: $e');
       return null;

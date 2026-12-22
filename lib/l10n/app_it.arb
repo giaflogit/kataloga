@@ -141,6 +141,20 @@
     }
   },
   "requiredField": "Campo obbligatorio",
+  "titleStillSearching": "Sto ancora cercando i dati: aspetta, oppure scrivi tu il titolo",
+  "unsavedTitle": "Non hai ancora salvato",
+  "unsavedNew": "Se esci adesso, questo volume non entra in biblioteca.",
+  "unsavedChanges": "Se esci adesso, le modifiche vanno perse.",
+  "leaveWithoutSaving": "Esci senza salvare",
+  "keepEditing": "Torna alla scheda",
+  "saveFailed": "Salvataggio non riuscito: {error}",
+  "@saveFailed": {
+    "placeholders": {
+      "error": {
+        "type": "String"
+      }
+    }
+  },
   "rangeError": "Da {min} a {max}",
   "@rangeError": {
     "placeholders": {

@@ -219,6 +219,31 @@ class AppLocalizationsEn extends AppLocalizations {
   String get requiredField => 'Required field';
 
   @override
+  String get titleStillSearching =>
+      'Still looking up the details: wait, or type the title yourself';
+
+  @override
+  String get unsavedTitle => 'Not saved yet';
+
+  @override
+  String get unsavedNew =>
+      'If you leave now, this volume won\'t be added to your library.';
+
+  @override
+  String get unsavedChanges => 'If you leave now, your changes will be lost.';
+
+  @override
+  String get leaveWithoutSaving => 'Leave without saving';
+
+  @override
+  String get keepEditing => 'Keep editing';
+
+  @override
+  String saveFailed(String error) {
+    return 'Couldn\'t save: $error';
+  }
+
+  @override
   String rangeError(String min, String max) {
     return 'From $min to $max';
   }

@@ -430,6 +430,48 @@ abstract class AppLocalizations {
   /// **'Campo obbligatorio'**
   String get requiredField;
 
+  /// No description provided for @titleStillSearching.
+  ///
+  /// In it, this message translates to:
+  /// **'Sto ancora cercando i dati: aspetta, oppure scrivi tu il titolo'**
+  String get titleStillSearching;
+
+  /// No description provided for @unsavedTitle.
+  ///
+  /// In it, this message translates to:
+  /// **'Non hai ancora salvato'**
+  String get unsavedTitle;
+
+  /// No description provided for @unsavedNew.
+  ///
+  /// In it, this message translates to:
+  /// **'Se esci adesso, questo volume non entra in biblioteca.'**
+  String get unsavedNew;
+
+  /// No description provided for @unsavedChanges.
+  ///
+  /// In it, this message translates to:
+  /// **'Se esci adesso, le modifiche vanno perse.'**
+  String get unsavedChanges;
+
+  /// No description provided for @leaveWithoutSaving.
+  ///
+  /// In it, this message translates to:
+  /// **'Esci senza salvare'**
+  String get leaveWithoutSaving;
+
+  /// No description provided for @keepEditing.
+  ///
+  /// In it, this message translates to:
+  /// **'Torna alla scheda'**
+  String get keepEditing;
+
+  /// No description provided for @saveFailed.
+  ///
+  /// In it, this message translates to:
+  /// **'Salvataggio non riuscito: {error}'**
+  String saveFailed(String error);
+
   /// No description provided for @rangeError.
   ///
   /// In it, this message translates to:
