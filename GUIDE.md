@@ -167,18 +167,23 @@ Nella sezione «Librerie» si scende di livello: stanza › mobile › ripiano. 
 
 In cima a «Librerie», e dentro ogni stanza, scegli come vedere i luoghi: «Elenco», oppure «Tutta la casa» («Tutta la stanza» dentro una stanza), con i mobili di ogni stanza disegnati uno accanto all'altro, tutti alla stessa scala. Tocca un ripiano per vederlo da vicino, o il nome di un mobile per aprirlo. La scelta resta salvata su questo dispositivo.
 
-Quando aggiungi un mobile, scegli che cos'è:
+Quando aggiungi un mobile, scegli che cos'è toccando il suo disegno:
 - «Libreria»: un mobile con colonne e ripiani; indica quante colonne e quanti ripiani ha, e le misure di massima;
 - «Mensole»: mensole appese a una parete, senza un mobile intorno;
-- «Altro»: una scatola, un armadio o un altro luogo, senza disegno.
+- «Scaffale», «Scrivania», «Comodino», «Armadio», «Credenza», «Vetrinetta», «Cassettiera», «Baule» e «Portariviste»: ognuno ha la sua forma; indica le misure di massima e quanti ripiani, vani, cassetti o tasche ha;
+- «Altro»: una scatola o un altro luogo, senza disegno.
 
-Il nome puoi scriverlo o toccarne uno pronto (Soggiorno, Studio, Libreria, Scrivania…); se c'è già un luogo con quel nome, Katáloga aggiunge un numero. Per una libreria o delle mensole il nome è già scritto («Libreria», «Libreria 2», «Mensole»…): puoi tenerlo e andare avanti, oppure scriverci sopra.
+In questi mobili i volumi stanno dove li metti davvero: sul piano della scrivania o del comodino, in un vano, dentro il baule o in un cassetto, che nel disegno si apre quando contiene qualcosa. In un portariviste le riviste si vedono di fronte, con la copertina.
 
-Per librerie e mensole si apre subito la schermata delle misure: per ogni ripiano la larghezza, l'altezza libera sopra il piano e la posizione (da sinistra o da destra, e da terra), in centimetri. Il ripiano su cui stai scrivendo è evidenziato nel disegno. Puoi aggiungere o togliere ripiani e, per una libreria ad angolo, «Aggiungi un lato ad angolo». Le misure si cambiano quando vuoi con «Misure e posizione dei ripiani».
+Un mobile che hai già può cambiare forma: aprilo e tocca «Tipo di mobile», sotto il disegno o nel menu ⋮ accanto al nome, scegli che mobile è e tocca «Disegna così». I volumi restano: dall'alto in basso, i ripiani di prima diventano le parti del nuovo disegno. Da lì si cambia anche quanti cassetti, ripiani o tasche ha.
 
-I ripiani hanno un nome automatico: «Ripiano 1», «Ripiano 2»… dall'alto in basso, e «Mensola 1», «Mensola 2»… per le mensole a parete. Nella stessa schermata delle misure puoi dare a ogni ripiano un nome tuo, tutti insieme, nel campo «Nome (facoltativo)»; se lo lasci vuoto resta quello automatico.
+Il nome puoi scriverlo o toccarne uno pronto (Soggiorno, Studio, Camera da letto…); se c'è già un luogo con quel nome, Katáloga aggiunge un numero. Per un mobile disegnato il nome è già scritto («Libreria», «Scrivania», «Scrivania 2»…): puoi tenerlo e andare avanti, oppure scriverci sopra.
 
-Per cambiare il nome di un luogo tocca il nome in cima alla pagina, o la matita accanto. Il menu ⋮ accanto al nome serve anche a cambiarne le misure (o a disegnarlo come libreria, se è un «Altro»), a sceglierne i colori e a eliminarlo. Eliminando un luogo si eliminano anche quelli che contiene; i volumi che c'erano passano al luogo di sopra, o restano senza posizione se elimini una stanza. Il percorso sotto il titolo ti riporta ai livelli di sopra.
+Per librerie e mensole si apre subito la schermata delle misure: per ogni ripiano la larghezza, l'altezza libera sopra il piano e la posizione (da sinistra o da destra, e da terra), in centimetri. Il ripiano su cui stai scrivendo è evidenziato nel disegno. Puoi aggiungere o togliere ripiani e, per una libreria ad angolo, «Aggiungi un lato ad angolo». Le misure si cambiano quando vuoi con «Misure e posizione dei ripiani»; per gli altri mobili il pulsante si chiama «Misure del mobile» e, cambiando larghezza e altezza, le parti si adattano.
+
+I ripiani hanno un nome automatico: «Ripiano 1», «Ripiano 2»… dall'alto in basso, «Mensola 1», «Mensola 2»… per le mensole a parete, e «Sul piano», «Cassetto 1», «Vano 1» o «Tasca 1» negli altri mobili. Nella stessa schermata delle misure puoi dare a ogni ripiano un nome tuo, tutti insieme, nel campo «Nome (facoltativo)»; se lo lasci vuoto resta quello automatico.
+
+Per cambiare il nome di un luogo tocca il nome in cima alla pagina, o la matita accanto. Il menu ⋮ accanto al nome serve anche a cambiarne le misure (o a disegnarlo, se è un «Altro»), a sceglierne i colori e a eliminarlo. Eliminando un luogo si eliminano anche quelli che contiene; i volumi che c'erano passano al luogo di sopra, o restano senza posizione se elimini una stanza. Il percorso sotto il titolo ti riporta ai livelli di sopra.
 
 ### La libreria disegnata e il ripiano da vicino
 
@@ -438,18 +443,23 @@ In the “Bookcases” section you go down level by level: room › furniture �
 
 At the top of “Bookcases”, and inside each room, choose how to see your places: “List”, or “Whole house” (“Whole room” inside a room), with the furniture of each room drawn side by side, all to the same scale. Tap a shelf to see it up close, or the name of a piece of furniture to open it. Your choice is saved on this device.
 
-When you add a piece of furniture, choose what it is:
+When you add a piece of furniture, choose what it is by tapping its drawing:
 - “Bookcase”: a piece of furniture with columns and shelves; set how many columns and shelves it has, and its rough measurements;
 - “Wall shelves”: shelves hung on a wall, with no furniture around them;
-- “Other”: a box, a wardrobe or another place, with no drawing.
+- “Shelving unit”, “Desk”, “Bedside table”, “Wardrobe”, “Sideboard”, “Display cabinet”, “Chest of drawers”, “Trunk” and “Magazine rack”: each has its own shape; set its rough measurements and how many shelves, compartments, drawers or pockets it has;
+- “Other”: a box or another place, with no drawing.
 
-You can type the name or tap a ready-made one (Living room, Study, Bookcase, Desk…); if there is already a place with that name, Katáloga adds a number. For a bookcase or wall shelves the name is already filled in (“Bookcase”, “Bookcase 2”, “Wall shelves”…): you can keep it and go on, or type over it.
+In this furniture your items are where you really keep them: on top of the desk or the bedside table, in a compartment, inside the trunk or in a drawer, which opens in the drawing when there is something in it. In a magazine rack you see the magazines from the front, with their covers.
 
-For bookcases and wall shelves the measurements screen opens straight away: for each shelf its width, the clear height above it and its position (from the left or from the right, and from the floor), in centimetres. The shelf you are typing in is highlighted in the drawing. You can add or remove shelves and, for a corner bookcase, “Add a corner side”. You can change the measurements whenever you like with “Shelf measurements and positions”.
+A piece of furniture you already have can change shape: open it and tap “Type of furniture”, under the drawing or in the ⋮ menu next to the name, choose what it is and tap “Draw it like this”. Your items stay: from top to bottom, the previous shelves become the parts of the new drawing. That is also where you change how many drawers, shelves or pockets it has.
 
-Shelves get a name automatically: “Shelf 1”, “Shelf 2”… from top to bottom. In the same measurements screen you can give each shelf a name of your own, all at once, in the “Name (optional)” field; if you leave it empty the automatic name stays.
+You can type the name or tap a ready-made one (Living room, Study, Bedroom…); if there is already a place with that name, Katáloga adds a number. For furniture with a drawing the name is already filled in (“Bookcase”, “Desk”, “Desk 2”…): you can keep it and go on, or type over it.
 
-To change a place's name tap the name at the top of the page, or the pencil next to it. The ⋮ menu next to the name also lets you change its measurements (or draw it as a bookcase, if it's an “Other”), choose its colours and delete it. Deleting a place also deletes the places inside it; the items that were there move to the place above, or are left without a place if you delete a room. The path under the title takes you back to the levels above.
+For bookcases and wall shelves the measurements screen opens straight away: for each shelf its width, the clear height above it and its position (from the left or from the right, and from the floor), in centimetres. The shelf you are typing in is highlighted in the drawing. You can add or remove shelves and, for a corner bookcase, “Add a corner side”. You can change the measurements whenever you like with “Shelf measurements and positions”; for other furniture the button is called “Furniture measurements” and, when you change the width and height, the parts adapt.
+
+Shelves get a name automatically: “Shelf 1”, “Shelf 2”… from top to bottom, or “On top”, “Drawer 1”, “Compartment 1” or “Pocket 1” in other furniture. In the same measurements screen you can give each shelf a name of your own, all at once, in the “Name (optional)” field; if you leave it empty the automatic name stays.
+
+To change a place's name tap the name at the top of the page, or the pencil next to it. The ⋮ menu next to the name also lets you change its measurements (or draw it, if it's an “Other”), choose its colours and delete it. Deleting a place also deletes the places inside it; the items that were there move to the place above, or are left without a place if you delete a room. The path under the title takes you back to the levels above.
 
 ### The bookcase drawing and the shelf close-up
 
