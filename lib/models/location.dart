@@ -15,6 +15,8 @@
 // You should have received a copy of the GNU General Public License along with
 // Katáloga. If not, see <https://www.gnu.org/licenses/>.
 
+import 'furniture.dart';
+
 /// Spessore in cm dei fianchi e del cappello di una libreria disegnata.
 const bookcaseFrameCm = 2.0;
 
@@ -84,8 +86,8 @@ class BookcaseSide {
 
   /// Calcola l'altezza libera dei ripiani che non ce l'hanno indicata:
   /// arriva fino al ripiano più vicino sopra (che si sovrappone in larghezza)
-  /// o al cappello del mobile. Una mensola a parete senza nulla sopra
-  /// riceve [wallShelfDefaultHeightCm].
+  /// o al cappello del mobile. Una mensola a parete, o il piano sopra un
+  /// mobile, senza nulla sopra riceve [wallShelfDefaultHeightCm].
   void resolveHeights() {
     for (final s in shelves) {
       if (!s.autoHeight) continue;
@@ -96,16 +98,20 @@ class BookcaseSide {
         final l = o.yCm - bookcasePlankCm;
         if (limit == null || l < limit) limit = l;
       }
-      limit ??= framed ? heightCm - bookcaseFrameCm : s.yCm + wallShelfDefaultHeightCm;
+      limit ??= framed && !onTop(s) ? heightCm - bookcaseFrameCm : s.yCm + wallShelfDefaultHeightCm;
       s.heightCm = (limit - s.yCm).clamp(5, 300).toDouble();
     }
   }
 
+  /// true se [s] è il piano sopra il mobile, non un ripiano dentro.
+  bool onTop(ShelfSpec s) => framed && s.yCm >= heightCm - 0.5;
+
   /// true se sopra [s] non c'è niente che ne limiti l'altezza: una mensola
-  /// a parete senza mensole sopra e senza un'altezza indicata (quella che
-  /// ha è solo una stima, [wallShelfDefaultHeightCm]).
+  /// a parete senza mensole sopra, o il piano sopra un mobile, senza
+  /// un'altezza indicata (quella che ha è solo una stima,
+  /// [wallShelfDefaultHeightCm]).
   bool openAbove(ShelfSpec s) =>
-      !framed &&
+      (!framed || onTop(s)) &&
       s.autoHeight &&
       !shelves.any((o) =>
           !identical(o, s) && o.yCm > s.yCm + 0.5 && o.xCm < s.xCm + s.widthCm && o.xCm + o.widthCm > s.xCm);
@@ -211,6 +217,7 @@ class Location {
     this.full = false,
     this.align = ShelfAlign.left,
     this.colors,
+    this.furniture,
   });
 
   int? id;
@@ -243,6 +250,15 @@ class Location {
   /// Solo per una libreria disegnata: i colori scelti per le sue parti
   /// (null: i colori predefiniti).
   BookcaseColors? colors;
+
+  /// Solo per un mobile disegnato che non è una libreria né delle mensole:
+  /// che mobile è. Per sapere come disegnarlo si usa [shape].
+  Furniture? furniture;
+
+  /// La forma del mobile; null se si disegna come una libreria o delle
+  /// mensole. Una forma propria vale per un mobile con un lato solo: se una
+  /// versione vecchia dell'app ne ha fatto una libreria ad angolo, resta quella.
+  Furniture? get shape => furniture != null && sides?.length == 1 && sides!.single.framed ? furniture : null;
 
   bool get isBookcase => sides != null && sides!.isNotEmpty;
   bool get isBookcaseShelf => shelfKey != null;
@@ -303,6 +319,7 @@ class Location {
         if (full) 'full': true,
         if (align != ShelfAlign.left) 'align': align.name,
         if (colors != null && !colors!.isEmpty) 'colors': colors!.toMap(),
+        if (furniture != null) 'furniture': furniture!.toMap(),
       }..removeWhere((_, v) => v == null);
 
   factory Location.fromMap(Map<String, Object?> m, {int? id}) {
@@ -332,6 +349,7 @@ class Location {
       full: m['full'] as bool? ?? false,
       align: ShelfAlign.fromName(m['align']),
       colors: BookcaseColors.fromMap(m['colors']),
+      furniture: Furniture.fromMap(m['furniture']),
     );
   }
 

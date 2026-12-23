@@ -817,7 +817,6 @@
     }
   },
   "bookcaseMeasures": "Misure della libreria",
-  "drawAsBookcase": "Disegna come libreria",
   "describeHomeTitle": "Descrivi la tua casa",
   "describeHomeText": "Aggiungi le stanze, poi in ogni stanza i mobili e in ogni mobile i ripiani. Così di ogni libro saprai esattamente dove si trova.",
   "tapShelfCloseUp": "Tocca un ripiano per vederlo da vicino.",
@@ -868,9 +867,9 @@
   "shelvesViewList": "Elenco",
   "shelvesViewHouse": "Tutta la casa",
   "shelvesViewRoom": "Tutta la stanza",
-  "shelvesViewHelp": "Tutti i mobili disegnati alla stessa scala. Tocca un ripiano per vederlo da vicino, o il nome di un mobile per aprirlo.",
+  "shelvesViewHelp": "Tutti i mobili disegnati alla stessa scala. Tocca un ripiano o un cassetto per vederlo da vicino, o il nome di un mobile per aprirlo.",
   "notDrawn": "Non disegnato",
-  "emptyShelf": "Ripiano vuoto",
+  "emptyShelf": "Ancora vuoto",
   "shelvesCount": "{count, plural, =1{1 ripiano} other{{count} ripiani}}",
   "@shelvesCount": {
     "placeholders": {
@@ -899,7 +898,7 @@
     }
   },
   "removeShelvesTitle": "Togliere dei ripiani?",
-  "removeShelvesText": "Sui ripiani che hai tolto ci sono {items}: resteranno nella libreria, ma senza un ripiano preciso.",
+  "removeShelvesText": "Sui ripiani che hai tolto ci sono {items}: resteranno nel mobile, ma senza un ripiano preciso.",
   "@removeShelvesText": {
     "placeholders": {
       "items": {
@@ -1598,7 +1597,7 @@
   "guideBulkTitle": "Modificare più volumi insieme",
   "guideBulk": "In «Libri» tocca «Seleziona», oppure tieni premuto un volume, e tocca i volumi da scegliere. «Seleziona tutti» sceglie tutti quelli che vedi nell'elenco: puoi prima cercare o filtrare. Poi tocca «Modifica» in basso e scegli cosa fare:\n• «Sposta in un ripiano o luogo»: i volumi vanno in fondo a destra, nell'ordine in cui li hai scelti;\n• «Colore del dorso» e «Altezza e spessore»;\n• «Cerca le misure nei cataloghi», per i libri con ISBN di cui manca l'altezza;\n• «Dati di acquisto»: lo stesso negozio, la stessa data o lo stesso prezzo per tutti (quello che lasci vuoto non cambia), oppure «Cancella i dati di acquisto da tutti»;\n• «Aggiungi un tag» o «Togli un tag»;\n• «Cambia stato»: «Ce l'ho», «Letto in prestito», «Ceduto» o «Lista desideri», per esempio per segnare come ceduta una scatola di libri regalati;\n• «Segna come letti» o «Segna come da leggere»;\n• «Elimina», che non si può annullare.\n\nPer uscire dalla selezione tocca la X in alto (o premi Esc).",
   "guidePlacesTitle": "Descrivere la casa: stanze, mobili e ripiani",
-  "guidePlaces": "Nella sezione «Librerie» si scende di livello: stanza › mobile › ripiano. Il pulsante «Aggiungi» aggiunge quello che serve dove ti trovi: all'inizio le stanze («Aggiungi stanza»), poi in ogni stanza i mobili. Su uno schermo piccolo è in basso a destra; su uno schermo grande è in alto, accanto al titolo, e c'è anche il riquadro tratteggiato in fondo all'elenco.\n\nIn cima a «Librerie», e dentro ogni stanza, scegli come vedere i luoghi: «Elenco», oppure «Tutta la casa» («Tutta la stanza» dentro una stanza), con i mobili di ogni stanza disegnati uno accanto all'altro, tutti alla stessa scala. Tocca un ripiano per vederlo da vicino, o il nome di un mobile per aprirlo. La scelta resta salvata su questo dispositivo.\n\nQuando aggiungi un mobile, scegli che cos'è:\n• «Libreria»: un mobile con colonne e ripiani; indica quante colonne e quanti ripiani ha, e le misure di massima;\n• «Mensole»: mensole appese a una parete, senza un mobile intorno;\n• «Altro»: una scatola, un armadio o un altro luogo, senza disegno.\n\nIl nome puoi scriverlo o toccarne uno pronto (Soggiorno, Studio, Libreria, Scrivania…); se c'è già un luogo con quel nome, Katáloga aggiunge un numero. Per una libreria o delle mensole il nome è già scritto («Libreria», «Libreria 2», «Mensole»…): puoi tenerlo e andare avanti, oppure scriverci sopra.\n\nPer librerie e mensole si apre subito la schermata delle misure: per ogni ripiano la larghezza, l'altezza libera sopra il piano e la posizione (da sinistra o da destra, e da terra), in centimetri. Il ripiano su cui stai scrivendo è evidenziato nel disegno. Puoi aggiungere o togliere ripiani e, per una libreria ad angolo, «Aggiungi un lato ad angolo». Le misure si cambiano quando vuoi con «Misure e posizione dei ripiani».\n\nI ripiani hanno un nome automatico: «Ripiano 1», «Ripiano 2»… dall'alto in basso, e «Mensola 1», «Mensola 2»… per le mensole a parete. Nella stessa schermata delle misure puoi dare a ogni ripiano un nome tuo, tutti insieme, nel campo «Nome (facoltativo)»; se lo lasci vuoto resta quello automatico.\n\nPer cambiare il nome di un luogo tocca il nome in cima alla pagina, o la matita accanto. Il menu ⋮ accanto al nome serve anche a cambiarne le misure (o a disegnarlo come libreria, se è un «Altro»), a sceglierne i colori e a eliminarlo. Eliminando un luogo si eliminano anche quelli che contiene; i volumi che c'erano passano al luogo di sopra, o restano senza posizione se elimini una stanza. Il percorso sotto il titolo ti riporta ai livelli di sopra.",
+  "guidePlaces": "Nella sezione «Librerie» si scende di livello: stanza › mobile › ripiano. Il pulsante «Aggiungi» aggiunge quello che serve dove ti trovi: all'inizio le stanze («Aggiungi stanza»), poi in ogni stanza i mobili. Su uno schermo piccolo è in basso a destra; su uno schermo grande è in alto, accanto al titolo, e c'è anche il riquadro tratteggiato in fondo all'elenco.\n\nIn cima a «Librerie», e dentro ogni stanza, scegli come vedere i luoghi: «Elenco», oppure «Tutta la casa» («Tutta la stanza» dentro una stanza), con i mobili di ogni stanza disegnati uno accanto all'altro, tutti alla stessa scala. Tocca un ripiano per vederlo da vicino, o il nome di un mobile per aprirlo. La scelta resta salvata su questo dispositivo.\n\nQuando aggiungi un mobile, scegli che cos'è toccando il suo disegno:\n• «Libreria»: un mobile con colonne e ripiani; indica quante colonne e quanti ripiani ha, e le misure di massima;\n• «Mensole»: mensole appese a una parete, senza un mobile intorno;\n• «Scaffale», «Scrivania», «Comodino», «Armadio», «Credenza», «Vetrinetta», «Cassettiera», «Baule» e «Portariviste»: ognuno ha la sua forma; indica le misure di massima e quanti ripiani, vani, cassetti o tasche ha;\n• «Altro»: una scatola o un altro luogo, senza disegno.\n\nIn questi mobili i volumi stanno dove li metti davvero: sul piano della scrivania o del comodino, in un vano, dentro il baule o in un cassetto, che nel disegno si apre quando contiene qualcosa. In un portariviste le riviste si vedono di fronte, con la copertina.\n\nUn mobile che hai già può cambiare forma: aprilo e tocca «Tipo di mobile», sotto il disegno o nel menu ⋮ accanto al nome, scegli che mobile è e tocca «Disegna così». I volumi restano: dall'alto in basso, i ripiani di prima diventano le parti del nuovo disegno. Da lì si cambia anche quanti cassetti, ripiani o tasche ha.\n\nIl nome puoi scriverlo o toccarne uno pronto (Soggiorno, Studio, Camera da letto…); se c'è già un luogo con quel nome, Katáloga aggiunge un numero. Per un mobile disegnato il nome è già scritto («Libreria», «Scrivania», «Scrivania 2»…): puoi tenerlo e andare avanti, oppure scriverci sopra.\n\nPer librerie e mensole si apre subito la schermata delle misure: per ogni ripiano la larghezza, l'altezza libera sopra il piano e la posizione (da sinistra o da destra, e da terra), in centimetri. Il ripiano su cui stai scrivendo è evidenziato nel disegno. Puoi aggiungere o togliere ripiani e, per una libreria ad angolo, «Aggiungi un lato ad angolo». Le misure si cambiano quando vuoi con «Misure e posizione dei ripiani»; per gli altri mobili il pulsante si chiama «Misure del mobile» e, cambiando larghezza e altezza, le parti si adattano.\n\nI ripiani hanno un nome automatico: «Ripiano 1», «Ripiano 2»… dall'alto in basso, «Mensola 1», «Mensola 2»… per le mensole a parete, e «Sul piano», «Cassetto 1», «Vano 1» o «Tasca 1» negli altri mobili. Nella stessa schermata delle misure puoi dare a ogni ripiano un nome tuo, tutti insieme, nel campo «Nome (facoltativo)»; se lo lasci vuoto resta quello automatico.\n\nPer cambiare il nome di un luogo tocca il nome in cima alla pagina, o la matita accanto. Il menu ⋮ accanto al nome serve anche a cambiarne le misure (o a disegnarlo, se è un «Altro»), a sceglierne i colori e a eliminarlo. Eliminando un luogo si eliminano anche quelli che contiene; i volumi che c'erano passano al luogo di sopra, o restano senza posizione se elimini una stanza. Il percorso sotto il titolo ti riporta ai livelli di sopra.",
   "guideBookcaseTitle": "La libreria disegnata e il ripiano da vicino",
   "guideBookcase": "Aprendo una libreria o un gruppo di mensole vedi il disegno in scala, con i dorsi dei volumi sui ripiani. In una libreria ad angolo puoi passare dalla vista dell'angolo com'è a quella con i lati aperti, uno accanto all'altro. Tocca un dorso per aprire il volume, oppure un ripiano per vederlo da vicino.\n\nCon «Colori», sotto il disegno, scegli i colori del mobile: la struttura (fianchi, cappello e zoccolo), i ripiani, il fondo e, per le mensole a parete, le mensole e il muro dietro. Tocca un colore e il disegno cambia subito; «Altro colore…» ne fa scegliere uno qualsiasi e «Rimetti i colori originali» torna a quelli di sempre. I colori valgono per quel mobile, si salvano con «Salva» e passano agli altri dispositivi con la sincronizzazione.\n\nNel ripiano da vicino, sotto il disegno della libreria con il ripiano evidenziato, ci sono le sue misure: larghezza e altezza libera sopra il piano (per una mensola senza niente sopra, solo la larghezza). Le stesse misure le vedi quando scegli il ripiano di un libro in «Modifica». Poi ci sono i dorsi in fila, le impostazioni del ripiano e l'elenco «Da sinistra a destra». Le impostazioni sono:\n• «Ripiano pieno»: accendilo se i libri registrati occupano davvero tutta la larghezza del ripiano. Nel disegno i dorsi si allargano fino a riempirlo, e Katáloga impara quanto sono spessi i tuoi libri: la taratura vale poi per il disegno di tutti i ripiani;\n• «Libri allineati»: a sinistra, al centro o a destra.",
   "guideMoveTitle": "Spostare i libri trascinandoli",
@@ -1682,7 +1681,7 @@
     }
   },
   "placeSuggestionsLabel": "Oppure tocca un nome:",
-  "placeSuggestions": "{level, select, room{Soggiorno|Studio|Camera da letto|Cameretta|Camera degli ospiti|Ingresso|Corridoio|Cucina|Sala da pranzo|Mansarda|Taverna|Cantina|Garage|Ufficio} furniture{Libreria|Libreria grande|Libreria piccola|Mensole|Scaffale|Scrivania|Comodino|Armadio|Credenza|Vetrinetta|Cassettiera|Baule} other{Ripiano in alto|Ripiano in mezzo|Ripiano in basso|Cassetto|Anta sinistra|Anta destra|Scatola}}",
+  "placeSuggestions": "{level, select, room{Soggiorno|Studio|Camera da letto|Cameretta|Camera degli ospiti|Ingresso|Corridoio|Cucina|Sala da pranzo|Mansarda|Taverna|Cantina|Garage|Ufficio} furniture{Libreria|Libreria grande|Libreria piccola|Mensole|Scaffale|Scrivania|Comodino|Armadio|Credenza|Vetrinetta|Cassettiera|Baule|Portariviste} other{Ripiano in alto|Ripiano in mezzo|Ripiano in basso|Cassetto|Anta sinistra|Anta destra|Scatola}}",
   "@placeSuggestions": {
     "placeholders": {
       "level": {
@@ -1866,5 +1865,46 @@
   "colPlace": "Posto",
   "resizeTooltip": "Trascina per allargare o stringere",
   "guideViewTitle": "Scegliere come vedere i libri",
-  "guideView": "In «Libri» tocca «Vista» per scegliere:\n• l'elenco: «Con copertina» (com'era finora), «Compatto» (una riga per libro, per vederne di più), «Tabella» (colonne con titolo, autore, editore, anno, posto e, se ci sono i lettori, chi l'ha letto: tocca il nome di una colonna per ordinare) o «Copertine» (una griglia di copertine);\n• l'ordine: per titolo, autore, anno o data di aggiunta, anche al contrario;\n• dove si apre la scheda del libro sugli schermi larghi: «A destra», «Sotto» oppure «A tutto schermo», così l'elenco usa tutta la finestra.\n\nCon la scheda a destra o sotto puoi trascinare il bordo tra l'elenco e la scheda. Le scelte valgono solo per il dispositivo su cui le fai."
+  "guideView": "In «Libri» tocca «Vista» per scegliere:\n• l'elenco: «Con copertina» (com'era finora), «Compatto» (una riga per libro, per vederne di più), «Tabella» (colonne con titolo, autore, editore, anno, posto e, se ci sono i lettori, chi l'ha letto: tocca il nome di una colonna per ordinare) o «Copertine» (una griglia di copertine);\n• l'ordine: per titolo, autore, anno o data di aggiunta, anche al contrario;\n• dove si apre la scheda del libro sugli schermi larghi: «A destra», «Sotto» oppure «A tutto schermo», così l'elenco usa tutta la finestra.\n\nCon la scheda a destra o sotto puoi trascinare il bordo tra l'elenco e la scheda. Le scelte valgono solo per il dispositivo su cui le fai.",
+  "furnitureName": "{kind, select, bookcase{Libreria} wall{Mensole} shelving{Scaffale} desk{Scrivania} nightstand{Comodino} wardrobe{Armadio} sideboard{Credenza} cabinet{Vetrinetta} drawers{Cassettiera} chest{Baule} magazineRack{Portariviste} other{Altro}}",
+  "@furnitureName": {
+    "placeholders": {
+      "kind": {
+        "type": "String"
+      }
+    }
+  },
+  "chooseFurniture": "Che mobile è?",
+  "furnitureTypeButton": "Tipo di mobile",
+  "furnitureTypeHelp": "I volumi restano: dall'alto in basso, i ripiani di prima diventano le parti del nuovo disegno. Le misure delle singole parti ripartono da quelle che scrivi qui.",
+  "furnitureAlready": "È già disegnato così. Per aggiungere o cambiare i ripiani usa «Misure e posizione dei ripiani».",
+  "drawLikeThis": "Disegna così",
+  "drawFurniture": "Disegna questo mobile",
+  "furnitureMeasures": "Misure del mobile",
+  "furnitureRoughHelp": "Misure di massima: il disegno cambia mentre scrivi. Poi, con «Misure del mobile», puoi dare a ogni parte le sue misure e il suo nome.",
+  "perColumnHelp": "Vani, ripiani e cassetti si contano per ogni colonna.",
+  "drawersField": "Cassetti",
+  "pocketsField": "Tasche",
+  "compartmentsField": "Vani",
+  "deskDrawersLeft": "A sinistra",
+  "deskDrawersRight": "A destra",
+  "deskDrawersBoth": "Ai due lati",
+  "partTop": "Sul piano",
+  "partDrawer": "Cassetto",
+  "partPocket": "Tasca",
+  "partInside": "Interno",
+  "partCompartment": "Vano",
+  "partsCount": "{count, plural, =1{1 parte} other{{count} parti}}",
+  "@partsCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "tapPartCloseUp": "Tocca una parte del mobile per vederla da vicino.",
+  "tapPartWhere": "Tocca la parte del mobile dove si trova, nel disegno o nell'elenco.",
+  "furnitureEditorHelp": "Cambiando larghezza e altezza del mobile, le sue parti si adattano. Poi ogni parte può avere le sue misure, in centimetri; quella su cui stai scrivendo è evidenziata nel disegno. Per aggiungere o togliere cassetti, ripiani o tasche usa «Tipo di mobile».",
+  "colorPartFurnitureHelp": "Struttura, ante, cassetti e piano",
+  "deskDrawersLabel": "Dove stanno i cassetti"
 }

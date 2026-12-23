@@ -20,6 +20,7 @@ import 'package:material_ui/material_ui.dart';
 import '../data/library.dart';
 import '../l10n/l10n.dart';
 import '../models/book_size.dart';
+import '../models/furniture.dart';
 import '../models/item.dart';
 import '../models/location.dart';
 import 'bookcase_colors.dart';
@@ -64,6 +65,8 @@ class _ShelvesPageState extends State<ShelvesPage> {
 
   Future<void> _measures(Location bookcase) => editBookcase(context, library, bookcase);
 
+  Future<void> _type(Location furniture) => changeFurniture(context, library, furniture);
+
   Future<void> _colors(Location bookcase) => editBookcaseColors(context, library, bookcase);
 
   /// Cambia il nome di un luogo. Un ripiano di una libreria disegnata si può
@@ -72,8 +75,8 @@ class _ShelvesPageState extends State<ShelvesPage> {
     final t = context.l10n;
     final parent = library.location(loc.parentId);
     final drawnShelf = loc.isBookcaseShelf && parent != null && parent.isBookcase;
-    final auto = drawnShelf ? Location(name: Library.autoShelfNames(parent)[loc.shelfKey] ?? '').label : null;
-    final custom = !Library.isAutoShelfName(loc.name);
+    final auto = drawnShelf ? Location(name: Library.autoShelfNames(parent)[loc.shelfKey] ?? '', shelfKey: loc.shelfKey).label : null;
+    final custom = !Library.isAutoShelfName(loc.name, parent);
     final name = await askPlaceName(
       context,
       // Un nome automatico non si riscrive: il campo resta vuoto.
@@ -246,6 +249,7 @@ class _ShelvesPageState extends State<ShelvesPage> {
                                 tooltip: t.more,
                                 onSelected: (v) => switch (v) {
                                   'rename' => _rename(current),
+                                  'type' => _type(current),
                                   'measures' => _measures(bookcase ?? current),
                                   'colors' => _colors(bookcase ?? current),
                                   _ => _delete(current),
@@ -254,11 +258,16 @@ class _ShelvesPageState extends State<ShelvesPage> {
                                   PopupMenuItem(value: 'rename', child: Text(t.rename)),
                                   if (path.length >= 2 && !current.isBookcaseShelf)
                                     PopupMenuItem(
+                                      value: 'type',
+                                      child: Text(current.isBookcase ? t.furnitureTypeButton : t.drawFurniture),
+                                    ),
+                                  if (current.isBookcase || bookcase != null)
+                                    PopupMenuItem(
                                       value: 'measures',
-                                      child: Text(current.isBookcase ? t.bookcaseMeasures : t.drawAsBookcase),
-                                    )
-                                  else if (bookcase != null)
-                                    PopupMenuItem(value: 'measures', child: Text(t.bookcaseMeasures)),
+                                      child: Text(
+                                        (bookcase ?? current).shape == null ? t.bookcaseMeasures : t.furnitureMeasures,
+                                      ),
+                                    ),
                                   if (current.isBookcase || bookcase != null)
                                     PopupMenuItem(value: 'colors', child: Text(t.colorsButton)),
                                   PopupMenuItem(value: 'delete', child: Text(t.delete)),
@@ -333,7 +342,7 @@ class _ShelvesPageState extends State<ShelvesPage> {
                             onDropItem: _drop,
                           ),
                           const SizedBox(height: 8),
-                          Text(t.tapShelfCloseUp, textAlign: TextAlign.center, style: text.bodySmall),
+                          Text(current.shape == null ? t.tapShelfCloseUp : t.tapPartCloseUp, textAlign: TextAlign.center, style: text.bodySmall),
                           if (library.countIn(current.id!) > 0)
                             Text(t.dragBetweenShelvesHelp, textAlign: TextAlign.center, style: text.bodySmall),
                           const SizedBox(height: 4),
@@ -344,12 +353,17 @@ class _ShelvesPageState extends State<ShelvesPage> {
                               TextButton.icon(
                                 onPressed: () => _measures(current),
                                 icon: const Icon(Icons.straighten),
-                                label: Text(t.shelfMeasuresButton),
+                                label: Text(current.shape == null ? t.shelfMeasuresButton : t.furnitureMeasures),
                               ),
                               TextButton.icon(
                                 onPressed: () => _colors(current),
                                 icon: const Icon(Icons.palette_outlined),
                                 label: Text(t.colorsButton),
+                              ),
+                              TextButton.icon(
+                                onPressed: () => _type(current),
+                                icon: const Icon(Icons.chair_outlined),
+                                label: Text(t.furnitureTypeButton),
                               ),
                             ],
                           ),
@@ -385,21 +399,27 @@ class _ShelvesPageState extends State<ShelvesPage> {
                             Text(t.dragToOtherShelfHelp, textAlign: TextAlign.center, style: text.bodySmall),
                           const SizedBox(height: 16),
                         ],
-                        if (bookcase != null) ...[
+                        // Nelle tasche di un portariviste i volumi si vedono di fronte:
+                        // non c'è un ripiano da riempire né un lato da scegliere.
+                        if (bookcase != null && bookcase.shape?.type != FurnitureType.magazineRack) ...[
                           _ShelfStyle(library: library, shelf: current!),
                           const SizedBox(height: 16),
                         ],
                         if (!drawings)
                           for (final loc in children.where(
-                            (l) => !(current?.isBookcase ?? false) || library.countIn(l.id!) > 0,
+                            (l) =>
+                                !(current?.isBookcase ?? false) || current?.shape != null || library.countIn(l.id!) > 0,
                           ))
                             Card(
                               margin: const EdgeInsets.only(bottom: 8),
                               child: ListTile(
-                                leading: Icon(
-                                  path.isEmpty ? Icons.meeting_room_outlined : Icons.shelves,
-                                  color: scheme.primary,
-                                ),
+                                // Ogni mobile con il suo disegno in piccolo.
+                                leading: path.length == 1 || loc.isBookcase
+                                    ? PlaceThumb(library: library, place: loc)
+                                    : Icon(
+                                        path.isEmpty ? Icons.meeting_room_outlined : Icons.shelves,
+                                        color: scheme.primary,
+                                      ),
                                 title: Text(loc.label),
                                 subtitle: Text(_summary(t, loc)),
                                 trailing: const Icon(Icons.chevron_right),

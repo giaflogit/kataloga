@@ -24,6 +24,7 @@ import 'package:sembast/sembast.dart';
 import '../l10n/l10n.dart';
 import '../lookup/online_lookup.dart';
 import '../models/book_size.dart';
+import '../models/furniture.dart';
 import '../models/item.dart';
 import '../models/location.dart';
 import '../version.dart';
@@ -100,7 +101,7 @@ class Library extends ChangeNotifier {
       final auto = autoShelfNames(b);
       if (b.allShelves.any((s) => !children.any((c) => c.shelfKey == s.key)) ||
           children.any((c) => c.shelfKey == -1) ||
-          children.any((c) => isAutoShelfName(c.name) && auto[c.shelfKey] != null && auto[c.shelfKey] != c.name)) {
+          children.any((c) => isAutoShelfName(c.name, b) && auto[c.shelfKey] != null && auto[c.shelfKey] != c.name)) {
         await saveBookcase(b);
       }
     }
@@ -510,7 +511,7 @@ class Library extends ChangeNotifier {
         } else {
           final newName = chosen != null
               ? (chosen.isEmpty ? name : chosen)
-              : (isAutoShelfName(loc.name) ? name : loc.name);
+              : (isAutoShelfName(loc.name, bookcase) ? name : loc.name);
           if (loc.order != order || loc.name != newName) {
             loc
               ..order = order
@@ -527,13 +528,95 @@ class Library extends ChangeNotifier {
 
   /// Il nome automatico di ogni ripiano di [bookcase] (chiave › nome), in
   /// ordine di lettura: lato per lato, dall'alto in basso e da sinistra.
+  /// In un mobile con la sua forma dipende da che cos'è: «Sul piano»,
+  /// «Cassetto 2», «Vano 1», «Tasca 1»...
   static Map<int, String> autoShelfNames(Location bookcase) {
     final sides = bookcase.sides ?? const <BookcaseSide>[];
+    if (bookcase.shape case final shape?) {
+      final side = sides.single, ordered = side.ordered;
+      final parts = {for (final s in ordered) s.key: shape.partOf(side, s)};
+      final seen = <FurniturePart, int>{};
+      return {
+        for (final s in ordered)
+          s.key: _partName(
+            shape.type,
+            parts[s.key]!,
+            seen[parts[s.key]!] = (seen[parts[s.key]!] ?? 0) + 1,
+            alone: parts.values.where((p) => p == parts[s.key]).length == 1,
+          ),
+      };
+    }
     return {
       for (final (si, side) in sides.indexed)
         for (final (ri, spec) in side.ordered.indexed)
           spec.key: shelfName(sides.length, si + 1, ri + 1, wall: !side.framed),
     };
+  }
+
+  /// Dà a [bookcase] un'altra forma: quella di [plan], oppure ([plan] null) i
+  /// lati [sides] di una libreria o di un gruppo di mensole. I volumi restano:
+  /// i posti nuovi prendono quelli dei ripiani di prima, nello stesso ordine
+  /// (prima quelli che non sono vuoti). Restituisce una copia non salvata, da
+  /// passare a [saveBookcase] con gli stessi [names].
+  ({Location bookcase, Map<int, String> names}) reshaped(
+    Location bookcase, {
+    FurniturePlan? plan,
+    List<BookcaseSide>? sides,
+  }) {
+    final out = bookcase.copy();
+    final old = [
+      for (final side in bookcase.sides ?? const <BookcaseSide>[])
+        for (final s in side.ordered) s.key,
+    ];
+    bool used(int key) {
+      final shelf = bookcase.id == null ? null : shelfByKey(bookcase.id!, key);
+      return shelf != null && countIn(shelf.id!) > 0;
+    }
+
+    final count = plan == null
+        ? sides!.fold(0, (n, s) => n + s.shelves.length)
+        : plan.build().sides.fold(0, (n, s) => n + s.shelves.length);
+    // Se i posti non bastano per tutti i ripiani di prima, restano quelli con
+    // dei volumi; l'ordine, dall'alto in basso, non cambia.
+    final chosen = [...old.where(used), ...old.where((k) => !used(k))].take(count).toSet();
+    final keep = old.where(chosen.contains).toList();
+    // Le chiavi nuove non riusano mai quelle dei ripiani che spariscono.
+    final next = bookcase.nextShelfKey;
+    if (plan != null) {
+      final built = plan.build(keys: keep, nextKey: next);
+      out
+        ..sides = built.sides
+        ..furniture = built.furniture;
+    } else {
+      var i = 0, fresh = next;
+      out
+        ..furniture = null
+        ..sides = [
+          for (final side in sides!)
+            BookcaseSide(widthCm: side.widthCm, heightCm: side.heightCm, framed: side.framed, shelves: [
+              for (final s in side.ordered)
+                ShelfSpec(
+                  key: i < keep.length ? keep[i++] : fresh++,
+                  xCm: s.xCm,
+                  yCm: s.yCm,
+                  widthCm: s.widthCm,
+                  heightCm: s.heightCm,
+                  autoHeight: s.autoHeight,
+                ),
+            ])
+              ..resolveHeights(),
+        ];
+    }
+    // I nomi automatici di prima («Ripiano 2») diventano quelli nuovi
+    // («Cassetto 1»); quelli scelti dall'utente restano.
+    final auto = autoShelfNames(bookcase);
+    return (
+      bookcase: out,
+      names: {
+        for (final MapEntry(:key, :value) in auto.entries)
+          if (bookcase.id != null && shelfByKey(bookcase.id!, key)?.name == value) key: '',
+      },
+    );
   }
 
   /// Rimette il nome automatico a un ripiano di una libreria disegnata.
@@ -552,8 +635,28 @@ class Library extends ChangeNotifier {
       ? '${wall ? 'Mensola' : 'Ripiano'} $index'
       : 'Lato $side, ${wall ? 'mensola' : 'ripiano'} $index';
 
+  /// Il nome automatico di un posto di un mobile con la sua forma. I ripiani
+  /// di scaffali, armadi e vetrinette si chiamano come quelli di una libreria
+  /// e hanno lo stesso numero; gli altri hanno un nome che le versioni
+  /// dell'app fino alla 1.1.12 lasciano com'è, così due dispositivi con
+  /// versioni diverse non se lo cambiano a vicenda.
+  static String _partName(FurnitureType type, FurniturePart part, int index, {required bool alone}) => switch (part) {
+        FurniturePart.top => alone ? 'Sul piano' : 'Sul piano $index',
+        FurniturePart.drawer => alone ? 'Cassetto' : 'Cassetto $index',
+        FurniturePart.pocket => alone ? 'Tasca' : 'Tasca $index',
+        FurniturePart.inside => alone ? 'Interno' : 'Interno $index',
+        FurniturePart.shelf when type.hasTop => alone ? 'Vano' : 'Vano $index',
+        FurniturePart.shelf => 'Ripiano $index',
+      };
+
   static final _autoName = RegExp(r'^(?:(?:Lato|Colonna) (\d+), (ripiano|mensola)|(Ripiano|Mensola)) (\d+)$');
-  static bool isAutoShelfName(String name) => _autoName.hasMatch(name);
+  static final _autoPartName = RegExp(r'^(Sul piano|Cassetto|Tasca|Interno|Vano)(?: (\d+))?$');
+
+  /// Se [name] è un nome automatico per un ripiano di [bookcase]. «Cassetto 1»
+  /// e simili lo sono solo in un mobile con la sua forma: in una libreria
+  /// quel nome l'ha scritto l'utente.
+  static bool isAutoShelfName(String name, [Location? bookcase]) =>
+      _autoName.hasMatch(name) || (bookcase?.shape != null && _autoPartName.hasMatch(name));
 
   /// Il ripiano di una libreria con la chiave [key], se esiste.
   Location? shelfByKey(int bookcaseId, int key) =>
@@ -749,6 +852,9 @@ class Library extends ChangeNotifier {
     for (final shelf in _locations) {
       if (!shelf.full) continue;
       final spec = shelfSpec(shelf);
+      // Nelle tasche di un portariviste i volumi si vedono di fronte: quanto
+      // sono spessi non si può ricavare.
+      if (location(shelf.parentId)?.shape?.type == FurnitureType.magazineRack) continue;
       if (spec != null) yield (widthCm: spec.widthCm, items: itemsAt(shelf.id!));
     }
   }
@@ -919,12 +1025,27 @@ extension LocationLabel on Location {
   /// li sceglie l'utente e restano come sono.
   String get label {
     final m = Library._autoName.firstMatch(name);
-    if (m == null) return name;
+    if (m == null) return isBookcaseShelf ? _partLabel : name;
     final side = m.group(1), index = m.group(4)!;
     final kind = m.group(2) ?? m.group(3);
     final wall = kind == 'mensola' || kind == 'Mensola';
     if (side == null) return wall ? tr.wallShelfName(index) : tr.shelfName(index);
     return wall ? tr.sideWallShelfName(side, index) : tr.sideShelfName(side, index);
+  }
+
+  /// Come [label], per i posti di un mobile con la sua forma («Cassetto 2»).
+  String get _partLabel {
+    final m = Library._autoPartName.firstMatch(name);
+    if (m == null) return name;
+    final part = switch (m.group(1)) {
+      'Sul piano' => tr.partTop,
+      'Cassetto' => tr.partDrawer,
+      'Tasca' => tr.partPocket,
+      'Interno' => tr.partInside,
+      _ => tr.partCompartment,
+    };
+    final index = m.group(2);
+    return index == null ? part : '$part $index';
   }
 }
 

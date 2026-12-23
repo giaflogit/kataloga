@@ -111,7 +111,7 @@ class _PlacePickerState extends State<_PlacePicker> {
                 onShelfTap: (shelf) => _choose(shelf.id),
               ),
               const SizedBox(height: 8),
-              Text(t.tapShelfWhere, textAlign: TextAlign.center, style: text.bodyMedium),
+              Text(current.shape == null ? t.tapShelfWhere : t.tapPartWhere, textAlign: TextAlign.center, style: text.bodyMedium),
               const SizedBox(height: 16),
             ],
             if (current != null)
@@ -123,12 +123,16 @@ class _PlacePickerState extends State<_PlacePicker> {
                   label: Text(t.putIn(current.label)),
                 ),
               ),
-            if (!(current?.isBookcase ?? false))
+            // Di una libreria si tocca il ripiano nel disegno; le parti degli altri
+            // mobili (il piano, i cassetti...) si possono scegliere anche per nome.
+            if (!(current?.isBookcase ?? false) || current?.shape != null)
               for (final loc in children)
                 Card(
                   margin: const EdgeInsets.only(bottom: 8),
                   child: ListTile(
-                    leading: Icon(_icon(loc, depth), color: scheme.primary),
+                    leading: loc.isBookcase
+                        ? PlaceThumb(library: library, place: loc)
+                        : Icon(_icon(loc, depth), color: scheme.primary),
                     title: Text(loc.label),
                     selected: loc.id == widget.initialId,
                     trailing: library.childrenOf(loc.id).isEmpty && !loc.isBookcase
@@ -155,7 +159,7 @@ class _PlacePickerState extends State<_PlacePicker> {
   }
 
   IconData _icon(Location loc, int depth) {
-    if (loc.isBookcase) return Icons.shelves;
+    if (loc.isBookcaseShelf) return Icons.shelves;
     return depth == 0 ? Icons.meeting_room_outlined : Icons.inventory_2_outlined;
   }
 }

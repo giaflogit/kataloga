@@ -1978,12 +1978,6 @@ abstract class AppLocalizations {
   /// **'Misure della libreria'**
   String get bookcaseMeasures;
 
-  /// No description provided for @drawAsBookcase.
-  ///
-  /// In it, this message translates to:
-  /// **'Disegna come libreria'**
-  String get drawAsBookcase;
-
   /// No description provided for @describeHomeTitle.
   ///
   /// In it, this message translates to:
@@ -2089,7 +2083,7 @@ abstract class AppLocalizations {
   /// No description provided for @shelvesViewHelp.
   ///
   /// In it, this message translates to:
-  /// **'Tutti i mobili disegnati alla stessa scala. Tocca un ripiano per vederlo da vicino, o il nome di un mobile per aprirlo.'**
+  /// **'Tutti i mobili disegnati alla stessa scala. Tocca un ripiano o un cassetto per vederlo da vicino, o il nome di un mobile per aprirlo.'**
   String get shelvesViewHelp;
 
   /// No description provided for @notDrawn.
@@ -2101,7 +2095,7 @@ abstract class AppLocalizations {
   /// No description provided for @emptyShelf.
   ///
   /// In it, this message translates to:
-  /// **'Ripiano vuoto'**
+  /// **'Ancora vuoto'**
   String get emptyShelf;
 
   /// No description provided for @shelvesCount.
@@ -2149,7 +2143,7 @@ abstract class AppLocalizations {
   /// No description provided for @removeShelvesText.
   ///
   /// In it, this message translates to:
-  /// **'Sui ripiani che hai tolto ci sono {items}: resteranno nella libreria, ma senza un ripiano preciso.'**
+  /// **'Sui ripiani che hai tolto ci sono {items}: resteranno nel mobile, ma senza un ripiano preciso.'**
   String removeShelvesText(String items);
 
   /// No description provided for @continueAction.
@@ -3661,7 +3655,7 @@ abstract class AppLocalizations {
   /// No description provided for @guidePlaces.
   ///
   /// In it, this message translates to:
-  /// **'Nella sezione «Librerie» si scende di livello: stanza › mobile › ripiano. Il pulsante «Aggiungi» aggiunge quello che serve dove ti trovi: all\'inizio le stanze («Aggiungi stanza»), poi in ogni stanza i mobili. Su uno schermo piccolo è in basso a destra; su uno schermo grande è in alto, accanto al titolo, e c\'è anche il riquadro tratteggiato in fondo all\'elenco.\n\nIn cima a «Librerie», e dentro ogni stanza, scegli come vedere i luoghi: «Elenco», oppure «Tutta la casa» («Tutta la stanza» dentro una stanza), con i mobili di ogni stanza disegnati uno accanto all\'altro, tutti alla stessa scala. Tocca un ripiano per vederlo da vicino, o il nome di un mobile per aprirlo. La scelta resta salvata su questo dispositivo.\n\nQuando aggiungi un mobile, scegli che cos\'è:\n• «Libreria»: un mobile con colonne e ripiani; indica quante colonne e quanti ripiani ha, e le misure di massima;\n• «Mensole»: mensole appese a una parete, senza un mobile intorno;\n• «Altro»: una scatola, un armadio o un altro luogo, senza disegno.\n\nIl nome puoi scriverlo o toccarne uno pronto (Soggiorno, Studio, Libreria, Scrivania…); se c\'è già un luogo con quel nome, Katáloga aggiunge un numero. Per una libreria o delle mensole il nome è già scritto («Libreria», «Libreria 2», «Mensole»…): puoi tenerlo e andare avanti, oppure scriverci sopra.\n\nPer librerie e mensole si apre subito la schermata delle misure: per ogni ripiano la larghezza, l\'altezza libera sopra il piano e la posizione (da sinistra o da destra, e da terra), in centimetri. Il ripiano su cui stai scrivendo è evidenziato nel disegno. Puoi aggiungere o togliere ripiani e, per una libreria ad angolo, «Aggiungi un lato ad angolo». Le misure si cambiano quando vuoi con «Misure e posizione dei ripiani».\n\nI ripiani hanno un nome automatico: «Ripiano 1», «Ripiano 2»… dall\'alto in basso, e «Mensola 1», «Mensola 2»… per le mensole a parete. Nella stessa schermata delle misure puoi dare a ogni ripiano un nome tuo, tutti insieme, nel campo «Nome (facoltativo)»; se lo lasci vuoto resta quello automatico.\n\nPer cambiare il nome di un luogo tocca il nome in cima alla pagina, o la matita accanto. Il menu ⋮ accanto al nome serve anche a cambiarne le misure (o a disegnarlo come libreria, se è un «Altro»), a sceglierne i colori e a eliminarlo. Eliminando un luogo si eliminano anche quelli che contiene; i volumi che c\'erano passano al luogo di sopra, o restano senza posizione se elimini una stanza. Il percorso sotto il titolo ti riporta ai livelli di sopra.'**
+  /// **'Nella sezione «Librerie» si scende di livello: stanza › mobile › ripiano. Il pulsante «Aggiungi» aggiunge quello che serve dove ti trovi: all\'inizio le stanze («Aggiungi stanza»), poi in ogni stanza i mobili. Su uno schermo piccolo è in basso a destra; su uno schermo grande è in alto, accanto al titolo, e c\'è anche il riquadro tratteggiato in fondo all\'elenco.\n\nIn cima a «Librerie», e dentro ogni stanza, scegli come vedere i luoghi: «Elenco», oppure «Tutta la casa» («Tutta la stanza» dentro una stanza), con i mobili di ogni stanza disegnati uno accanto all\'altro, tutti alla stessa scala. Tocca un ripiano per vederlo da vicino, o il nome di un mobile per aprirlo. La scelta resta salvata su questo dispositivo.\n\nQuando aggiungi un mobile, scegli che cos\'è toccando il suo disegno:\n• «Libreria»: un mobile con colonne e ripiani; indica quante colonne e quanti ripiani ha, e le misure di massima;\n• «Mensole»: mensole appese a una parete, senza un mobile intorno;\n• «Scaffale», «Scrivania», «Comodino», «Armadio», «Credenza», «Vetrinetta», «Cassettiera», «Baule» e «Portariviste»: ognuno ha la sua forma; indica le misure di massima e quanti ripiani, vani, cassetti o tasche ha;\n• «Altro»: una scatola o un altro luogo, senza disegno.\n\nIn questi mobili i volumi stanno dove li metti davvero: sul piano della scrivania o del comodino, in un vano, dentro il baule o in un cassetto, che nel disegno si apre quando contiene qualcosa. In un portariviste le riviste si vedono di fronte, con la copertina.\n\nUn mobile che hai già può cambiare forma: aprilo e tocca «Tipo di mobile», sotto il disegno o nel menu ⋮ accanto al nome, scegli che mobile è e tocca «Disegna così». I volumi restano: dall\'alto in basso, i ripiani di prima diventano le parti del nuovo disegno. Da lì si cambia anche quanti cassetti, ripiani o tasche ha.\n\nIl nome puoi scriverlo o toccarne uno pronto (Soggiorno, Studio, Camera da letto…); se c\'è già un luogo con quel nome, Katáloga aggiunge un numero. Per un mobile disegnato il nome è già scritto («Libreria», «Scrivania», «Scrivania 2»…): puoi tenerlo e andare avanti, oppure scriverci sopra.\n\nPer librerie e mensole si apre subito la schermata delle misure: per ogni ripiano la larghezza, l\'altezza libera sopra il piano e la posizione (da sinistra o da destra, e da terra), in centimetri. Il ripiano su cui stai scrivendo è evidenziato nel disegno. Puoi aggiungere o togliere ripiani e, per una libreria ad angolo, «Aggiungi un lato ad angolo». Le misure si cambiano quando vuoi con «Misure e posizione dei ripiani»; per gli altri mobili il pulsante si chiama «Misure del mobile» e, cambiando larghezza e altezza, le parti si adattano.\n\nI ripiani hanno un nome automatico: «Ripiano 1», «Ripiano 2»… dall\'alto in basso, «Mensola 1», «Mensola 2»… per le mensole a parete, e «Sul piano», «Cassetto 1», «Vano 1» o «Tasca 1» negli altri mobili. Nella stessa schermata delle misure puoi dare a ogni ripiano un nome tuo, tutti insieme, nel campo «Nome (facoltativo)»; se lo lasci vuoto resta quello automatico.\n\nPer cambiare il nome di un luogo tocca il nome in cima alla pagina, o la matita accanto. Il menu ⋮ accanto al nome serve anche a cambiarne le misure (o a disegnarlo, se è un «Altro»), a sceglierne i colori e a eliminarlo. Eliminando un luogo si eliminano anche quelli che contiene; i volumi che c\'erano passano al luogo di sopra, o restano senza posizione se elimini una stanza. Il percorso sotto il titolo ti riporta ai livelli di sopra.'**
   String get guidePlaces;
 
   /// No description provided for @guideBookcaseTitle.
@@ -4021,7 +4015,7 @@ abstract class AppLocalizations {
   /// No description provided for @placeSuggestions.
   ///
   /// In it, this message translates to:
-  /// **'{level, select, room{Soggiorno|Studio|Camera da letto|Cameretta|Camera degli ospiti|Ingresso|Corridoio|Cucina|Sala da pranzo|Mansarda|Taverna|Cantina|Garage|Ufficio} furniture{Libreria|Libreria grande|Libreria piccola|Mensole|Scaffale|Scrivania|Comodino|Armadio|Credenza|Vetrinetta|Cassettiera|Baule} other{Ripiano in alto|Ripiano in mezzo|Ripiano in basso|Cassetto|Anta sinistra|Anta destra|Scatola}}'**
+  /// **'{level, select, room{Soggiorno|Studio|Camera da letto|Cameretta|Camera degli ospiti|Ingresso|Corridoio|Cucina|Sala da pranzo|Mansarda|Taverna|Cantina|Garage|Ufficio} furniture{Libreria|Libreria grande|Libreria piccola|Mensole|Scaffale|Scrivania|Comodino|Armadio|Credenza|Vetrinetta|Cassettiera|Baule|Portariviste} other{Ripiano in alto|Ripiano in mezzo|Ripiano in basso|Cassetto|Anta sinistra|Anta destra|Scatola}}'**
   String placeSuggestions(String level);
 
   /// No description provided for @defaultBookcaseName.
@@ -4461,6 +4455,168 @@ abstract class AppLocalizations {
   /// In it, this message translates to:
   /// **'In «Libri» tocca «Vista» per scegliere:\n• l\'elenco: «Con copertina» (com\'era finora), «Compatto» (una riga per libro, per vederne di più), «Tabella» (colonne con titolo, autore, editore, anno, posto e, se ci sono i lettori, chi l\'ha letto: tocca il nome di una colonna per ordinare) o «Copertine» (una griglia di copertine);\n• l\'ordine: per titolo, autore, anno o data di aggiunta, anche al contrario;\n• dove si apre la scheda del libro sugli schermi larghi: «A destra», «Sotto» oppure «A tutto schermo», così l\'elenco usa tutta la finestra.\n\nCon la scheda a destra o sotto puoi trascinare il bordo tra l\'elenco e la scheda. Le scelte valgono solo per il dispositivo su cui le fai.'**
   String get guideView;
+
+  /// No description provided for @furnitureName.
+  ///
+  /// In it, this message translates to:
+  /// **'{kind, select, bookcase{Libreria} wall{Mensole} shelving{Scaffale} desk{Scrivania} nightstand{Comodino} wardrobe{Armadio} sideboard{Credenza} cabinet{Vetrinetta} drawers{Cassettiera} chest{Baule} magazineRack{Portariviste} other{Altro}}'**
+  String furnitureName(String kind);
+
+  /// No description provided for @chooseFurniture.
+  ///
+  /// In it, this message translates to:
+  /// **'Che mobile è?'**
+  String get chooseFurniture;
+
+  /// No description provided for @furnitureTypeButton.
+  ///
+  /// In it, this message translates to:
+  /// **'Tipo di mobile'**
+  String get furnitureTypeButton;
+
+  /// No description provided for @furnitureTypeHelp.
+  ///
+  /// In it, this message translates to:
+  /// **'I volumi restano: dall\'alto in basso, i ripiani di prima diventano le parti del nuovo disegno. Le misure delle singole parti ripartono da quelle che scrivi qui.'**
+  String get furnitureTypeHelp;
+
+  /// No description provided for @furnitureAlready.
+  ///
+  /// In it, this message translates to:
+  /// **'È già disegnato così. Per aggiungere o cambiare i ripiani usa «Misure e posizione dei ripiani».'**
+  String get furnitureAlready;
+
+  /// No description provided for @drawLikeThis.
+  ///
+  /// In it, this message translates to:
+  /// **'Disegna così'**
+  String get drawLikeThis;
+
+  /// No description provided for @drawFurniture.
+  ///
+  /// In it, this message translates to:
+  /// **'Disegna questo mobile'**
+  String get drawFurniture;
+
+  /// No description provided for @furnitureMeasures.
+  ///
+  /// In it, this message translates to:
+  /// **'Misure del mobile'**
+  String get furnitureMeasures;
+
+  /// No description provided for @furnitureRoughHelp.
+  ///
+  /// In it, this message translates to:
+  /// **'Misure di massima: il disegno cambia mentre scrivi. Poi, con «Misure del mobile», puoi dare a ogni parte le sue misure e il suo nome.'**
+  String get furnitureRoughHelp;
+
+  /// No description provided for @perColumnHelp.
+  ///
+  /// In it, this message translates to:
+  /// **'Vani, ripiani e cassetti si contano per ogni colonna.'**
+  String get perColumnHelp;
+
+  /// No description provided for @drawersField.
+  ///
+  /// In it, this message translates to:
+  /// **'Cassetti'**
+  String get drawersField;
+
+  /// No description provided for @pocketsField.
+  ///
+  /// In it, this message translates to:
+  /// **'Tasche'**
+  String get pocketsField;
+
+  /// No description provided for @compartmentsField.
+  ///
+  /// In it, this message translates to:
+  /// **'Vani'**
+  String get compartmentsField;
+
+  /// No description provided for @deskDrawersLeft.
+  ///
+  /// In it, this message translates to:
+  /// **'A sinistra'**
+  String get deskDrawersLeft;
+
+  /// No description provided for @deskDrawersRight.
+  ///
+  /// In it, this message translates to:
+  /// **'A destra'**
+  String get deskDrawersRight;
+
+  /// No description provided for @deskDrawersBoth.
+  ///
+  /// In it, this message translates to:
+  /// **'Ai due lati'**
+  String get deskDrawersBoth;
+
+  /// No description provided for @partTop.
+  ///
+  /// In it, this message translates to:
+  /// **'Sul piano'**
+  String get partTop;
+
+  /// No description provided for @partDrawer.
+  ///
+  /// In it, this message translates to:
+  /// **'Cassetto'**
+  String get partDrawer;
+
+  /// No description provided for @partPocket.
+  ///
+  /// In it, this message translates to:
+  /// **'Tasca'**
+  String get partPocket;
+
+  /// No description provided for @partInside.
+  ///
+  /// In it, this message translates to:
+  /// **'Interno'**
+  String get partInside;
+
+  /// No description provided for @partCompartment.
+  ///
+  /// In it, this message translates to:
+  /// **'Vano'**
+  String get partCompartment;
+
+  /// No description provided for @partsCount.
+  ///
+  /// In it, this message translates to:
+  /// **'{count, plural, =1{1 parte} other{{count} parti}}'**
+  String partsCount(int count);
+
+  /// No description provided for @tapPartCloseUp.
+  ///
+  /// In it, this message translates to:
+  /// **'Tocca una parte del mobile per vederla da vicino.'**
+  String get tapPartCloseUp;
+
+  /// No description provided for @tapPartWhere.
+  ///
+  /// In it, this message translates to:
+  /// **'Tocca la parte del mobile dove si trova, nel disegno o nell\'elenco.'**
+  String get tapPartWhere;
+
+  /// No description provided for @furnitureEditorHelp.
+  ///
+  /// In it, this message translates to:
+  /// **'Cambiando larghezza e altezza del mobile, le sue parti si adattano. Poi ogni parte può avere le sue misure, in centimetri; quella su cui stai scrivendo è evidenziata nel disegno. Per aggiungere o togliere cassetti, ripiani o tasche usa «Tipo di mobile».'**
+  String get furnitureEditorHelp;
+
+  /// No description provided for @colorPartFurnitureHelp.
+  ///
+  /// In it, this message translates to:
+  /// **'Struttura, ante, cassetti e piano'**
+  String get colorPartFurnitureHelp;
+
+  /// No description provided for @deskDrawersLabel.
+  ///
+  /// In it, this message translates to:
+  /// **'Dove stanno i cassetti'**
+  String get deskDrawersLabel;
 }
 
 class _AppLocalizationsDelegate

@@ -20,6 +20,7 @@ import 'package:material_ui/material_ui.dart';
 
 import '../data/library.dart';
 import '../l10n/l10n.dart';
+import '../models/furniture.dart';
 import '../models/location.dart';
 import 'bookcase_paint.dart';
 import 'bookcase_view.dart';
@@ -103,6 +104,18 @@ class _ColorsEditorState extends State<_ColorsEditor> {
     final text = Theme.of(context).textTheme;
     final sides = _draft.sides ?? const <BookcaseSide>[];
     final framed = sides.any((s) => s.framed), wall = sides.any((s) => !s.framed);
+    // Di un mobile con la sua forma si colorano solo le parti che si vedono.
+    final shape = _draft.shape;
+    final parts = {
+      if (shape != null)
+        for (final spec in sides.single.shelves) shape.partOf(sides.single, spec),
+    };
+    final open = parts.contains(FurniturePart.shelf);
+    final shelves = shape == null || open;
+    final back = shape == null ||
+        (open && shape.type != FurnitureType.shelving) ||
+        parts.contains(FurniturePart.inside) ||
+        parts.contains(FurniturePart.pocket);
     return Scaffold(
       appBar: AppBar(
         leading: IconButton(icon: const Icon(Icons.close), tooltip: t.cancel, onPressed: () => Navigator.pop(context)),
@@ -126,9 +139,9 @@ class _ColorsEditorState extends State<_ColorsEditor> {
             Text(t.colorsHelp, style: text.bodyMedium),
             const SizedBox(height: 12),
             if (framed) ...[
-              _section(BookcasePart.frame, title: t.colorPartFrame, help: t.colorPartFrameHelp, palette: woodPalette),
-              _section(BookcasePart.shelves, title: t.colorPartShelves, palette: woodPalette),
-              _section(BookcasePart.back, title: t.colorPartBack, palette: woodPalette),
+              _section(BookcasePart.frame, title: t.colorPartFrame, help: shape == null ? t.colorPartFrameHelp : t.colorPartFurnitureHelp, palette: woodPalette),
+              if (shelves) _section(BookcasePart.shelves, title: t.colorPartShelves, palette: woodPalette),
+              if (back) _section(BookcasePart.back, title: t.colorPartBack, palette: woodPalette),
             ],
             if (wall) ...[
               _section(BookcasePart.wallShelves, title: t.colorPartWallShelves, palette: woodPalette),

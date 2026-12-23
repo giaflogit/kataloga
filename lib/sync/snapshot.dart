@@ -137,11 +137,12 @@ const itemFieldsSince = {
 
 /// Come [itemFieldsVersion], per i luoghi: quali campi dei luoghi conosce
 /// questa versione dell'app (ogni luogo sincronizzato lo porta in `fv`).
-const locationFieldsVersion = 2;
+const locationFieldsVersion = 3;
 
 /// I campi dei luoghi aggiunti dopo la prima versione (vedi [itemFieldsSince]).
 const locationFieldsSince = {
   'colors': 2,
+  'furniture': 3,
 };
 
 /// Il valore di `fv` di un volume o luogo sincronizzato (1 se non c'è:

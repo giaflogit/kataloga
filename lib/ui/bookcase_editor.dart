@@ -19,8 +19,30 @@ import 'package:material_ui/material_ui.dart';
 
 import '../data/library.dart';
 import '../l10n/l10n.dart';
+import '../models/furniture.dart';
 import '../models/location.dart';
 import 'bookcase_view.dart';
+
+/// Se [sides], i nuovi lati di [bookcase], tolgono dei ripiani con dei volumi,
+/// chiede se continuare; false se l'utente rinuncia.
+Future<bool> confirmRemovedShelves(
+    BuildContext context, Library library, Location bookcase, List<BookcaseSide> sides) async {
+  final moving = library.volumesOnRemovedShelves(bookcase, sides);
+  if (moving == 0) return true;
+  final t = context.l10n;
+  final ok = await showDialog<bool>(
+    context: context,
+    builder: (context) => AlertDialog(
+      title: Text(t.removeShelvesTitle),
+      content: Text(t.removeShelvesText(t.volumes(moving))),
+      actions: [
+        TextButton(onPressed: () => Navigator.pop(context, false), child: Text(t.cancel)),
+        FilledButton(onPressed: () => Navigator.pop(context, true), child: Text(t.continueAction)),
+      ],
+    ),
+  );
+  return ok == true;
+}
 
 /// Apre la schermata delle misure di una libreria o di un gruppo di mensole:
 /// per ogni ripiano posizione e misure, con il disegno che si aggiorna.
@@ -50,6 +72,7 @@ class _BookcaseEditorState extends State<_BookcaseEditor> {
   late final Location _draft = Location(
     name: widget.bookcase.name,
     colors: widget.bookcase.colors,
+    furniture: widget.bookcase.furniture,
     sides: [
       // Ripiani in ordine di lettura; l'ordine resta fisso mentre si scrive,
       // così una scheda non si sposta sotto il dito cambiando una misura.
@@ -65,8 +88,41 @@ class _BookcaseEditorState extends State<_BookcaseEditor> {
   TextEditingController _nameOf(int key) => _names.putIfAbsent(key, () {
         final shelf = widget.bookcase.id == null ? null : widget.library.shelfByKey(widget.bookcase.id!, key);
         return TextEditingController(
-            text: shelf == null || Library.isAutoShelfName(shelf.name) ? '' : shelf.name);
+            text: shelf == null || Library.isAutoShelfName(shelf.name, widget.bookcase) ? '' : shelf.name);
       });
+
+  /// Il nome automatico di un ripiano (o di un'altra parte), nella lingua dell'app.
+  String _autoLabel(ShelfSpec spec) =>
+      Location(name: Library.autoShelfNames(_draft)[spec.key] ?? '', shelfKey: spec.key).label;
+
+  /// Un mobile con la sua forma: le parti si aggiungono e si tolgono con
+  /// «Tipo di mobile», qui si cambiano solo misure e nomi.
+  bool get _shaped => _draft.shape != null;
+
+  /// Cambiando le misure di un mobile con la sua forma le sue parti si
+  /// adattano, in proporzione.
+  void _resize(BookcaseSide side, {double? width, double? height}) {
+    if (_shaped) {
+      final kx = (width ?? side.widthCm) / side.widthCm, ky = (height ?? side.heightCm) / side.heightCm;
+      for (final s in side.shelves) {
+        // Sopra il piano lo spazio per i volumi non cambia.
+        if (!side.onTop(s)) s.heightCm *= ky;
+        s
+          ..xCm *= kx
+          ..widthCm *= kx
+          ..yCm *= ky;
+        for (final id in ['w', 'x', 'y', 'h']) {
+          _refresh('$id${s.key}');
+        }
+      }
+    }
+    side
+      ..widthCm = width ?? side.widthCm
+      ..heightCm = height ?? side.heightCm;
+    for (final s in side.shelves) {
+      _refresh('r${s.key}');
+    }
+  }
 
   @override
   void dispose() {
@@ -114,22 +170,7 @@ class _BookcaseEditorState extends State<_BookcaseEditor> {
   Future<void> _save() async {
     if (!_formKey.currentState!.validate()) return;
     final library = widget.library;
-    final moving = library.volumesOnRemovedShelves(widget.bookcase, _sides);
-    if (moving > 0) {
-      final t = context.l10n;
-      final ok = await showDialog<bool>(
-        context: context,
-        builder: (context) => AlertDialog(
-          title: Text(t.removeShelvesTitle),
-          content: Text(t.removeShelvesText(t.volumes(moving))),
-          actions: [
-            TextButton(onPressed: () => Navigator.pop(context, false), child: Text(t.cancel)),
-            FilledButton(onPressed: () => Navigator.pop(context, true), child: Text(t.continueAction)),
-          ],
-        ),
-      );
-      if (ok != true) return;
-    }
+    if (!await confirmRemovedShelves(context, library, widget.bookcase, _sides) || !mounted) return;
     setState(() => _saving = true);
     widget.bookcase.sides = _sides;
     await library.saveBookcase(widget.bookcase, names: {for (final e in _names.entries) e.key: e.value.text});
@@ -287,17 +328,22 @@ class _BookcaseEditorState extends State<_BookcaseEditor> {
       child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
         Row(children: [
           Expanded(
-            child: Text(side.framed ? t.shelfName('$index') : t.wallShelfName('$index'),
-                style: Theme.of(context).textTheme.titleSmall),
+            child: Padding(
+              padding: EdgeInsets.symmetric(vertical: _shaped ? 8 : 0),
+              child: Text(
+                  _shaped ? _autoLabel(spec) : (side.framed ? t.shelfName('$index') : t.wallShelfName('$index')),
+                  style: Theme.of(context).textTheme.titleSmall),
+            ),
           ),
-          IconButton(
-            tooltip: side.framed ? t.removeShelf('$index') : t.removeWallShelf('$index'),
-            icon: const Icon(Icons.delete_outline),
-            onPressed: () => setState(() {
-              side.shelves.remove(spec);
-              side.resolveHeights();
-            }),
-          ),
+          if (!_shaped)
+            IconButton(
+              tooltip: side.framed ? t.removeShelf('$index') : t.removeWallShelf('$index'),
+              icon: const Icon(Icons.delete_outline),
+              onPressed: () => setState(() {
+                side.shelves.remove(spec);
+                side.resolveHeights();
+              }),
+            ),
         ]),
         Focus(
           onFocusChange: (f) {
@@ -308,7 +354,7 @@ class _BookcaseEditorState extends State<_BookcaseEditor> {
             textCapitalization: TextCapitalization.sentences,
             decoration: InputDecoration(
               labelText: t.shelfNameField,
-              hintText: Location(name: Library.autoShelfNames(_draft)[spec.key] ?? '').label,
+              hintText: _autoLabel(spec),
               isDense: true,
             ),
           ),
@@ -391,21 +437,25 @@ class _BookcaseEditorState extends State<_BookcaseEditor> {
                 onPressed: () => setState(() => _sides.removeAt(si)),
               ),
           ]),
-          Padding(
-            padding: const EdgeInsets.only(right: 8),
-            child: SegmentedButton<bool>(
-              segments: [
-                ButtonSegment(value: true, label: Text(t.kindBookcase), icon: const Icon(Icons.shelves)),
-                ButtonSegment(value: false, label: Text(t.kindWallLong), icon: const Icon(Icons.horizontal_rule)),
-              ],
-              selected: {side.framed},
-              onSelectionChanged: (v) => setState(() {
-                side.framed = v.first;
-                side.resolveHeights();
-              }),
+          if (_shaped)
+            const SizedBox(height: 10)
+          else ...[
+            Padding(
+              padding: const EdgeInsets.only(right: 8),
+              child: SegmentedButton<bool>(
+                segments: [
+                  ButtonSegment(value: true, label: Text(t.kindBookcase), icon: const Icon(Icons.shelves)),
+                  ButtonSegment(value: false, label: Text(t.kindWallLong), icon: const Icon(Icons.horizontal_rule)),
+                ],
+                selected: {side.framed},
+                onSelectionChanged: (v) => setState(() {
+                  side.framed = v.first;
+                  side.resolveHeights();
+                }),
+              ),
             ),
-          ),
-          const SizedBox(height: 12),
+            const SizedBox(height: 12),
+          ],
           Padding(
             padding: const EdgeInsets.only(right: 8),
             child: _pair(
@@ -415,12 +465,7 @@ class _BookcaseEditorState extends State<_BookcaseEditor> {
                 value: side.widthCm,
                 min: 10,
                 max: 800,
-                onChanged: (v) {
-                  side.widthCm = v;
-                  for (final spec in side.shelves) {
-                    _refresh('r${spec.key}');
-                  }
-                },
+                onChanged: (v) => _resize(side, width: v),
               ),
               _number(
                 id: 'sh$si',
@@ -428,18 +473,21 @@ class _BookcaseEditorState extends State<_BookcaseEditor> {
                 value: side.heightCm,
                 min: 10,
                 max: 400,
-                onChanged: (v) => side.heightCm = v,
+                onChanged: (v) => _resize(side, height: v),
               ),
             ),
           ),
           const SizedBox(height: 12),
-          for (final (i, spec) in side.shelves.indexed)
-            Padding(padding: const EdgeInsets.only(right: 8), child: _shelfCard(side, spec, i + 1)),
-          TextButton.icon(
-            onPressed: () => _addShelf(side),
-            icon: const Icon(Icons.add),
-            label: Text(side.framed ? t.addShelf : t.addWallShelf),
-          ),
+          // Di un baule contano solo le misure esterne.
+          if (_draft.shape?.type != FurnitureType.chest)
+            for (final (i, spec) in side.shelves.indexed)
+              Padding(padding: const EdgeInsets.only(right: 8), child: _shelfCard(side, spec, i + 1)),
+          if (!_shaped)
+            TextButton.icon(
+              onPressed: () => _addShelf(side),
+              icon: const Icon(Icons.add),
+              label: Text(side.framed ? t.addShelf : t.addWallShelf),
+            ),
         ]),
       ),
     );
@@ -477,16 +525,18 @@ class _BookcaseEditorState extends State<_BookcaseEditor> {
           const Divider(height: 1),
           Expanded(
             child: ListView(padding: const EdgeInsets.all(16), children: [
-              Text(t.bookcaseEditorHelp, style: text.bodyMedium),
+              Text(_shaped ? t.furnitureEditorHelp : t.bookcaseEditorHelp, style: text.bodyMedium),
               const SizedBox(height: 12),
               for (final (si, side) in _sides.indexed) _sideCard(si, side),
-              OutlinedButton.icon(
-                onPressed: _sides.length >= 4 ? null : _addSide,
-                icon: const Icon(Icons.turn_right),
-                label: Text(t.addCornerSide),
-              ),
-              const SizedBox(height: 4),
-              Text(t.cornerHelp, style: text.bodySmall),
+              if (!_shaped) ...[
+                OutlinedButton.icon(
+                  onPressed: _sides.length >= 4 ? null : _addSide,
+                  icon: const Icon(Icons.turn_right),
+                  label: Text(t.addCornerSide),
+                ),
+                const SizedBox(height: 4),
+                Text(t.cornerHelp, style: text.bodySmall),
+              ],
             ]),
           ),
         ]),

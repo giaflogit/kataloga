@@ -25,21 +25,27 @@ import 'spine_style.dart';
 
 /// Copertina dell'oggetto o, se manca, un dorso colorato con il titolo.
 class ItemCover extends StatelessWidget {
-  const ItemCover({super.key, required this.library, required this.item, this.width = 46});
+  const ItemCover({super.key, required this.library, required this.item, this.width = 46, this.height, this.titleOnTop = false});
 
   final Library library;
   final Item item;
   final double width;
 
+  /// Se manca, nelle proporzioni di un libro.
+  final double? height;
+
+  /// Senza copertina il titolo sta in basso; true: in alto, se il resto è coperto.
+  final bool titleOnTop;
+
   @override
   Widget build(BuildContext context) {
-    final height = width * 1.48;
+    final height = this.height ?? width * 1.48;
     final color = spineColorOf(item);
     final placeholder = Container(
       width: width,
       height: height,
       padding: EdgeInsets.all(width * 0.1),
-      alignment: Alignment.bottomLeft,
+      alignment: titleOnTop ? Alignment.topLeft : Alignment.bottomLeft,
       decoration: BoxDecoration(
         color: color,
         borderRadius: BorderRadius.circular(3),
