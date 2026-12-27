@@ -258,10 +258,368 @@ class AppLocalizationsIt extends AppLocalizations {
   String get addBookOrMagazine => 'Aggiungi un libro o una rivista';
 
   @override
-  String get importFromOtherApp => 'Importa da un\'altra app';
+  String get importFromOtherApp => 'Importa libri';
 
   @override
   String get findMissingCovers => 'Cerca le copertine mancanti';
+
+  @override
+  String get statsTitle => 'Statistiche';
+
+  @override
+  String get statsEmpty =>
+      'Quando avrai aggiunto qualche libro, qui vedrai quanti ne hai, quanti ne hai letti e quali autori, generi e lingue ci sono di più.';
+
+  @override
+  String get statsHome => 'In casa';
+
+  @override
+  String get statsBooks => 'Libri';
+
+  @override
+  String get statsMagazines => 'Riviste';
+
+  @override
+  String get statsRead => 'Letti';
+
+  @override
+  String get statsToRead => 'Da leggere';
+
+  @override
+  String get statsPages => 'Pagine lette';
+
+  @override
+  String get statsLoaned => 'Prestati';
+
+  @override
+  String statsOverdue(int count) {
+    return '$count in ritardo';
+  }
+
+  @override
+  String get statsEveryone => 'Tutti';
+
+  @override
+  String get statsReading => 'Letture';
+
+  @override
+  String get statsPerYear => 'Letti per anno';
+
+  @override
+  String statsNoDate(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count sono segnati come letti senza una data.',
+      one: '1 è segnato come letto senza una data.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get statsRatings => 'Voti';
+
+  @override
+  String statsStars(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count stelle',
+      one: '1 stella',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String statsAverage(String value) {
+    return 'Voto medio: $value';
+  }
+
+  @override
+  String get statsCollection => 'I volumi che hai in casa';
+
+  @override
+  String get statsAuthors => 'Autori più presenti';
+
+  @override
+  String get statsGenres => 'Generi';
+
+  @override
+  String get statsLanguages => 'Lingue';
+
+  @override
+  String get statsPublishers => 'Editori più presenti';
+
+  @override
+  String get statsDecades => 'Anni di pubblicazione';
+
+  @override
+  String statsDecade(String from, String to) {
+    return '$from-$to';
+  }
+
+  @override
+  String statsBefore(String year) {
+    return 'Prima del $year';
+  }
+
+  @override
+  String get statsPlaces => 'Dove sono';
+
+  @override
+  String get statsNotSaid => 'Non indicato';
+
+  @override
+  String get statsOthers => 'Altri';
+
+  @override
+  String get statsSpent => 'Spesa per gli acquisti';
+
+  @override
+  String statsSpentNote(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Da $count volumi con il prezzo scritto.',
+      one: 'Da 1 volume con il prezzo scritto.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String statsBar(String label, int count, int percent) {
+    return '$label: $count ($percent%)';
+  }
+
+  @override
+  String get photoTitle => 'Sistema i libri da una foto';
+
+  @override
+  String get photoIntro =>
+      'Per dare un posto ai libri senza spostarli uno per uno: fotografi uno scaffale, un assistente AI scrive l\'elenco dei libri che vede, e Katáloga li ritrova tra i tuoi e li mette in quell\'ordine.';
+
+  @override
+  String get photoStep1 => 'Fotografa lo scaffale';
+
+  @override
+  String get photoStep1Text =>
+      'Da vicino e dritto, con i dorsi leggibili. Meglio pochi ripiani per volta.';
+
+  @override
+  String get photoStep2 =>
+      'Dai la foto a un assistente AI, con questa richiesta';
+
+  @override
+  String get photoStep2Text =>
+      'Usa quello che preferisci: basta che sappia leggere le immagini.';
+
+  @override
+  String get photoPrivacy =>
+      'La foto la mandi tu a quel servizio, secondo le sue condizioni: Katáloga non la riceve e non la invia. Controlla che non si vedano persone, documenti o altre cose personali.';
+
+  @override
+  String get photoCopyPrompt => 'Copia la richiesta';
+
+  @override
+  String get photoPromptCopied =>
+      'Richiesta copiata: incollala nell\'assistente AI insieme alla foto.';
+
+  @override
+  String get photoShowPrompt => 'Leggi la richiesta';
+
+  @override
+  String get photoStep3 => 'Riporta qui l\'elenco';
+
+  @override
+  String get photoStep3Text =>
+      'Il file che ti ha preparato (.csv o .xlsx), oppure il testo della risposta.';
+
+  @override
+  String get photoPrompt =>
+      'Ti mando la foto di uno scaffale. Scrivi l\'elenco dei libri che vedi in un file CSV o Excel da scaricare; se non puoi creare file, scrivi il CSV in un blocco di testo.\n\nUna riga per ogni libro, con queste colonne:\nripiano,posizione,titolo,autore,editore,collana,isbn,affidabilita_isbn,note\n\n- ripiano: 1 è quello più in alto nella foto, poi 2, 3 e così via.\n- posizione: 1 è il primo libro a sinistra; ricomincia da 1 a ogni ripiano.\n- autore: nome e cognome; se sono più di uno, separali con un punto e virgola.\n- Scrivi solo quello che leggi nella foto. Quello che non si legge lascialo vuoto e scrivilo nelle note: non indovinare e non aggiungere libri che non vedi.\n- isbn: solo se lo trovi adesso in un catalogo online, mai a memoria. In affidabilita_isbn scrivi Alta se titolo, autore ed editore corrispondono, altrimenti Da verificare.\n- Nel CSV separa le colonne con una virgola e metti i testi tra virgolette doppie.';
+
+  @override
+  String get photoReviewTitle => 'Libri nella foto';
+
+  @override
+  String get photoWhere => 'Dove sono questi libri?';
+
+  @override
+  String photoGroup(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count libri',
+      one: '1 libro',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String photoShelfNumber(String number) {
+    return 'Ripiano $number della foto';
+  }
+
+  @override
+  String photoShelfOther(String name) {
+    return 'Nella foto: $name';
+  }
+
+  @override
+  String get photoShelfOnly => 'I libri della foto';
+
+  @override
+  String get photoChoosePlace => 'Scegli il ripiano';
+
+  @override
+  String get photoSure => 'Riconosciuti';
+
+  @override
+  String get photoUnsure => 'Da controllare';
+
+  @override
+  String get photoUnsureText =>
+      'Somigliano a un tuo libro, ma non ne sono sicuro. Tocca una riga per scegliere quello giusto.';
+
+  @override
+  String get photoMissing => 'Non sono nella tua biblioteca';
+
+  @override
+  String get photoMissingText =>
+      'Se li scegli, li aggiungo con i dati dell\'elenco. Se invece un libro ce l\'hai già, tocca la riga e indicalo.';
+
+  @override
+  String photoInList(String title) {
+    return 'Nella foto: $title';
+  }
+
+  @override
+  String photoInListAt(String title, String where) {
+    return 'Nella foto: $title ($where)';
+  }
+
+  @override
+  String photoPosition(String shelf, int position) {
+    return 'ripiano $shelf, posto $position';
+  }
+
+  @override
+  String photoPositionNamed(String shelf, int position) {
+    return '$shelf, posto $position';
+  }
+
+  @override
+  String photoNowIn(String place) {
+    return 'Ora è in: $place';
+  }
+
+  @override
+  String get photoHere => 'È già al suo posto';
+
+  @override
+  String photoReorder(int from, int to) {
+    return 'Su questo ripiano, dal posto $from al posto $to';
+  }
+
+  @override
+  String photoReorders(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count cambiano posto sul loro ripiano.',
+      one: '1 cambia posto sul suo ripiano.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get photoLeft => 'Sul ripiano, ma non nella foto';
+
+  @override
+  String get photoLeftText =>
+      'Restano dove sono, a destra degli altri. Se il dorso non si leggeva, dopo li sposti tu trascinandoli.';
+
+  @override
+  String photoUnreadable(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count libri della foto non hanno il titolo: non si leggevano.',
+      one: 'Un libro della foto non ha il titolo: non si leggeva.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get photoNoPlace => 'Non ha ancora un posto';
+
+  @override
+  String get photoNew => 'Da aggiungere';
+
+  @override
+  String photoStatusNow(String status) {
+    return 'Ora è «$status»: diventa «Ce l\'ho»';
+  }
+
+  @override
+  String get photoChoose => 'Quale libro è?';
+
+  @override
+  String get photoChooseSearch => 'Cerca tra i tuoi libri';
+
+  @override
+  String get photoNotMine => 'Non è nella mia biblioteca';
+
+  @override
+  String get photoNothing => 'Nessun libro trovato.';
+
+  @override
+  String photoArrange(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Sistema $count libri',
+      one: 'Sistema 1 libro',
+      zero: 'Scegli i libri da sistemare',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String photoMoves(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count sono ora in un altro posto e si spostano.',
+      one: '1 è ora in un altro posto e si sposta.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String photoAdds(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count sono nuovi e si aggiungono.',
+      one: '1 è nuovo e si aggiunge.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String photoDone(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count libri sono al loro posto.',
+      one: '1 libro è al suo posto.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get photoOnlyPosition => 'Dei libri che hai già cambia solo il posto.';
 
   @override
   String get privacy => 'Privacy';
@@ -491,6 +849,106 @@ class AppLocalizationsIt extends AppLocalizations {
       'Le cifre sotto il codice a barre, o nelle prime pagine';
 
   @override
+  String get gunTitle => 'Spara e continua';
+
+  @override
+  String get gunSubtitle =>
+      'Con un lettore di codici a barre USB o Bluetooth: un libro dopo l\'altro, senza toccare lo schermo';
+
+  @override
+  String get gunIntro =>
+      'Leggi i codici a barre uno dopo l\'altro: ogni libro si salva da solo e i dati arrivano dai cataloghi intanto che passi al successivo.';
+
+  @override
+  String get gunIntroOff =>
+      'Leggi i codici a barre uno dopo l\'altro: ogni libro si salva da solo. La ricerca online nei cataloghi è spenta, quindi si salva il solo ISBN e il resto lo completi tu. Per accenderla: ⋮ › Privacy.';
+
+  @override
+  String get gunField => 'Codice ISBN';
+
+  @override
+  String get gunFieldHelper =>
+      'Il lettore scrive qui. Puoi anche scriverlo tu e premere Invio.';
+
+  @override
+  String get gunPlace => 'Metti i libri in';
+
+  @override
+  String get gunPlaceNone => 'Nessun posto: lo scegli dopo';
+
+  @override
+  String gunSaved(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count salvati',
+      one: '1 salvato',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String gunToComplete(int count) {
+    return '$count da completare';
+  }
+
+  @override
+  String get gunSearching => 'Lo cerco nei cataloghi…';
+
+  @override
+  String get gunNotFound => 'Non è nei cataloghi: completalo tu';
+
+  @override
+  String get gunOffline => 'I cataloghi non rispondono: riprova più tardi';
+
+  @override
+  String get gunOff => 'Salvato il solo ISBN: completalo tu';
+
+  @override
+  String get gunMagazine => 'È una rivista: aggiungi il numero';
+
+  @override
+  String get gunAlready => 'Ce l\'hai già: non l\'ho aggiunto';
+
+  @override
+  String gunOther(String status) {
+    return 'È già qui, ma come «$status»';
+  }
+
+  @override
+  String get gunNowHave => 'Ora ce l\'ho';
+
+  @override
+  String get gunWrong => 'Non è il codice di un libro';
+
+  @override
+  String get gunAddCopy => 'Aggiungi un\'altra copia';
+
+  @override
+  String get gunComplete => 'Completa';
+
+  @override
+  String get gunRetry => 'Cerca di nuovo';
+
+  @override
+  String get gunRemove => 'Togli dalla biblioteca';
+
+  @override
+  String gunRemoved(String title) {
+    return '«$title» non è più in biblioteca.';
+  }
+
+  @override
+  String gunPlaceholder(String isbn) {
+    return 'Da completare (ISBN $isbn)';
+  }
+
+  @override
+  String gunPlaceholderMagazine(String issn) {
+    return 'Rivista da completare (ISSN $issn)';
+  }
+
+  @override
   String get fillByHand => 'Compila a mano';
 
   @override
@@ -704,10 +1162,34 @@ class AppLocalizationsIt extends AppLocalizations {
 
   @override
   String get importCsvUnknown =>
-      'Questo file CSV non è un\'esportazione che Katáloga sa leggere. Per ora Katáloga legge i file CSV esportati da HandyLib.';
+      'In questo file non trovo un elenco di libri: serve almeno una colonna che si chiama «Titolo».';
 
   @override
-  String get importCsvEmpty => 'Nel file CSV non ci sono libri.';
+  String get importCsvEmpty => 'In questo file non ci sono libri.';
+
+  @override
+  String get importOldExcel =>
+      'Katáloga non legge i vecchi file Excel .xls né quelli protetti da una password. Aprilo con Excel o LibreOffice e salvalo come .xlsx o .csv.';
+
+  @override
+  String get importExcelDamaged =>
+      'Questo file Excel è danneggiato e non si può leggere.';
+
+  @override
+  String get importUnknownFile =>
+      'Questo file non è un elenco di libri che Katáloga sa leggere.';
+
+  @override
+  String get importReadingTag => 'in lettura';
+
+  @override
+  String get csvYes => 'sì';
+
+  @override
+  String get csvNo => 'no';
+
+  @override
+  String get csvFileWord => 'elenco';
 
   @override
   String handylibConfirmTitle(int count) {
@@ -730,6 +1212,407 @@ class AppLocalizationsIt extends AppLocalizations {
 
   @override
   String get importConfirm => 'Importa';
+
+  @override
+  String get exportCsv => 'Esporta un elenco';
+
+  @override
+  String get exportText =>
+      'Salvo un file CSV con i dati scritti di tutti i volumi: titolo, autori, ISBN, posizione, letture, prestiti, acquisti, note. Lo apri con Excel, LibreOffice o Fogli Google, e lo puoi importare di nuovo.\n\nLe copertine, i colori e i mobili non ci stanno: per avere una copia di tutto usa ⋮ › Salva un backup.\n\nIl file ha dentro anche i nomi delle persone (lettori, proprietari, prestiti), la posizione in casa, i prezzi e le tue note: pensaci prima di darlo ad altri. Per mostrare i tuoi libri a qualcuno c\'è ⋮ › Condividi la biblioteca.';
+
+  @override
+  String get exportSave => 'Salva l\'elenco';
+
+  @override
+  String get exportWhere => 'Dove salvare l\'elenco';
+
+  @override
+  String exportSaved(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Elenco salvato: $count volumi.',
+      one: 'Elenco salvato: 1 volume.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String exportDownloaded(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other:
+          'Elenco scaricato: $count volumi. Lo trovi tra i download del browser.',
+      one: 'Elenco scaricato: 1 volume. Lo trovi tra i download del browser.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String exportFailed(String error) {
+    return 'Esportazione non riuscita: $error';
+  }
+
+  @override
+  String get exportEmpty => 'Non ci sono ancora volumi da esportare.';
+
+  @override
+  String get shareTitle => 'Condividi la biblioteca';
+
+  @override
+  String get shareShelves => 'Scaffale';
+
+  @override
+  String get shareCovers => 'Copertine';
+
+  @override
+  String get shareCatalog => 'Catalogo';
+
+  @override
+  String get shareCatalogHint =>
+      'Dopo questa pagina, i libri con copertina, titolo, autore, editore e anno.';
+
+  @override
+  String get shareWhich => 'Quali libri';
+
+  @override
+  String shareHome(int count) {
+    return 'In casa ($count)';
+  }
+
+  @override
+  String shareRead(int count) {
+    return 'Letti ($count)';
+  }
+
+  @override
+  String shareFavourites(int count) {
+    return 'Preferiti, 4 o 5 stelle ($count)';
+  }
+
+  @override
+  String shareWished(int count) {
+    return 'Lista desideri ($count)';
+  }
+
+  @override
+  String shareChosen(int count) {
+    return 'Scelti da me ($count)';
+  }
+
+  @override
+  String get shareChoose => 'Li scelgo io…';
+
+  @override
+  String get shareChooseTitle => 'Scegli i libri';
+
+  @override
+  String shareChooseDone(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Usa $count libri',
+      one: 'Usa 1 libro',
+      zero: 'Scegli almeno un libro',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get shareNameLabel => 'Titolo';
+
+  @override
+  String get shareNameHome => 'La mia biblioteca';
+
+  @override
+  String get shareNameRead => 'I libri che ho letto';
+
+  @override
+  String get shareNameFavourites => 'I miei libri preferiti';
+
+  @override
+  String get shareNameWished => 'La mia lista dei desideri';
+
+  @override
+  String get shareNameChosen => 'I miei libri';
+
+  @override
+  String get shareCount => 'Scrivi quanti sono';
+
+  @override
+  String get shareOrder => 'In ordine di';
+
+  @override
+  String get shareByAuthor => 'Autore';
+
+  @override
+  String get shareByTitle => 'Titolo';
+
+  @override
+  String get shareByColor => 'Colore';
+
+  @override
+  String get shareShape => 'Formato';
+
+  @override
+  String get sharePortrait => 'Verticale';
+
+  @override
+  String get shareStory => 'Storia, a tutto schermo';
+
+  @override
+  String get shareMore => 'Nel catalogo mostra anche';
+
+  @override
+  String get shareMoreRating => 'Voto';
+
+  @override
+  String get shareMorePlace => 'Posizione in casa';
+
+  @override
+  String get shareMoreNotes => 'Note';
+
+  @override
+  String get shareMoreLoans => 'Prestiti';
+
+  @override
+  String get shareMorePrices => 'Prezzi';
+
+  @override
+  String get shareMoreOff => 'Restano fuori se non le scegli tu.';
+
+  @override
+  String get shareMoreOn => 'Chi riceve il catalogo le vedrà.';
+
+  @override
+  String shareHidden(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other:
+          '$count libri non ci stanno. Scegline meno, o usa il catalogo PDF.',
+      one: 'Un libro non ci sta. Scegline meno, o usa il catalogo PDF.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get shareNobody => 'Nessun libro da mostrare: scegline almeno uno.';
+
+  @override
+  String get shareEmpty => 'Non ci sono ancora volumi da condividere.';
+
+  @override
+  String get sharePrivacy =>
+      'Si crea su questo dispositivo e Katáloga non lo riceve. A chi mandarlo lo decidi tu.';
+
+  @override
+  String get shareRights =>
+      'Le copertine sono di editori e autori: usale per parlare dei tuoi libri, non per vendere.';
+
+  @override
+  String get shareAction => 'Condividi';
+
+  @override
+  String get shareCreate => 'Crea il catalogo';
+
+  @override
+  String shareCreating(int done, int total) {
+    return 'Preparo il catalogo: $done di $total';
+  }
+
+  @override
+  String get shareReady => 'Il catalogo è pronto';
+
+  @override
+  String shareReadyText(String books, String size) {
+    return '$books, in un file PDF di $size.';
+  }
+
+  @override
+  String shareSaved(String name) {
+    return 'Salvato: $name';
+  }
+
+  @override
+  String shareDownloaded(String name) {
+    return 'Scaricato: $name. Lo trovi tra i download del browser.';
+  }
+
+  @override
+  String shareFailed(String error) {
+    return 'Non sono riuscito a creare il file: $error';
+  }
+
+  @override
+  String get bulkShare => 'Condividi';
+
+  @override
+  String get bulkShareHint => 'Un\'immagine o un catalogo PDF di questi volumi';
+
+  @override
+  String get importIntro =>
+      'Aggiungi alla tua biblioteca i libri che hai già in un\'altra app, in un foglio Excel o in un elenco. Prima di salvarli li controlli.';
+
+  @override
+  String get importFileTitle => 'Scegli un file';
+
+  @override
+  String get importFileFormats =>
+      'Le esportazioni di Goodreads, LibraryThing e HandyLib (.csv), gli elenchi Excel (.xlsx) o .csv con almeno la colonna «Titolo», l\'elenco CSV di Katáloga e i backup di alcune altre app (.zip, .sqlite, .json).';
+
+  @override
+  String get importPasteTitle => 'Incolla un elenco';
+
+  @override
+  String get importPasteText =>
+      'Per esempio copiato da un foglio di calcolo o dalla risposta di un assistente AI. La prima riga deve avere i nomi delle colonne.';
+
+  @override
+  String get importPasteHint => 'Incolla qui l\'elenco';
+
+  @override
+  String get importPhotoTitle => 'Parti da una foto dello scaffale';
+
+  @override
+  String get importPhotoText =>
+      'Un assistente AI a tua scelta legge i dorsi e scrive l\'elenco; tu lo riporti qui.';
+
+  @override
+  String get importContinue => 'Continua';
+
+  @override
+  String get listTitle => 'Controlla l\'elenco';
+
+  @override
+  String listFound(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count libri nell\'elenco',
+      one: '1 libro nell\'elenco',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get listGoodreads =>
+      'Arrivano anche letture, voti, recensioni (nelle note) e scaffali di Goodreads (come tag). Goodreads non dice quali libri hai davvero in casa: i libri letti entrano come «Ce l\'ho». Se di alcuni non hai una copia, dopo puoi cambiare lo stato anche a molti insieme.';
+
+  @override
+  String get listLibraryThing =>
+      'Arrivano anche letture, voti, tag, acquisti e prestiti. I libri della raccolta «Wishlist» vanno nella lista desideri, quelli in «Read but unowned» entrano come «Letto in prestito».';
+
+  @override
+  String get listOwn =>
+      'È un elenco salvato da Katáloga. Qui si aggiungono libri: quelli che ci sono già non cambiano. Per riavere tutto com\'era, con le copertine e i mobili, usa ⋮ › Ripristina da un backup.';
+
+  @override
+  String get listOther =>
+      'Ho riconosciuto le colonne dal nome. Controlla che titoli e autori siano al posto giusto.';
+
+  @override
+  String listUnknownColumns(String names) {
+    return 'Colonne che non conosco e che non importo: $names.';
+  }
+
+  @override
+  String listUntitled(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count righe senza titolo sono state saltate.',
+      one: '1 riga senza titolo è stata saltata.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String listWrongIsbns(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count ISBN non sono validi',
+      one: '1 ISBN non è valido',
+    );
+    String _temp1 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'vengono importati',
+      one: 'viene importato',
+    );
+    return '$_temp0 e non $_temp1: il libro sì.';
+  }
+
+  @override
+  String listWanted(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'I $count libri che su Goodreads sono «to-read» (da leggere)',
+      one: 'Il libro che su Goodreads è «to-read» (da leggere)',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String listIsbnToCheck(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Usa anche i $count ISBN da verificare',
+      one: 'Usa anche l\'ISBN da verificare',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get listIsbnToCheckText =>
+      'L\'elenco stesso dice che non sono sicuri. Se lasci spento, li trovi scritti nelle note del libro.';
+
+  @override
+  String listIsbnNote(String isbn) {
+    return 'ISBN da verificare: $isbn';
+  }
+
+  @override
+  String get listPlace => 'Dove metterli';
+
+  @override
+  String get listPlaceAsListed => 'Come scritto nell\'elenco';
+
+  @override
+  String get listAll => 'Tutti';
+
+  @override
+  String get listAlready => 'Già in biblioteca';
+
+  @override
+  String get listTwice => 'Ripetuto nell\'elenco';
+
+  @override
+  String listAdd(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Aggiungi $count libri',
+      one: 'Aggiungi 1 libro',
+      zero: 'Scegli i libri da aggiungere',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String listAdded(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Aggiunti $count libri.',
+      one: 'Aggiunto 1 libro.',
+    );
+    return '$_temp0';
+  }
 
   @override
   String handylibVolume(String number) {
@@ -799,7 +1682,7 @@ class AppLocalizationsIt extends AppLocalizations {
 
   @override
   String get privacyIntro =>
-      'Katáloga non richiede registrazione né account e non propone pubblicità né utilizza statistiche. Il titolare del trattamento (Gianmarco Florio, autore di Katáloga) non conserva i dati di chi la usa, a parte un registro tecnico che Cloudflare tiene per 31 giorni (vedi «Il proxy di Katáloga»), e non li usa per profilare nessuno. Da parte sua ci sono solo due eventuali trattamenti: il transito tecnico delle ricerche per ISBN attraverso il proxy, **soltanto nel caso venissero attivate** (vedi «Il proxy di Katáloga»), e i messaggi che eventualmente gli scrivi. La tua biblioteca resta su questo dispositivo, nei file di backup che salvi tu e, se lo colleghi, nel tuo Google Drive. L\'app Android è esclusa dal backup automatico di Android sul tuo account Google.';
+      'Katáloga non richiede registrazione né account, non propone pubblicità e non raccoglie statistiche su chi la usa. Il titolare del trattamento (Gianmarco Florio, autore di Katáloga) non conserva i dati di chi la usa, a parte un registro tecnico che Cloudflare tiene per 31 giorni (vedi «Il proxy di Katáloga»), e non li usa per profilare nessuno. Da parte sua ci sono solo due eventuali trattamenti: il transito tecnico delle ricerche per ISBN attraverso il proxy, **soltanto nel caso venissero attivate** (vedi «Il proxy di Katáloga»), e i messaggi che eventualmente gli scrivi. La tua biblioteca resta su questo dispositivo, nei file di backup, negli elenchi CSV, nelle immagini e nei cataloghi PDF che salvi o condividi tu e, se lo colleghi, nel tuo Google Drive. L\'app Android è esclusa dal backup automatico di Android sul tuo account Google.';
 
   @override
   String get privacyIsbnTitle => 'Ricerca per ISBN';
@@ -983,6 +1866,80 @@ class AppLocalizationsIt extends AppLocalizations {
 
   @override
   String get fieldLentTo => 'Prestato a';
+
+  @override
+  String get fieldLoanDue => 'Da restituire entro';
+
+  @override
+  String get loanDueNeedsName =>
+      'Scrivi a chi l\'hai prestato, o togli la data.';
+
+  @override
+  String loanUntil(String who, String date) {
+    return '$who · entro il $date';
+  }
+
+  @override
+  String loanLate(String who, String date) {
+    return '$who · in ritardo ($date)';
+  }
+
+  @override
+  String loanDueOn(String date) {
+    return 'Da restituire entro il $date';
+  }
+
+  @override
+  String loanLateDays(int days) {
+    String _temp0 = intl.Intl.pluralLogic(
+      days,
+      locale: localeName,
+      other: 'In ritardo di $days giorni',
+      one: 'Doveva tornare ieri',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String loanDueDays(int days) {
+    String _temp0 = intl.Intl.pluralLogic(
+      days,
+      locale: localeName,
+      other: 'Mancano $days giorni',
+      one: 'Da restituire entro domani',
+      zero: 'Da restituire oggi',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get loanNoDue =>
+      'Senza una data di restituzione: la puoi aggiungere con «Modifica».';
+
+  @override
+  String get loanReturned => 'Restituito';
+
+  @override
+  String loanReturnedDone(String title) {
+    return '\"$title\" non è più in prestito.';
+  }
+
+  @override
+  String overdueLoans(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count libri prestati dovevano già essere tornati.',
+      one: 'Un libro prestato doveva già essere tornato.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get overdueShow => 'Mostra';
+
+  @override
+  String get filterOverdue => 'In ritardo';
 
   @override
   String get changeCover => 'Cambia copertina';
@@ -2360,14 +3317,22 @@ class AppLocalizationsIt extends AppLocalizations {
 
   @override
   String get guideStart =>
-      'Katáloga ha quattro sezioni, in basso (sugli schermi larghi a sinistra):\n• «Libri»: l\'elenco di tutti i tuoi libri e riviste, con la ricerca, i filtri e la scelta della vista;\n• «Librerie»: le stanze, i mobili e i ripiani della tua casa, con le librerie disegnate in scala e i libri sopra;\n• «Lettori»: facoltativa, per una biblioteca condivisa in famiglia (di chi è ogni libro e chi l\'ha letto);\n• «Guida»: questa guida. Nella casella in cima cerchi una spiegazione con parole tue; quello che scrivi resta sul dispositivo.\n\nIn alto in «Libri» ci sono le bandierine per cambiare lingua e il menu ⋮, con il backup, la sincronizzazione, l\'importazione da altre app, la privacy e le informazioni sulla versione. Se attivi la sincronizzazione, accanto compare anche una nuvola che ne mostra lo stato.\n\nPuoi cominciare dai libri o dalle librerie: i luoghi che mancano si possono creare anche mentre aggiungi un libro.\n\nI dati restano su questo dispositivo: salva spesso un backup (vedi «Backup e ripristino»).';
+      'Katáloga ha quattro sezioni, in basso (sugli schermi larghi a sinistra):\n• «Libri»: l\'elenco di tutti i tuoi libri e riviste, con la ricerca, i filtri e la scelta della vista;\n• «Librerie»: le stanze, i mobili e i ripiani della tua casa, con le librerie disegnate in scala e i libri sopra;\n• «Lettori»: facoltativa, per una biblioteca condivisa in famiglia (di chi è ogni libro e chi l\'ha letto);\n• «Guida»: questa guida. Nella casella in cima cerchi una spiegazione con parole tue; quello che scrivi resta sul dispositivo.\n\nIn alto in «Libri» ci sono le bandierine per cambiare lingua e il menu ⋮, con il backup, la sincronizzazione, l\'importazione dei libri, le statistiche, la privacy e le informazioni sulla versione. Se attivi la sincronizzazione, accanto compare anche una nuvola che ne mostra lo stato.\n\nPuoi cominciare dai libri o dalle librerie: i luoghi che mancano si possono creare anche mentre aggiungi un libro.\n\nI dati restano su questo dispositivo: salva spesso un backup (vedi «Backup e ripristino»).';
 
   @override
   String get guideAddTitle => 'Aggiungere un libro o una rivista';
 
   @override
   String get guideAdd =>
-      'In «Libri» tocca «Aggiungi», in basso a destra, e scegli come:\n• «Leggi il codice a barre»: inquadra con la fotocamera il codice a barre, di solito sul retro;\n• «Scrivi il codice ISBN»: scrivi le cifre che trovi sotto il codice a barre o nelle prime pagine (13, o 10 nei libri più vecchi);\n• «Compila a mano»: scrivi tu i dati.\n\nCon l\'ISBN, se la ricerca online è accesa, Katáloga cerca il libro nei cataloghi appena l\'ISBN è completo e compila da sola titolo, autori, editore, anno, copertina e, quando le trova, le misure (vedi «La ricerca online nei cataloghi»). Controlla i dati e premi «Salva»: l\'unico campo obbligatorio è il titolo.\n\nDopo un libro letto con la fotocamera, tocca «Leggi un altro» per passare subito al successivo: così catalogare una pila di libri è più veloce.\n\nSe hai già lo stesso libro, Katáloga te lo segnala prima del salvataggio; se vuoi, puoi comunque registrare un\'altra copia.';
+      'In «Libri» tocca «Aggiungi», in basso a destra, e scegli come:\n• «Leggi il codice a barre»: inquadra con la fotocamera il codice a barre, di solito sul retro;\n• «Scrivi il codice ISBN»: scrivi le cifre che trovi sotto il codice a barre o nelle prime pagine (13, o 10 nei libri più vecchi);\n• «Spara e continua»: con un lettore di codici a barre USB o Bluetooth, per tanti libri di seguito (vedi «Tanti libri di seguito con un lettore di codici a barre»);\n• «Compila a mano»: scrivi tu i dati.\n\nCon l\'ISBN, se la ricerca online è accesa, Katáloga cerca il libro nei cataloghi appena l\'ISBN è completo e compila da sola titolo, autori, editore, anno, copertina e, quando le trova, le misure (vedi «La ricerca online nei cataloghi»). Controlla i dati e premi «Salva»: l\'unico campo obbligatorio è il titolo.\n\nDopo un libro letto con la fotocamera, tocca «Leggi un altro» per passare subito al successivo: così catalogare una pila di libri è più veloce.\n\nSe hai già lo stesso libro, Katáloga te lo segnala prima del salvataggio; se vuoi, puoi comunque registrare un\'altra copia.';
+
+  @override
+  String get guideGunTitle =>
+      'Tanti libri di seguito con un lettore di codici a barre';
+
+  @override
+  String get guideGun =>
+      'Se hai un lettore di codici a barre USB o Bluetooth, di quelli a pistola, collegalo al dispositivo. Poi in «Libri» tocca «Aggiungi» e scegli «Spara e continua».\n\nLeggi i codici uno dopo l\'altro: ogni libro si salva da solo, e mentre passi al successivo i suoi dati arrivano dai cataloghi, se la ricerca online è accesa. La casella è sempre pronta per il prossimo codice, senza toccare lo schermo.\n\nSe scegli un ripiano in «Metti i libri in», i libri ci finiscono in fila, da sinistra a destra, nell\'ordine in cui li leggi.\n• Se un libro c\'è già non viene aggiunto: con «Aggiungi un\'altra copia» lo registri lo stesso.\n• Se i cataloghi non lo conoscono, il libro resta salvato con il solo codice: tocca «Completa» e scrivi tu il resto, subito o più tardi. Nell\'elenco lo ritrovi cercando «da completare».\n• Per una rivista si salva la testata: il numero va aggiunto a mano, perché il codice a barre non lo dice.\n• Con il cestino togli un libro letto per sbaglio.';
 
   @override
   String get guideOnlineTitle => 'La ricerca online nei cataloghi';
@@ -2395,14 +3360,14 @@ class AppLocalizationsIt extends AppLocalizations {
 
   @override
   String get guideItem =>
-      'Tocca un libro o una rivista nell\'elenco per aprirne la scheda (sugli schermi larghi si apre accanto all\'elenco). Qui puoi:\n• dare un voto da 1 a 5 stelle (tocca di nuovo la stessa stella per toglierlo);\n• segnare se l\'hai letto, toccando «Da leggere» o «Letto»;\n• cambiarne lo stato: «Ce l\'ho», «Letto in prestito», «Ceduto» o «Lista desideri» (vedi «Libri letti in prestito, ceduti e desiderati»);\n• vedere dove si trova: il percorso stanza › mobile › ripiano, il posto contando da sinistra, il disegno della libreria con il volume evidenziato e i dorsi del suo ripiano. Tocca un altro dorso per aprire quel volume;\n• cambiargli posto con «Sposta» (o «Indica», se il posto non c\'è ancora).\n\nVoto, lettura e stato si salvano subito. In fondo alla scheda ci sono «Modifica», «Duplica» ed «Elimina».';
+      'Tocca un libro o una rivista nell\'elenco per aprirne la scheda (sugli schermi larghi si apre accanto all\'elenco). Qui puoi:\n• dare un voto da 1 a 5 stelle (tocca di nuovo la stessa stella per toglierlo);\n• segnare se l\'hai letto, toccando «Da leggere» o «Letto», e quando, con «Aggiungi la data»;\n• cambiarne lo stato: «Ce l\'ho», «Letto in prestito», «Ceduto» o «Lista desideri» (vedi «Libri letti in prestito, ceduti e desiderati»);\n• vedere dove si trova: il percorso stanza › mobile › ripiano, il posto contando da sinistra, il disegno della libreria con il volume evidenziato e i dorsi del suo ripiano. Tocca un altro dorso per aprire quel volume;\n• cambiargli posto con «Sposta» (o «Indica», se il posto non c\'è ancora).\n\nVoto, lettura e stato si salvano subito. In fondo alla scheda ci sono «Modifica», «Duplica» ed «Elimina».';
 
   @override
   String get guideEditTitle => 'Modificare i dati di un volume';
 
   @override
   String get guideEdit =>
-      'Tocca «Modifica» nella scheda di un volume. Oltre a titolo, autori, editore e agli altri dati del libro, puoi indicare:\n• lo «Stato», subito sotto «Libro» e «Rivista»: «Ce l\'ho», «Letto in prestito» (con «Preso da»), «Ceduto» (con come, quando e a chi) o «Lista desideri»;\n• «Collana o serie» e «Genere»;\n• i tag, cioè etichette libere come «da regalare» o «autografato»: scrivi il tag e premi Invio; Katáloga ti propone quelli che hai già usato;\n• «Dove si trova»: tocca «Scegli» e scendi stanza › mobile › ripiano; se un luogo non c\'è ancora, puoi crearlo lì;\n• «Posto sul ripiano», contando da sinistra: se lo lasci vuoto, il volume va in fondo;\n• altezza, spessore e colore del dorso (vedi «Dorsi, misure e colori»);\n• «Prestato a»: il nome di chi ha il libro in prestito, che compare nell\'elenco e nel filtro «In prestito»;\n• «Acquisto»: prezzo di acquisto, data di acquisto e negozio (anche online), tutti facoltativi. La valuta si cambia toccando il simbolo accanto al prezzo, la data si sceglie dal calendario e per il negozio Katáloga ti propone quelli che hai già scritto;\n• descrizione, note e copertina: con «Aggiungi copertina» scegli un\'immagine dal dispositivo; con «Elimina copertina» la togli (sparisce quando premi «Salva», e fino ad allora puoi rimetterla).\n\nPremi «Salva» in alto per confermare, o la X per uscire senza salvare.';
+      'Tocca «Modifica» nella scheda di un volume. Oltre a titolo, autori, editore e agli altri dati del libro, puoi indicare:\n• lo «Stato», subito sotto «Libro» e «Rivista»: «Ce l\'ho», «Letto in prestito» (con «Preso da»), «Ceduto» (con come, quando e a chi) o «Lista desideri»;\n• «Collana o serie» e «Genere»;\n• i tag, cioè etichette libere come «da regalare» o «autografato»: scrivi il tag e premi Invio; Katáloga ti propone quelli che hai già usato;\n• «Dove si trova»: tocca «Scegli» e scendi stanza › mobile › ripiano; se un luogo non c\'è ancora, puoi crearlo lì;\n• «Posto sul ripiano», contando da sinistra: se lo lasci vuoto, il volume va in fondo;\n• altezza, spessore e colore del dorso (vedi «Dorsi, misure e colori»);\n• «Prestato a»: il nome di chi ha il libro in prestito, che compare nell\'elenco e nel filtro «In prestito», con la data in «Da restituire entro», se vuoi (vedi «Prestare un libro e farselo restituire»);\n• «Acquisto»: prezzo di acquisto, data di acquisto e negozio (anche online), tutti facoltativi. La valuta si cambia toccando il simbolo accanto al prezzo, la data si sceglie dal calendario e per il negozio Katáloga ti propone quelli che hai già scritto;\n• descrizione, note e copertina: con «Aggiungi copertina» scegli un\'immagine dal dispositivo; con «Elimina copertina» la togli (sparisce quando premi «Salva», e fino ad allora puoi rimetterla).\n\nPremi «Salva» in alto per confermare, o la X per uscire senza salvare.';
 
   @override
   String get guideDuplicateTitle => 'Duplicare un volume, per le collane';
@@ -2419,25 +3384,40 @@ class AppLocalizationsIt extends AppLocalizations {
       'Ogni volume ha uno stato. Lo scegli nel modulo, subito sotto «Libro» e «Rivista», oppure nella scheda del volume, toccando il pulsante con lo stato:\n• «Ce l\'ho»: lo stato normale, per i volumi che hai in casa;\n• «Letto in prestito»: un libro che hai letto ma non è tuo, per esempio preso in biblioteca o da un amico. Sceglierlo lo segna anche come letto (se non l\'hai ancora finito, tocca «Letto» per toglierlo). In «Preso da» puoi scrivere da chi o da dove viene;\n• «Ceduto»: un volume che non hai più. Puoi indicare come se n\'è andato (regalato, venduto, scambiato, donato, perso, prestato e mai restituito, altro), quando e a chi;\n• «Lista desideri»: un volume che non hai ma che vorresti.\n\nI volumi «Letti in prestito» e «Ceduti» non stanno negli scaffali: se ne scegli uno che aveva un posto, lo lascia. Se invece sposti su un ripiano un volume letto in prestito o ceduto, torna «Ce l\'ho».\n\n«Tutti» e il numero dei volumi comprendono anche i volumi letti in prestito e ceduti (non la lista desideri); per vedere solo quelli usa i filtri «Letti in prestito» e «Ceduti». Il filtro «Letti» mostra tutto quello che hai letto, tuo, preso in prestito o ceduto: è il catalogo delle tue letture.\n\nPer aggiungere un libro preso in biblioteca, leggi il codice a barre come per gli altri, poi nel modulo tocca «Letto in prestito» prima di salvare. «Leggi un altro» prepara il libro successivo con lo stesso stato e lo stesso «Preso da»: comodo per una pila di libri della biblioteca. Se dopo lo compri, cambia lo stato in «Ce l\'ho» e indica il posto.';
 
   @override
+  String get guideLoansTitle => 'Prestare un libro e farselo restituire';
+
+  @override
+  String get guideLoans =>
+      'Quando presti un libro, tocca «Modifica» nella sua scheda e scrivi il nome in «Prestato a». Se vuoi, scegli anche una data in «Da restituire entro».\n\nIl nome e la data si vedono nell\'elenco e nella scheda. Quando la data è passata, il libro è segnato in rosso, in cima a «Libri» compare un avviso e tra i filtri c\'è «In ritardo», che mostra solo quei libri. L\'avviso si vede quando apri Katáloga: non arrivano notifiche.\n\nQuando il libro torna, tocca «Restituito» nella scheda. Tutti i libri prestati si trovano con il filtro «In prestito».';
+
+  @override
   String get guideSearchTitle => 'Cercare e filtrare';
 
   @override
   String get guideSearch =>
-      'Nella casella di ricerca, in cima a «Libri», scrivi una o più parole: Katáloga cerca in titolo, sottotitolo, numero, autori, editore, ISBN, ISSN, collana, genere, tag, note, negozio, «Preso da» e «A chi», e mostra i volumi che contengono tutte le parole. La X svuota la casella.\n\nSotto la ricerca ci sono i filtri, su una riga sola: se non ci stanno tutti, sul bordo compare una freccia; toccala, o trascina la riga di lato, per vedere gli altri.\n• «Tutti»: tutti i volumi, compresi quelli letti in prestito e ceduti, tranne quelli della lista desideri;\n• «Libri» e «Riviste»: lo stesso, solo libri o solo riviste;\n• «Da leggere»: quelli non ancora segnati come letti, tuoi o presi in prestito;\n• «Letti»: tutti quelli che hai letto, tuoi, presi in prestito o ceduti;\n• «In prestito»: quelli prestati a qualcuno;\n• «Desideri»: la lista desideri;\n• «Letti in prestito» e «Ceduti»: vedi «Libri letti in prestito, ceduti e desiderati».\n\nSe usi i tag, il pulsante «Tag» mostra solo i volumi con il tag che scegli; tocca la X sul tag per togliere il filtro. Ricerca, filtri e tag si possono usare insieme.';
+      'Nella casella di ricerca, in cima a «Libri», scrivi una o più parole: Katáloga cerca in titolo, sottotitolo, numero, autori, editore, ISBN, ISSN, collana, genere, tag, note, negozio, «Preso da» e «A chi», e mostra i volumi che contengono tutte le parole. La X svuota la casella.\n\nSotto la ricerca ci sono i filtri, su una riga sola: se non ci stanno tutti, sul bordo compare una freccia; toccala, o trascina la riga di lato, per vedere gli altri.\n• «Tutti»: tutti i volumi, compresi quelli letti in prestito e ceduti, tranne quelli della lista desideri;\n• «Libri» e «Riviste»: lo stesso, solo libri o solo riviste;\n• «Da leggere»: quelli non ancora segnati come letti, tuoi o presi in prestito;\n• «Letti»: tutti quelli che hai letto, tuoi, presi in prestito o ceduti;\n• «In prestito»: quelli prestati a qualcuno; se per qualcuno la data di restituzione è passata, accanto compare «In ritardo»;\n• «Desideri»: la lista desideri;\n• «Letti in prestito» e «Ceduti»: vedi «Libri letti in prestito, ceduti e desiderati».\n\nSe usi i tag, il pulsante «Tag» mostra solo i volumi con il tag che scegli; tocca la X sul tag per togliere il filtro. Ricerca, filtri e tag si possono usare insieme.';
 
   @override
   String get guideBulkTitle => 'Modificare più volumi insieme';
 
   @override
   String get guideBulk =>
-      'In «Libri» tocca «Seleziona», oppure tieni premuto un volume, e tocca i volumi da scegliere. «Seleziona tutti» sceglie tutti quelli che vedi nell\'elenco: puoi prima cercare o filtrare. Poi tocca «Modifica» in basso e scegli cosa fare:\n• «Sposta in un ripiano o luogo»: i volumi vanno in fondo a destra, nell\'ordine in cui li hai scelti;\n• «Colore del dorso» e «Altezza e spessore»;\n• «Cerca le misure nei cataloghi», per i libri con ISBN di cui manca l\'altezza;\n• «Dati di acquisto»: lo stesso negozio, la stessa data o lo stesso prezzo per tutti (quello che lasci vuoto non cambia), oppure «Cancella i dati di acquisto da tutti»;\n• «Aggiungi un tag» o «Togli un tag»;\n• «Cambia stato»: «Ce l\'ho», «Letto in prestito», «Ceduto» o «Lista desideri», per esempio per segnare come ceduta una scatola di libri regalati;\n• «Segna come letti» o «Segna come da leggere»;\n• «Elimina», che non si può annullare.\n\nPer uscire dalla selezione tocca la X in alto (o premi Esc).';
+      'In «Libri» tocca «Seleziona», oppure tieni premuto un volume, e tocca i volumi da scegliere. «Seleziona tutti» sceglie tutti quelli che vedi nell\'elenco: puoi prima cercare o filtrare. Poi tocca «Modifica» in basso e scegli cosa fare:\n• «Sposta in un ripiano o luogo»: i volumi vanno in fondo a destra, nell\'ordine in cui li hai scelti;\n• «Condividi»: un\'immagine o un catalogo PDF di quei volumi, vedi «Condividere la biblioteca: immagini e catalogo PDF»;\n• «Colore del dorso» e «Altezza e spessore»;\n• «Cerca le misure nei cataloghi», per i libri con ISBN di cui manca l\'altezza;\n• «Dati di acquisto»: lo stesso negozio, la stessa data o lo stesso prezzo per tutti (quello che lasci vuoto non cambia), oppure «Cancella i dati di acquisto da tutti»;\n• «Aggiungi un tag» o «Togli un tag»;\n• «Cambia stato»: «Ce l\'ho», «Letto in prestito», «Ceduto» o «Lista desideri», per esempio per segnare come ceduta una scatola di libri regalati;\n• «Segna come letti» o «Segna come da leggere»;\n• «Elimina», che non si può annullare.\n\nPer uscire dalla selezione tocca la X in alto (o premi Esc).';
+
+  @override
+  String get guideStatsTitle =>
+      'Statistiche: quanti libri hai e quanti ne leggi';
+
+  @override
+  String get guideStats =>
+      'In ⋮ › Statistiche vedi quanti volumi hai in casa, quanti ne hai letti e quanti sono da leggere, prestati o desiderati. Sotto ci sono i libri letti ogni anno, i voti e, per i volumi in casa, i generi, gli autori e gli editori più presenti, le lingue, gli anni di pubblicazione, le stanze in cui stanno e la spesa per gli acquisti.\n\nUn libro conta in un anno se ha la data di lettura: la scegli nella scheda con «Aggiungi la data», o arriva con un\'importazione. Se la biblioteca è di più persone, tocca un nome per vedere le letture di quella sola.\n\nI conti si fanno sul dispositivo e non vanno da nessuna parte.';
 
   @override
   String get guidePlacesTitle => 'Descrivere la casa: stanze, mobili e ripiani';
 
   @override
   String get guidePlaces =>
-      'Nella sezione «Librerie» si scende di livello: stanza › mobile › ripiano. Il pulsante «Aggiungi» aggiunge quello che serve dove ti trovi: all\'inizio le stanze («Aggiungi stanza»), poi in ogni stanza i mobili. Su uno schermo piccolo è in basso a destra; su uno schermo grande è in alto, accanto al titolo, e c\'è anche il riquadro tratteggiato in fondo all\'elenco.\n\nIn cima a «Librerie», e dentro ogni stanza, scegli come vedere i luoghi: «Elenco», oppure «Tutta la casa» («Tutta la stanza» dentro una stanza), con i mobili di ogni stanza disegnati uno accanto all\'altro, tutti alla stessa scala. Tocca un ripiano per vederlo da vicino, o il nome di un mobile per aprirlo. La scelta resta salvata su questo dispositivo.\n\nQuando aggiungi un mobile, scegli che cos\'è toccando il suo disegno:\n• «Libreria»: un mobile con colonne e ripiani; indica quante colonne e quanti ripiani ha, e le misure di massima;\n• «Mensole»: mensole appese a una parete, senza un mobile intorno;\n• «Scaffale», «Scrivania», «Comodino», «Armadio», «Credenza», «Vetrinetta», «Cassettiera», «Baule» e «Portariviste»: ognuno ha la sua forma; indica le misure di massima e quanti ripiani, vani, cassetti o tasche ha;\n• «Altro»: una scatola o un altro luogo, senza disegno.\n\nIn questi mobili i volumi stanno dove li metti davvero: sul piano della scrivania o del comodino, in un vano, dentro il baule o in un cassetto, che nel disegno si apre quando contiene qualcosa. In un portariviste le riviste si vedono di fronte, con la copertina.\n\nUn mobile che hai già può cambiare forma: aprilo e tocca «Tipo di mobile», sotto il disegno o nel menu ⋮ accanto al nome, scegli che mobile è e tocca «Disegna così». I volumi restano: dall\'alto in basso, i ripiani di prima diventano le parti del nuovo disegno. Da lì si cambia anche quanti cassetti, ripiani o tasche ha.\n\nIl nome puoi scriverlo o toccarne uno pronto (Soggiorno, Studio, Camera da letto…); se c\'è già un luogo con quel nome, Katáloga aggiunge un numero. Per un mobile disegnato il nome è già scritto («Libreria», «Scrivania», «Scrivania 2»…): puoi tenerlo e andare avanti, oppure scriverci sopra.\n\nPer librerie e mensole si apre subito la schermata delle misure: per ogni ripiano la larghezza, l\'altezza libera sopra il piano e la posizione (da sinistra o da destra, e da terra), in centimetri. Il ripiano su cui stai scrivendo è evidenziato nel disegno. Puoi aggiungere o togliere ripiani e, per una libreria ad angolo, «Aggiungi un lato ad angolo». Le misure si cambiano quando vuoi con «Misure e posizione dei ripiani»; per gli altri mobili il pulsante si chiama «Misure del mobile» e, cambiando larghezza e altezza, le parti si adattano.\n\nI ripiani hanno un nome automatico: «Ripiano 1», «Ripiano 2»… dall\'alto in basso, «Mensola 1», «Mensola 2»… per le mensole a parete, e «Sul piano», «Cassetto 1», «Vano 1» o «Tasca 1» negli altri mobili. Nella stessa schermata delle misure puoi dare a ogni ripiano un nome tuo, tutti insieme, nel campo «Nome (facoltativo)»; se lo lasci vuoto resta quello automatico.\n\nPer cambiare il nome di un luogo tocca il nome in cima alla pagina, o la matita accanto. Il menu ⋮ accanto al nome serve anche a cambiarne le misure (o a disegnarlo, se è un «Altro»), a sceglierne i colori e a eliminarlo. Eliminando un luogo si eliminano anche quelli che contiene; i volumi che c\'erano passano al luogo di sopra, o restano senza posizione se elimini una stanza. Il percorso sotto il titolo ti riporta ai livelli di sopra.';
+      'Nella sezione «Librerie» si scende di livello: stanza › mobile › ripiano. Il pulsante «Aggiungi» aggiunge quello che serve dove ti trovi: all\'inizio le stanze («Aggiungi stanza»), poi in ogni stanza i mobili. Su uno schermo piccolo è in basso a destra; su uno schermo grande è in alto, accanto al titolo, e c\'è anche il riquadro tratteggiato in fondo all\'elenco.\n\nIn cima a «Librerie», e dentro ogni stanza, scegli come vedere i luoghi: «Elenco», oppure «Tutta la casa» («Tutta la stanza» dentro una stanza), con i mobili di ogni stanza disegnati uno accanto all\'altro, tutti alla stessa scala. Tocca un ripiano per vederlo da vicino, o il nome di un mobile per aprirlo. La scelta resta salvata su questo dispositivo.\n\nQuando aggiungi un mobile, scegli che cos\'è toccando il suo disegno:\n• «Libreria»: un mobile con colonne e ripiani; indica quante colonne e quanti ripiani ha, e le misure di massima;\n• «Mensole»: mensole appese a una parete, senza un mobile intorno;\n• «Scaffale», «Scrivania», «Comodino», «Armadio», «Credenza», «Vetrinetta», «Cassettiera», «Baule» e «Portariviste»: ognuno ha la sua forma; indica le misure di massima e quanti ripiani, vani, cassetti o tasche ha;\n• «Altro»: una scatola o un altro luogo, senza disegno.\n\nIn questi mobili i volumi stanno dove li metti davvero: sul piano della scrivania o del comodino, in un vano, dentro il baule o in un cassetto, che nel disegno si apre quando contiene qualcosa. In un portariviste le riviste si vedono di fronte, con la copertina.\n\nUn mobile che hai già può cambiare forma: aprilo e tocca «Tipo di mobile», sotto il disegno o nel menu ⋮ accanto al nome, scegli che mobile è e tocca «Disegna così». I volumi restano: dall\'alto in basso, i ripiani di prima diventano le parti del nuovo disegno. Da lì si cambia anche quanti cassetti, ripiani o tasche ha.\n\nPer passare da mensole a libreria, o da libreria a mensole, scegli l\'altra in «Tipo di mobile», oppure in cima a «Misure e posizione dei ripiani»: i ripiani, le misure e i libri restano come sono, cambia solo il mobile disegnato intorno.\n\nSe dei volumi sono nel mobile ma in nessuna delle sue parti, nel disegno non si vedono: la pagina del mobile te lo dice, e con un tocco li metti nella prima parte.\n\nIl nome puoi scriverlo o toccarne uno pronto (Soggiorno, Studio, Camera da letto…); se c\'è già un luogo con quel nome, Katáloga aggiunge un numero. Per un mobile disegnato il nome è già scritto («Libreria», «Scrivania», «Scrivania 2»…): puoi tenerlo e andare avanti, oppure scriverci sopra.\n\nPer librerie e mensole si apre subito la schermata delle misure: per ogni ripiano la larghezza, l\'altezza libera sopra il piano e la posizione (da sinistra o da destra, e da terra), in centimetri. Il ripiano su cui stai scrivendo è evidenziato nel disegno. Puoi aggiungere o togliere ripiani e, per una libreria ad angolo, «Aggiungi un lato ad angolo». Le misure si cambiano quando vuoi con «Misure e posizione dei ripiani»; per gli altri mobili il pulsante si chiama «Misure del mobile» e, cambiando larghezza e altezza, le parti si adattano.\n\nI ripiani hanno un nome automatico: «Ripiano 1», «Ripiano 2»… dall\'alto in basso, «Mensola 1», «Mensola 2»… per le mensole a parete, e «Sul piano», «Cassetto 1», «Vano 1» o «Tasca 1» negli altri mobili. Nella stessa schermata delle misure puoi dare a ogni ripiano un nome tuo, tutti insieme, nel campo «Nome (facoltativo)»; se lo lasci vuoto resta quello automatico.\n\nPer cambiare il nome di un luogo tocca il nome in cima alla pagina, o la matita accanto. Il menu ⋮ accanto al nome serve anche a cambiarne le misure (o a disegnarlo, se è un «Altro»), a sceglierne i colori e a eliminarlo. Eliminando un luogo si eliminano anche quelli che contiene; i volumi che c\'erano passano al luogo di sopra, o restano senza posizione se elimini una stanza. Il percorso sotto il titolo ti riporta ai livelli di sopra.';
 
   @override
   String get guideBookcaseTitle =>
@@ -2452,7 +3432,7 @@ class AppLocalizationsIt extends AppLocalizations {
 
   @override
   String get guideMove =>
-      'Puoi cambiare l\'ordine dei libri, e spostarli da un ripiano all\'altro, trascinandoli: col dito tieni premuto il libro un attimo e poi muovilo, col mouse prendilo e spostalo.\n• Sullo stesso ripiano: nel ripiano da vicino trascina un dorso, o una riga dell\'elenco «Da sinistra a destra», nel punto in cui deve stare. Dai puntini a destra della riga si trascina subito, anche col dito.\n• Su un altro ripiano: nel disegno della libreria trascina il dorso sul nuovo ripiano; dal ripiano da vicino, trascinalo sul disegno in alto.\n\nQuando un libro cambia ripiano compare «Annulla», per rimetterlo dov\'era. Per spostare molti libri insieme vedi «Modificare più volumi insieme»; per portarne uno in un altro mobile o in un\'altra stanza usa «Sposta» nella sua scheda.';
+      'Puoi cambiare l\'ordine dei libri, e spostarli da un ripiano all\'altro, trascinandoli: col dito tieni premuto il libro un attimo e poi muovilo, col mouse prendilo e spostalo.\n• Sullo stesso ripiano: nel ripiano da vicino trascina un dorso, o una riga dell\'elenco «Da sinistra a destra», nel punto in cui deve stare. Dai puntini a destra della riga si trascina subito, anche col dito.\n• Su un altro ripiano: nel disegno della libreria trascina il dorso sul nuovo ripiano; dal ripiano da vicino, trascinalo sul disegno in alto.\n\nQuando un libro cambia ripiano compare «Annulla», per rimetterlo dov\'era. Per spostare molti libri insieme vedi «Modificare più volumi insieme», e per metterli nell\'ordine di una foto vedi «Sistemare i libri da una foto dello scaffale»; per portarne uno in un altro mobile o in un\'altra stanza usa «Sposta» nella sua scheda.';
 
   @override
   String get guideSpinesTitle => 'Dorsi, misure e colori';
@@ -2469,6 +3449,21 @@ class AppLocalizationsIt extends AppLocalizations {
       'I tuoi dati stanno su questo dispositivo. Per non perderli salva spesso un backup con ⋮ › Salva un backup: è un file .zip con tutti i libri, le riviste, i luoghi e le copertine. Scegli dove salvarlo (dal sito, il browser lo scarica tra i download) e tienine una copia anche fuori dal dispositivo, per esempio su una chiavetta o nel cloud. Quando ci sono modifiche non ancora salvate in un backup, in cima a «Libri» compare un promemoria con il pulsante «Salva backup»: appena il backup è salvato, sparisce.\n\nPer tornare a un backup usa ⋮ › Ripristina da un backup e scegli il file .zip. Katáloga ti mostra cosa contiene e chiede conferma, perché il ripristino sostituisce tutto quello che c\'è ora nell\'app.\n\nCon un backup puoi anche portare la biblioteca su un altro dispositivo, o dal sito all\'app Android e viceversa. Il backup automatico di Android non copia Katáloga: per passare a un nuovo dispositivo usa un backup di Katáloga o la sincronizzazione con Google Drive.';
 
   @override
+  String get guideExportTitle => 'Esportare un elenco in CSV, per Excel';
+
+  @override
+  String get guideExport =>
+      'Con ⋮ › Esporta un elenco salvi un file CSV con i dati scritti di tutti i volumi, una riga per volume: titolo, autori, editore, ISBN, posto, stato, letture, voti, prestiti, acquisti, note e gli altri campi. Lo apri con Excel, LibreOffice o Fogli Google, per stamparlo, contare o cercare a modo tuo.\n\nLo stesso file si può importare di nuovo con ⋮ › Importa libri. L\'importazione aggiunge i libri che mancano, ma non cambia quelli che ci sono già.\n\nUn elenco non è un backup: copertine, colori e mobili disegnati non ci sono. Per non perdere niente usa ⋮ › Salva un backup. Nel file ci sono anche le tue note, i prezzi, la posizione in casa e i nomi delle persone (lettori, proprietari, prestiti): tienilo presente prima di darlo ad altri. Per mostrare i tuoi libri a qualcuno c\'è ⋮ › Condividi la biblioteca.';
+
+  @override
+  String get guideShareTitle =>
+      'Condividere la biblioteca: immagini e catalogo PDF';
+
+  @override
+  String get guideShare =>
+      'In ⋮ › Condividi la biblioteca prepari qualcosa di bello da mandare agli amici. In alto scegli che cosa:\n• «Scaffale»: un\'immagine con i dorsi dei tuoi libri in una libreria disegnata;\n• «Copertine»: un\'immagine con tutte le copertine, una accanto all\'altra;\n• «Catalogo»: un file PDF da sfogliare o stampare, con copertina, titolo, autore, editore e anno di ogni volume.\n\nSotto scegli quali libri mostrare: quelli in casa, i letti, i preferiti, la lista desideri, oppure «Li scelgo io…». Puoi cambiare il titolo, l\'ordine (anche per colore, nelle immagini) e il formato. L\'anteprima è proprio l\'immagine che manderai. Se i libri sono tanti, in un\'immagine non ci stanno tutti: Katáloga ti dice quanti restano fuori.\n\n«Condividi» apre le app del tuo dispositivo, per esempio messaggi o email; «Salva» tiene il file per te. Dove il browser non sa condividere i file c\'è solo «Salva».\n\nNelle immagini ci sono solo i libri. Nel catalogo voto, posizione in casa, note, prestiti e prezzi restano fuori finché non li scegli tu, e i lettori e i proprietari non ci sono mai. Tutto si crea sul dispositivo e Katáloga non lo riceve. Le copertine sono di editori e autori: usale per parlare dei tuoi libri, non per vendere.';
+
+  @override
   String get guideSyncTitle => 'Sincronizzazione con Google Drive';
 
   @override
@@ -2476,18 +3471,26 @@ class AppLocalizationsIt extends AppLocalizations {
       'Per avere la stessa biblioteca su tutti i tuoi dispositivi, apri ⋮ › Sincronizzazione nel cloud e tocca «Collega Google Drive»: scegli il tuo account Google e consenti l\'accesso ai file creati da Katáloga. La biblioteca viene copiata nel tuo Drive, in una cartella «Katáloga»; Katáloga non vede gli altri tuoi file.\n\nDa quel momento si sincronizza da sola: all\'apertura, pochi secondi dopo ogni modifica e quando torni nell\'app. La nuvola in alto in «Libri» mostra se è tutto sincronizzato; toccandola apri la pagina della sincronizzazione. Nel browser Google chiede conferma una volta ogni ora: quando serve, la nuvola si colora e basta toccarla.\n\nSugli altri dispositivi collega lo stesso account Google. Se lì c\'è già una biblioteca diversa, Katáloga ti chiede se unire le due (consigliato), usare quella del Drive o quella del dispositivo. Se cambi lo stesso libro su due dispositivi, le modifiche si uniscono. Se nel Drive mancano molti volumi che sul dispositivo ci sono, Katáloga ti chiede cosa fare prima di toglierli.\n\nPuoi scollegare il Drive quando vuoi, dalla stessa pagina: i libri restano sia sul dispositivo sia nel Drive.';
 
   @override
-  String get guideImportTitle => 'Importare da un\'altra app';
+  String get guideImportTitle =>
+      'Importare i libri da un\'altra app o da un elenco';
 
   @override
   String get guideImport =>
-      'Se prima usavi un\'altra app per catalogare i libri, esporta da lì i tuoi dati, poi in Katáloga scegli ⋮ › Importa da un\'altra app (o il pulsante che compare quando la biblioteca è vuota) e indica il file. Se Katáloga ne conosce il formato, aggiunge i libri e, se ci sono, le loro copertine e i posti in cui si trovano; se no, te lo dice, e con «Segnala» puoi chiedere di aggiungere quel formato. I libri che hai già non vengono aggiunti una seconda volta.\n\nOggi Katáloga sa leggere:\n• il backup di Bibliophilia (file .zip o .sqlite) e i suoi dati recuperati (.json);\n• l\'esportazione in CSV di HandyLib (file .csv): vedi «Importare da HandyLib».\n\nAlcuni backup si possono importare solo dall\'app Android e non dal sito: in quel caso Katáloga te lo dice.\n\nPer un backup di Katáloga usa invece ⋮ › Ripristina da un backup.';
+      'Se hai già un elenco dei tuoi libri, in un\'altra app o in un foglio Excel, scegli ⋮ › Importa libri (o il pulsante che compare quando la biblioteca è vuota). Puoi scegliere un file, incollare un elenco oppure partire da una foto (vedi «Sistemare i libri da una foto dello scaffale»).\n\nKatáloga sa leggere:\n• l\'esportazione di Goodreads (file .csv): arrivano anche letture, voti, recensioni e scaffali, che diventano tag. Per i libri «to-read» scegli tu se vanno nella lista desideri;\n• l\'esportazione di LibraryThing (testo separato da tabulazioni o .csv): arrivano anche raccolte, voti, tag, acquisti e prestiti;\n• l\'esportazione in CSV di HandyLib: vedi «Importare da HandyLib»;\n• un foglio Excel (.xlsx) o un file CSV fatto da te o da un\'altra app: basta una riga con i nomi delle colonne e una colonna «Titolo». Le altre colonne, come autore, editore, ISBN, anno, collana, genere, note o voto, si riconoscono dal nome;\n• l\'elenco CSV di Katáloga: vedi «Esportare un elenco in CSV, per Excel»;\n• il backup di Bibliophilia (file .zip o .sqlite) e i suoi dati recuperati (.json).\n\nPrima di aggiungere i libri di un elenco li vedi tutti e scegli quali tenere: quelli che hai già sono segnati e restano fuori, se non li scegli tu. Con «Dove metterli» finiscono subito nel posto giusto. Se hai sbagliato file, tocca «Annulla» subito dopo.\n\nUn ISBN con le cifre sbagliate non viene importato. Se l\'elenco stesso dice che qualcuno è da verificare, scegli tu se usarlo; se no, lo trovi scritto nelle note.\n\nSe Katáloga non sa leggere un file te lo dice, e con «Segnala» puoi chiedere di aggiungere quel formato. Alcuni backup si possono importare solo dall\'app Android e non dal sito. Per un backup di Katáloga usa invece ⋮ › Ripristina da un backup.';
+
+  @override
+  String get guidePhotoTitle => 'Sistemare i libri da una foto dello scaffale';
+
+  @override
+  String get guidePhoto =>
+      'Se i tuoi libri sono già in Katáloga ma non hanno un posto, o sono in un altro ordine, puoi sistemarli tutti insieme partendo da una foto. Katáloga non legge le foto da sola: lo fa un assistente AI a tua scelta, che scrive l\'elenco dei libri; tu lo riporti in Katáloga.\n• Scegli ⋮ › Sistema i libri da una foto, oppure la stessa voce nel menu ⋮ accanto al nome di un mobile o di un ripiano: così il posto è già scelto.\n• Fotografa lo scaffale, con i dorsi leggibili. Se il mobile ha più colonne, fai una foto per colonna.\n• Tocca «Copia la richiesta», incollala nell\'assistente AI insieme alla foto e aspetta l\'elenco.\n• Riporta l\'elenco con «Scegli un file» o «Incolla un elenco».\n\nPoi dici a Katáloga dove sono quei libri. Il ripiano 1 della foto è quello più in alto: scegli a quale dei tuoi corrisponde, e quelli sotto si abbinano da soli, scendendo. Se un abbinamento non va bene, toccalo e cambialo.\n\nPrima di spostare qualcosa vedi i libri riconosciuti, quelli da controllare e quelli che non sono nella tua biblioteca, che puoi aggiungere. Tocca una riga per indicare tu quale libro è. Con «Sistema» i libri vanno sui ripiani nell\'ordine della foto: di quelli che hai già cambia solo il posto. I libri del ripiano che nella foto non ci sono restano, a destra degli altri. Con «Annulla» torna tutto com\'era.\n\nLa foto la mandi tu all\'assistente AI, secondo le condizioni di quel servizio: Katáloga non la riceve e non la invia. Prima di mandarla controlla che non si vedano persone, documenti o altre cose personali. Un assistente può sbagliare: controlla i libri prima di confermare.';
 
   @override
   String get guideHandyLibTitle => 'Importare da HandyLib';
 
   @override
   String get guideHandyLib =>
-      'Da HandyLib puoi portare in Katáloga tutti i tuoi libri. In HandyLib esporta la biblioteca in formato CSV (il backup di HandyLib, invece, Katáloga non lo sa leggere); poi in Katáloga scegli ⋮ › Importa da un\'altra app e indica il file .csv. Prima di importare, Katáloga ti dice quanti libri ha trovato e ti ricorda come li tratta:';
+      'Da HandyLib puoi portare in Katáloga tutti i tuoi libri. In HandyLib esporta la biblioteca in formato CSV (il backup di HandyLib, invece, Katáloga non lo sa leggere); poi in Katáloga scegli ⋮ › Importa libri e indica il file .csv. Prima di importare, Katáloga ti dice quanti libri ha trovato e ti ricorda come li tratta:';
 
   @override
   String get guideLanguageTitle => 'Lingua';
@@ -2934,6 +3937,27 @@ class AppLocalizationsIt extends AppLocalizations {
   @override
   String get furnitureAlready =>
       'È già disegnato così. Per aggiungere o cambiare i ripiani usa «Misure e posizione dei ripiani».';
+
+  @override
+  String get furnitureKeepsShelves =>
+      'Ripiani, misure e libri restano come sono: cambia solo il disegno, con o senza il mobile intorno.';
+
+  @override
+  String looseItems(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other:
+          'Questi $count volumi sono nel mobile, ma non su un ripiano o in un\'altra sua parte: nel disegno non si vedono.',
+      one: 'Questo volume è nel mobile, ma non su un ripiano o in un\'altra sua parte: nel disegno non si vede.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String looseItemsPlace(String part) {
+    return 'Metti in «$part»';
+  }
 
   @override
   String get drawLikeThis => 'Disegna così';

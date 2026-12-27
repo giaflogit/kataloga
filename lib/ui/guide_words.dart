@@ -121,9 +121,13 @@ final _italian = GuideWords(
     // Aggiungere
     (at: '«Aggiungi», in basso a destra, e scegli come', words: 'aggiungere inserire libro nuovo'),
     (at: '«Leggi il codice a barre»: inquadra', words: 'scanner barcode fotocamera'),
-    (at: '«Compila a mano»: scrivi tu', words: 'isbn vecchio antico manuale manualmente'),
+    (at: '«Compila a mano»: scrivi tu', words: 'isbn vecchio antico manuale manualmente libro'),
     (at: 'Leggi un altro» per passare', words: 'veloce tanti molti pila velocemente'),
     (at: 'Se hai già lo stesso libro', words: 'doppione doppio duplicato ripetuto due copie presente'),
+    // Lettore di codici a barre
+    (at: 'Se hai un lettore di codici a barre USB', words: 'pistola scanner laser lettore veloce spara collegare'),
+    (at: 'Leggi i codici uno dopo l\'altro', words: 'pistola veloce tanti molti pila serie'),
+    (at: 'Se i cataloghi non lo conoscono', words: 'completare incompleto titolo mancante'),
     // Ricerca online
     (at: 'Per compilare un libro dal suo ISBN', words: 'internet connessione cataloghi automatico google sbn'),
     (at: 'La ricerca online resta spenta', words: 'consenso attivare disattivare permesso internet offline'),
@@ -153,6 +157,10 @@ final _italian = GuideWords(
     (at: '«Ceduto»: un volume che non hai più', words: 'regalare vendere donare perso smarrito buttato dare via'),
     (at: '«Tutti» e il numero dei volumi', words: 'quanti quante contare conteggio totale'),
     (at: '«Lista desideri»: un volume che non hai', words: 'wishlist comprare comperare voglio'),
+    // Prestiti
+    (at: 'Quando presti un libro, tocca', words: 'prestare amico scadenza data restituire entro'),
+    (at: 'Il nome e la data si vedono', words: 'ritardo scaduto scadenza avviso notifica promemoria chi'),
+    (at: 'Quando il libro torna, tocca', words: 'restituito reso ridato tornato'),
     // Cercare
     (at: 'Nella casella di ricerca, in cima', words: 'cercare trovare libro titolo autore'),
     (at: 'Sotto la ricerca ci sono i filtri', words: 'filtrare solo mostrare soltanto'),
@@ -164,6 +172,9 @@ final _italian = GuideWords(
     // Più volumi
     (at: '«Seleziona», oppure tieni premuto', words: 'selezione multipla blocco massa tanti molti'),
     (at: '«Elimina», che non si può annullare', words: 'tanti molti tutti'),
+    // Statistiche
+    (at: 'In ⋮ › Statistiche vedi quanti', words: 'numeri conteggio contare quanti grafico totale speso generi autori'),
+    (at: 'Un libro conta in un anno', words: 'letture anno quanti letti data'),
     // Lettori
     (at: 'Se in casa la biblioteca è di più persone', words: 'famiglia moglie marito figli coinquilini genitori'),
     (at: '«Letto da», con un pulsante', words: 'quando data chi proprietario'),
@@ -173,6 +184,8 @@ final _italian = GuideWords(
     (at: '«Libreria»: un mobile con colonne e ripiani', words: 'aggiungere creare nuova billy ikea scaffale'),
     (at: '«Scaffale», «Scrivania»', words: 'aggiungere creare disegnare mobile forma cassetto comodino baule portariviste rivista'),
     (at: 'Un mobile che hai già può cambiare forma', words: 'cambiare tipo mobile trasformare diventare scrivania comodino cassetto aggiungere'),
+    (at: 'Per passare da mensole a libreria', words: 'mensole mensola libreria cambiare trasformare diventare convertire parete'),
+    (at: 'Se dei volumi sono nel mobile ma', words: 'zero volumi spariti vedono mancano vuoto portariviste disegno'),
     (at: '«Altro»: una scatola', words: 'scatolone cantina soffitta garage'),
     (at: 'Per librerie e mensole si apre subito', words: 'angolo misurare metro centimetri'),
     (at: 'Per cambiare il nome di un luogo', words: 'rinominare'),
@@ -183,19 +196,35 @@ final _italian = GuideWords(
     // Spostare
     (at: 'Puoi cambiare l\'ordine dei libri', words: 'riordinare mouse dito'),
     (at: 'Quando un libro cambia ripiano compare', words: 'tornare sbaglio errore'),
+    // Foto
+    (at: 'Se i tuoi libri sono già in Katáloga ma non', words: 'foto fotografia ordine riconoscere intelligenza artificiale ai chatgpt claude gemini posizione'),
+    (at: 'Poi dici a Katáloga dove sono quei libri', words: 'ripiano quale abbinare scegliere foto'),
+    (at: 'La foto la mandi tu all\'assistente', words: 'privacy foto dati personali assistente ai'),
     // Dorsi
     (at: 'Nei disegni ogni dorso è alto e spesso', words: 'grande piccolo dimensione pagine'),
     (at: 'il colore del dorso è preso da lì', words: 'dorso costa colore'),
     // Backup
-    (at: 'I tuoi dati stanno su questo dispositivo', words: 'perdere sicurezza esportare salvare chiavetta excel'),
+    (at: 'I tuoi dati stanno su questo dispositivo', words: 'perdere sicurezza salvare chiavetta'),
     (at: 'Per tornare a un backup', words: 'recuperare perso perduto cancellato sparito libri dati'),
     (at: 'Con un backup puoi anche portare', words: 'cambiare cambio nuovo passare trasferire spostare telefono'),
+    // Elenco CSV
+    (at: 'Con ⋮ › Esporta un elenco salvi', words: 'esportare excel foglio calcolo stampare stampa csv tabella scaricare'),
+    // Condividere
+    (
+      at: 'In ⋮ › Condividi la biblioteca prepari',
+      words: 'mandare inviare amici whatsapp instagram social immagine foto poster catalogo pdf mostrare pubblicare',
+    ),
     // Sincronizzazione
     (at: 'Per avere la stessa biblioteca su tutti i tuoi dispositivi', words: 'nuovo cambiare telefono account collegare'),
     (at: 'Sugli altri dispositivi collega lo stesso account', words: 'unire due fondere secondo'),
     (at: 'Puoi scollegare il Drive', words: 'smettere disattivare uscire logout'),
     // Importare
-    (at: 'Se prima usavi un\'altra app', words: 'goodreads anobii libib excel csv passare'),
+    (at: 'Se hai già un elenco dei tuoi libri', words: 'importare anobii libib excel csv passare altra app'),
+    (at: 'l\'esportazione di Goodreads', words: 'goodreads to-read'),
+    (at: 'l\'esportazione di LibraryThing', words: 'librarything'),
+    (at: 'un foglio Excel (.xlsx)', words: 'excel xlsx foglio calcolo csv colonne'),
+    (at: 'il backup di Bibliophilia', words: 'bibliophilia'),
+    (at: 'Un ISBN con le cifre sbagliate', words: 'verificare affidabilita'),
     // Lingua
     (at: 'Katáloga è in italiano e in inglese', words: 'english tradurre bandiera francese spagnolo tedesco'),
     // Dispositivi
@@ -286,6 +315,10 @@ final _english = GuideWords(
     (at: '“Fill in by hand”: type the details', words: 'isbn old antique manual manually'),
     (at: 'Scan another” to go straight', words: 'fast quick stack pile many'),
     (at: 'If you already have the same book', words: 'duplicate double twice copies two'),
+    // Barcode scanner
+    (at: 'If you have a USB or Bluetooth barcode scanner', words: 'gun laser reader fast connect'),
+    (at: 'Scan the codes one after another', words: 'gun fast quick many pile stack'),
+    (at: 'If the catalogues don\'t know it', words: 'complete incomplete missing title'),
     // Online search
     (at: 'To fill in a book from its ISBN', words: 'internet connection catalogue automatic google sbn'),
     (at: 'Online search stays off until', words: 'consent enable disable permission internet offline'),
@@ -315,6 +348,10 @@ final _english = GuideWords(
     (at: '“Gone”: an item you no longer have', words: 'give gave away sell sold donate lost thrown gift'),
     (at: '“All” and the number of items', words: 'count total'),
     (at: '“Wishlist”: an item you don\'t have', words: 'buy want wish'),
+    // Loans
+    (at: 'When you lend a book, tap', words: 'lend friend due date return by'),
+    (at: 'The name and the date are shown', words: 'overdue late expired notice notification reminder who'),
+    (at: 'When the book comes back, tap', words: 'returned given back'),
     // Searching
     (at: 'In the search box at the top', words: 'search find book title author'),
     (at: 'Below the search box there are the filters', words: 'filter only show just'),
@@ -326,15 +363,20 @@ final _english = GuideWords(
     // Several items
     (at: '“Select”, or press and hold', words: 'multiple selection bulk batch many'),
     (at: '“Delete”, which cannot be undone', words: 'many all'),
+    // Statistics
+    (at: 'In ⋮ › Statistics you see how many', words: 'numbers count chart graph total spent genres authors'),
+    (at: 'A book counts in a year', words: 'reads year how many date'),
     // Readers
     (at: 'If the library at home belongs to more', words: 'family wife husband children flatmates parents'),
     (at: '“Read by”, with a button', words: 'when date who owner'),
     (at: 'To have the same library on everyone\'s devices', words: 'share family wife husband'),
     // Home
     (at: 'In the “Bookcases” section you go down', words: 'home house rooms add create'),
-    (at: '“Bookcase”: a piece of furniture with columns', words: 'add create new billy ikea bookshelf'),
+    (at: '“Bookcase”: a piece of furniture with columns', words: 'add create new billy ikea bookshelf number columns'),
     (at: '“Shelving unit”, “Desk”', words: 'add create draw furniture shape drawer nightstand trunk magazine rack'),
     (at: 'A piece of furniture you already have can change shape', words: 'change type furniture turn into desk nightstand drawer add'),
+    (at: 'To switch from wall shelves to a bookcase', words: 'wall shelves bookcase change turn convert switch'),
+    (at: 'If some items are in the furniture but', words: 'zero items disappeared missing empty magazine rack drawing'),
     (at: '“Other”: a box', words: 'crate attic basement garage'),
     (at: 'For bookcases and wall shelves the measurements', words: 'corner measure metre centimetres'),
     (at: 'To change a place\'s name', words: 'rename'),
@@ -345,19 +387,35 @@ final _english = GuideWords(
     // Moving
     (at: 'You can change the order of the books', words: 'reorder rearrange mouse finger'),
     (at: 'When a book changes shelf', words: 'back mistake error'),
+    // Photo
+    (at: 'If your books are already in Katáloga but', words: 'photo picture shelf order recognise artificial intelligence ai chatgpt claude gemini position'),
+    (at: 'Then you tell Katáloga where those books', words: 'which shelf match choose photo'),
+    (at: 'You send the photo to the AI assistant', words: 'privacy photo personal data assistant ai'),
     // Spines
     (at: 'In the drawings each spine is as tall', words: 'big small size pages'),
     (at: 'the spine colour is taken from it', words: 'spine colour'),
     // Backup
-    (at: 'Your data is stored on this device', words: 'lose safety export save excel'),
+    (at: 'Your data is stored on this device', words: 'lose safety save'),
     (at: 'To go back to a backup', words: 'recover lost deleted disappeared books data'),
     (at: 'With a backup you can also move', words: 'change new switch transfer phone'),
+    // CSV list
+    (at: 'With ⋮ › Export a list you save', words: 'export excel spreadsheet print csv table download'),
+    // Sharing
+    (
+      at: 'With ⋮ › Share your library you make',
+      words: 'send friends whatsapp instagram social picture image poster catalogue pdf show post',
+    ),
     // Sync
     (at: 'To have the same library on all your devices', words: 'new change phone account connect'),
     (at: 'On your other devices connect the same', words: 'merge two join second'),
     (at: 'You can disconnect Drive', words: 'stop disable logout'),
     // Import
-    (at: 'If you used another app to catalogue', words: 'goodreads librarything libib excel csv switch'),
+    (at: 'If you already have a list of your books', words: 'import libib excel csv switch another app'),
+    (at: 'the Goodreads export', words: 'goodreads to-read'),
+    (at: 'the LibraryThing export', words: 'librarything'),
+    (at: 'an Excel sheet (.xlsx)', words: 'excel xlsx spreadsheet csv columns'),
+    (at: 'the Bibliophilia backup', words: 'bibliophilia'),
+    (at: 'An ISBN with wrong digits', words: 'check reliability'),
     // Language
     (at: 'Katáloga is in Italian and English', words: 'translate flag french spanish german'),
     // Devices

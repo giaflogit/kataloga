@@ -26,9 +26,10 @@ import 'item_form.dart';
 import 'item_status.dart';
 import 'privacy.dart';
 import 'scan_code.dart';
+import 'scan_page.dart';
 
 /// Come aggiungere un volume.
-enum AddMode { scan, isbn, manual }
+enum AddMode { scan, isbn, manual, gun }
 
 /// Chiede come aggiungere un volume: leggendo il codice a barre, scrivendo
 /// l'ISBN o compilando a mano.
@@ -36,6 +37,7 @@ Future<AddMode?> pickAddMode(BuildContext context, Library library) {
   return showModalBottomSheet<AddMode>(
     context: context,
     showDragHandle: true,
+    isScrollControlled: true,
     builder: (context) {
       final t = context.l10n;
       final text = Theme.of(context).textTheme;
@@ -44,7 +46,8 @@ Future<AddMode?> pickAddMode(BuildContext context, Library library) {
       // qui si descrive la ricerca normale.
       final online = onlineLookup.value || !onlineLookupAsked.value;
       return SafeArea(
-        child: Column(
+        child: SingleChildScrollView(
+          child: Column(
           mainAxisSize: MainAxisSize.min,
           crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [
@@ -63,6 +66,12 @@ Future<AddMode?> pickAddMode(BuildContext context, Library library) {
               title: Text(t.typeIsbn),
               subtitle: Text(t.typeIsbnSubtitle),
               onTap: () => Navigator.pop(context, AddMode.isbn),
+            ),
+            ListTile(
+              leading: Icon(Icons.bolt, color: scheme.primary),
+              title: Text(t.gunTitle),
+              subtitle: Text(t.gunSubtitle),
+              onTap: () => Navigator.pop(context, AddMode.gun),
             ),
             ListTile(
               leading: Icon(Icons.edit_outlined, color: scheme.primary),
@@ -91,6 +100,7 @@ Future<AddMode?> pickAddMode(BuildContext context, Library library) {
               ),
             ),
           ],
+          ),
         ),
       );
     },
@@ -102,6 +112,10 @@ Future<AddMode?> pickAddMode(BuildContext context, Library library) {
 /// parte con lo stesso stato di quello (vedi [draftFromCode]).
 Future<Item?> addItem(BuildContext context, Library library, AddMode mode, {Item? like}) async {
   switch (mode) {
+    case AddMode.gun:
+      // Salva da sola un libro dopo l'altro: non c'è un volume da mostrare.
+      await openScanAndKeepGoing(context, library);
+      return null;
     case AddMode.manual:
       return editItem(context, library, null);
     case AddMode.isbn:

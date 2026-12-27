@@ -114,6 +114,7 @@ class _ItemFormState extends State<ItemForm> {
       defaultCurrency(widget.library.items.where((i) => i.purchasePrice != null).map((i) => i.purchaseCurrency),
           deviceLocale: View.of(context).platformDispatcher.locale);
   late DateTime? _purchaseDate = _item.purchaseDate;
+  late DateTime? _loanDue = _item.loanDue;
   late List<String> _owners = [..._item.owners];
   late List<String> _readBy = [..._item.readBy];
   late final Map<String, DateTime> _readOn = {..._item.readOn};
@@ -155,6 +156,7 @@ class _ItemFormState extends State<ItemForm> {
         _spineColor,
         _currency,
         _purchaseDate,
+        _loanDue,
         _owners,
         _readBy,
         _readOn,
@@ -213,7 +215,8 @@ class _ItemFormState extends State<ItemForm> {
     super.initState();
     final b = _item;
     String? text(_F f) => switch (f) {
-          _F.title => b.title,
+          // Un libro salvato con il solo codice: il titolo è ancora da scrivere.
+          _F.title => b.needsTitle ? null : b.title,
           _F.subtitle => b.subtitle,
           _F.authors => b.authors.join(', '),
           _F.publisher => b.publisher,
@@ -415,6 +418,21 @@ class _ItemFormState extends State<ItemForm> {
     if (picked != null) setState(() => _purchaseDate = picked);
   }
 
+  /// Entro quando deve tornare un volume prestato: di solito un giorno che
+  /// deve ancora venire, ma anche uno passato.
+  Future<void> _pickLoanDue() async {
+    final now = DateTime.now();
+    final initial = _loanDue ?? now.add(const Duration(days: 30));
+    final picked = await showDatePicker(
+      context: context,
+      initialDate: initial,
+      firstDate: DateTime(initial.year < 1990 ? initial.year : 1990),
+      lastDate: DateTime((initial.year > now.year ? initial.year : now.year) + 20),
+      helpText: context.l10n.fieldLoanDue,
+    );
+    if (picked != null) setState(() => _loanDue = picked);
+  }
+
   Future<void> _save() async {
     final wrong = _formKey.currentState!.validateGranularly();
     _corrections = wrong.isNotEmpty;
@@ -458,6 +476,7 @@ class _ItemFormState extends State<ItemForm> {
       ..genre = _v(_F.genre)
       ..tags = _tags
       ..loanedTo = _v(_F.loanedTo)
+      ..loanDue = _v(_F.loanedTo) == null ? null : _loanDue
       ..description = _v(_F.description)
       ..notes = _v(_F.notes)
       ..heightCm = parseCm(_v(_F.height))
@@ -810,7 +829,20 @@ class _ItemFormState extends State<ItemForm> {
               ),
           ],
           const SizedBox(height: 8),
-          if (_status.atHome) _field(_F.loanedTo, t.fieldLentTo),
+          if (_status.atHome)
+            _pair(
+              _field(
+                _F.loanedTo,
+                t.fieldLentTo,
+                validator: (v) => _loanDue != null && (v ?? '').trim().isEmpty ? t.loanDueNeedsName : null,
+              ),
+              PurchaseDateField(
+                label: t.fieldLoanDue,
+                date: _loanDue,
+                onTap: _pickLoanDue,
+                onClear: () => setState(() => _loanDue = null),
+              ),
+            ),
           _field(_F.description, t.fieldDescription, lines: 3),
           _field(_F.notes, t.fieldNotes, lines: 3),
           Wrap(spacing: 8, runSpacing: 8, crossAxisAlignment: WrapCrossAlignment.center, children: [

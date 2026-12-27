@@ -17,6 +17,7 @@
 
 import 'dart:async';
 import 'dart:convert';
+import 'dart:math';
 
 import 'package:flutter/foundation.dart';
 import 'package:sembast/sembast.dart';
@@ -402,10 +403,44 @@ class Library extends ChangeNotifier {
     };
     final keys = {for (final b in _items) _dedupKey(b)};
     bool exists(Item b) => b.legacyId != null ? legacy.contains(b.legacyId) : keys.contains(_dedupKey(b));
+    final added = await _insert([
+      for (final (item, cover) in incoming)
+        if (!exists(item)) (item, cover),
+    ]);
+    return added.length;
+  }
+
+  /// Aggiunge i volumi scelti da un elenco importato, anche quelli che ci sono
+  /// già (sono altre copie). I nomi in «Di chi è» e «Letto da» che non sono
+  /// ancora tra i lettori ci entrano. [undoImport] li toglie di nuovo.
+  Future<ImportedVolumes> addListed(List<Item> items) async {
+    final before = {for (final l in _locations) l.id};
+    final added = await _insert([for (final i in items) (i, null)]);
+    final names = [
+      for (final i in added) ...[...i.owners, ...i.readBy],
+    ];
+    if (names.any((n) => !_people.contains(n))) await setPeople([..._people, ...names]);
+    return ImportedVolumes(added, [
+      for (final l in _locations)
+        if (!before.contains(l.id)) l,
+    ]);
+  }
+
+  /// Toglie i volumi di un'importazione e i luoghi creati per loro, se
+  /// intanto non ci si è messo altro.
+  Future<void> undoImport(ImportedVolumes imported) async {
+    await deleteAll(imported.items);
+    for (final place in imported.places.reversed) {
+      if (location(place.id) != null && childrenOf(place.id).isEmpty && itemsAt(place.id!).isEmpty) {
+        await deleteLocation(place);
+      }
+    }
+  }
+
+  Future<List<Item>> _insert(List<(Item, Uint8List?)> incoming) async {
     final added = <Item>[];
     await _db.transaction((txn) async {
       for (final (item, cover) in incoming) {
-        if (exists(item)) continue;
         item.id = null;
         final placement = item.legacyPlacement?.trim();
         if (placement != null && placement.isNotEmpty && item.locationId == null) {
@@ -414,11 +449,31 @@ class Library extends ChangeNotifier {
         await _put(txn, item, cover);
         added.add(item);
       }
+      // Un elenco può dire anche il posto sul ripiano: i nuovi volumi vanno
+      // in quell'ordine, a destra di quelli che c'erano.
+      final ordered = {
+        for (final i in added)
+          if (i.shelfPosition != null) i.locationId,
+      };
+      for (final id in ordered.nonNulls) {
+        final fresh = added.where((i) => i.locationId == id).toList();
+        final places = {for (final (n, i) in fresh.indexed) i: (i.shelfPosition ?? 1 << 30, n)};
+        fresh.sort((a, b) {
+          final (pa, na) = places[a]!;
+          final (pb, nb) = places[b]!;
+          return pa != pb ? pa.compareTo(pb) : na.compareTo(nb);
+        });
+        for (final (n, i) in [...itemsAt(id), ...fresh].indexed) {
+          if (i.shelfPosition == n + 1) continue;
+          i.shelfPosition = n + 1;
+          await _put(txn, i, null);
+        }
+      }
     });
     _items.addAll(added);
     _sort();
     _changed();
-    return added.length;
+    return added;
   }
 
   static String _dedupKey(Item b) {
@@ -490,7 +545,10 @@ class Library extends ChangeNotifier {
   /// toglie quelli eliminati (i loro volumi passano alla libreria) e aggiorna
   /// i nomi automatici. I nomi scelti dall'utente restano, salvo quelli
   /// indicati in [names] (chiave del ripiano › nome; vuoto = automatico).
-  Future<Location> saveBookcase(Location bookcase, {Map<int, String>? names}) async {
+  ///
+  /// Con [collectLoose] i volumi che erano nel mobile ma in nessuna delle sue
+  /// parti, se la parte è una sola, passano lì (vedi [placeLoose]).
+  Future<Location> saveBookcase(Location bookcase, {Map<int, String>? names, bool collectLoose = false}) async {
     await saveLocation(bookcase);
     final keys = {for (final s in bookcase.allShelves) s.key};
     for (final extra in childrenOf(bookcase.id).where((l) => l.isBookcaseShelf && !keys.contains(l.shelfKey)).toList()) {
@@ -522,8 +580,55 @@ class Library extends ChangeNotifier {
         order++;
       }
     });
+    if (collectLoose && bookcase.allShelves.length == 1) await placeLoose(bookcase);
     _changed();
     return bookcase;
+  }
+
+  /// La prima parte di un mobile disegnato, nell'ordine in cui si leggono
+  /// (dall'alto in basso); null se il mobile non è disegnato.
+  Location? firstPart(Location furniture) {
+    final key = furniture.sides?.expand((s) => s.ordered).firstOrNull?.key;
+    return key == null || furniture.id == null ? null : shelfByKey(furniture.id!, key);
+  }
+
+  /// I ripiani o le parti di [furniture] nell'ordine in cui si leggono: lato
+  /// per lato, dall'alto in basso e da sinistra a destra.
+  List<Location> shelvesInOrder(Location furniture) => furniture.sides == null
+      ? childrenOf(furniture.id)
+      : [
+          for (final side in furniture.sides!)
+            for (final s in side.ordered) ?shelfByKey(furniture.id!, s.key),
+        ];
+
+  /// [shelf] e i ripiani che gli stanno sotto, dall'alto in basso. In un mobile
+  /// a colonne si scende nella stessa colonna, senza passare a quella accanto.
+  List<Location> shelvesDown(Location shelf) {
+    final furniture = location(shelf.parentId);
+    if (furniture == null || !shelf.isBookcaseShelf) return [shelf];
+    if (furniture.sides == null) return childrenOf(furniture.id).skipWhile((l) => l.id != shelf.id).toList();
+    final column = [shelf];
+    for (final side in furniture.sides!) {
+      var above = side.shelves.where((s) => shelfByKey(furniture.id!, s.key)?.id == shelf.id).firstOrNull;
+      while (above != null) {
+        final from = above;
+        // Il primo più in basso che sta, almeno per metà, sotto questo.
+        above = side.ordered.where((s) {
+          final shared =
+              min(s.xCm + s.widthCm, from.xCm + from.widthCm) - max(s.xCm, from.xCm);
+          return s.yCm < from.yCm - 0.5 && shared >= min(s.widthCm, from.widthCm) / 2;
+        }).firstOrNull;
+        if (above != null) column.add(shelfByKey(furniture.id!, above.key)!);
+      }
+    }
+    return column;
+  }
+
+  /// Mette nella prima parte di [furniture], in fondo a destra, i volumi che
+  /// stanno nel mobile senza un ripiano: nel disegno non si vedrebbero.
+  Future<void> placeLoose(Location furniture) async {
+    final part = firstPart(furniture), loose = itemsAt(furniture.id!);
+    if (part != null && loose.isNotEmpty) await moveAll(loose, part.id);
   }
 
   /// Il nome automatico di ogni ripiano di [bookcase] (chiave › nome), in
@@ -619,6 +724,19 @@ class Library extends ChangeNotifier {
     );
   }
 
+  /// [bookcase] disegnata come una libreria ([framed]) o come delle mensole a
+  /// parete: cambia solo il disegno, i ripiani con le loro misure e i loro
+  /// volumi restano dove sono. Restituisce una copia non salvata.
+  static Location withFrame(Location bookcase, {required bool framed}) {
+    final out = bookcase.copy()..furniture = null;
+    for (final side in out.sides!) {
+      side
+        ..framed = framed
+        ..resolveHeights();
+    }
+    return out;
+  }
+
   /// Rimette il nome automatico a un ripiano di una libreria disegnata.
   Future<void> resetShelfName(Location shelf) async {
     final bookcase = location(shelf.parentId);
@@ -681,8 +799,11 @@ class Library extends ChangeNotifier {
   }
 
   Future<Location> _findOrCreateLocation(Transaction txn, String name, {int? parentId}) async {
-    final found =
-        _locations.where((l) => l.parentId == parentId && l.name.toLowerCase() == name.toLowerCase()).firstOrNull;
+    // Un elenco salvato da Katáloga in inglese dice «Shelf 1» per «Ripiano 1».
+    final wanted = name.toLowerCase();
+    final found = _locations
+        .where((l) => l.parentId == parentId && (l.name.toLowerCase() == wanted || l.label.toLowerCase() == wanted))
+        .firstOrNull;
     if (found != null) return found;
     final loc = Location(name: name, parentId: parentId);
     await _putLocation(txn, loc);
@@ -919,6 +1040,47 @@ class Library extends ChangeNotifier {
     await saveAll(changed);
   }
 
+  /// Mette i volumi sui ripiani nell'ordine dato: [shelves] ha, per ogni
+  /// ripiano, i volumi da sinistra a destra. Quelli che erano già lì e non
+  /// sono nominati restano, a destra degli altri. Un volume senza [Item.id] è
+  /// nuovo e si aggiunge; uno «Ceduto», «Letto in prestito» o tra i desideri
+  /// torna «Ce l'ho», perché è lì. Degli altri cambia solo il posto.
+  Future<ArrangedVolumes> arrange(Map<int, List<Item>> shelves) async {
+    Item current(Item i) => i.id == null ? i : byId(i.id!) ?? i;
+    final wanted = {
+      for (final e in shelves.entries) e.key: [for (final i in e.value) current(i)],
+    };
+    final placed = {for (final list in wanted.values) ...list};
+    final rows = {
+      for (final e in wanted.entries) e.key: [...e.value, ...itemsAt(e.key).where((i) => !placed.contains(i))],
+    };
+    final changed = <Item>[], before = <Item>[], added = <Item>[];
+    for (final e in rows.entries) {
+      for (final (n, item) in e.value.indexed) {
+        final backOnShelf = placed.contains(item) && item.status != ItemStatus.have;
+        if (item.id != null && !backOnShelf && item.locationId == e.key && item.shelfPosition == n + 1) continue;
+        if (item.id == null) {
+          added.add(item);
+        } else {
+          before.add(Item.fromMap(item.toMap(), id: item.id));
+        }
+        if (backOnShelf) item.status = ItemStatus.have;
+        item
+          ..locationId = e.key
+          ..shelfPosition = n + 1;
+        changed.add(item);
+      }
+    }
+    await saveAll(changed);
+    return ArrangedVolumes._(before, added);
+  }
+
+  /// Annulla [arrange]: ogni volume torna dov'era e quelli nuovi spariscono.
+  Future<void> undoArrange(ArrangedVolumes arranged) async {
+    await deleteAll(arranged._added);
+    await saveAll(arranged._before.where((i) => byId(i.id!) != null));
+  }
+
   /// Elimina più oggetti, con le loro copertine.
   Future<void> deleteAll(List<Item> items) async {
     final ids = {for (final i in items) if (i.id != null) i.id!};
@@ -1016,6 +1178,19 @@ class Library extends ChangeNotifier {
     onlineLookupAsked.value = true;
     onlineLookup.value = on;
   }
+}
+
+/// Quello che serve per annullare [Library.arrange].
+class ArrangedVolumes {
+  ArrangedVolumes._(this._before, this._added);
+  final List<Item> _before, _added;
+}
+
+/// Quello che un'importazione ha aggiunto alla biblioteca.
+class ImportedVolumes {
+  ImportedVolumes(this.items, this.places);
+  final List<Item> items;
+  final List<Location> places;
 }
 
 /// Il nome di un luogo come si mostra sullo schermo.

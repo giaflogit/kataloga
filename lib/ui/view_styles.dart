@@ -22,6 +22,7 @@ import '../l10n/l10n.dart';
 import '../models/item.dart';
 import 'item_cover.dart';
 import 'item_status.dart';
+import 'loan.dart';
 import 'people_page.dart';
 import 'spine_style.dart';
 import 'view_settings.dart';
@@ -354,6 +355,7 @@ class _CompactRow extends StatelessWidget {
                 overflow: TextOverflow.ellipsis,
               ),
             ),
+            if (item.isOverdue()) ...[OverdueMark(item: item), const SizedBox(width: 8)],
             if (library.shared && item.readBy.isNotEmpty)
               ReadersDots(library: library, names: item.readBy, radius: 8)
             else if (item.read)
@@ -399,6 +401,15 @@ class _GridTile extends StatelessWidget {
           child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
             Stack(children: [
               ItemCover(library: library, item: item, width: 96),
+              if (item.isOverdue())
+                Positioned(
+                  left: 4,
+                  top: 4,
+                  child: DecoratedBox(
+                    decoration: BoxDecoration(color: scheme.surface, shape: BoxShape.circle),
+                    child: Padding(padding: const EdgeInsets.all(3), child: OverdueMark(item: item)),
+                  ),
+                ),
               if (checked != null)
                 Positioned(
                   right: 2,
@@ -464,7 +475,10 @@ class _TableView extends StatelessWidget {
           label: t.colTitle,
           flex: 5,
           sort: SortBy.title,
-          cell: (i) => plain(i.displayTitle, style: text.bodyMedium?.copyWith(fontWeight: FontWeight.w600)),
+          cell: (i) => Row(children: [
+            if (i.isOverdue()) ...[OverdueMark(item: i), const SizedBox(width: 6)],
+            Expanded(child: plain(i.displayTitle, style: text.bodyMedium?.copyWith(fontWeight: FontWeight.w600))),
+          ]),
         ),
         (label: t.colAuthor, flex: 3, sort: SortBy.author, cell: (i) => plain(i.authorsLabel)),
         if (w >= 760) (label: t.colPublisher, flex: 3, sort: null, cell: (i) => plain(i.publisher)),

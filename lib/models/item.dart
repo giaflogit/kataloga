@@ -294,6 +294,33 @@ class Item {
   String get authorsLabel => authors.join(', ');
   bool get isLoaned => loanedTo != null && loanedTo!.isNotEmpty;
 
+  /// Il giorno entro cui un volume prestato deve tornare, senza l'ora.
+  DateTime? get loanDueDay {
+    if (!isLoaned || loanDue == null) return null;
+    final d = loanDue!.toLocal();
+    return DateTime(d.year, d.month, d.day);
+  }
+
+  /// Quanti giorni mancano a [loanDueDay], contando da [now] (oggi): meno di
+  /// zero se è passato, null se il volume non è prestato o non c'è una data.
+  int? loanDaysLeft([DateTime? now]) {
+    final due = loanDueDay, n = now ?? DateTime.now();
+    if (due == null) return null;
+    // In UTC, dove ogni giorno dura 24 ore anche quando cambia l'ora legale.
+    return DateTime.utc(due.year, due.month, due.day).difference(DateTime.utc(n.year, n.month, n.day)).inDays;
+  }
+
+  /// Un volume prestato che doveva già essere tornato.
+  bool isOverdue([DateTime? now]) => (loanDaysLeft(now) ?? 0) < 0;
+
+  /// «Spara e continua» salva subito un libro di cui si sa solo il codice,
+  /// con questo al posto del titolo: va ancora completato.
+  bool get needsTitle => _placeholderTitle.hasMatch(title);
+
+  static final _placeholderTitle = RegExp(
+    r'^(Da completare|To be completed|Rivista da completare|Magazine to be completed) \((ISBN|ISSN) [\dX-]+\)$',
+  );
+
   /// Titolo da mostrare: per una rivista include il numero ("n. 42", "no. 42").
   String get displayTitle =>
       isMagazine && issueNumber != null && issueNumber!.isNotEmpty ? tr.issueTitle(title, issueNumber!) : title;

@@ -82,7 +82,7 @@ void main() {
         expect(s, isNot(matches(RegExp(r'telefon|ponte|\bphone|bridge', caseSensitive: false))), reason: s);
       }
       final items = {for (final s in texts) ...findMenuLinks(s, t).map((m) => m.item)};
-      expect(items, {'sync', 'backup', 'restore', 'import', 'covers', 'language', 'feedback', 'about', 'privacy', 'legal'});
+      expect(items, {'sync', 'backup', 'restore', 'import', 'export', 'share', 'stats', 'photo', 'covers', 'language', 'feedback', 'about', 'privacy', 'legal'});
       final links = {for (final s in texts) ...findLinks(s).map((l) => '${l.uri}')};
       expect(links, {'https://giaflogit.github.io/kataloga/', 'mailto:giaflogit@gmail.com'}, reason: '$locale');
     }

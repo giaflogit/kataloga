@@ -246,15 +246,25 @@ Future<void> changeFurniture(BuildContext context, Library library, Location loc
   );
   if (chosen == null || !context.mounted) return;
   final shape = chosen.shape;
+  // Da mensole a libreria, o viceversa, cambia solo il disegno.
+  if (_keepsShelves(loc, PlaceKind.of(chosen))) {
+    await library.saveBookcase(Library.withFrame(loc, framed: PlaceKind.of(chosen) == PlaceKind.bookcase));
+    return;
+  }
   final (:bookcase, :names) = library.reshaped(
     loc,
     plan: shape == null ? null : FurniturePlan.of(chosen),
     sides: chosen.sides,
   );
   if (!await confirmRemovedShelves(context, library, loc, bookcase.sides!)) return;
-  final saved = await library.saveBookcase(bookcase, names: names);
+  final saved = await library.saveBookcase(bookcase, names: names, collectLoose: true);
   if (shape == null && context.mounted) await editBookcase(context, library, saved);
 }
+
+/// Se dando a [loc] la forma [kind] i suoi ripiani restano come sono: succede
+/// tra una libreria e un gruppo di mensole, che si disegnano allo stesso modo.
+bool _keepsShelves(Location loc, PlaceKind kind) =>
+    loc.isBookcase && loc.shape == null && kind.furniture == null && kind != PlaceKind.plain;
 
 /// Nome di un nuovo luogo e, se si disegna, che mobile è e le misure di
 /// massima da cui partire. Con [reshaping] cambia la forma di quel mobile: il
@@ -483,7 +493,15 @@ class _PlaceDialogState extends State<PlaceDialog> {
   /// Una libreria o delle mensole restano come sono se si sceglie la stessa cosa.
   bool get _unchanged => _reshaping != null && _kind.furniture == null && PlaceKind.of(_reshaping!) == _kind;
 
+  /// Da mensole a libreria o viceversa: i ripiani restano, e non c'è da
+  /// scrivere quanti sono.
+  bool get _sameShelves => _reshaping != null && !_unchanged && _keepsShelves(_reshaping!, _kind);
+
   void _submit() {
+    if (_sameShelves) {
+      Navigator.pop(context, Library.withFrame(_reshaping!, framed: _kind == PlaceKind.bookcase));
+      return;
+    }
     if (!_formKey.currentState!.validate()) return;
     Navigator.pop(context, _build(_kind) ?? Location(name: _name.text.trim(), parentId: widget.parentId));
   }
@@ -503,7 +521,11 @@ class _PlaceDialogState extends State<PlaceDialog> {
         if (sizes.isNotEmpty) sizes,
       ],
     ];
-    _drawing = _kind == PlaceKind.plain ? null : _build(_kind) ?? _drawing;
+    _drawing = _kind == PlaceKind.plain
+        ? null
+        : _sameShelves
+        ? Library.withFrame(_reshaping!, framed: _kind == PlaceKind.bookcase)
+        : _build(_kind) ?? _drawing;
     // Per un mobile prima si sceglie che cos'è, poi il nome.
     final kindFirst = widget.allowDrawing && widget.suggestions.isEmpty;
     final kinds = [
@@ -549,7 +571,8 @@ class _PlaceDialogState extends State<PlaceDialog> {
                   Text(t.furnitureAlready, style: small)
                 else ...[
                   // Prima quante parti, due per riga, poi larghezza e altezza.
-                  for (final row in rows) ..._row(row),
+                  if (!_sameShelves)
+                    for (final row in rows) ..._row(row),
                   if (_kind == PlaceKind.desk && (_parse(_drawers.text) ?? 0) > 0) ...[
                     Text(t.deskDrawersLabel, style: small),
                     const SizedBox(height: 6),
@@ -583,6 +606,7 @@ class _PlaceDialogState extends State<PlaceDialog> {
                     Padding(padding: const EdgeInsets.only(bottom: 4), child: Text(t.perColumnHelp, style: small)),
                   Text(
                     switch (_kind) {
+                      _ when _sameShelves => t.furnitureKeepsShelves,
                       _ when _reshaping != null => t.furnitureTypeHelp,
                       PlaceKind.plain => t.plainPlaceHelp,
                       PlaceKind.bookcase => t.bookcaseRoughHelp,

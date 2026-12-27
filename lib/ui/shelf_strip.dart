@@ -23,6 +23,7 @@ import '../l10n/l10n.dart';
 import '../models/book_size.dart';
 import '../models/item.dart';
 import '../models/location.dart';
+import 'bookcase_paint.dart';
 import 'drag.dart';
 import 'spine_style.dart';
 import 'theme.dart';
@@ -44,6 +45,7 @@ class ShelfStrip extends StatefulWidget {
     this.height = 78,
     this.thicknessFactor = 1,
     this.align = ShelfAlign.left,
+    this.furniture,
   });
 
   final List<Item> items;
@@ -68,6 +70,19 @@ class ShelfStrip extends StatefulWidget {
   /// Dove stanno i libri quando non riempiono il ripiano: come nel disegno
   /// della libreria (vedi [Location.align]).
   final ShelfAlign align;
+
+  /// Il mobile disegnato di cui il ripiano fa parte: se l'utente ne ha scelto
+  /// i colori, il ripiano da vicino ha gli stessi.
+  final Location? furniture;
+
+  /// Il colore dietro i dorsi e quello della tavola su cui poggiano.
+  (Color back, Color plank) get _colors {
+    final f = furniture;
+    if (f?.colors == null || f!.colors!.isEmpty) return (Palette.woodLight, Palette.wood);
+    final paint = BookcasePaint.of(f.colors);
+    final wall = f.shape == null && f.sides!.every((s) => !s.framed);
+    return wall ? (paint.wall, paint.wallShelves) : (paint.back, paint.shelves);
+  }
 
   @override
   State<ShelfStrip> createState() => _ShelfStripState();
@@ -208,12 +223,16 @@ class _ShelfStripState extends State<ShelfStrip> {
   @override
   Widget build(BuildContext context) {
     final reorder = widget.onReorder;
+    final (back, plank) = widget._colors;
     final Widget row;
     if (_items.isEmpty) {
       row = SizedBox(
         width: double.infinity,
         child: Center(
-          child: Text(context.l10n.emptyShelf, style: const TextStyle(color: Palette.paperLight)),
+          child: Text(
+            context.l10n.emptyShelf,
+            style: TextStyle(color: back.computeLuminance() > 0.4 ? Palette.ink : Palette.paperLight),
+          ),
         ),
       );
     } else {
@@ -281,12 +300,17 @@ class _ShelfStripState extends State<ShelfStrip> {
             builder: (context, candidates, _) => row,
           );
     return Container(
-      decoration: BoxDecoration(color: Palette.woodLight, borderRadius: BorderRadius.circular(6)),
+      decoration: BoxDecoration(
+        color: back,
+        borderRadius: BorderRadius.circular(6),
+        // Un ripiano chiaro ha un filo intorno, per staccarsi dalla pagina.
+        border: back.computeLuminance() > 0.7 ? Border.all(color: Color.lerp(back, Colors.black, 0.2)!) : null,
+      ),
       padding: const EdgeInsets.fromLTRB(4, 10, 4, 0),
       child: Column(
         children: [
           SizedBox(height: widget.height, child: shelf),
-          Container(height: 8, color: Palette.wood),
+          Container(height: 8, color: plank),
         ],
       ),
     );

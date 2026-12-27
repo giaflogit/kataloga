@@ -26,6 +26,7 @@ import 'bookcase_view.dart';
 import 'item_cover.dart';
 import 'item_form.dart';
 import 'item_status.dart';
+import 'loan.dart';
 import 'people_page.dart';
 import 'shelf_strip.dart';
 
@@ -35,7 +36,15 @@ void openItem(BuildContext context, Library library, Item item) {
 }
 
 Route<void> _itemRoute(Library library, Item item) => MaterialPageRoute<void>(
-      builder: (_) => Scaffold(appBar: AppBar(), body: ItemDetail(library: library, itemId: item.id!)),
+      // Da Android 15 le pagine arrivano fin sotto la barra di sistema: senza
+      // SafeArea «Modifica», «Duplica» ed «Elimina» ci finiscono dietro.
+      builder: (_) => Scaffold(
+        appBar: AppBar(),
+        body: SafeArea(
+          top: false,
+          child: ItemDetail(library: library, itemId: item.id!),
+        ),
+      ),
     );
 
 /// «Duplica»: apre il modulo per un nuovo volume che parte come copia di
@@ -144,6 +153,7 @@ class ItemDetail extends StatelessWidget {
           ]),
           const SizedBox(height: 20),
           if (item.status.atHome) _WhereCard(library: library, item: item) else _StatusCard(library: library, item: item),
+          if (item.isLoaned) ...[const SizedBox(height: 12), LoanCard(library: library, item: item)],
           const SizedBox(height: 16),
           Wrap(spacing: 8, runSpacing: 8, children: [
             // Con i lettori, «Letto» si segna persona per persona
@@ -151,8 +161,17 @@ class ItemDetail extends StatelessWidget {
             if (!library.shared)
               FilterChip(
                 label: Text(item.read ? t.read : t.toRead),
+                labelStyle: item.read ? Theme.of(context).chipTheme.secondaryLabelStyle : null,
                 selected: item.read,
                 onSelected: (v) => library.save(item.copy()..read = v),
+              ),
+            // Quando: la data conta nelle statistiche, anno per anno.
+            if (!library.shared && item.read)
+              ActionChip(
+                avatar: const Icon(Icons.event_outlined, size: 18),
+                label: Text(item.readDate == null ? t.readAddDate : context.formatDate(item.readDate!)),
+                tooltip: t.fieldReadOn,
+                onPressed: () => _pickReadDate(context, library, item),
               ),
             // Lo stato: «Ce l'ho» o «Lista desideri» (per «Letto in prestito» e
             // «Ceduto» c'è il riquadro qui sopra, con «Cambia»).
@@ -166,7 +185,6 @@ class ItemDetail extends StatelessWidget {
                 tooltip: t.fieldStatus,
                 onPressed: () => changeStatus(context, library, item),
               ),
-            if (item.isLoaned) Chip(label: Text(t.lentTo(item.loanedTo!))),
             for (final t in item.tags) Chip(avatar: const Icon(Icons.sell_outlined, size: 16), label: Text(t)),
           ]),
           if (library.shared) ...[
@@ -342,6 +360,7 @@ class _WhereCard extends StatelessWidget {
               items: library.itemsAt(item.locationId!),
               thicknessFactor: library.thicknessFactor,
               align: library.location(item.locationId)?.align ?? ShelfAlign.left,
+              furniture: bookcase ?? (shelf!.isBookcase ? shelf : null),
               highlightId: item.id,
               onTap: (other) {
                 if (other.id != item.id) openItem(context, library, other);
@@ -352,6 +371,22 @@ class _WhereCard extends StatelessWidget {
       ),
     );
   }
+}
+
+/// Fa scegliere quando si è letto un volume, in una biblioteca di una persona
+/// sola (con i lettori la data è di ciascuno).
+Future<void> _pickReadDate(BuildContext context, Library library, Item item) async {
+  final today = DateTime.now();
+  final before = item.readDate?.toLocal();
+  final picked = await showDatePicker(
+    context: context,
+    initialDate: before == null || before.isAfter(today) || before.year < 1900 ? today : before,
+    firstDate: DateTime(1900),
+    lastDate: today,
+    helpText: context.l10n.fieldReadOn,
+  );
+  final latest = library.byId(item.id!);
+  if (picked != null && latest != null) await library.save(latest.copy()..readDate = picked);
 }
 
 /// Segna (o toglie) un lettore con un tocco; un avviso offre di aggiungere

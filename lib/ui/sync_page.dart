@@ -182,84 +182,87 @@ class SyncPage extends StatelessWidget {
     final scheme = Theme.of(context).colorScheme;
     return Scaffold(
       appBar: AppBar(title: Text(t.syncTitle)),
-      body: ListenableBuilder(
-        listenable: sync,
-        builder: (context, _) => ListView(
-          padding: const EdgeInsets.fromLTRB(20, 8, 20, 32),
-          children: [
-            Text(t.syncIntro, style: text.bodyLarge),
-            const SizedBox(height: 24),
-            if (!sync.available)
-              Card(
-                child: Padding(
-                  padding: const EdgeInsets.all(16),
-                  child: Text(t.syncNotAvailable, style: text.bodyMedium),
+      body: SafeArea(
+        top: false,
+        child: ListenableBuilder(
+          listenable: sync,
+          builder: (context, _) => ListView(
+            padding: const EdgeInsets.fromLTRB(20, 8, 20, 32),
+            children: [
+              Text(t.syncIntro, style: text.bodyLarge),
+              const SizedBox(height: 24),
+              if (!sync.available)
+                Card(
+                  child: Padding(
+                    padding: const EdgeInsets.all(16),
+                    child: Text(t.syncNotAvailable, style: text.bodyMedium),
+                  ),
+                )
+              else if (!sync.enabled) ...[
+                FilledButton.icon(
+                  onPressed: sync.status == SyncStatus.syncing ? null : () => _connect(context),
+                  icon: sync.status == SyncStatus.syncing
+                      ? const SizedBox.square(dimension: 18, child: CircularProgressIndicator(strokeWidth: 2))
+                      : const Icon(Icons.add_to_drive),
+                  label: Text(t.connectDrive),
                 ),
-              )
-            else if (!sync.enabled) ...[
-              FilledButton.icon(
-                onPressed: sync.status == SyncStatus.syncing ? null : () => _connect(context),
-                icon: sync.status == SyncStatus.syncing
-                    ? const SizedBox.square(dimension: 18, child: CircularProgressIndicator(strokeWidth: 2))
-                    : const Icon(Icons.add_to_drive),
-                label: Text(t.connectDrive),
-              ),
-              const SizedBox(height: 12),
-              Text(t.connectHelp, style: text.bodyMedium?.copyWith(color: scheme.onSurfaceVariant)),
-              if (sync.message != null) ...[
                 const SizedBox(height: 12),
-                Text(sync.message!, style: text.bodyMedium?.copyWith(color: scheme.error)),
-              ],
-            ] else ...[
-              ListTile(
-                contentPadding: EdgeInsets.zero,
-                leading: const Icon(Icons.add_to_drive),
-                title: const Text('Google Drive'),
-                subtitle: Text(sync.account ?? t.connectedAccount),
-              ),
-              ListTile(
-                contentPadding: EdgeInsets.zero,
-                leading: switch (sync.status) {
-                  SyncStatus.syncing => const SizedBox.square(
-                    dimension: 24,
-                    child: Padding(padding: EdgeInsets.all(2), child: CircularProgressIndicator(strokeWidth: 2)),
-                  ),
-                  SyncStatus.error => Icon(Icons.sync_problem, color: scheme.error),
-                  SyncStatus.offline => const Icon(Icons.cloud_off_outlined),
-                  SyncStatus.needsTap => Icon(Icons.cloud_sync_outlined, color: scheme.primary),
-                  _ => const Icon(Icons.cloud_done_outlined),
-                },
-                title: Text(switch (sync.status) {
-                  SyncStatus.syncing => t.syncing,
-                  _ when sync.lastSync != null => t.lastSync(_when(context, sync.lastSync!)),
-                  _ => t.notSyncedYet,
-                }),
-                subtitle: sync.progress != null
-                    ? Text('${sync.progress}\n${t.syncKeepOpen}')
-                    : sync.message == null || sync.pendingMassDelete != null
-                    ? null
-                    : Text(sync.message!),
-              ),
-              if (sync.pendingMassDelete != null) _MassDeleteCard(sync: sync),
-              const SizedBox(height: 8),
-              Row(
-                children: [
-                  FilledButton.icon(
-                    onPressed: sync.status == SyncStatus.syncing ? null : () => syncFromTap(context, sync),
-                    icon: const Icon(Icons.sync),
-                    label: Text(t.syncNow),
-                  ),
-                  const SizedBox(width: 12),
-                  TextButton(onPressed: () => _disconnect(context), child: Text(t.disconnect)),
+                Text(t.connectHelp, style: text.bodyMedium?.copyWith(color: scheme.onSurfaceVariant)),
+                if (sync.message != null) ...[
+                  const SizedBox(height: 12),
+                  Text(sync.message!, style: text.bodyMedium?.copyWith(color: scheme.error)),
                 ],
-              ),
-              const SizedBox(height: 20),
-              Text(
-                '${t.syncAutoHelp}${sync.auth.needsUserGesture ? '\n\n${t.syncBrowserHelp}' : ''}',
-                style: text.bodyMedium?.copyWith(color: scheme.onSurfaceVariant),
-              ),
+              ] else ...[
+                ListTile(
+                  contentPadding: EdgeInsets.zero,
+                  leading: const Icon(Icons.add_to_drive),
+                  title: const Text('Google Drive'),
+                  subtitle: Text(sync.account ?? t.connectedAccount),
+                ),
+                ListTile(
+                  contentPadding: EdgeInsets.zero,
+                  leading: switch (sync.status) {
+                    SyncStatus.syncing => const SizedBox.square(
+                      dimension: 24,
+                      child: Padding(padding: EdgeInsets.all(2), child: CircularProgressIndicator(strokeWidth: 2)),
+                    ),
+                    SyncStatus.error => Icon(Icons.sync_problem, color: scheme.error),
+                    SyncStatus.offline => const Icon(Icons.cloud_off_outlined),
+                    SyncStatus.needsTap => Icon(Icons.cloud_sync_outlined, color: scheme.primary),
+                    _ => const Icon(Icons.cloud_done_outlined),
+                  },
+                  title: Text(switch (sync.status) {
+                    SyncStatus.syncing => t.syncing,
+                    _ when sync.lastSync != null => t.lastSync(_when(context, sync.lastSync!)),
+                    _ => t.notSyncedYet,
+                  }),
+                  subtitle: sync.progress != null
+                      ? Text('${sync.progress}\n${t.syncKeepOpen}')
+                      : sync.message == null || sync.pendingMassDelete != null
+                      ? null
+                      : Text(sync.message!),
+                ),
+                if (sync.pendingMassDelete != null) _MassDeleteCard(sync: sync),
+                const SizedBox(height: 8),
+                Row(
+                  children: [
+                    FilledButton.icon(
+                      onPressed: sync.status == SyncStatus.syncing ? null : () => syncFromTap(context, sync),
+                      icon: const Icon(Icons.sync),
+                      label: Text(t.syncNow),
+                    ),
+                    const SizedBox(width: 12),
+                    TextButton(onPressed: () => _disconnect(context), child: Text(t.disconnect)),
+                  ],
+                ),
+                const SizedBox(height: 20),
+                Text(
+                  '${t.syncAutoHelp}${sync.auth.needsUserGesture ? '\n\n${t.syncBrowserHelp}' : ''}',
+                  style: text.bodyMedium?.copyWith(color: scheme.onSurfaceVariant),
+                ),
+              ],
             ],
-          ],
+          ),
         ),
       ),
     );
