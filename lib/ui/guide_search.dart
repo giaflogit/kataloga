@@ -25,6 +25,7 @@ library;
 
 import 'dart:math';
 
+import '../models/plain_text.dart';
 import 'guide_words.dart';
 
 /// Un paragrafo della Guida, o una voce di un elenco con la frase che la
@@ -321,40 +322,4 @@ class GuideSearch {
       if (foldLetters(m[0]!) case final w when !words.ignored.contains(w))
         (stem: _learn(w), start: m.start, end: m.end),
   ];
-}
-
-const _accented = 'àáâãäåèéêëìíîïòóôõöùúûüçñ';
-const _plain = 'aaaaaaeeeeiiiiooooouuuucn';
-
-/// Minuscole e senza accenti: «Perché» e «perche» sono la stessa parola.
-String foldLetters(String s) {
-  final out = StringBuffer();
-  for (final c in s.toLowerCase().split('')) {
-    final i = _accented.indexOf(c);
-    out.write(i < 0 ? c : _plain[i]);
-  }
-  return out.toString();
-}
-
-/// Quante lettere sbagliate, mancanti, in più o scambiate ci sono tra [a] e
-/// [b]; oltre [limit] il numero esatto non conta. Una lettera al posto di
-/// un'altra vale [wrong].
-int editDistance(String a, String b, int limit, {int wrong = 1}) {
-  if ((a.length - b.length).abs() > limit) return limit + 1;
-  var beforeLast = <int>[];
-  var last = [for (var j = 0; j <= b.length; j++) j];
-  for (var i = 1; i <= a.length; i++) {
-    final row = List.filled(b.length + 1, i);
-    for (var j = 1; j <= b.length; j++) {
-      final same = a[i - 1] == b[j - 1];
-      row[j] = min(min(last[j], row[j - 1]) + 1, last[j - 1] + (same ? 0 : wrong));
-      if (i > 1 && j > 1 && a[i - 1] == b[j - 2] && a[i - 2] == b[j - 1]) {
-        row[j] = min(row[j], beforeLast[j - 2] + 1);
-      }
-    }
-    if (row.reduce(min) > limit) return limit + 1;
-    beforeLast = last;
-    last = row;
-  }
-  return last[b.length];
 }

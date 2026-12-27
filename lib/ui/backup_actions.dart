@@ -20,8 +20,10 @@ import 'package:flutter/foundation.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../data/backup.dart';
+import '../data/csv_export.dart';
 import '../data/library.dart';
 import '../l10n/l10n.dart';
+import 'linked_text.dart';
 
 /// Salva [bytes] come file di backup e dice se il salvataggio è andato a
 /// buon fine (false: l'utente ha rinunciato).
@@ -53,6 +55,49 @@ Future<bool> _saveBackupFile(Uint8List bytes, {required String dialogTitle, requ
     fileName: backupFileName(),
     bytes: bytes,
     mimeType: 'application/zip',
+  );
+  return backupFileSaved(saved, web: web);
+}
+
+/// ⋮ › Esporta un elenco: salva i dati scritti di tutti i volumi in un file
+/// CSV, da aprire con un foglio di calcolo. Non è un backup: le copertine e i
+/// mobili non ci sono, e lo si dice.
+Future<void> saveCsv(BuildContext context, Library library, {bool web = kIsWeb, SaveBackupFile? saveFile}) async {
+  final messenger = ScaffoldMessenger.of(context);
+  final t = context.l10n;
+  if (library.items.isEmpty) {
+    messenger.showSnackBar(SnackBar(content: Text(t.exportEmpty)));
+    return;
+  }
+  final ok = await showDialog<bool>(
+    context: context,
+    builder: (context) => AlertDialog(
+      title: Text(t.exportCsv),
+      content: SizedBox(width: 480, child: SingleChildScrollView(child: LinkedText(t.exportText))),
+      actions: [
+        TextButton(onPressed: () => Navigator.pop(context, false), child: Text(t.cancel)),
+        FilledButton(onPressed: () => Navigator.pop(context, true), child: Text(t.exportSave)),
+      ],
+    ),
+  );
+  if (ok != true) return;
+  try {
+    final bytes = buildCsv(library);
+    final saved = await (saveFile ?? _saveCsvFile)(bytes, dialogTitle: t.exportWhere, web: web);
+    if (!saved) return;
+    final count = library.items.length;
+    messenger.showSnackBar(SnackBar(content: Text(web ? t.exportDownloaded(count) : t.exportSaved(count))));
+  } catch (e) {
+    messenger.showSnackBar(SnackBar(content: Text(t.exportFailed('$e'))));
+  }
+}
+
+Future<bool> _saveCsvFile(Uint8List bytes, {required String dialogTitle, required bool web}) async {
+  final saved = await FilePicker.saveFile(
+    dialogTitle: dialogTitle,
+    fileName: csvFileName(DateTime.now()),
+    bytes: bytes,
+    mimeType: 'text/csv',
   );
   return backupFileSaved(saved, web: web);
 }

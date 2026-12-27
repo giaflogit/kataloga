@@ -37,11 +37,15 @@ import 'item_status.dart';
 import 'language.dart';
 import 'legal.dart';
 import 'linked_text.dart';
+import 'loan.dart';
 import 'people_page.dart';
 import 'privacy.dart';
 import 'readers_icon.dart';
 import 'scroll_row.dart';
+import 'share_page.dart';
+import 'shelf_photo.dart';
 import 'shelves_page.dart';
+import 'statistics_page.dart';
 import 'sync_page.dart';
 import 'theme.dart';
 import 'view_settings.dart';
@@ -49,7 +53,9 @@ import 'view_styles.dart';
 
 /// I filtri sotto la ricerca. «Tutti», «Libri» e «Riviste» mostrano tutti
 /// i volumi, anche letti in prestito o ceduti, tranne la lista desideri;
-/// «Letti» tutto quello che è stato letto (il catalogo delle letture).
+/// «Letti» tutto quello che è stato letto (il catalogo delle letture). «In
+/// ritardo» (i prestiti che dovevano già essere tornati) compare solo se
+/// ce n'è qualcuno.
 enum ItemFilter {
   all,
   books,
@@ -57,6 +63,7 @@ enum ItemFilter {
   toRead,
   read,
   loaned,
+  overdue,
   wishlist,
   notMine,
   gone;
@@ -68,6 +75,7 @@ enum ItemFilter {
     toRead => t.toRead,
     read => t.filterRead,
     loaned => t.filterLoaned,
+    overdue => t.filterOverdue,
     wishlist => t.filterWishlist,
     notMine => t.filterNotMine,
     gone => t.filterGone,
@@ -82,6 +90,7 @@ enum ItemFilter {
     toRead => !b.read && (b.status == ItemStatus.have || b.status == ItemStatus.notMine),
     read => b.read && !b.wishlist,
     loaned => b.isLoaned,
+    overdue => b.isOverdue(),
     wishlist => b.wishlist,
     notMine => b.status == ItemStatus.notMine,
     gone => b.status == ItemStatus.gone,
@@ -125,7 +134,15 @@ void openMenuItem(BuildContext context, Library library, String item, {SyncContr
     case 'restore':
       restoreBackup(context, library);
     case 'import':
-      importBackup(context, library);
+      importBooks(context, library);
+    case 'export':
+      saveCsv(context, library);
+    case 'share':
+      openShare(context, library);
+    case 'stats':
+      openStatistics(context, library);
+    case 'photo':
+      openShelfPhoto(context, library);
     case 'covers':
       findMissingCovers(context, library);
     case 'language':
@@ -173,6 +190,10 @@ class _HomePageState extends State<HomePage> {
       'backup',
       'restore',
       'import',
+      'export',
+      'share',
+      'stats',
+      'photo',
       'covers',
       'language',
       'feedback',
@@ -307,6 +328,8 @@ class _LibraryTabState extends State<LibraryTab> {
   }
 
   List<Item> _visible() {
+    // Tornato l'ultimo libro in ritardo, il suo filtro non c'è più.
+    if (_filter == ItemFilter.overdue && !library.items.any(_filter.matches)) _filter = ItemFilter.loaned;
     final terms = _search.text.toLowerCase().split(RegExp(r'\s+')).where((t) => t.isNotEmpty).toList();
     final found = library.items
         .where(_filter.matches)
@@ -546,6 +569,23 @@ class _LibraryTabState extends State<LibraryTab> {
                           child: ListTile(leading: const Icon(Icons.upload_file), title: Text(t.importFromOtherApp)),
                         ),
                         PopupMenuItem(
+                          value: 'export',
+                          child: ListTile(leading: const Icon(Icons.table_view_outlined), title: Text(t.exportCsv)),
+                        ),
+                        const PopupMenuDivider(),
+                        PopupMenuItem(
+                          value: 'share',
+                          child: ListTile(leading: const Icon(Icons.share), title: Text(t.shareTitle)),
+                        ),
+                        PopupMenuItem(
+                          value: 'stats',
+                          child: ListTile(leading: const Icon(Icons.bar_chart), title: Text(t.statsTitle)),
+                        ),
+                        PopupMenuItem(
+                          value: 'photo',
+                          child: ListTile(leading: const Icon(Icons.photo_camera_outlined), title: Text(t.photoTitle)),
+                        ),
+                        PopupMenuItem(
                           value: 'covers',
                           child: ListTile(leading: const Icon(Icons.image_search), title: Text(t.findMissingCovers)),
                         ),
@@ -606,6 +646,16 @@ class _LibraryTabState extends State<LibraryTab> {
             ),
           ),
         BackupReminder(library: library),
+        if (_filter != ItemFilter.overdue)
+          OverdueReminder(
+            library: library,
+            onShow: () => setState(() {
+              _filter = ItemFilter.overdue;
+              _tag = null;
+              _person = null;
+              _search.clear();
+            }),
+          ),
         Padding(
           padding: const EdgeInsets.symmetric(horizontal: 20),
           child: TextField(
@@ -679,25 +729,26 @@ class _LibraryTabState extends State<LibraryTab> {
                 ),
               ),
             for (final f in ItemFilter.values)
-              Padding(
-                padding: const EdgeInsets.only(right: 8),
-                child: Builder(
-                  builder: (chip) => ChoiceChip(
-                    label: Text(f.label(t)),
-                    selected: _filter == f,
-                    showCheckmark: false,
-                    onSelected: (_) {
-                      setState(() => _filter = f);
-                      ScrollRow.reveal(chip);
-                    },
+              if (f != ItemFilter.overdue || library.items.any(f.matches))
+                Padding(
+                  padding: const EdgeInsets.only(right: 8),
+                  child: Builder(
+                    builder: (chip) => ChoiceChip(
+                      label: Text(f.label(t)),
+                      selected: _filter == f,
+                      showCheckmark: false,
+                      onSelected: (_) {
+                        setState(() => _filter = f);
+                        ScrollRow.reveal(chip);
+                      },
+                    ),
                   ),
                 ),
-              ),
           ],
         ),
         Expanded(
           child: library.items.isEmpty
-              ? _EmptyLibrary(onImport: () => importBackup(context, library), onAdd: _add)
+              ? _EmptyLibrary(onImport: () => importBooks(context, library), onAdd: _add)
               : items.isEmpty
               ? Center(child: Text(t.noResults))
               : ItemsView(
@@ -789,10 +840,12 @@ class _ItemRow extends StatelessWidget {
     final status = statusLine(context, item);
     final where = status ??
         (item.isLoaned
-            ? t.lentTo(item.loanedTo!)
+            ? loanLine(context, item)
             : library.pathLabel(item.locationId).isEmpty
             ? t.noLocation
             : library.pathLabel(item.locationId));
+    final late = item.isOverdue();
+    final whereColor = late ? scheme.error : scheme.primary;
     final subtitle = item.isMagazine ? (item.published ?? t.magazine) : item.authorsLabel;
     final tag = item.isMagazine ? t.magazine : (item.read ? t.read : '');
     return Material(
@@ -828,10 +881,10 @@ class _ItemRow extends StatelessWidget {
                           status != null
                               ? statusIcon(item.status)
                               : item.isLoaned
-                              ? Icons.swap_horiz
+                              ? (late ? Icons.running_with_errors : Icons.swap_horiz)
                               : Icons.shelves,
                           size: 14,
-                          color: scheme.primary,
+                          color: whereColor,
                         ),
                         const SizedBox(width: 4),
                         Expanded(
@@ -839,7 +892,10 @@ class _ItemRow extends StatelessWidget {
                             where,
                             maxLines: 1,
                             overflow: TextOverflow.ellipsis,
-                            style: text.bodySmall?.copyWith(color: scheme.primary),
+                            style: text.bodySmall?.copyWith(
+                              color: whereColor,
+                              fontWeight: late ? FontWeight.w600 : null,
+                            ),
                           ),
                         ),
                       ],

@@ -499,7 +499,7 @@ abstract class AppLocalizations {
   /// No description provided for @importFromOtherApp.
   ///
   /// In it, this message translates to:
-  /// **'Importa da un\'altra app'**
+  /// **'Importa libri'**
   String get importFromOtherApp;
 
   /// No description provided for @findMissingCovers.
@@ -507,6 +507,480 @@ abstract class AppLocalizations {
   /// In it, this message translates to:
   /// **'Cerca le copertine mancanti'**
   String get findMissingCovers;
+
+  /// No description provided for @statsTitle.
+  ///
+  /// In it, this message translates to:
+  /// **'Statistiche'**
+  String get statsTitle;
+
+  /// No description provided for @statsEmpty.
+  ///
+  /// In it, this message translates to:
+  /// **'Quando avrai aggiunto qualche libro, qui vedrai quanti ne hai, quanti ne hai letti e quali autori, generi e lingue ci sono di più.'**
+  String get statsEmpty;
+
+  /// No description provided for @statsHome.
+  ///
+  /// In it, this message translates to:
+  /// **'In casa'**
+  String get statsHome;
+
+  /// No description provided for @statsBooks.
+  ///
+  /// In it, this message translates to:
+  /// **'Libri'**
+  String get statsBooks;
+
+  /// No description provided for @statsMagazines.
+  ///
+  /// In it, this message translates to:
+  /// **'Riviste'**
+  String get statsMagazines;
+
+  /// No description provided for @statsRead.
+  ///
+  /// In it, this message translates to:
+  /// **'Letti'**
+  String get statsRead;
+
+  /// No description provided for @statsToRead.
+  ///
+  /// In it, this message translates to:
+  /// **'Da leggere'**
+  String get statsToRead;
+
+  /// No description provided for @statsPages.
+  ///
+  /// In it, this message translates to:
+  /// **'Pagine lette'**
+  String get statsPages;
+
+  /// No description provided for @statsLoaned.
+  ///
+  /// In it, this message translates to:
+  /// **'Prestati'**
+  String get statsLoaned;
+
+  /// No description provided for @statsOverdue.
+  ///
+  /// In it, this message translates to:
+  /// **'{count} in ritardo'**
+  String statsOverdue(int count);
+
+  /// No description provided for @statsEveryone.
+  ///
+  /// In it, this message translates to:
+  /// **'Tutti'**
+  String get statsEveryone;
+
+  /// No description provided for @statsReading.
+  ///
+  /// In it, this message translates to:
+  /// **'Letture'**
+  String get statsReading;
+
+  /// No description provided for @statsPerYear.
+  ///
+  /// In it, this message translates to:
+  /// **'Letti per anno'**
+  String get statsPerYear;
+
+  /// No description provided for @statsNoDate.
+  ///
+  /// In it, this message translates to:
+  /// **'{count, plural, =1{1 è segnato come letto senza una data.} other{{count} sono segnati come letti senza una data.}}'**
+  String statsNoDate(int count);
+
+  /// No description provided for @statsRatings.
+  ///
+  /// In it, this message translates to:
+  /// **'Voti'**
+  String get statsRatings;
+
+  /// No description provided for @statsStars.
+  ///
+  /// In it, this message translates to:
+  /// **'{count, plural, =1{1 stella} other{{count} stelle}}'**
+  String statsStars(int count);
+
+  /// No description provided for @statsAverage.
+  ///
+  /// In it, this message translates to:
+  /// **'Voto medio: {value}'**
+  String statsAverage(String value);
+
+  /// No description provided for @statsCollection.
+  ///
+  /// In it, this message translates to:
+  /// **'I volumi che hai in casa'**
+  String get statsCollection;
+
+  /// No description provided for @statsAuthors.
+  ///
+  /// In it, this message translates to:
+  /// **'Autori più presenti'**
+  String get statsAuthors;
+
+  /// No description provided for @statsGenres.
+  ///
+  /// In it, this message translates to:
+  /// **'Generi'**
+  String get statsGenres;
+
+  /// No description provided for @statsLanguages.
+  ///
+  /// In it, this message translates to:
+  /// **'Lingue'**
+  String get statsLanguages;
+
+  /// No description provided for @statsPublishers.
+  ///
+  /// In it, this message translates to:
+  /// **'Editori più presenti'**
+  String get statsPublishers;
+
+  /// No description provided for @statsDecades.
+  ///
+  /// In it, this message translates to:
+  /// **'Anni di pubblicazione'**
+  String get statsDecades;
+
+  /// No description provided for @statsDecade.
+  ///
+  /// In it, this message translates to:
+  /// **'{from}-{to}'**
+  String statsDecade(String from, String to);
+
+  /// No description provided for @statsBefore.
+  ///
+  /// In it, this message translates to:
+  /// **'Prima del {year}'**
+  String statsBefore(String year);
+
+  /// No description provided for @statsPlaces.
+  ///
+  /// In it, this message translates to:
+  /// **'Dove sono'**
+  String get statsPlaces;
+
+  /// No description provided for @statsNotSaid.
+  ///
+  /// In it, this message translates to:
+  /// **'Non indicato'**
+  String get statsNotSaid;
+
+  /// No description provided for @statsOthers.
+  ///
+  /// In it, this message translates to:
+  /// **'Altri'**
+  String get statsOthers;
+
+  /// No description provided for @statsSpent.
+  ///
+  /// In it, this message translates to:
+  /// **'Spesa per gli acquisti'**
+  String get statsSpent;
+
+  /// No description provided for @statsSpentNote.
+  ///
+  /// In it, this message translates to:
+  /// **'{count, plural, =1{Da 1 volume con il prezzo scritto.} other{Da {count} volumi con il prezzo scritto.}}'**
+  String statsSpentNote(int count);
+
+  /// No description provided for @statsBar.
+  ///
+  /// In it, this message translates to:
+  /// **'{label}: {count} ({percent}%)'**
+  String statsBar(String label, int count, int percent);
+
+  /// No description provided for @photoTitle.
+  ///
+  /// In it, this message translates to:
+  /// **'Sistema i libri da una foto'**
+  String get photoTitle;
+
+  /// No description provided for @photoIntro.
+  ///
+  /// In it, this message translates to:
+  /// **'Per dare un posto ai libri senza spostarli uno per uno: fotografi uno scaffale, un assistente AI scrive l\'elenco dei libri che vede, e Katáloga li ritrova tra i tuoi e li mette in quell\'ordine.'**
+  String get photoIntro;
+
+  /// No description provided for @photoStep1.
+  ///
+  /// In it, this message translates to:
+  /// **'Fotografa lo scaffale'**
+  String get photoStep1;
+
+  /// No description provided for @photoStep1Text.
+  ///
+  /// In it, this message translates to:
+  /// **'Da vicino e dritto, con i dorsi leggibili. Meglio pochi ripiani per volta.'**
+  String get photoStep1Text;
+
+  /// No description provided for @photoStep2.
+  ///
+  /// In it, this message translates to:
+  /// **'Dai la foto a un assistente AI, con questa richiesta'**
+  String get photoStep2;
+
+  /// No description provided for @photoStep2Text.
+  ///
+  /// In it, this message translates to:
+  /// **'Usa quello che preferisci: basta che sappia leggere le immagini.'**
+  String get photoStep2Text;
+
+  /// No description provided for @photoPrivacy.
+  ///
+  /// In it, this message translates to:
+  /// **'La foto la mandi tu a quel servizio, secondo le sue condizioni: Katáloga non la riceve e non la invia. Controlla che non si vedano persone, documenti o altre cose personali.'**
+  String get photoPrivacy;
+
+  /// No description provided for @photoCopyPrompt.
+  ///
+  /// In it, this message translates to:
+  /// **'Copia la richiesta'**
+  String get photoCopyPrompt;
+
+  /// No description provided for @photoPromptCopied.
+  ///
+  /// In it, this message translates to:
+  /// **'Richiesta copiata: incollala nell\'assistente AI insieme alla foto.'**
+  String get photoPromptCopied;
+
+  /// No description provided for @photoShowPrompt.
+  ///
+  /// In it, this message translates to:
+  /// **'Leggi la richiesta'**
+  String get photoShowPrompt;
+
+  /// No description provided for @photoStep3.
+  ///
+  /// In it, this message translates to:
+  /// **'Riporta qui l\'elenco'**
+  String get photoStep3;
+
+  /// No description provided for @photoStep3Text.
+  ///
+  /// In it, this message translates to:
+  /// **'Il file che ti ha preparato (.csv o .xlsx), oppure il testo della risposta.'**
+  String get photoStep3Text;
+
+  /// No description provided for @photoPrompt.
+  ///
+  /// In it, this message translates to:
+  /// **'Ti mando la foto di uno scaffale. Scrivi l\'elenco dei libri che vedi in un file CSV o Excel da scaricare; se non puoi creare file, scrivi il CSV in un blocco di testo.\n\nUna riga per ogni libro, con queste colonne:\nripiano,posizione,titolo,autore,editore,collana,isbn,affidabilita_isbn,note\n\n- ripiano: 1 è quello più in alto nella foto, poi 2, 3 e così via.\n- posizione: 1 è il primo libro a sinistra; ricomincia da 1 a ogni ripiano.\n- autore: nome e cognome; se sono più di uno, separali con un punto e virgola.\n- Scrivi solo quello che leggi nella foto. Quello che non si legge lascialo vuoto e scrivilo nelle note: non indovinare e non aggiungere libri che non vedi.\n- isbn: solo se lo trovi adesso in un catalogo online, mai a memoria. In affidabilita_isbn scrivi Alta se titolo, autore ed editore corrispondono, altrimenti Da verificare.\n- Nel CSV separa le colonne con una virgola e metti i testi tra virgolette doppie.'**
+  String get photoPrompt;
+
+  /// No description provided for @photoReviewTitle.
+  ///
+  /// In it, this message translates to:
+  /// **'Libri nella foto'**
+  String get photoReviewTitle;
+
+  /// No description provided for @photoWhere.
+  ///
+  /// In it, this message translates to:
+  /// **'Dove sono questi libri?'**
+  String get photoWhere;
+
+  /// No description provided for @photoGroup.
+  ///
+  /// In it, this message translates to:
+  /// **'{count, plural, =1{1 libro} other{{count} libri}}'**
+  String photoGroup(int count);
+
+  /// No description provided for @photoShelfNumber.
+  ///
+  /// In it, this message translates to:
+  /// **'Ripiano {number} della foto'**
+  String photoShelfNumber(String number);
+
+  /// No description provided for @photoShelfOther.
+  ///
+  /// In it, this message translates to:
+  /// **'Nella foto: {name}'**
+  String photoShelfOther(String name);
+
+  /// No description provided for @photoShelfOnly.
+  ///
+  /// In it, this message translates to:
+  /// **'I libri della foto'**
+  String get photoShelfOnly;
+
+  /// No description provided for @photoChoosePlace.
+  ///
+  /// In it, this message translates to:
+  /// **'Scegli il ripiano'**
+  String get photoChoosePlace;
+
+  /// No description provided for @photoSure.
+  ///
+  /// In it, this message translates to:
+  /// **'Riconosciuti'**
+  String get photoSure;
+
+  /// No description provided for @photoUnsure.
+  ///
+  /// In it, this message translates to:
+  /// **'Da controllare'**
+  String get photoUnsure;
+
+  /// No description provided for @photoUnsureText.
+  ///
+  /// In it, this message translates to:
+  /// **'Somigliano a un tuo libro, ma non ne sono sicuro. Tocca una riga per scegliere quello giusto.'**
+  String get photoUnsureText;
+
+  /// No description provided for @photoMissing.
+  ///
+  /// In it, this message translates to:
+  /// **'Non sono nella tua biblioteca'**
+  String get photoMissing;
+
+  /// No description provided for @photoMissingText.
+  ///
+  /// In it, this message translates to:
+  /// **'Se li scegli, li aggiungo con i dati dell\'elenco. Se invece un libro ce l\'hai già, tocca la riga e indicalo.'**
+  String get photoMissingText;
+
+  /// No description provided for @photoInList.
+  ///
+  /// In it, this message translates to:
+  /// **'Nella foto: {title}'**
+  String photoInList(String title);
+
+  /// No description provided for @photoInListAt.
+  ///
+  /// In it, this message translates to:
+  /// **'Nella foto: {title} ({where})'**
+  String photoInListAt(String title, String where);
+
+  /// No description provided for @photoPosition.
+  ///
+  /// In it, this message translates to:
+  /// **'ripiano {shelf}, posto {position}'**
+  String photoPosition(String shelf, int position);
+
+  /// No description provided for @photoPositionNamed.
+  ///
+  /// In it, this message translates to:
+  /// **'{shelf}, posto {position}'**
+  String photoPositionNamed(String shelf, int position);
+
+  /// No description provided for @photoNowIn.
+  ///
+  /// In it, this message translates to:
+  /// **'Ora è in: {place}'**
+  String photoNowIn(String place);
+
+  /// No description provided for @photoHere.
+  ///
+  /// In it, this message translates to:
+  /// **'È già al suo posto'**
+  String get photoHere;
+
+  /// No description provided for @photoReorder.
+  ///
+  /// In it, this message translates to:
+  /// **'Su questo ripiano, dal posto {from} al posto {to}'**
+  String photoReorder(int from, int to);
+
+  /// No description provided for @photoReorders.
+  ///
+  /// In it, this message translates to:
+  /// **'{count, plural, =1{1 cambia posto sul suo ripiano.} other{{count} cambiano posto sul loro ripiano.}}'**
+  String photoReorders(int count);
+
+  /// No description provided for @photoLeft.
+  ///
+  /// In it, this message translates to:
+  /// **'Sul ripiano, ma non nella foto'**
+  String get photoLeft;
+
+  /// No description provided for @photoLeftText.
+  ///
+  /// In it, this message translates to:
+  /// **'Restano dove sono, a destra degli altri. Se il dorso non si leggeva, dopo li sposti tu trascinandoli.'**
+  String get photoLeftText;
+
+  /// No description provided for @photoUnreadable.
+  ///
+  /// In it, this message translates to:
+  /// **'{count, plural, =1{Un libro della foto non ha il titolo: non si leggeva.} other{{count} libri della foto non hanno il titolo: non si leggevano.}}'**
+  String photoUnreadable(int count);
+
+  /// No description provided for @photoNoPlace.
+  ///
+  /// In it, this message translates to:
+  /// **'Non ha ancora un posto'**
+  String get photoNoPlace;
+
+  /// No description provided for @photoNew.
+  ///
+  /// In it, this message translates to:
+  /// **'Da aggiungere'**
+  String get photoNew;
+
+  /// No description provided for @photoStatusNow.
+  ///
+  /// In it, this message translates to:
+  /// **'Ora è «{status}»: diventa «Ce l\'ho»'**
+  String photoStatusNow(String status);
+
+  /// No description provided for @photoChoose.
+  ///
+  /// In it, this message translates to:
+  /// **'Quale libro è?'**
+  String get photoChoose;
+
+  /// No description provided for @photoChooseSearch.
+  ///
+  /// In it, this message translates to:
+  /// **'Cerca tra i tuoi libri'**
+  String get photoChooseSearch;
+
+  /// No description provided for @photoNotMine.
+  ///
+  /// In it, this message translates to:
+  /// **'Non è nella mia biblioteca'**
+  String get photoNotMine;
+
+  /// No description provided for @photoNothing.
+  ///
+  /// In it, this message translates to:
+  /// **'Nessun libro trovato.'**
+  String get photoNothing;
+
+  /// No description provided for @photoArrange.
+  ///
+  /// In it, this message translates to:
+  /// **'{count, plural, =0{Scegli i libri da sistemare} =1{Sistema 1 libro} other{Sistema {count} libri}}'**
+  String photoArrange(int count);
+
+  /// No description provided for @photoMoves.
+  ///
+  /// In it, this message translates to:
+  /// **'{count, plural, =1{1 è ora in un altro posto e si sposta.} other{{count} sono ora in un altro posto e si spostano.}}'**
+  String photoMoves(int count);
+
+  /// No description provided for @photoAdds.
+  ///
+  /// In it, this message translates to:
+  /// **'{count, plural, =1{1 è nuovo e si aggiunge.} other{{count} sono nuovi e si aggiungono.}}'**
+  String photoAdds(int count);
+
+  /// No description provided for @photoDone.
+  ///
+  /// In it, this message translates to:
+  /// **'{count, plural, =1{1 libro è al suo posto.} other{{count} libri sono al loro posto.}}'**
+  String photoDone(int count);
+
+  /// No description provided for @photoOnlyPosition.
+  ///
+  /// In it, this message translates to:
+  /// **'Dei libri che hai già cambia solo il posto.'**
+  String get photoOnlyPosition;
 
   /// No description provided for @privacy.
   ///
@@ -898,6 +1372,162 @@ abstract class AppLocalizations {
   /// **'Le cifre sotto il codice a barre, o nelle prime pagine'**
   String get typeIsbnSubtitle;
 
+  /// No description provided for @gunTitle.
+  ///
+  /// In it, this message translates to:
+  /// **'Spara e continua'**
+  String get gunTitle;
+
+  /// No description provided for @gunSubtitle.
+  ///
+  /// In it, this message translates to:
+  /// **'Con un lettore di codici a barre USB o Bluetooth: un libro dopo l\'altro, senza toccare lo schermo'**
+  String get gunSubtitle;
+
+  /// No description provided for @gunIntro.
+  ///
+  /// In it, this message translates to:
+  /// **'Leggi i codici a barre uno dopo l\'altro: ogni libro si salva da solo e i dati arrivano dai cataloghi intanto che passi al successivo.'**
+  String get gunIntro;
+
+  /// No description provided for @gunIntroOff.
+  ///
+  /// In it, this message translates to:
+  /// **'Leggi i codici a barre uno dopo l\'altro: ogni libro si salva da solo. La ricerca online nei cataloghi è spenta, quindi si salva il solo ISBN e il resto lo completi tu. Per accenderla: ⋮ › Privacy.'**
+  String get gunIntroOff;
+
+  /// No description provided for @gunField.
+  ///
+  /// In it, this message translates to:
+  /// **'Codice ISBN'**
+  String get gunField;
+
+  /// No description provided for @gunFieldHelper.
+  ///
+  /// In it, this message translates to:
+  /// **'Il lettore scrive qui. Puoi anche scriverlo tu e premere Invio.'**
+  String get gunFieldHelper;
+
+  /// No description provided for @gunPlace.
+  ///
+  /// In it, this message translates to:
+  /// **'Metti i libri in'**
+  String get gunPlace;
+
+  /// No description provided for @gunPlaceNone.
+  ///
+  /// In it, this message translates to:
+  /// **'Nessun posto: lo scegli dopo'**
+  String get gunPlaceNone;
+
+  /// No description provided for @gunSaved.
+  ///
+  /// In it, this message translates to:
+  /// **'{count, plural, =1{1 salvato} other{{count} salvati}}'**
+  String gunSaved(int count);
+
+  /// No description provided for @gunToComplete.
+  ///
+  /// In it, this message translates to:
+  /// **'{count} da completare'**
+  String gunToComplete(int count);
+
+  /// No description provided for @gunSearching.
+  ///
+  /// In it, this message translates to:
+  /// **'Lo cerco nei cataloghi…'**
+  String get gunSearching;
+
+  /// No description provided for @gunNotFound.
+  ///
+  /// In it, this message translates to:
+  /// **'Non è nei cataloghi: completalo tu'**
+  String get gunNotFound;
+
+  /// No description provided for @gunOffline.
+  ///
+  /// In it, this message translates to:
+  /// **'I cataloghi non rispondono: riprova più tardi'**
+  String get gunOffline;
+
+  /// No description provided for @gunOff.
+  ///
+  /// In it, this message translates to:
+  /// **'Salvato il solo ISBN: completalo tu'**
+  String get gunOff;
+
+  /// No description provided for @gunMagazine.
+  ///
+  /// In it, this message translates to:
+  /// **'È una rivista: aggiungi il numero'**
+  String get gunMagazine;
+
+  /// No description provided for @gunAlready.
+  ///
+  /// In it, this message translates to:
+  /// **'Ce l\'hai già: non l\'ho aggiunto'**
+  String get gunAlready;
+
+  /// No description provided for @gunOther.
+  ///
+  /// In it, this message translates to:
+  /// **'È già qui, ma come «{status}»'**
+  String gunOther(String status);
+
+  /// No description provided for @gunNowHave.
+  ///
+  /// In it, this message translates to:
+  /// **'Ora ce l\'ho'**
+  String get gunNowHave;
+
+  /// No description provided for @gunWrong.
+  ///
+  /// In it, this message translates to:
+  /// **'Non è il codice di un libro'**
+  String get gunWrong;
+
+  /// No description provided for @gunAddCopy.
+  ///
+  /// In it, this message translates to:
+  /// **'Aggiungi un\'altra copia'**
+  String get gunAddCopy;
+
+  /// No description provided for @gunComplete.
+  ///
+  /// In it, this message translates to:
+  /// **'Completa'**
+  String get gunComplete;
+
+  /// No description provided for @gunRetry.
+  ///
+  /// In it, this message translates to:
+  /// **'Cerca di nuovo'**
+  String get gunRetry;
+
+  /// No description provided for @gunRemove.
+  ///
+  /// In it, this message translates to:
+  /// **'Togli dalla biblioteca'**
+  String get gunRemove;
+
+  /// No description provided for @gunRemoved.
+  ///
+  /// In it, this message translates to:
+  /// **'«{title}» non è più in biblioteca.'**
+  String gunRemoved(String title);
+
+  /// No description provided for @gunPlaceholder.
+  ///
+  /// In it, this message translates to:
+  /// **'Da completare (ISBN {isbn})'**
+  String gunPlaceholder(String isbn);
+
+  /// No description provided for @gunPlaceholderMagazine.
+  ///
+  /// In it, this message translates to:
+  /// **'Rivista da completare (ISSN {issn})'**
+  String gunPlaceholderMagazine(String issn);
+
   /// No description provided for @fillByHand.
   ///
   /// In it, this message translates to:
@@ -1171,14 +1801,56 @@ abstract class AppLocalizations {
   /// No description provided for @importCsvUnknown.
   ///
   /// In it, this message translates to:
-  /// **'Questo file CSV non è un\'esportazione che Katáloga sa leggere. Per ora Katáloga legge i file CSV esportati da HandyLib.'**
+  /// **'In questo file non trovo un elenco di libri: serve almeno una colonna che si chiama «Titolo».'**
   String get importCsvUnknown;
 
   /// No description provided for @importCsvEmpty.
   ///
   /// In it, this message translates to:
-  /// **'Nel file CSV non ci sono libri.'**
+  /// **'In questo file non ci sono libri.'**
   String get importCsvEmpty;
+
+  /// No description provided for @importOldExcel.
+  ///
+  /// In it, this message translates to:
+  /// **'Katáloga non legge i vecchi file Excel .xls né quelli protetti da una password. Aprilo con Excel o LibreOffice e salvalo come .xlsx o .csv.'**
+  String get importOldExcel;
+
+  /// No description provided for @importExcelDamaged.
+  ///
+  /// In it, this message translates to:
+  /// **'Questo file Excel è danneggiato e non si può leggere.'**
+  String get importExcelDamaged;
+
+  /// No description provided for @importUnknownFile.
+  ///
+  /// In it, this message translates to:
+  /// **'Questo file non è un elenco di libri che Katáloga sa leggere.'**
+  String get importUnknownFile;
+
+  /// No description provided for @importReadingTag.
+  ///
+  /// In it, this message translates to:
+  /// **'in lettura'**
+  String get importReadingTag;
+
+  /// No description provided for @csvYes.
+  ///
+  /// In it, this message translates to:
+  /// **'sì'**
+  String get csvYes;
+
+  /// No description provided for @csvNo.
+  ///
+  /// In it, this message translates to:
+  /// **'no'**
+  String get csvNo;
+
+  /// No description provided for @csvFileWord.
+  ///
+  /// In it, this message translates to:
+  /// **'elenco'**
+  String get csvFileWord;
 
   /// No description provided for @handylibConfirmTitle.
   ///
@@ -1203,6 +1875,534 @@ abstract class AppLocalizations {
   /// In it, this message translates to:
   /// **'Importa'**
   String get importConfirm;
+
+  /// No description provided for @exportCsv.
+  ///
+  /// In it, this message translates to:
+  /// **'Esporta un elenco'**
+  String get exportCsv;
+
+  /// No description provided for @exportText.
+  ///
+  /// In it, this message translates to:
+  /// **'Salvo un file CSV con i dati scritti di tutti i volumi: titolo, autori, ISBN, posizione, letture, prestiti, acquisti, note. Lo apri con Excel, LibreOffice o Fogli Google, e lo puoi importare di nuovo.\n\nLe copertine, i colori e i mobili non ci stanno: per avere una copia di tutto usa ⋮ › Salva un backup.\n\nIl file ha dentro anche i nomi delle persone (lettori, proprietari, prestiti), la posizione in casa, i prezzi e le tue note: pensaci prima di darlo ad altri. Per mostrare i tuoi libri a qualcuno c\'è ⋮ › Condividi la biblioteca.'**
+  String get exportText;
+
+  /// No description provided for @exportSave.
+  ///
+  /// In it, this message translates to:
+  /// **'Salva l\'elenco'**
+  String get exportSave;
+
+  /// No description provided for @exportWhere.
+  ///
+  /// In it, this message translates to:
+  /// **'Dove salvare l\'elenco'**
+  String get exportWhere;
+
+  /// No description provided for @exportSaved.
+  ///
+  /// In it, this message translates to:
+  /// **'{count, plural, =1{Elenco salvato: 1 volume.} other{Elenco salvato: {count} volumi.}}'**
+  String exportSaved(int count);
+
+  /// No description provided for @exportDownloaded.
+  ///
+  /// In it, this message translates to:
+  /// **'{count, plural, =1{Elenco scaricato: 1 volume. Lo trovi tra i download del browser.} other{Elenco scaricato: {count} volumi. Lo trovi tra i download del browser.}}'**
+  String exportDownloaded(int count);
+
+  /// No description provided for @exportFailed.
+  ///
+  /// In it, this message translates to:
+  /// **'Esportazione non riuscita: {error}'**
+  String exportFailed(String error);
+
+  /// No description provided for @exportEmpty.
+  ///
+  /// In it, this message translates to:
+  /// **'Non ci sono ancora volumi da esportare.'**
+  String get exportEmpty;
+
+  /// No description provided for @shareTitle.
+  ///
+  /// In it, this message translates to:
+  /// **'Condividi la biblioteca'**
+  String get shareTitle;
+
+  /// No description provided for @shareShelves.
+  ///
+  /// In it, this message translates to:
+  /// **'Scaffale'**
+  String get shareShelves;
+
+  /// No description provided for @shareCovers.
+  ///
+  /// In it, this message translates to:
+  /// **'Copertine'**
+  String get shareCovers;
+
+  /// No description provided for @shareCatalog.
+  ///
+  /// In it, this message translates to:
+  /// **'Catalogo'**
+  String get shareCatalog;
+
+  /// No description provided for @shareCatalogHint.
+  ///
+  /// In it, this message translates to:
+  /// **'Dopo questa pagina, i libri con copertina, titolo, autore, editore e anno.'**
+  String get shareCatalogHint;
+
+  /// No description provided for @shareWhich.
+  ///
+  /// In it, this message translates to:
+  /// **'Quali libri'**
+  String get shareWhich;
+
+  /// No description provided for @shareHome.
+  ///
+  /// In it, this message translates to:
+  /// **'In casa ({count})'**
+  String shareHome(int count);
+
+  /// No description provided for @shareRead.
+  ///
+  /// In it, this message translates to:
+  /// **'Letti ({count})'**
+  String shareRead(int count);
+
+  /// No description provided for @shareFavourites.
+  ///
+  /// In it, this message translates to:
+  /// **'Preferiti, 4 o 5 stelle ({count})'**
+  String shareFavourites(int count);
+
+  /// No description provided for @shareWished.
+  ///
+  /// In it, this message translates to:
+  /// **'Lista desideri ({count})'**
+  String shareWished(int count);
+
+  /// No description provided for @shareChosen.
+  ///
+  /// In it, this message translates to:
+  /// **'Scelti da me ({count})'**
+  String shareChosen(int count);
+
+  /// No description provided for @shareChoose.
+  ///
+  /// In it, this message translates to:
+  /// **'Li scelgo io…'**
+  String get shareChoose;
+
+  /// No description provided for @shareChooseTitle.
+  ///
+  /// In it, this message translates to:
+  /// **'Scegli i libri'**
+  String get shareChooseTitle;
+
+  /// No description provided for @shareChooseDone.
+  ///
+  /// In it, this message translates to:
+  /// **'{count, plural, =0{Scegli almeno un libro} =1{Usa 1 libro} other{Usa {count} libri}}'**
+  String shareChooseDone(int count);
+
+  /// No description provided for @shareNameLabel.
+  ///
+  /// In it, this message translates to:
+  /// **'Titolo'**
+  String get shareNameLabel;
+
+  /// No description provided for @shareNameHome.
+  ///
+  /// In it, this message translates to:
+  /// **'La mia biblioteca'**
+  String get shareNameHome;
+
+  /// No description provided for @shareNameRead.
+  ///
+  /// In it, this message translates to:
+  /// **'I libri che ho letto'**
+  String get shareNameRead;
+
+  /// No description provided for @shareNameFavourites.
+  ///
+  /// In it, this message translates to:
+  /// **'I miei libri preferiti'**
+  String get shareNameFavourites;
+
+  /// No description provided for @shareNameWished.
+  ///
+  /// In it, this message translates to:
+  /// **'La mia lista dei desideri'**
+  String get shareNameWished;
+
+  /// No description provided for @shareNameChosen.
+  ///
+  /// In it, this message translates to:
+  /// **'I miei libri'**
+  String get shareNameChosen;
+
+  /// No description provided for @shareCount.
+  ///
+  /// In it, this message translates to:
+  /// **'Scrivi quanti sono'**
+  String get shareCount;
+
+  /// No description provided for @shareOrder.
+  ///
+  /// In it, this message translates to:
+  /// **'In ordine di'**
+  String get shareOrder;
+
+  /// No description provided for @shareByAuthor.
+  ///
+  /// In it, this message translates to:
+  /// **'Autore'**
+  String get shareByAuthor;
+
+  /// No description provided for @shareByTitle.
+  ///
+  /// In it, this message translates to:
+  /// **'Titolo'**
+  String get shareByTitle;
+
+  /// No description provided for @shareByColor.
+  ///
+  /// In it, this message translates to:
+  /// **'Colore'**
+  String get shareByColor;
+
+  /// No description provided for @shareShape.
+  ///
+  /// In it, this message translates to:
+  /// **'Formato'**
+  String get shareShape;
+
+  /// No description provided for @sharePortrait.
+  ///
+  /// In it, this message translates to:
+  /// **'Verticale'**
+  String get sharePortrait;
+
+  /// No description provided for @shareStory.
+  ///
+  /// In it, this message translates to:
+  /// **'Storia, a tutto schermo'**
+  String get shareStory;
+
+  /// No description provided for @shareMore.
+  ///
+  /// In it, this message translates to:
+  /// **'Nel catalogo mostra anche'**
+  String get shareMore;
+
+  /// No description provided for @shareMoreRating.
+  ///
+  /// In it, this message translates to:
+  /// **'Voto'**
+  String get shareMoreRating;
+
+  /// No description provided for @shareMorePlace.
+  ///
+  /// In it, this message translates to:
+  /// **'Posizione in casa'**
+  String get shareMorePlace;
+
+  /// No description provided for @shareMoreNotes.
+  ///
+  /// In it, this message translates to:
+  /// **'Note'**
+  String get shareMoreNotes;
+
+  /// No description provided for @shareMoreLoans.
+  ///
+  /// In it, this message translates to:
+  /// **'Prestiti'**
+  String get shareMoreLoans;
+
+  /// No description provided for @shareMorePrices.
+  ///
+  /// In it, this message translates to:
+  /// **'Prezzi'**
+  String get shareMorePrices;
+
+  /// No description provided for @shareMoreOff.
+  ///
+  /// In it, this message translates to:
+  /// **'Restano fuori se non le scegli tu.'**
+  String get shareMoreOff;
+
+  /// No description provided for @shareMoreOn.
+  ///
+  /// In it, this message translates to:
+  /// **'Chi riceve il catalogo le vedrà.'**
+  String get shareMoreOn;
+
+  /// No description provided for @shareHidden.
+  ///
+  /// In it, this message translates to:
+  /// **'{count, plural, =1{Un libro non ci sta. Scegline meno, o usa il catalogo PDF.} other{{count} libri non ci stanno. Scegline meno, o usa il catalogo PDF.}}'**
+  String shareHidden(int count);
+
+  /// No description provided for @shareNobody.
+  ///
+  /// In it, this message translates to:
+  /// **'Nessun libro da mostrare: scegline almeno uno.'**
+  String get shareNobody;
+
+  /// No description provided for @shareEmpty.
+  ///
+  /// In it, this message translates to:
+  /// **'Non ci sono ancora volumi da condividere.'**
+  String get shareEmpty;
+
+  /// No description provided for @sharePrivacy.
+  ///
+  /// In it, this message translates to:
+  /// **'Si crea su questo dispositivo e Katáloga non lo riceve. A chi mandarlo lo decidi tu.'**
+  String get sharePrivacy;
+
+  /// No description provided for @shareRights.
+  ///
+  /// In it, this message translates to:
+  /// **'Le copertine sono di editori e autori: usale per parlare dei tuoi libri, non per vendere.'**
+  String get shareRights;
+
+  /// No description provided for @shareAction.
+  ///
+  /// In it, this message translates to:
+  /// **'Condividi'**
+  String get shareAction;
+
+  /// No description provided for @shareCreate.
+  ///
+  /// In it, this message translates to:
+  /// **'Crea il catalogo'**
+  String get shareCreate;
+
+  /// No description provided for @shareCreating.
+  ///
+  /// In it, this message translates to:
+  /// **'Preparo il catalogo: {done} di {total}'**
+  String shareCreating(int done, int total);
+
+  /// No description provided for @shareReady.
+  ///
+  /// In it, this message translates to:
+  /// **'Il catalogo è pronto'**
+  String get shareReady;
+
+  /// No description provided for @shareReadyText.
+  ///
+  /// In it, this message translates to:
+  /// **'{books}, in un file PDF di {size}.'**
+  String shareReadyText(String books, String size);
+
+  /// No description provided for @shareSaved.
+  ///
+  /// In it, this message translates to:
+  /// **'Salvato: {name}'**
+  String shareSaved(String name);
+
+  /// No description provided for @shareDownloaded.
+  ///
+  /// In it, this message translates to:
+  /// **'Scaricato: {name}. Lo trovi tra i download del browser.'**
+  String shareDownloaded(String name);
+
+  /// No description provided for @shareFailed.
+  ///
+  /// In it, this message translates to:
+  /// **'Non sono riuscito a creare il file: {error}'**
+  String shareFailed(String error);
+
+  /// No description provided for @bulkShare.
+  ///
+  /// In it, this message translates to:
+  /// **'Condividi'**
+  String get bulkShare;
+
+  /// No description provided for @bulkShareHint.
+  ///
+  /// In it, this message translates to:
+  /// **'Un\'immagine o un catalogo PDF di questi volumi'**
+  String get bulkShareHint;
+
+  /// No description provided for @importIntro.
+  ///
+  /// In it, this message translates to:
+  /// **'Aggiungi alla tua biblioteca i libri che hai già in un\'altra app, in un foglio Excel o in un elenco. Prima di salvarli li controlli.'**
+  String get importIntro;
+
+  /// No description provided for @importFileTitle.
+  ///
+  /// In it, this message translates to:
+  /// **'Scegli un file'**
+  String get importFileTitle;
+
+  /// No description provided for @importFileFormats.
+  ///
+  /// In it, this message translates to:
+  /// **'Le esportazioni di Goodreads, LibraryThing e HandyLib (.csv), gli elenchi Excel (.xlsx) o .csv con almeno la colonna «Titolo», l\'elenco CSV di Katáloga e i backup di alcune altre app (.zip, .sqlite, .json).'**
+  String get importFileFormats;
+
+  /// No description provided for @importPasteTitle.
+  ///
+  /// In it, this message translates to:
+  /// **'Incolla un elenco'**
+  String get importPasteTitle;
+
+  /// No description provided for @importPasteText.
+  ///
+  /// In it, this message translates to:
+  /// **'Per esempio copiato da un foglio di calcolo o dalla risposta di un assistente AI. La prima riga deve avere i nomi delle colonne.'**
+  String get importPasteText;
+
+  /// No description provided for @importPasteHint.
+  ///
+  /// In it, this message translates to:
+  /// **'Incolla qui l\'elenco'**
+  String get importPasteHint;
+
+  /// No description provided for @importPhotoTitle.
+  ///
+  /// In it, this message translates to:
+  /// **'Parti da una foto dello scaffale'**
+  String get importPhotoTitle;
+
+  /// No description provided for @importPhotoText.
+  ///
+  /// In it, this message translates to:
+  /// **'Un assistente AI a tua scelta legge i dorsi e scrive l\'elenco; tu lo riporti qui.'**
+  String get importPhotoText;
+
+  /// No description provided for @importContinue.
+  ///
+  /// In it, this message translates to:
+  /// **'Continua'**
+  String get importContinue;
+
+  /// No description provided for @listTitle.
+  ///
+  /// In it, this message translates to:
+  /// **'Controlla l\'elenco'**
+  String get listTitle;
+
+  /// No description provided for @listFound.
+  ///
+  /// In it, this message translates to:
+  /// **'{count, plural, =1{1 libro nell\'elenco} other{{count} libri nell\'elenco}}'**
+  String listFound(int count);
+
+  /// No description provided for @listGoodreads.
+  ///
+  /// In it, this message translates to:
+  /// **'Arrivano anche letture, voti, recensioni (nelle note) e scaffali di Goodreads (come tag). Goodreads non dice quali libri hai davvero in casa: i libri letti entrano come «Ce l\'ho». Se di alcuni non hai una copia, dopo puoi cambiare lo stato anche a molti insieme.'**
+  String get listGoodreads;
+
+  /// No description provided for @listLibraryThing.
+  ///
+  /// In it, this message translates to:
+  /// **'Arrivano anche letture, voti, tag, acquisti e prestiti. I libri della raccolta «Wishlist» vanno nella lista desideri, quelli in «Read but unowned» entrano come «Letto in prestito».'**
+  String get listLibraryThing;
+
+  /// No description provided for @listOwn.
+  ///
+  /// In it, this message translates to:
+  /// **'È un elenco salvato da Katáloga. Qui si aggiungono libri: quelli che ci sono già non cambiano. Per riavere tutto com\'era, con le copertine e i mobili, usa ⋮ › Ripristina da un backup.'**
+  String get listOwn;
+
+  /// No description provided for @listOther.
+  ///
+  /// In it, this message translates to:
+  /// **'Ho riconosciuto le colonne dal nome. Controlla che titoli e autori siano al posto giusto.'**
+  String get listOther;
+
+  /// No description provided for @listUnknownColumns.
+  ///
+  /// In it, this message translates to:
+  /// **'Colonne che non conosco e che non importo: {names}.'**
+  String listUnknownColumns(String names);
+
+  /// No description provided for @listUntitled.
+  ///
+  /// In it, this message translates to:
+  /// **'{count, plural, =1{1 riga senza titolo è stata saltata.} other{{count} righe senza titolo sono state saltate.}}'**
+  String listUntitled(int count);
+
+  /// No description provided for @listWrongIsbns.
+  ///
+  /// In it, this message translates to:
+  /// **'{count, plural, =1{1 ISBN non è valido} other{{count} ISBN non sono validi}} e non {count, plural, =1{viene importato} other{vengono importati}}: il libro sì.'**
+  String listWrongIsbns(int count);
+
+  /// No description provided for @listWanted.
+  ///
+  /// In it, this message translates to:
+  /// **'{count, plural, =1{Il libro che su Goodreads è «to-read» (da leggere)} other{I {count} libri che su Goodreads sono «to-read» (da leggere)}}'**
+  String listWanted(int count);
+
+  /// No description provided for @listIsbnToCheck.
+  ///
+  /// In it, this message translates to:
+  /// **'{count, plural, =1{Usa anche l\'ISBN da verificare} other{Usa anche i {count} ISBN da verificare}}'**
+  String listIsbnToCheck(int count);
+
+  /// No description provided for @listIsbnToCheckText.
+  ///
+  /// In it, this message translates to:
+  /// **'L\'elenco stesso dice che non sono sicuri. Se lasci spento, li trovi scritti nelle note del libro.'**
+  String get listIsbnToCheckText;
+
+  /// No description provided for @listIsbnNote.
+  ///
+  /// In it, this message translates to:
+  /// **'ISBN da verificare: {isbn}'**
+  String listIsbnNote(String isbn);
+
+  /// No description provided for @listPlace.
+  ///
+  /// In it, this message translates to:
+  /// **'Dove metterli'**
+  String get listPlace;
+
+  /// No description provided for @listPlaceAsListed.
+  ///
+  /// In it, this message translates to:
+  /// **'Come scritto nell\'elenco'**
+  String get listPlaceAsListed;
+
+  /// No description provided for @listAll.
+  ///
+  /// In it, this message translates to:
+  /// **'Tutti'**
+  String get listAll;
+
+  /// No description provided for @listAlready.
+  ///
+  /// In it, this message translates to:
+  /// **'Già in biblioteca'**
+  String get listAlready;
+
+  /// No description provided for @listTwice.
+  ///
+  /// In it, this message translates to:
+  /// **'Ripetuto nell\'elenco'**
+  String get listTwice;
+
+  /// No description provided for @listAdd.
+  ///
+  /// In it, this message translates to:
+  /// **'{count, plural, =0{Scegli i libri da aggiungere} =1{Aggiungi 1 libro} other{Aggiungi {count} libri}}'**
+  String listAdd(int count);
+
+  /// No description provided for @listAdded.
+  ///
+  /// In it, this message translates to:
+  /// **'{count, plural, =1{Aggiunto 1 libro.} other{Aggiunti {count} libri.}}'**
+  String listAdded(int count);
 
   /// Nelle note di un libro importato da HandyLib: il numero di volume, se non c'è una collana a cui aggiungerlo
   ///
@@ -1285,7 +2485,7 @@ abstract class AppLocalizations {
   /// No description provided for @privacyIntro.
   ///
   /// In it, this message translates to:
-  /// **'Katáloga non richiede registrazione né account e non propone pubblicità né utilizza statistiche. Il titolare del trattamento (Gianmarco Florio, autore di Katáloga) non conserva i dati di chi la usa, a parte un registro tecnico che Cloudflare tiene per 31 giorni (vedi «Il proxy di Katáloga»), e non li usa per profilare nessuno. Da parte sua ci sono solo due eventuali trattamenti: il transito tecnico delle ricerche per ISBN attraverso il proxy, **soltanto nel caso venissero attivate** (vedi «Il proxy di Katáloga»), e i messaggi che eventualmente gli scrivi. La tua biblioteca resta su questo dispositivo, nei file di backup che salvi tu e, se lo colleghi, nel tuo Google Drive. L\'app Android è esclusa dal backup automatico di Android sul tuo account Google.'**
+  /// **'Katáloga non richiede registrazione né account, non propone pubblicità e non raccoglie statistiche su chi la usa. Il titolare del trattamento (Gianmarco Florio, autore di Katáloga) non conserva i dati di chi la usa, a parte un registro tecnico che Cloudflare tiene per 31 giorni (vedi «Il proxy di Katáloga»), e non li usa per profilare nessuno. Da parte sua ci sono solo due eventuali trattamenti: il transito tecnico delle ricerche per ISBN attraverso il proxy, **soltanto nel caso venissero attivate** (vedi «Il proxy di Katáloga»), e i messaggi che eventualmente gli scrivi. La tua biblioteca resta su questo dispositivo, nei file di backup, negli elenchi CSV, nelle immagini e nei cataloghi PDF che salvi o condividi tu e, se lo colleghi, nel tuo Google Drive. L\'app Android è esclusa dal backup automatico di Android sul tuo account Google.'**
   String get privacyIntro;
 
   /// No description provided for @privacyIsbnTitle.
@@ -1617,6 +2817,84 @@ abstract class AppLocalizations {
   /// In it, this message translates to:
   /// **'Prestato a'**
   String get fieldLentTo;
+
+  /// No description provided for @fieldLoanDue.
+  ///
+  /// In it, this message translates to:
+  /// **'Da restituire entro'**
+  String get fieldLoanDue;
+
+  /// No description provided for @loanDueNeedsName.
+  ///
+  /// In it, this message translates to:
+  /// **'Scrivi a chi l\'hai prestato, o togli la data.'**
+  String get loanDueNeedsName;
+
+  /// No description provided for @loanUntil.
+  ///
+  /// In it, this message translates to:
+  /// **'{who} · entro il {date}'**
+  String loanUntil(String who, String date);
+
+  /// No description provided for @loanLate.
+  ///
+  /// In it, this message translates to:
+  /// **'{who} · in ritardo ({date})'**
+  String loanLate(String who, String date);
+
+  /// No description provided for @loanDueOn.
+  ///
+  /// In it, this message translates to:
+  /// **'Da restituire entro il {date}'**
+  String loanDueOn(String date);
+
+  /// No description provided for @loanLateDays.
+  ///
+  /// In it, this message translates to:
+  /// **'{days, plural, =1{Doveva tornare ieri} other{In ritardo di {days} giorni}}'**
+  String loanLateDays(int days);
+
+  /// No description provided for @loanDueDays.
+  ///
+  /// In it, this message translates to:
+  /// **'{days, plural, =0{Da restituire oggi} =1{Da restituire entro domani} other{Mancano {days} giorni}}'**
+  String loanDueDays(int days);
+
+  /// No description provided for @loanNoDue.
+  ///
+  /// In it, this message translates to:
+  /// **'Senza una data di restituzione: la puoi aggiungere con «Modifica».'**
+  String get loanNoDue;
+
+  /// No description provided for @loanReturned.
+  ///
+  /// In it, this message translates to:
+  /// **'Restituito'**
+  String get loanReturned;
+
+  /// No description provided for @loanReturnedDone.
+  ///
+  /// In it, this message translates to:
+  /// **'\"{title}\" non è più in prestito.'**
+  String loanReturnedDone(String title);
+
+  /// No description provided for @overdueLoans.
+  ///
+  /// In it, this message translates to:
+  /// **'{count, plural, =1{Un libro prestato doveva già essere tornato.} other{{count} libri prestati dovevano già essere tornati.}}'**
+  String overdueLoans(int count);
+
+  /// No description provided for @overdueShow.
+  ///
+  /// In it, this message translates to:
+  /// **'Mostra'**
+  String get overdueShow;
+
+  /// No description provided for @filterOverdue.
+  ///
+  /// In it, this message translates to:
+  /// **'In ritardo'**
+  String get filterOverdue;
 
   /// No description provided for @changeCover.
   ///
@@ -3523,7 +4801,7 @@ abstract class AppLocalizations {
   /// No description provided for @guideStart.
   ///
   /// In it, this message translates to:
-  /// **'Katáloga ha quattro sezioni, in basso (sugli schermi larghi a sinistra):\n• «Libri»: l\'elenco di tutti i tuoi libri e riviste, con la ricerca, i filtri e la scelta della vista;\n• «Librerie»: le stanze, i mobili e i ripiani della tua casa, con le librerie disegnate in scala e i libri sopra;\n• «Lettori»: facoltativa, per una biblioteca condivisa in famiglia (di chi è ogni libro e chi l\'ha letto);\n• «Guida»: questa guida. Nella casella in cima cerchi una spiegazione con parole tue; quello che scrivi resta sul dispositivo.\n\nIn alto in «Libri» ci sono le bandierine per cambiare lingua e il menu ⋮, con il backup, la sincronizzazione, l\'importazione da altre app, la privacy e le informazioni sulla versione. Se attivi la sincronizzazione, accanto compare anche una nuvola che ne mostra lo stato.\n\nPuoi cominciare dai libri o dalle librerie: i luoghi che mancano si possono creare anche mentre aggiungi un libro.\n\nI dati restano su questo dispositivo: salva spesso un backup (vedi «Backup e ripristino»).'**
+  /// **'Katáloga ha quattro sezioni, in basso (sugli schermi larghi a sinistra):\n• «Libri»: l\'elenco di tutti i tuoi libri e riviste, con la ricerca, i filtri e la scelta della vista;\n• «Librerie»: le stanze, i mobili e i ripiani della tua casa, con le librerie disegnate in scala e i libri sopra;\n• «Lettori»: facoltativa, per una biblioteca condivisa in famiglia (di chi è ogni libro e chi l\'ha letto);\n• «Guida»: questa guida. Nella casella in cima cerchi una spiegazione con parole tue; quello che scrivi resta sul dispositivo.\n\nIn alto in «Libri» ci sono le bandierine per cambiare lingua e il menu ⋮, con il backup, la sincronizzazione, l\'importazione dei libri, le statistiche, la privacy e le informazioni sulla versione. Se attivi la sincronizzazione, accanto compare anche una nuvola che ne mostra lo stato.\n\nPuoi cominciare dai libri o dalle librerie: i luoghi che mancano si possono creare anche mentre aggiungi un libro.\n\nI dati restano su questo dispositivo: salva spesso un backup (vedi «Backup e ripristino»).'**
   String get guideStart;
 
   /// No description provided for @guideAddTitle.
@@ -3535,8 +4813,20 @@ abstract class AppLocalizations {
   /// No description provided for @guideAdd.
   ///
   /// In it, this message translates to:
-  /// **'In «Libri» tocca «Aggiungi», in basso a destra, e scegli come:\n• «Leggi il codice a barre»: inquadra con la fotocamera il codice a barre, di solito sul retro;\n• «Scrivi il codice ISBN»: scrivi le cifre che trovi sotto il codice a barre o nelle prime pagine (13, o 10 nei libri più vecchi);\n• «Compila a mano»: scrivi tu i dati.\n\nCon l\'ISBN, se la ricerca online è accesa, Katáloga cerca il libro nei cataloghi appena l\'ISBN è completo e compila da sola titolo, autori, editore, anno, copertina e, quando le trova, le misure (vedi «La ricerca online nei cataloghi»). Controlla i dati e premi «Salva»: l\'unico campo obbligatorio è il titolo.\n\nDopo un libro letto con la fotocamera, tocca «Leggi un altro» per passare subito al successivo: così catalogare una pila di libri è più veloce.\n\nSe hai già lo stesso libro, Katáloga te lo segnala prima del salvataggio; se vuoi, puoi comunque registrare un\'altra copia.'**
+  /// **'In «Libri» tocca «Aggiungi», in basso a destra, e scegli come:\n• «Leggi il codice a barre»: inquadra con la fotocamera il codice a barre, di solito sul retro;\n• «Scrivi il codice ISBN»: scrivi le cifre che trovi sotto il codice a barre o nelle prime pagine (13, o 10 nei libri più vecchi);\n• «Spara e continua»: con un lettore di codici a barre USB o Bluetooth, per tanti libri di seguito (vedi «Tanti libri di seguito con un lettore di codici a barre»);\n• «Compila a mano»: scrivi tu i dati.\n\nCon l\'ISBN, se la ricerca online è accesa, Katáloga cerca il libro nei cataloghi appena l\'ISBN è completo e compila da sola titolo, autori, editore, anno, copertina e, quando le trova, le misure (vedi «La ricerca online nei cataloghi»). Controlla i dati e premi «Salva»: l\'unico campo obbligatorio è il titolo.\n\nDopo un libro letto con la fotocamera, tocca «Leggi un altro» per passare subito al successivo: così catalogare una pila di libri è più veloce.\n\nSe hai già lo stesso libro, Katáloga te lo segnala prima del salvataggio; se vuoi, puoi comunque registrare un\'altra copia.'**
   String get guideAdd;
+
+  /// No description provided for @guideGunTitle.
+  ///
+  /// In it, this message translates to:
+  /// **'Tanti libri di seguito con un lettore di codici a barre'**
+  String get guideGunTitle;
+
+  /// No description provided for @guideGun.
+  ///
+  /// In it, this message translates to:
+  /// **'Se hai un lettore di codici a barre USB o Bluetooth, di quelli a pistola, collegalo al dispositivo. Poi in «Libri» tocca «Aggiungi» e scegli «Spara e continua».\n\nLeggi i codici uno dopo l\'altro: ogni libro si salva da solo, e mentre passi al successivo i suoi dati arrivano dai cataloghi, se la ricerca online è accesa. La casella è sempre pronta per il prossimo codice, senza toccare lo schermo.\n\nSe scegli un ripiano in «Metti i libri in», i libri ci finiscono in fila, da sinistra a destra, nell\'ordine in cui li leggi.\n• Se un libro c\'è già non viene aggiunto: con «Aggiungi un\'altra copia» lo registri lo stesso.\n• Se i cataloghi non lo conoscono, il libro resta salvato con il solo codice: tocca «Completa» e scrivi tu il resto, subito o più tardi. Nell\'elenco lo ritrovi cercando «da completare».\n• Per una rivista si salva la testata: il numero va aggiunto a mano, perché il codice a barre non lo dice.\n• Con il cestino togli un libro letto per sbaglio.'**
+  String get guideGun;
 
   /// No description provided for @guideOnlineTitle.
   ///
@@ -3583,7 +4873,7 @@ abstract class AppLocalizations {
   /// No description provided for @guideItem.
   ///
   /// In it, this message translates to:
-  /// **'Tocca un libro o una rivista nell\'elenco per aprirne la scheda (sugli schermi larghi si apre accanto all\'elenco). Qui puoi:\n• dare un voto da 1 a 5 stelle (tocca di nuovo la stessa stella per toglierlo);\n• segnare se l\'hai letto, toccando «Da leggere» o «Letto»;\n• cambiarne lo stato: «Ce l\'ho», «Letto in prestito», «Ceduto» o «Lista desideri» (vedi «Libri letti in prestito, ceduti e desiderati»);\n• vedere dove si trova: il percorso stanza › mobile › ripiano, il posto contando da sinistra, il disegno della libreria con il volume evidenziato e i dorsi del suo ripiano. Tocca un altro dorso per aprire quel volume;\n• cambiargli posto con «Sposta» (o «Indica», se il posto non c\'è ancora).\n\nVoto, lettura e stato si salvano subito. In fondo alla scheda ci sono «Modifica», «Duplica» ed «Elimina».'**
+  /// **'Tocca un libro o una rivista nell\'elenco per aprirne la scheda (sugli schermi larghi si apre accanto all\'elenco). Qui puoi:\n• dare un voto da 1 a 5 stelle (tocca di nuovo la stessa stella per toglierlo);\n• segnare se l\'hai letto, toccando «Da leggere» o «Letto», e quando, con «Aggiungi la data»;\n• cambiarne lo stato: «Ce l\'ho», «Letto in prestito», «Ceduto» o «Lista desideri» (vedi «Libri letti in prestito, ceduti e desiderati»);\n• vedere dove si trova: il percorso stanza › mobile › ripiano, il posto contando da sinistra, il disegno della libreria con il volume evidenziato e i dorsi del suo ripiano. Tocca un altro dorso per aprire quel volume;\n• cambiargli posto con «Sposta» (o «Indica», se il posto non c\'è ancora).\n\nVoto, lettura e stato si salvano subito. In fondo alla scheda ci sono «Modifica», «Duplica» ed «Elimina».'**
   String get guideItem;
 
   /// No description provided for @guideEditTitle.
@@ -3595,7 +4885,7 @@ abstract class AppLocalizations {
   /// No description provided for @guideEdit.
   ///
   /// In it, this message translates to:
-  /// **'Tocca «Modifica» nella scheda di un volume. Oltre a titolo, autori, editore e agli altri dati del libro, puoi indicare:\n• lo «Stato», subito sotto «Libro» e «Rivista»: «Ce l\'ho», «Letto in prestito» (con «Preso da»), «Ceduto» (con come, quando e a chi) o «Lista desideri»;\n• «Collana o serie» e «Genere»;\n• i tag, cioè etichette libere come «da regalare» o «autografato»: scrivi il tag e premi Invio; Katáloga ti propone quelli che hai già usato;\n• «Dove si trova»: tocca «Scegli» e scendi stanza › mobile › ripiano; se un luogo non c\'è ancora, puoi crearlo lì;\n• «Posto sul ripiano», contando da sinistra: se lo lasci vuoto, il volume va in fondo;\n• altezza, spessore e colore del dorso (vedi «Dorsi, misure e colori»);\n• «Prestato a»: il nome di chi ha il libro in prestito, che compare nell\'elenco e nel filtro «In prestito»;\n• «Acquisto»: prezzo di acquisto, data di acquisto e negozio (anche online), tutti facoltativi. La valuta si cambia toccando il simbolo accanto al prezzo, la data si sceglie dal calendario e per il negozio Katáloga ti propone quelli che hai già scritto;\n• descrizione, note e copertina: con «Aggiungi copertina» scegli un\'immagine dal dispositivo; con «Elimina copertina» la togli (sparisce quando premi «Salva», e fino ad allora puoi rimetterla).\n\nPremi «Salva» in alto per confermare, o la X per uscire senza salvare.'**
+  /// **'Tocca «Modifica» nella scheda di un volume. Oltre a titolo, autori, editore e agli altri dati del libro, puoi indicare:\n• lo «Stato», subito sotto «Libro» e «Rivista»: «Ce l\'ho», «Letto in prestito» (con «Preso da»), «Ceduto» (con come, quando e a chi) o «Lista desideri»;\n• «Collana o serie» e «Genere»;\n• i tag, cioè etichette libere come «da regalare» o «autografato»: scrivi il tag e premi Invio; Katáloga ti propone quelli che hai già usato;\n• «Dove si trova»: tocca «Scegli» e scendi stanza › mobile › ripiano; se un luogo non c\'è ancora, puoi crearlo lì;\n• «Posto sul ripiano», contando da sinistra: se lo lasci vuoto, il volume va in fondo;\n• altezza, spessore e colore del dorso (vedi «Dorsi, misure e colori»);\n• «Prestato a»: il nome di chi ha il libro in prestito, che compare nell\'elenco e nel filtro «In prestito», con la data in «Da restituire entro», se vuoi (vedi «Prestare un libro e farselo restituire»);\n• «Acquisto»: prezzo di acquisto, data di acquisto e negozio (anche online), tutti facoltativi. La valuta si cambia toccando il simbolo accanto al prezzo, la data si sceglie dal calendario e per il negozio Katáloga ti propone quelli che hai già scritto;\n• descrizione, note e copertina: con «Aggiungi copertina» scegli un\'immagine dal dispositivo; con «Elimina copertina» la togli (sparisce quando premi «Salva», e fino ad allora puoi rimetterla).\n\nPremi «Salva» in alto per confermare, o la X per uscire senza salvare.'**
   String get guideEdit;
 
   /// No description provided for @guideDuplicateTitle.
@@ -3622,6 +4912,18 @@ abstract class AppLocalizations {
   /// **'Ogni volume ha uno stato. Lo scegli nel modulo, subito sotto «Libro» e «Rivista», oppure nella scheda del volume, toccando il pulsante con lo stato:\n• «Ce l\'ho»: lo stato normale, per i volumi che hai in casa;\n• «Letto in prestito»: un libro che hai letto ma non è tuo, per esempio preso in biblioteca o da un amico. Sceglierlo lo segna anche come letto (se non l\'hai ancora finito, tocca «Letto» per toglierlo). In «Preso da» puoi scrivere da chi o da dove viene;\n• «Ceduto»: un volume che non hai più. Puoi indicare come se n\'è andato (regalato, venduto, scambiato, donato, perso, prestato e mai restituito, altro), quando e a chi;\n• «Lista desideri»: un volume che non hai ma che vorresti.\n\nI volumi «Letti in prestito» e «Ceduti» non stanno negli scaffali: se ne scegli uno che aveva un posto, lo lascia. Se invece sposti su un ripiano un volume letto in prestito o ceduto, torna «Ce l\'ho».\n\n«Tutti» e il numero dei volumi comprendono anche i volumi letti in prestito e ceduti (non la lista desideri); per vedere solo quelli usa i filtri «Letti in prestito» e «Ceduti». Il filtro «Letti» mostra tutto quello che hai letto, tuo, preso in prestito o ceduto: è il catalogo delle tue letture.\n\nPer aggiungere un libro preso in biblioteca, leggi il codice a barre come per gli altri, poi nel modulo tocca «Letto in prestito» prima di salvare. «Leggi un altro» prepara il libro successivo con lo stesso stato e lo stesso «Preso da»: comodo per una pila di libri della biblioteca. Se dopo lo compri, cambia lo stato in «Ce l\'ho» e indica il posto.'**
   String get guideStatus;
 
+  /// No description provided for @guideLoansTitle.
+  ///
+  /// In it, this message translates to:
+  /// **'Prestare un libro e farselo restituire'**
+  String get guideLoansTitle;
+
+  /// No description provided for @guideLoans.
+  ///
+  /// In it, this message translates to:
+  /// **'Quando presti un libro, tocca «Modifica» nella sua scheda e scrivi il nome in «Prestato a». Se vuoi, scegli anche una data in «Da restituire entro».\n\nIl nome e la data si vedono nell\'elenco e nella scheda. Quando la data è passata, il libro è segnato in rosso, in cima a «Libri» compare un avviso e tra i filtri c\'è «In ritardo», che mostra solo quei libri. L\'avviso si vede quando apri Katáloga: non arrivano notifiche.\n\nQuando il libro torna, tocca «Restituito» nella scheda. Tutti i libri prestati si trovano con il filtro «In prestito».'**
+  String get guideLoans;
+
   /// No description provided for @guideSearchTitle.
   ///
   /// In it, this message translates to:
@@ -3631,7 +4933,7 @@ abstract class AppLocalizations {
   /// No description provided for @guideSearch.
   ///
   /// In it, this message translates to:
-  /// **'Nella casella di ricerca, in cima a «Libri», scrivi una o più parole: Katáloga cerca in titolo, sottotitolo, numero, autori, editore, ISBN, ISSN, collana, genere, tag, note, negozio, «Preso da» e «A chi», e mostra i volumi che contengono tutte le parole. La X svuota la casella.\n\nSotto la ricerca ci sono i filtri, su una riga sola: se non ci stanno tutti, sul bordo compare una freccia; toccala, o trascina la riga di lato, per vedere gli altri.\n• «Tutti»: tutti i volumi, compresi quelli letti in prestito e ceduti, tranne quelli della lista desideri;\n• «Libri» e «Riviste»: lo stesso, solo libri o solo riviste;\n• «Da leggere»: quelli non ancora segnati come letti, tuoi o presi in prestito;\n• «Letti»: tutti quelli che hai letto, tuoi, presi in prestito o ceduti;\n• «In prestito»: quelli prestati a qualcuno;\n• «Desideri»: la lista desideri;\n• «Letti in prestito» e «Ceduti»: vedi «Libri letti in prestito, ceduti e desiderati».\n\nSe usi i tag, il pulsante «Tag» mostra solo i volumi con il tag che scegli; tocca la X sul tag per togliere il filtro. Ricerca, filtri e tag si possono usare insieme.'**
+  /// **'Nella casella di ricerca, in cima a «Libri», scrivi una o più parole: Katáloga cerca in titolo, sottotitolo, numero, autori, editore, ISBN, ISSN, collana, genere, tag, note, negozio, «Preso da» e «A chi», e mostra i volumi che contengono tutte le parole. La X svuota la casella.\n\nSotto la ricerca ci sono i filtri, su una riga sola: se non ci stanno tutti, sul bordo compare una freccia; toccala, o trascina la riga di lato, per vedere gli altri.\n• «Tutti»: tutti i volumi, compresi quelli letti in prestito e ceduti, tranne quelli della lista desideri;\n• «Libri» e «Riviste»: lo stesso, solo libri o solo riviste;\n• «Da leggere»: quelli non ancora segnati come letti, tuoi o presi in prestito;\n• «Letti»: tutti quelli che hai letto, tuoi, presi in prestito o ceduti;\n• «In prestito»: quelli prestati a qualcuno; se per qualcuno la data di restituzione è passata, accanto compare «In ritardo»;\n• «Desideri»: la lista desideri;\n• «Letti in prestito» e «Ceduti»: vedi «Libri letti in prestito, ceduti e desiderati».\n\nSe usi i tag, il pulsante «Tag» mostra solo i volumi con il tag che scegli; tocca la X sul tag per togliere il filtro. Ricerca, filtri e tag si possono usare insieme.'**
   String get guideSearch;
 
   /// No description provided for @guideBulkTitle.
@@ -3643,8 +4945,20 @@ abstract class AppLocalizations {
   /// No description provided for @guideBulk.
   ///
   /// In it, this message translates to:
-  /// **'In «Libri» tocca «Seleziona», oppure tieni premuto un volume, e tocca i volumi da scegliere. «Seleziona tutti» sceglie tutti quelli che vedi nell\'elenco: puoi prima cercare o filtrare. Poi tocca «Modifica» in basso e scegli cosa fare:\n• «Sposta in un ripiano o luogo»: i volumi vanno in fondo a destra, nell\'ordine in cui li hai scelti;\n• «Colore del dorso» e «Altezza e spessore»;\n• «Cerca le misure nei cataloghi», per i libri con ISBN di cui manca l\'altezza;\n• «Dati di acquisto»: lo stesso negozio, la stessa data o lo stesso prezzo per tutti (quello che lasci vuoto non cambia), oppure «Cancella i dati di acquisto da tutti»;\n• «Aggiungi un tag» o «Togli un tag»;\n• «Cambia stato»: «Ce l\'ho», «Letto in prestito», «Ceduto» o «Lista desideri», per esempio per segnare come ceduta una scatola di libri regalati;\n• «Segna come letti» o «Segna come da leggere»;\n• «Elimina», che non si può annullare.\n\nPer uscire dalla selezione tocca la X in alto (o premi Esc).'**
+  /// **'In «Libri» tocca «Seleziona», oppure tieni premuto un volume, e tocca i volumi da scegliere. «Seleziona tutti» sceglie tutti quelli che vedi nell\'elenco: puoi prima cercare o filtrare. Poi tocca «Modifica» in basso e scegli cosa fare:\n• «Sposta in un ripiano o luogo»: i volumi vanno in fondo a destra, nell\'ordine in cui li hai scelti;\n• «Condividi»: un\'immagine o un catalogo PDF di quei volumi, vedi «Condividere la biblioteca: immagini e catalogo PDF»;\n• «Colore del dorso» e «Altezza e spessore»;\n• «Cerca le misure nei cataloghi», per i libri con ISBN di cui manca l\'altezza;\n• «Dati di acquisto»: lo stesso negozio, la stessa data o lo stesso prezzo per tutti (quello che lasci vuoto non cambia), oppure «Cancella i dati di acquisto da tutti»;\n• «Aggiungi un tag» o «Togli un tag»;\n• «Cambia stato»: «Ce l\'ho», «Letto in prestito», «Ceduto» o «Lista desideri», per esempio per segnare come ceduta una scatola di libri regalati;\n• «Segna come letti» o «Segna come da leggere»;\n• «Elimina», che non si può annullare.\n\nPer uscire dalla selezione tocca la X in alto (o premi Esc).'**
   String get guideBulk;
+
+  /// No description provided for @guideStatsTitle.
+  ///
+  /// In it, this message translates to:
+  /// **'Statistiche: quanti libri hai e quanti ne leggi'**
+  String get guideStatsTitle;
+
+  /// No description provided for @guideStats.
+  ///
+  /// In it, this message translates to:
+  /// **'In ⋮ › Statistiche vedi quanti volumi hai in casa, quanti ne hai letti e quanti sono da leggere, prestati o desiderati. Sotto ci sono i libri letti ogni anno, i voti e, per i volumi in casa, i generi, gli autori e gli editori più presenti, le lingue, gli anni di pubblicazione, le stanze in cui stanno e la spesa per gli acquisti.\n\nUn libro conta in un anno se ha la data di lettura: la scegli nella scheda con «Aggiungi la data», o arriva con un\'importazione. Se la biblioteca è di più persone, tocca un nome per vedere le letture di quella sola.\n\nI conti si fanno sul dispositivo e non vanno da nessuna parte.'**
+  String get guideStats;
 
   /// No description provided for @guidePlacesTitle.
   ///
@@ -3655,7 +4969,7 @@ abstract class AppLocalizations {
   /// No description provided for @guidePlaces.
   ///
   /// In it, this message translates to:
-  /// **'Nella sezione «Librerie» si scende di livello: stanza › mobile › ripiano. Il pulsante «Aggiungi» aggiunge quello che serve dove ti trovi: all\'inizio le stanze («Aggiungi stanza»), poi in ogni stanza i mobili. Su uno schermo piccolo è in basso a destra; su uno schermo grande è in alto, accanto al titolo, e c\'è anche il riquadro tratteggiato in fondo all\'elenco.\n\nIn cima a «Librerie», e dentro ogni stanza, scegli come vedere i luoghi: «Elenco», oppure «Tutta la casa» («Tutta la stanza» dentro una stanza), con i mobili di ogni stanza disegnati uno accanto all\'altro, tutti alla stessa scala. Tocca un ripiano per vederlo da vicino, o il nome di un mobile per aprirlo. La scelta resta salvata su questo dispositivo.\n\nQuando aggiungi un mobile, scegli che cos\'è toccando il suo disegno:\n• «Libreria»: un mobile con colonne e ripiani; indica quante colonne e quanti ripiani ha, e le misure di massima;\n• «Mensole»: mensole appese a una parete, senza un mobile intorno;\n• «Scaffale», «Scrivania», «Comodino», «Armadio», «Credenza», «Vetrinetta», «Cassettiera», «Baule» e «Portariviste»: ognuno ha la sua forma; indica le misure di massima e quanti ripiani, vani, cassetti o tasche ha;\n• «Altro»: una scatola o un altro luogo, senza disegno.\n\nIn questi mobili i volumi stanno dove li metti davvero: sul piano della scrivania o del comodino, in un vano, dentro il baule o in un cassetto, che nel disegno si apre quando contiene qualcosa. In un portariviste le riviste si vedono di fronte, con la copertina.\n\nUn mobile che hai già può cambiare forma: aprilo e tocca «Tipo di mobile», sotto il disegno o nel menu ⋮ accanto al nome, scegli che mobile è e tocca «Disegna così». I volumi restano: dall\'alto in basso, i ripiani di prima diventano le parti del nuovo disegno. Da lì si cambia anche quanti cassetti, ripiani o tasche ha.\n\nIl nome puoi scriverlo o toccarne uno pronto (Soggiorno, Studio, Camera da letto…); se c\'è già un luogo con quel nome, Katáloga aggiunge un numero. Per un mobile disegnato il nome è già scritto («Libreria», «Scrivania», «Scrivania 2»…): puoi tenerlo e andare avanti, oppure scriverci sopra.\n\nPer librerie e mensole si apre subito la schermata delle misure: per ogni ripiano la larghezza, l\'altezza libera sopra il piano e la posizione (da sinistra o da destra, e da terra), in centimetri. Il ripiano su cui stai scrivendo è evidenziato nel disegno. Puoi aggiungere o togliere ripiani e, per una libreria ad angolo, «Aggiungi un lato ad angolo». Le misure si cambiano quando vuoi con «Misure e posizione dei ripiani»; per gli altri mobili il pulsante si chiama «Misure del mobile» e, cambiando larghezza e altezza, le parti si adattano.\n\nI ripiani hanno un nome automatico: «Ripiano 1», «Ripiano 2»… dall\'alto in basso, «Mensola 1», «Mensola 2»… per le mensole a parete, e «Sul piano», «Cassetto 1», «Vano 1» o «Tasca 1» negli altri mobili. Nella stessa schermata delle misure puoi dare a ogni ripiano un nome tuo, tutti insieme, nel campo «Nome (facoltativo)»; se lo lasci vuoto resta quello automatico.\n\nPer cambiare il nome di un luogo tocca il nome in cima alla pagina, o la matita accanto. Il menu ⋮ accanto al nome serve anche a cambiarne le misure (o a disegnarlo, se è un «Altro»), a sceglierne i colori e a eliminarlo. Eliminando un luogo si eliminano anche quelli che contiene; i volumi che c\'erano passano al luogo di sopra, o restano senza posizione se elimini una stanza. Il percorso sotto il titolo ti riporta ai livelli di sopra.'**
+  /// **'Nella sezione «Librerie» si scende di livello: stanza › mobile › ripiano. Il pulsante «Aggiungi» aggiunge quello che serve dove ti trovi: all\'inizio le stanze («Aggiungi stanza»), poi in ogni stanza i mobili. Su uno schermo piccolo è in basso a destra; su uno schermo grande è in alto, accanto al titolo, e c\'è anche il riquadro tratteggiato in fondo all\'elenco.\n\nIn cima a «Librerie», e dentro ogni stanza, scegli come vedere i luoghi: «Elenco», oppure «Tutta la casa» («Tutta la stanza» dentro una stanza), con i mobili di ogni stanza disegnati uno accanto all\'altro, tutti alla stessa scala. Tocca un ripiano per vederlo da vicino, o il nome di un mobile per aprirlo. La scelta resta salvata su questo dispositivo.\n\nQuando aggiungi un mobile, scegli che cos\'è toccando il suo disegno:\n• «Libreria»: un mobile con colonne e ripiani; indica quante colonne e quanti ripiani ha, e le misure di massima;\n• «Mensole»: mensole appese a una parete, senza un mobile intorno;\n• «Scaffale», «Scrivania», «Comodino», «Armadio», «Credenza», «Vetrinetta», «Cassettiera», «Baule» e «Portariviste»: ognuno ha la sua forma; indica le misure di massima e quanti ripiani, vani, cassetti o tasche ha;\n• «Altro»: una scatola o un altro luogo, senza disegno.\n\nIn questi mobili i volumi stanno dove li metti davvero: sul piano della scrivania o del comodino, in un vano, dentro il baule o in un cassetto, che nel disegno si apre quando contiene qualcosa. In un portariviste le riviste si vedono di fronte, con la copertina.\n\nUn mobile che hai già può cambiare forma: aprilo e tocca «Tipo di mobile», sotto il disegno o nel menu ⋮ accanto al nome, scegli che mobile è e tocca «Disegna così». I volumi restano: dall\'alto in basso, i ripiani di prima diventano le parti del nuovo disegno. Da lì si cambia anche quanti cassetti, ripiani o tasche ha.\n\nPer passare da mensole a libreria, o da libreria a mensole, scegli l\'altra in «Tipo di mobile», oppure in cima a «Misure e posizione dei ripiani»: i ripiani, le misure e i libri restano come sono, cambia solo il mobile disegnato intorno.\n\nSe dei volumi sono nel mobile ma in nessuna delle sue parti, nel disegno non si vedono: la pagina del mobile te lo dice, e con un tocco li metti nella prima parte.\n\nIl nome puoi scriverlo o toccarne uno pronto (Soggiorno, Studio, Camera da letto…); se c\'è già un luogo con quel nome, Katáloga aggiunge un numero. Per un mobile disegnato il nome è già scritto («Libreria», «Scrivania», «Scrivania 2»…): puoi tenerlo e andare avanti, oppure scriverci sopra.\n\nPer librerie e mensole si apre subito la schermata delle misure: per ogni ripiano la larghezza, l\'altezza libera sopra il piano e la posizione (da sinistra o da destra, e da terra), in centimetri. Il ripiano su cui stai scrivendo è evidenziato nel disegno. Puoi aggiungere o togliere ripiani e, per una libreria ad angolo, «Aggiungi un lato ad angolo». Le misure si cambiano quando vuoi con «Misure e posizione dei ripiani»; per gli altri mobili il pulsante si chiama «Misure del mobile» e, cambiando larghezza e altezza, le parti si adattano.\n\nI ripiani hanno un nome automatico: «Ripiano 1», «Ripiano 2»… dall\'alto in basso, «Mensola 1», «Mensola 2»… per le mensole a parete, e «Sul piano», «Cassetto 1», «Vano 1» o «Tasca 1» negli altri mobili. Nella stessa schermata delle misure puoi dare a ogni ripiano un nome tuo, tutti insieme, nel campo «Nome (facoltativo)»; se lo lasci vuoto resta quello automatico.\n\nPer cambiare il nome di un luogo tocca il nome in cima alla pagina, o la matita accanto. Il menu ⋮ accanto al nome serve anche a cambiarne le misure (o a disegnarlo, se è un «Altro»), a sceglierne i colori e a eliminarlo. Eliminando un luogo si eliminano anche quelli che contiene; i volumi che c\'erano passano al luogo di sopra, o restano senza posizione se elimini una stanza. Il percorso sotto il titolo ti riporta ai livelli di sopra.'**
   String get guidePlaces;
 
   /// No description provided for @guideBookcaseTitle.
@@ -3679,7 +4993,7 @@ abstract class AppLocalizations {
   /// No description provided for @guideMove.
   ///
   /// In it, this message translates to:
-  /// **'Puoi cambiare l\'ordine dei libri, e spostarli da un ripiano all\'altro, trascinandoli: col dito tieni premuto il libro un attimo e poi muovilo, col mouse prendilo e spostalo.\n• Sullo stesso ripiano: nel ripiano da vicino trascina un dorso, o una riga dell\'elenco «Da sinistra a destra», nel punto in cui deve stare. Dai puntini a destra della riga si trascina subito, anche col dito.\n• Su un altro ripiano: nel disegno della libreria trascina il dorso sul nuovo ripiano; dal ripiano da vicino, trascinalo sul disegno in alto.\n\nQuando un libro cambia ripiano compare «Annulla», per rimetterlo dov\'era. Per spostare molti libri insieme vedi «Modificare più volumi insieme»; per portarne uno in un altro mobile o in un\'altra stanza usa «Sposta» nella sua scheda.'**
+  /// **'Puoi cambiare l\'ordine dei libri, e spostarli da un ripiano all\'altro, trascinandoli: col dito tieni premuto il libro un attimo e poi muovilo, col mouse prendilo e spostalo.\n• Sullo stesso ripiano: nel ripiano da vicino trascina un dorso, o una riga dell\'elenco «Da sinistra a destra», nel punto in cui deve stare. Dai puntini a destra della riga si trascina subito, anche col dito.\n• Su un altro ripiano: nel disegno della libreria trascina il dorso sul nuovo ripiano; dal ripiano da vicino, trascinalo sul disegno in alto.\n\nQuando un libro cambia ripiano compare «Annulla», per rimetterlo dov\'era. Per spostare molti libri insieme vedi «Modificare più volumi insieme», e per metterli nell\'ordine di una foto vedi «Sistemare i libri da una foto dello scaffale»; per portarne uno in un altro mobile o in un\'altra stanza usa «Sposta» nella sua scheda.'**
   String get guideMove;
 
   /// No description provided for @guideSpinesTitle.
@@ -3706,6 +5020,30 @@ abstract class AppLocalizations {
   /// **'I tuoi dati stanno su questo dispositivo. Per non perderli salva spesso un backup con ⋮ › Salva un backup: è un file .zip con tutti i libri, le riviste, i luoghi e le copertine. Scegli dove salvarlo (dal sito, il browser lo scarica tra i download) e tienine una copia anche fuori dal dispositivo, per esempio su una chiavetta o nel cloud. Quando ci sono modifiche non ancora salvate in un backup, in cima a «Libri» compare un promemoria con il pulsante «Salva backup»: appena il backup è salvato, sparisce.\n\nPer tornare a un backup usa ⋮ › Ripristina da un backup e scegli il file .zip. Katáloga ti mostra cosa contiene e chiede conferma, perché il ripristino sostituisce tutto quello che c\'è ora nell\'app.\n\nCon un backup puoi anche portare la biblioteca su un altro dispositivo, o dal sito all\'app Android e viceversa. Il backup automatico di Android non copia Katáloga: per passare a un nuovo dispositivo usa un backup di Katáloga o la sincronizzazione con Google Drive.'**
   String get guideBackup;
 
+  /// No description provided for @guideExportTitle.
+  ///
+  /// In it, this message translates to:
+  /// **'Esportare un elenco in CSV, per Excel'**
+  String get guideExportTitle;
+
+  /// No description provided for @guideExport.
+  ///
+  /// In it, this message translates to:
+  /// **'Con ⋮ › Esporta un elenco salvi un file CSV con i dati scritti di tutti i volumi, una riga per volume: titolo, autori, editore, ISBN, posto, stato, letture, voti, prestiti, acquisti, note e gli altri campi. Lo apri con Excel, LibreOffice o Fogli Google, per stamparlo, contare o cercare a modo tuo.\n\nLo stesso file si può importare di nuovo con ⋮ › Importa libri. L\'importazione aggiunge i libri che mancano, ma non cambia quelli che ci sono già.\n\nUn elenco non è un backup: copertine, colori e mobili disegnati non ci sono. Per non perdere niente usa ⋮ › Salva un backup. Nel file ci sono anche le tue note, i prezzi, la posizione in casa e i nomi delle persone (lettori, proprietari, prestiti): tienilo presente prima di darlo ad altri. Per mostrare i tuoi libri a qualcuno c\'è ⋮ › Condividi la biblioteca.'**
+  String get guideExport;
+
+  /// No description provided for @guideShareTitle.
+  ///
+  /// In it, this message translates to:
+  /// **'Condividere la biblioteca: immagini e catalogo PDF'**
+  String get guideShareTitle;
+
+  /// No description provided for @guideShare.
+  ///
+  /// In it, this message translates to:
+  /// **'In ⋮ › Condividi la biblioteca prepari qualcosa di bello da mandare agli amici. In alto scegli che cosa:\n• «Scaffale»: un\'immagine con i dorsi dei tuoi libri in una libreria disegnata;\n• «Copertine»: un\'immagine con tutte le copertine, una accanto all\'altra;\n• «Catalogo»: un file PDF da sfogliare o stampare, con copertina, titolo, autore, editore e anno di ogni volume.\n\nSotto scegli quali libri mostrare: quelli in casa, i letti, i preferiti, la lista desideri, oppure «Li scelgo io…». Puoi cambiare il titolo, l\'ordine (anche per colore, nelle immagini) e il formato. L\'anteprima è proprio l\'immagine che manderai. Se i libri sono tanti, in un\'immagine non ci stanno tutti: Katáloga ti dice quanti restano fuori.\n\n«Condividi» apre le app del tuo dispositivo, per esempio messaggi o email; «Salva» tiene il file per te. Dove il browser non sa condividere i file c\'è solo «Salva».\n\nNelle immagini ci sono solo i libri. Nel catalogo voto, posizione in casa, note, prestiti e prezzi restano fuori finché non li scegli tu, e i lettori e i proprietari non ci sono mai. Tutto si crea sul dispositivo e Katáloga non lo riceve. Le copertine sono di editori e autori: usale per parlare dei tuoi libri, non per vendere.'**
+  String get guideShare;
+
   /// No description provided for @guideSyncTitle.
   ///
   /// In it, this message translates to:
@@ -3721,14 +5059,26 @@ abstract class AppLocalizations {
   /// No description provided for @guideImportTitle.
   ///
   /// In it, this message translates to:
-  /// **'Importare da un\'altra app'**
+  /// **'Importare i libri da un\'altra app o da un elenco'**
   String get guideImportTitle;
 
   /// No description provided for @guideImport.
   ///
   /// In it, this message translates to:
-  /// **'Se prima usavi un\'altra app per catalogare i libri, esporta da lì i tuoi dati, poi in Katáloga scegli ⋮ › Importa da un\'altra app (o il pulsante che compare quando la biblioteca è vuota) e indica il file. Se Katáloga ne conosce il formato, aggiunge i libri e, se ci sono, le loro copertine e i posti in cui si trovano; se no, te lo dice, e con «Segnala» puoi chiedere di aggiungere quel formato. I libri che hai già non vengono aggiunti una seconda volta.\n\nOggi Katáloga sa leggere:\n• il backup di Bibliophilia (file .zip o .sqlite) e i suoi dati recuperati (.json);\n• l\'esportazione in CSV di HandyLib (file .csv): vedi «Importare da HandyLib».\n\nAlcuni backup si possono importare solo dall\'app Android e non dal sito: in quel caso Katáloga te lo dice.\n\nPer un backup di Katáloga usa invece ⋮ › Ripristina da un backup.'**
+  /// **'Se hai già un elenco dei tuoi libri, in un\'altra app o in un foglio Excel, scegli ⋮ › Importa libri (o il pulsante che compare quando la biblioteca è vuota). Puoi scegliere un file, incollare un elenco oppure partire da una foto (vedi «Sistemare i libri da una foto dello scaffale»).\n\nKatáloga sa leggere:\n• l\'esportazione di Goodreads (file .csv): arrivano anche letture, voti, recensioni e scaffali, che diventano tag. Per i libri «to-read» scegli tu se vanno nella lista desideri;\n• l\'esportazione di LibraryThing (testo separato da tabulazioni o .csv): arrivano anche raccolte, voti, tag, acquisti e prestiti;\n• l\'esportazione in CSV di HandyLib: vedi «Importare da HandyLib»;\n• un foglio Excel (.xlsx) o un file CSV fatto da te o da un\'altra app: basta una riga con i nomi delle colonne e una colonna «Titolo». Le altre colonne, come autore, editore, ISBN, anno, collana, genere, note o voto, si riconoscono dal nome;\n• l\'elenco CSV di Katáloga: vedi «Esportare un elenco in CSV, per Excel»;\n• il backup di Bibliophilia (file .zip o .sqlite) e i suoi dati recuperati (.json).\n\nPrima di aggiungere i libri di un elenco li vedi tutti e scegli quali tenere: quelli che hai già sono segnati e restano fuori, se non li scegli tu. Con «Dove metterli» finiscono subito nel posto giusto. Se hai sbagliato file, tocca «Annulla» subito dopo.\n\nUn ISBN con le cifre sbagliate non viene importato. Se l\'elenco stesso dice che qualcuno è da verificare, scegli tu se usarlo; se no, lo trovi scritto nelle note.\n\nSe Katáloga non sa leggere un file te lo dice, e con «Segnala» puoi chiedere di aggiungere quel formato. Alcuni backup si possono importare solo dall\'app Android e non dal sito. Per un backup di Katáloga usa invece ⋮ › Ripristina da un backup.'**
   String get guideImport;
+
+  /// No description provided for @guidePhotoTitle.
+  ///
+  /// In it, this message translates to:
+  /// **'Sistemare i libri da una foto dello scaffale'**
+  String get guidePhotoTitle;
+
+  /// No description provided for @guidePhoto.
+  ///
+  /// In it, this message translates to:
+  /// **'Se i tuoi libri sono già in Katáloga ma non hanno un posto, o sono in un altro ordine, puoi sistemarli tutti insieme partendo da una foto. Katáloga non legge le foto da sola: lo fa un assistente AI a tua scelta, che scrive l\'elenco dei libri; tu lo riporti in Katáloga.\n• Scegli ⋮ › Sistema i libri da una foto, oppure la stessa voce nel menu ⋮ accanto al nome di un mobile o di un ripiano: così il posto è già scelto.\n• Fotografa lo scaffale, con i dorsi leggibili. Se il mobile ha più colonne, fai una foto per colonna.\n• Tocca «Copia la richiesta», incollala nell\'assistente AI insieme alla foto e aspetta l\'elenco.\n• Riporta l\'elenco con «Scegli un file» o «Incolla un elenco».\n\nPoi dici a Katáloga dove sono quei libri. Il ripiano 1 della foto è quello più in alto: scegli a quale dei tuoi corrisponde, e quelli sotto si abbinano da soli, scendendo. Se un abbinamento non va bene, toccalo e cambialo.\n\nPrima di spostare qualcosa vedi i libri riconosciuti, quelli da controllare e quelli che non sono nella tua biblioteca, che puoi aggiungere. Tocca una riga per indicare tu quale libro è. Con «Sistema» i libri vanno sui ripiani nell\'ordine della foto: di quelli che hai già cambia solo il posto. I libri del ripiano che nella foto non ci sono restano, a destra degli altri. Con «Annulla» torna tutto com\'era.\n\nLa foto la mandi tu all\'assistente AI, secondo le condizioni di quel servizio: Katáloga non la riceve e non la invia. Prima di mandarla controlla che non si vedano persone, documenti o altre cose personali. Un assistente può sbagliare: controlla i libri prima di confermare.'**
+  String get guidePhoto;
 
   /// No description provided for @guideHandyLibTitle.
   ///
@@ -3739,7 +5089,7 @@ abstract class AppLocalizations {
   /// No description provided for @guideHandyLib.
   ///
   /// In it, this message translates to:
-  /// **'Da HandyLib puoi portare in Katáloga tutti i tuoi libri. In HandyLib esporta la biblioteca in formato CSV (il backup di HandyLib, invece, Katáloga non lo sa leggere); poi in Katáloga scegli ⋮ › Importa da un\'altra app e indica il file .csv. Prima di importare, Katáloga ti dice quanti libri ha trovato e ti ricorda come li tratta:'**
+  /// **'Da HandyLib puoi portare in Katáloga tutti i tuoi libri. In HandyLib esporta la biblioteca in formato CSV (il backup di HandyLib, invece, Katáloga non lo sa leggere); poi in Katáloga scegli ⋮ › Importa libri e indica il file .csv. Prima di importare, Katáloga ti dice quanti libri ha trovato e ti ricorda come li tratta:'**
   String get guideHandyLib;
 
   /// No description provided for @guideLanguageTitle.
@@ -4485,6 +5835,24 @@ abstract class AppLocalizations {
   /// In it, this message translates to:
   /// **'È già disegnato così. Per aggiungere o cambiare i ripiani usa «Misure e posizione dei ripiani».'**
   String get furnitureAlready;
+
+  /// No description provided for @furnitureKeepsShelves.
+  ///
+  /// In it, this message translates to:
+  /// **'Ripiani, misure e libri restano come sono: cambia solo il disegno, con o senza il mobile intorno.'**
+  String get furnitureKeepsShelves;
+
+  /// No description provided for @looseItems.
+  ///
+  /// In it, this message translates to:
+  /// **'{count, plural, =1{Questo volume è nel mobile, ma non su un ripiano o in un\'altra sua parte: nel disegno non si vede.} other{Questi {count} volumi sono nel mobile, ma non su un ripiano o in un\'altra sua parte: nel disegno non si vedono.}}'**
+  String looseItems(int count);
+
+  /// No description provided for @looseItemsPlace.
+  ///
+  /// In it, this message translates to:
+  /// **'Metti in «{part}»'**
+  String looseItemsPlace(String part);
 
   /// No description provided for @drawLikeThis.
   ///

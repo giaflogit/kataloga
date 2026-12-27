@@ -258,10 +258,369 @@ class AppLocalizationsEn extends AppLocalizations {
   String get addBookOrMagazine => 'Add a book or a magazine';
 
   @override
-  String get importFromOtherApp => 'Import from another app';
+  String get importFromOtherApp => 'Import books';
 
   @override
   String get findMissingCovers => 'Find missing covers';
+
+  @override
+  String get statsTitle => 'Statistics';
+
+  @override
+  String get statsEmpty =>
+      'Once you have added some books, here you\'ll see how many you have, how many you have read, and which authors, genres and languages are the most common.';
+
+  @override
+  String get statsHome => 'At home';
+
+  @override
+  String get statsBooks => 'Books';
+
+  @override
+  String get statsMagazines => 'Magazines';
+
+  @override
+  String get statsRead => 'Read';
+
+  @override
+  String get statsToRead => 'To read';
+
+  @override
+  String get statsPages => 'Pages read';
+
+  @override
+  String get statsLoaned => 'On loan';
+
+  @override
+  String statsOverdue(int count) {
+    return '$count overdue';
+  }
+
+  @override
+  String get statsEveryone => 'Everyone';
+
+  @override
+  String get statsReading => 'Reading';
+
+  @override
+  String get statsPerYear => 'Read per year';
+
+  @override
+  String statsNoDate(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count are marked as read without a date.',
+      one: '1 is marked as read without a date.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get statsRatings => 'Ratings';
+
+  @override
+  String statsStars(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count stars',
+      one: '1 star',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String statsAverage(String value) {
+    return 'Average rating: $value';
+  }
+
+  @override
+  String get statsCollection => 'The items you have at home';
+
+  @override
+  String get statsAuthors => 'Most common authors';
+
+  @override
+  String get statsGenres => 'Genres';
+
+  @override
+  String get statsLanguages => 'Languages';
+
+  @override
+  String get statsPublishers => 'Most common publishers';
+
+  @override
+  String get statsDecades => 'Years of publication';
+
+  @override
+  String statsDecade(String from, String to) {
+    return '$from-$to';
+  }
+
+  @override
+  String statsBefore(String year) {
+    return 'Before $year';
+  }
+
+  @override
+  String get statsPlaces => 'Where they are';
+
+  @override
+  String get statsNotSaid => 'Not given';
+
+  @override
+  String get statsOthers => 'Others';
+
+  @override
+  String get statsSpent => 'Spent on purchases';
+
+  @override
+  String statsSpentNote(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'From $count items with a price.',
+      one: 'From 1 item with a price.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String statsBar(String label, int count, int percent) {
+    return '$label: $count ($percent%)';
+  }
+
+  @override
+  String get photoTitle => 'Arrange books from a photo';
+
+  @override
+  String get photoIntro =>
+      'To give your books a place without moving them one by one: take a photo of a shelf, an AI assistant writes the list of the books it sees, and Katáloga finds them among yours and puts them in that order.';
+
+  @override
+  String get photoStep1 => 'Take a photo of the shelf';
+
+  @override
+  String get photoStep1Text =>
+      'Close and straight on, with readable spines. A few shelves at a time work best.';
+
+  @override
+  String get photoStep2 =>
+      'Give the photo to an AI assistant, with this request';
+
+  @override
+  String get photoStep2Text =>
+      'Use the one you prefer, as long as it can read images.';
+
+  @override
+  String get photoPrivacy =>
+      'You send the photo to that service yourself, under its terms: Katáloga neither receives it nor sends it. Check that no people, documents or other personal things can be seen in it.';
+
+  @override
+  String get photoCopyPrompt => 'Copy the request';
+
+  @override
+  String get photoPromptCopied =>
+      'Request copied: paste it into the AI assistant together with the photo.';
+
+  @override
+  String get photoShowPrompt => 'Read the request';
+
+  @override
+  String get photoStep3 => 'Bring the list back here';
+
+  @override
+  String get photoStep3Text =>
+      'The file it made for you (.csv or .xlsx), or the text of its reply.';
+
+  @override
+  String get photoPrompt =>
+      'I\'m sending you a photo of a bookshelf. Write the list of the books you can see in a CSV or Excel file I can download; if you can\'t create files, write the CSV in a text block.\n\nOne row per book, with these columns:\nshelf,position,title,author,publisher,series,isbn,isbn_reliability,notes\n\n- shelf: 1 is the highest one in the photo, then 2, 3 and so on.\n- position: 1 is the first book on the left; start again from 1 on each shelf.\n- author: first name and last name; if there is more than one, separate them with a semicolon.\n- Only write what you can read in the photo. Leave what you can\'t read empty and say so in the notes: don\'t guess, and don\'t add books you can\'t see.\n- isbn: only if you find it now in an online catalogue, never from memory. In isbn_reliability write High if title, author and publisher match, otherwise To check.\n- In the CSV, separate the columns with a comma and put the text in double quotes.';
+
+  @override
+  String get photoReviewTitle => 'Books in the photo';
+
+  @override
+  String get photoWhere => 'Where are these books?';
+
+  @override
+  String photoGroup(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count books',
+      one: '1 book',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String photoShelfNumber(String number) {
+    return 'Shelf $number in the photo';
+  }
+
+  @override
+  String photoShelfOther(String name) {
+    return 'In the photo: $name';
+  }
+
+  @override
+  String get photoShelfOnly => 'The books in the photo';
+
+  @override
+  String get photoChoosePlace => 'Choose the shelf';
+
+  @override
+  String get photoSure => 'Recognised';
+
+  @override
+  String get photoUnsure => 'To check';
+
+  @override
+  String get photoUnsureText =>
+      'They look like one of your books, but I\'m not sure. Tap a row to choose the right one.';
+
+  @override
+  String get photoMissing => 'Not in your library';
+
+  @override
+  String get photoMissingText =>
+      'If you select them, I\'ll add them with the details from the list. If you already have one, tap the row and point to it.';
+
+  @override
+  String photoInList(String title) {
+    return 'In the photo: $title';
+  }
+
+  @override
+  String photoInListAt(String title, String where) {
+    return 'In the photo: $title ($where)';
+  }
+
+  @override
+  String photoPosition(String shelf, int position) {
+    return 'shelf $shelf, place $position';
+  }
+
+  @override
+  String photoPositionNamed(String shelf, int position) {
+    return '$shelf, place $position';
+  }
+
+  @override
+  String photoNowIn(String place) {
+    return 'Now in: $place';
+  }
+
+  @override
+  String get photoHere => 'Already in its place';
+
+  @override
+  String photoReorder(int from, int to) {
+    return 'On this shelf, from place $from to place $to';
+  }
+
+  @override
+  String photoReorders(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count change place on their shelf.',
+      one: '1 changes place on its shelf.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get photoLeft => 'On the shelf, but not in the photo';
+
+  @override
+  String get photoLeftText =>
+      'They stay there, to the right of the others. If a spine couldn\'t be read, you can drag the book into place later.';
+
+  @override
+  String photoUnreadable(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count books in the photo have no title: they couldn\'t be read.',
+      one: 'One book in the photo has no title: it couldn\'t be read.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get photoNoPlace => 'No place yet';
+
+  @override
+  String get photoNew => 'To be added';
+
+  @override
+  String photoStatusNow(String status) {
+    return 'Now “$status”: it becomes “I have it”';
+  }
+
+  @override
+  String get photoChoose => 'Which book is it?';
+
+  @override
+  String get photoChooseSearch => 'Search your books';
+
+  @override
+  String get photoNotMine => 'It isn\'t in my library';
+
+  @override
+  String get photoNothing => 'No book found.';
+
+  @override
+  String photoArrange(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Arrange $count books',
+      one: 'Arrange 1 book',
+      zero: 'Choose the books to arrange',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String photoMoves(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count are now in another place and will move.',
+      one: '1 is now in another place and will move.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String photoAdds(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count are new and will be added.',
+      one: '1 is new and will be added.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String photoDone(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count books are in their place.',
+      one: '1 book is in its place.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get photoOnlyPosition =>
+      'For books you already have, only the place changes.';
 
   @override
   String get privacy => 'Privacy';
@@ -490,6 +849,106 @@ class AppLocalizationsEn extends AppLocalizations {
       'The digits under the barcode, or on the first pages';
 
   @override
+  String get gunTitle => 'Scan and keep going';
+
+  @override
+  String get gunSubtitle =>
+      'With a USB or Bluetooth barcode scanner: one book after another, without touching the screen';
+
+  @override
+  String get gunIntro =>
+      'Scan the barcodes one after another: each book saves itself, and its details arrive from the catalogues while you move on to the next one.';
+
+  @override
+  String get gunIntroOff =>
+      'Scan the barcodes one after another: each book saves itself. The online search in the catalogues is off, so only the ISBN is saved and you fill in the rest. To turn it on: ⋮ › Privacy.';
+
+  @override
+  String get gunField => 'ISBN code';
+
+  @override
+  String get gunFieldHelper =>
+      'The scanner types here. You can also type it yourself and press Enter.';
+
+  @override
+  String get gunPlace => 'Put the books in';
+
+  @override
+  String get gunPlaceNone => 'No place: choose it later';
+
+  @override
+  String gunSaved(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count saved',
+      one: '1 saved',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String gunToComplete(int count) {
+    return '$count to complete';
+  }
+
+  @override
+  String get gunSearching => 'Searching the catalogues…';
+
+  @override
+  String get gunNotFound => 'Not in the catalogues: fill it in yourself';
+
+  @override
+  String get gunOffline => 'The catalogues are not answering: try again later';
+
+  @override
+  String get gunOff => 'Only the ISBN was saved: fill it in yourself';
+
+  @override
+  String get gunMagazine => 'It\'s a magazine: add the issue number';
+
+  @override
+  String get gunAlready => 'You already have it: not added';
+
+  @override
+  String gunOther(String status) {
+    return 'Already here, but as “$status”';
+  }
+
+  @override
+  String get gunNowHave => 'I have it now';
+
+  @override
+  String get gunWrong => 'This isn\'t a book code';
+
+  @override
+  String get gunAddCopy => 'Add another copy';
+
+  @override
+  String get gunComplete => 'Complete';
+
+  @override
+  String get gunRetry => 'Search again';
+
+  @override
+  String get gunRemove => 'Remove from the library';
+
+  @override
+  String gunRemoved(String title) {
+    return '\"$title\" is no longer in your library.';
+  }
+
+  @override
+  String gunPlaceholder(String isbn) {
+    return 'To be completed (ISBN $isbn)';
+  }
+
+  @override
+  String gunPlaceholderMagazine(String issn) {
+    return 'Magazine to be completed (ISSN $issn)';
+  }
+
+  @override
   String get fillByHand => 'Fill in by hand';
 
   @override
@@ -702,10 +1161,34 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get importCsvUnknown =>
-      'This CSV file is not an export that Katáloga can read. For now Katáloga reads CSV files exported from HandyLib.';
+      'I can\'t find a list of books in this file: it needs at least a column called “Title”.';
 
   @override
-  String get importCsvEmpty => 'The CSV file has no books in it.';
+  String get importCsvEmpty => 'This file has no books in it.';
+
+  @override
+  String get importOldExcel =>
+      'Katáloga cannot read old .xls Excel files or password-protected ones. Open it in Excel or LibreOffice and save it as .xlsx or .csv.';
+
+  @override
+  String get importExcelDamaged =>
+      'This Excel file is damaged and cannot be read.';
+
+  @override
+  String get importUnknownFile =>
+      'This file is not a list of books that Katáloga can read.';
+
+  @override
+  String get importReadingTag => 'currently reading';
+
+  @override
+  String get csvYes => 'yes';
+
+  @override
+  String get csvNo => 'no';
+
+  @override
+  String get csvFileWord => 'list';
 
   @override
   String handylibConfirmTitle(int count) {
@@ -728,6 +1211,406 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get importConfirm => 'Import';
+
+  @override
+  String get exportCsv => 'Export a list';
+
+  @override
+  String get exportText =>
+      'I\'ll save a CSV file with the written details of all your items: title, authors, ISBN, location, reads, loans, purchases, notes. You can open it with Excel, LibreOffice or Google Sheets, and import it again.\n\nCovers, colours and furniture don\'t fit in it: for a copy of everything use ⋮ › Save a backup.\n\nThe file also contains people\'s names (readers, owners, loans), the places in your home, the prices and your notes: keep that in mind before giving it to others. To show your books to someone there is ⋮ › Share your library.';
+
+  @override
+  String get exportSave => 'Save the list';
+
+  @override
+  String get exportWhere => 'Where to save the list';
+
+  @override
+  String exportSaved(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'List saved: $count items.',
+      one: 'List saved: 1 item.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String exportDownloaded(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other:
+          'List downloaded: $count items. You\'ll find it among your browser\'s downloads.',
+      one: 'List downloaded: 1 item. You\'ll find it among your browser\'s downloads.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String exportFailed(String error) {
+    return 'Export failed: $error';
+  }
+
+  @override
+  String get exportEmpty => 'There are no items to export yet.';
+
+  @override
+  String get shareTitle => 'Share your library';
+
+  @override
+  String get shareShelves => 'Bookshelf';
+
+  @override
+  String get shareCovers => 'Covers';
+
+  @override
+  String get shareCatalog => 'Catalogue';
+
+  @override
+  String get shareCatalogHint =>
+      'After this page, the books with cover, title, author, publisher and year.';
+
+  @override
+  String get shareWhich => 'Which books';
+
+  @override
+  String shareHome(int count) {
+    return 'At home ($count)';
+  }
+
+  @override
+  String shareRead(int count) {
+    return 'Read ($count)';
+  }
+
+  @override
+  String shareFavourites(int count) {
+    return 'Favourites, 4 or 5 stars ($count)';
+  }
+
+  @override
+  String shareWished(int count) {
+    return 'Wishlist ($count)';
+  }
+
+  @override
+  String shareChosen(int count) {
+    return 'Chosen by me ($count)';
+  }
+
+  @override
+  String get shareChoose => 'I\'ll choose them…';
+
+  @override
+  String get shareChooseTitle => 'Choose the books';
+
+  @override
+  String shareChooseDone(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Use $count books',
+      one: 'Use 1 book',
+      zero: 'Choose at least one book',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get shareNameLabel => 'Title';
+
+  @override
+  String get shareNameHome => 'My library';
+
+  @override
+  String get shareNameRead => 'Books I have read';
+
+  @override
+  String get shareNameFavourites => 'My favourite books';
+
+  @override
+  String get shareNameWished => 'My wishlist';
+
+  @override
+  String get shareNameChosen => 'My books';
+
+  @override
+  String get shareCount => 'Show how many there are';
+
+  @override
+  String get shareOrder => 'Sorted by';
+
+  @override
+  String get shareByAuthor => 'Author';
+
+  @override
+  String get shareByTitle => 'Title';
+
+  @override
+  String get shareByColor => 'Colour';
+
+  @override
+  String get shareShape => 'Format';
+
+  @override
+  String get sharePortrait => 'Portrait';
+
+  @override
+  String get shareStory => 'Story, full screen';
+
+  @override
+  String get shareMore => 'Also show in the catalogue';
+
+  @override
+  String get shareMoreRating => 'Rating';
+
+  @override
+  String get shareMorePlace => 'Place at home';
+
+  @override
+  String get shareMoreNotes => 'Notes';
+
+  @override
+  String get shareMoreLoans => 'Loans';
+
+  @override
+  String get shareMorePrices => 'Prices';
+
+  @override
+  String get shareMoreOff => 'They stay out unless you choose them.';
+
+  @override
+  String get shareMoreOn => 'Whoever receives the catalogue will see them.';
+
+  @override
+  String shareHidden(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count books do not fit. Choose fewer, or use the PDF catalogue.',
+      one: 'One book does not fit. Choose fewer, or use the PDF catalogue.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get shareNobody => 'No books to show: choose at least one.';
+
+  @override
+  String get shareEmpty => 'There are no items to share yet.';
+
+  @override
+  String get sharePrivacy =>
+      'It is made on this device and Katáloga does not receive it. You decide who to send it to.';
+
+  @override
+  String get shareRights =>
+      'Covers belong to publishers and authors: use them to talk about your books, not to sell.';
+
+  @override
+  String get shareAction => 'Share';
+
+  @override
+  String get shareCreate => 'Create the catalogue';
+
+  @override
+  String shareCreating(int done, int total) {
+    return 'Preparing the catalogue: $done of $total';
+  }
+
+  @override
+  String get shareReady => 'The catalogue is ready';
+
+  @override
+  String shareReadyText(String books, String size) {
+    return '$books, in a PDF file of $size.';
+  }
+
+  @override
+  String shareSaved(String name) {
+    return 'Saved: $name';
+  }
+
+  @override
+  String shareDownloaded(String name) {
+    return 'Downloaded: $name. You will find it in your browser\'s downloads.';
+  }
+
+  @override
+  String shareFailed(String error) {
+    return 'I could not create the file: $error';
+  }
+
+  @override
+  String get bulkShare => 'Share';
+
+  @override
+  String get bulkShareHint => 'A picture or a PDF catalogue of these items';
+
+  @override
+  String get importIntro =>
+      'Add to your library the books you already have in another app, an Excel sheet or a list. You check them before they are saved.';
+
+  @override
+  String get importFileTitle => 'Choose a file';
+
+  @override
+  String get importFileFormats =>
+      'Exports from Goodreads, LibraryThing and HandyLib (.csv), Excel (.xlsx) or .csv lists with at least a “Title” column, Katáloga\'s own CSV list, and backups of some other apps (.zip, .sqlite, .json).';
+
+  @override
+  String get importPasteTitle => 'Paste a list';
+
+  @override
+  String get importPasteText =>
+      'For example copied from a spreadsheet or from an AI assistant\'s reply. The first row must have the column names.';
+
+  @override
+  String get importPasteHint => 'Paste the list here';
+
+  @override
+  String get importPhotoTitle => 'Start from a photo of the shelf';
+
+  @override
+  String get importPhotoText =>
+      'An AI assistant of your choice reads the spines and writes the list; you bring it back here.';
+
+  @override
+  String get importContinue => 'Continue';
+
+  @override
+  String get listTitle => 'Check the list';
+
+  @override
+  String listFound(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count books in the list',
+      one: '1 book in the list',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get listGoodreads =>
+      'Reads, ratings, reviews (in the notes) and Goodreads shelves (as tags) come along too. Goodreads doesn\'t say which books you actually own: the ones you have read come in as “I have it”. If you don\'t own some of them, you can change the status later, even for many at once.';
+
+  @override
+  String get listLibraryThing =>
+      'Reads, ratings, tags, purchases and loans come along too. Books in the “Wishlist” collection go to your wishlist, and those in “Read but unowned” come in as “Borrowed & read”.';
+
+  @override
+  String get listOwn =>
+      'This list was saved by Katáloga. Here you can add books: the ones already there don\'t change. To get everything back as it was, covers and furniture included, use ⋮ › Restore from a backup.';
+
+  @override
+  String get listOther =>
+      'I recognised the columns by their names. Check that titles and authors are in the right place.';
+
+  @override
+  String listUnknownColumns(String names) {
+    return 'Columns I don\'t know and won\'t import: $names.';
+  }
+
+  @override
+  String listUntitled(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count rows without a title were skipped.',
+      one: '1 row without a title was skipped.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String listWrongIsbns(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count ISBNs are not valid and are not imported',
+      one: '1 ISBN is not valid and is not imported',
+    );
+    String _temp1 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'books are',
+      one: 'book is',
+    );
+    return '$_temp0; the $_temp1.';
+  }
+
+  @override
+  String listWanted(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'The $count books that are “to-read” on Goodreads',
+      one: 'The book that is “to-read” on Goodreads',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String listIsbnToCheck(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Use the $count ISBNs to be checked too',
+      one: 'Use the ISBN to be checked too',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get listIsbnToCheckText =>
+      'The list itself says they are not certain. If you leave this off, you\'ll find them in the book\'s notes.';
+
+  @override
+  String listIsbnNote(String isbn) {
+    return 'ISBN to check: $isbn';
+  }
+
+  @override
+  String get listPlace => 'Where to put them';
+
+  @override
+  String get listPlaceAsListed => 'As written in the list';
+
+  @override
+  String get listAll => 'All';
+
+  @override
+  String get listAlready => 'Already in your library';
+
+  @override
+  String get listTwice => 'Repeated in the list';
+
+  @override
+  String listAdd(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Add $count books',
+      one: 'Add 1 book',
+      zero: 'Choose the books to add',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String listAdded(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count books added.',
+      one: '1 book added.',
+    );
+    return '$_temp0';
+  }
 
   @override
   String handylibVolume(String number) {
@@ -797,7 +1680,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get privacyIntro =>
-      'Katáloga requires no registration or account, shows no ads and uses no statistics. The data controller (Gianmarco Florio, author of Katáloga) does not keep any data about the people who use it, apart from a technical log that Cloudflare keeps for 31 days (see \"The Katáloga proxy\"), and does not use it to profile anyone. On the controller\'s side there are only two possible kinds of processing: the technical transit of ISBN searches through the proxy, **only if they are turned on** (see \"The Katáloga proxy\"), and any messages you write to the controller. Your library stays on this device, in the backup files you save and, if you connect it, in your Google Drive. The Android app is excluded from Android\'s automatic backup to your Google account.';
+      'Katáloga requires no registration or account, shows no ads and collects no statistics about the people who use it. The data controller (Gianmarco Florio, author of Katáloga) does not keep any data about the people who use it, apart from a technical log that Cloudflare keeps for 31 days (see \"The Katáloga proxy\"), and does not use it to profile anyone. On the controller\'s side there are only two possible kinds of processing: the technical transit of ISBN searches through the proxy, **only if they are turned on** (see \"The Katáloga proxy\"), and any messages you write to the controller. Your library stays on this device, in the backup files, CSV lists, pictures and PDF catalogues you save or share and, if you connect it, in your Google Drive. The Android app is excluded from Android\'s automatic backup to your Google account.';
 
   @override
   String get privacyIsbnTitle => 'ISBN search';
@@ -981,6 +1864,78 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get fieldLentTo => 'Lent to';
+
+  @override
+  String get fieldLoanDue => 'Due back by';
+
+  @override
+  String get loanDueNeedsName => 'Enter who you lent it to, or clear the date.';
+
+  @override
+  String loanUntil(String who, String date) {
+    return '$who · due $date';
+  }
+
+  @override
+  String loanLate(String who, String date) {
+    return '$who · overdue ($date)';
+  }
+
+  @override
+  String loanDueOn(String date) {
+    return 'Due back by $date';
+  }
+
+  @override
+  String loanLateDays(int days) {
+    String _temp0 = intl.Intl.pluralLogic(
+      days,
+      locale: localeName,
+      other: '$days days overdue',
+      one: 'It was due back yesterday',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String loanDueDays(int days) {
+    String _temp0 = intl.Intl.pluralLogic(
+      days,
+      locale: localeName,
+      other: '$days days left',
+      one: 'Due back tomorrow',
+      zero: 'Due back today',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get loanNoDue => 'No return date: you can add one with “Edit”.';
+
+  @override
+  String get loanReturned => 'Returned';
+
+  @override
+  String loanReturnedDone(String title) {
+    return '\"$title\" is no longer on loan.';
+  }
+
+  @override
+  String overdueLoans(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count books you lent are overdue.',
+      one: 'A book you lent is overdue.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get overdueShow => 'Show';
+
+  @override
+  String get filterOverdue => 'Overdue';
 
   @override
   String get changeCover => 'Change cover';
@@ -2338,14 +3293,21 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get guideStart =>
-      'Katáloga has four sections, at the bottom (on wide screens, on the left):\n• “Books”: the list of all your books and magazines, with search, filters and the choice of view;\n• “Bookcases”: the rooms, furniture and shelves of your home, with the bookcases drawn to scale and the books on them;\n• “Readers”: optional, for a library shared at home (whose each book is and who has read it);\n• “Guide”: this guide. In the box at the top you can search for an explanation in your own words; what you type stays on the device.\n\nAt the top of “Books” there are the flags to change language and the ⋮ menu, with backup, sync, import from other apps, privacy and version information. If you turn on sync, a cloud next to them shows its status.\n\nYou can start from the books or from the bookcases: missing places can also be created while you add a book.\n\nYour data stays on this device: save a backup often (see “Backup and restore”).';
+      'Katáloga has four sections, at the bottom (on wide screens, on the left):\n• “Books”: the list of all your books and magazines, with search, filters and the choice of view;\n• “Bookcases”: the rooms, furniture and shelves of your home, with the bookcases drawn to scale and the books on them;\n• “Readers”: optional, for a library shared at home (whose each book is and who has read it);\n• “Guide”: this guide. In the box at the top you can search for an explanation in your own words; what you type stays on the device.\n\nAt the top of “Books” there are the flags to change language and the ⋮ menu, with backup, sync, importing books, statistics, privacy and version information. If you turn on sync, a cloud next to them shows its status.\n\nYou can start from the books or from the bookcases: missing places can also be created while you add a book.\n\nYour data stays on this device: save a backup often (see “Backup and restore”).';
 
   @override
   String get guideAddTitle => 'Adding a book or magazine';
 
   @override
   String get guideAdd =>
-      'In “Books” tap “Add”, at the bottom right, and choose how:\n• “Scan the barcode”: point the camera at the barcode, usually on the back;\n• “Type the ISBN”: type the digits printed under the barcode or in the first pages (13, or 10 in older books);\n• “Fill in by hand”: type the details yourself.\n\nWith the ISBN, if online search is on, Katáloga looks the book up in the catalogues as soon as the ISBN is complete and fills in title, authors, publisher, year, cover and, when it finds them, the sizes (see “Online search in the catalogues”). Check the details and press “Save”: the only required field is the title.\n\nAfter a book scanned with the camera, tap “Scan another” to go straight to the next one: that way cataloguing a stack of books is quicker.\n\nIf you already have the same book, Katáloga tells you before you save; you can still add another copy if you want.';
+      'In “Books” tap “Add”, at the bottom right, and choose how:\n• “Scan the barcode”: point the camera at the barcode, usually on the back;\n• “Type the ISBN”: type the digits printed under the barcode or in the first pages (13, or 10 in older books);\n• “Scan and keep going”: with a USB or Bluetooth barcode scanner, for many books in a row (see “Many books in a row with a barcode scanner”);\n• “Fill in by hand”: type the details yourself.\n\nWith the ISBN, if online search is on, Katáloga looks the book up in the catalogues as soon as the ISBN is complete and fills in title, authors, publisher, year, cover and, when it finds them, the sizes (see “Online search in the catalogues”). Check the details and press “Save”: the only required field is the title.\n\nAfter a book scanned with the camera, tap “Scan another” to go straight to the next one: that way cataloguing a stack of books is quicker.\n\nIf you already have the same book, Katáloga tells you before you save; you can still add another copy if you want.';
+
+  @override
+  String get guideGunTitle => 'Many books in a row with a barcode scanner';
+
+  @override
+  String get guideGun =>
+      'If you have a USB or Bluetooth barcode scanner, the kind that looks like a gun, connect it to your device. Then in “Books” tap “Add” and choose “Scan and keep going”.\n\nScan the codes one after another: each book saves itself, and while you move on to the next one its details arrive from the catalogues, if online search is on. The box is always ready for the next code, without touching the screen.\n\nIf you choose a shelf in “Put the books in”, the books go there in a row, from left to right, in the order you scan them.\n• If a book is already there it is not added: with “Add another copy” you can record it anyway.\n• If the catalogues don\'t know it, the book stays saved with only its code: tap “Complete” and fill in the rest, now or later. In the list you can find it by searching for “to be completed”.\n• For a magazine only the name is saved: add the issue number by hand, because the barcode doesn\'t say it.\n• With the bin you remove a book scanned by mistake.';
 
   @override
   String get guideOnlineTitle => 'Online search in the catalogues';
@@ -2373,14 +3335,14 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get guideItem =>
-      'Tap a book or magazine in the list to open its page (on wide screens it opens next to the list). Here you can:\n• rate it from 1 to 5 stars (tap the same star again to remove the rating);\n• mark whether you have read it, by tapping “To read” or “Read”;\n• change its status: “I have it”, “Borrowed & read”, “Gone” or “Wishlist” (see “Books borrowed, gone and wished for”);\n• see where it is: the room › furniture › shelf path, the position counting from the left, the drawing of the bookcase with the item highlighted and the spines on its shelf. Tap another spine to open that item;\n• change its place with “Move” (or “Set”, if it has no place yet).\n\nRating, read and status are saved immediately. At the bottom of the page there are “Edit”, “Duplicate” and “Delete”.';
+      'Tap a book or magazine in the list to open its page (on wide screens it opens next to the list). Here you can:\n• rate it from 1 to 5 stars (tap the same star again to remove the rating);\n• mark whether you have read it, by tapping “To read” or “Read”, and when, with “Add the date”;\n• change its status: “I have it”, “Borrowed & read”, “Gone” or “Wishlist” (see “Books borrowed, gone and wished for”);\n• see where it is: the room › furniture › shelf path, the position counting from the left, the drawing of the bookcase with the item highlighted and the spines on its shelf. Tap another spine to open that item;\n• change its place with “Move” (or “Set”, if it has no place yet).\n\nRating, read and status are saved immediately. At the bottom of the page there are “Edit”, “Duplicate” and “Delete”.';
 
   @override
   String get guideEditTitle => 'Editing an item';
 
   @override
   String get guideEdit =>
-      'Tap “Edit” on an item\'s page. Besides title, authors, publisher and the other details of the book, you can set:\n• the “Status”, just below “Book” and “Magazine”: “I have it”, “Borrowed & read” (with “Borrowed from”), “Gone” (with how, when and to whom) or “Wishlist”;\n• “Series” and “Genre”;\n• tags, free labels like “to give away” or “signed”: type the tag and press Enter; Katáloga suggests the ones you have already used;\n• “Where it is”: tap “Choose” and go down room › furniture › shelf; if a place doesn\'t exist yet, you can create it there;\n• “Position on the shelf”, counting from the left: if you leave it empty, the item goes at the end;\n• height, thickness and spine colour (see “Spines, sizes and colours”);\n• “Lent to”: the name of the person who has borrowed the book, shown in the list and in the “On loan” filter;\n• “Purchase”: purchase price, purchase date and shop (online too), all optional. Change the currency by tapping the symbol next to the price, pick the date from the calendar; for the shop Katáloga suggests the ones you have already entered;\n• description, notes and cover: with “Add cover” you choose a picture from your device; with “Remove cover” you take it away (it goes when you press “Save”, and until then you can put it back).\n\nPress “Save” at the top to confirm, or the X to leave without saving.';
+      'Tap “Edit” on an item\'s page. Besides title, authors, publisher and the other details of the book, you can set:\n• the “Status”, just below “Book” and “Magazine”: “I have it”, “Borrowed & read” (with “Borrowed from”), “Gone” (with how, when and to whom) or “Wishlist”;\n• “Series” and “Genre”;\n• tags, free labels like “to give away” or “signed”: type the tag and press Enter; Katáloga suggests the ones you have already used;\n• “Where it is”: tap “Choose” and go down room › furniture › shelf; if a place doesn\'t exist yet, you can create it there;\n• “Position on the shelf”, counting from the left: if you leave it empty, the item goes at the end;\n• height, thickness and spine colour (see “Spines, sizes and colours”);\n• “Lent to”: the name of the person who has borrowed the book, shown in the list and in the “On loan” filter, with the date in “Due back by” if you like (see “Lending a book and getting it back”);\n• “Purchase”: purchase price, purchase date and shop (online too), all optional. Change the currency by tapping the symbol next to the price, pick the date from the calendar; for the shop Katáloga suggests the ones you have already entered;\n• description, notes and cover: with “Add cover” you choose a picture from your device; with “Remove cover” you take it away (it goes when you press “Save”, and until then you can put it back).\n\nPress “Save” at the top to confirm, or the X to leave without saving.';
 
   @override
   String get guideDuplicateTitle => 'Duplicating an item, for series';
@@ -2397,18 +3359,32 @@ class AppLocalizationsEn extends AppLocalizations {
       'Every item has a status. You choose it in the form, just below “Book” and “Magazine”, or on the item\'s page, by tapping the button with the status:\n• “I have it”: the normal status, for the items you have at home;\n• “Borrowed & read”: a book you have read but isn\'t yours, for example borrowed from the library or a friend. Choosing it also marks it as read (if you haven\'t finished it yet, tap “Read” to remove that). In “Borrowed from” you can write who or where it comes from;\n• “Gone”: an item you no longer have. You can say how it went (given away, sold, swapped, donated, lost, lent and never returned, other), when and to whom;\n• “Wishlist”: an item you don\'t have but would like.\n\n“Borrowed & read” and “Gone” items are not on the shelves: if you choose one of these for an item that had a place, it leaves it. If instead you move an item that is borrowed or gone onto a shelf, it goes back to “I have it”.\n\n“All” and the number of items also include borrowed and gone items (not the wishlist); to see only those, use the “Borrowed & read” and “Gone” filters. The “Read” filter shows everything you have read, yours, borrowed or gone: it is the catalogue of your reading.\n\nTo add a book borrowed from the library, scan its barcode as usual, then tap “Borrowed & read” in the form before saving. “Scan another” prepares the next book with the same status and the same “Borrowed from”: handy for a pile of library books. If you buy it later, change the status to “I have it” and set its place.';
 
   @override
+  String get guideLoansTitle => 'Lending a book and getting it back';
+
+  @override
+  String get guideLoans =>
+      'When you lend a book, tap “Edit” on its page and type the name in “Lent to”. If you like, also choose a date in “Due back by”.\n\nThe name and the date are shown in the list and on the book\'s page. Once the date has passed, the book is marked in red, a notice appears at the top of “Books” and among the filters there is “Overdue”, which shows only those books. You see the notice when you open Katáloga: it doesn\'t send notifications.\n\nWhen the book comes back, tap “Returned” on its page. You find all the books you have lent with the “On loan” filter.';
+
+  @override
   String get guideSearchTitle => 'Searching and filtering';
 
   @override
   String get guideSearch =>
-      'In the search box at the top of “Books”, type one or more words: Katáloga searches title, subtitle, issue number, authors, publisher, ISBN, ISSN, series, genre, tags, notes, shop, “Borrowed from” and “To whom”, and shows the items that contain all the words. The X clears the box.\n\nBelow the search box there are the filters, on a single row: if they don\'t all fit, an arrow appears on the edge; tap it, or drag the row sideways, to see the others.\n• “All”: all items, including those borrowed and gone, except those on the wishlist;\n• “Books” and “Magazines”: the same, only books or only magazines;\n• “To read”: those not yet marked as read, yours or borrowed;\n• “Read”: all those you have read, yours, borrowed or gone;\n• “On loan”: those lent to someone;\n• “Wishlist”: the wishlist;\n• “Borrowed & read” and “Gone”: see “Books borrowed, gone and wished for”.\n\nIf you use tags, the “Tags” button shows only the items with the tag you choose; tap the X on the tag to remove the filter. Search, filters and tags can be used together.';
+      'In the search box at the top of “Books”, type one or more words: Katáloga searches title, subtitle, issue number, authors, publisher, ISBN, ISSN, series, genre, tags, notes, shop, “Borrowed from” and “To whom”, and shows the items that contain all the words. The X clears the box.\n\nBelow the search box there are the filters, on a single row: if they don\'t all fit, an arrow appears on the edge; tap it, or drag the row sideways, to see the others.\n• “All”: all items, including those borrowed and gone, except those on the wishlist;\n• “Books” and “Magazines”: the same, only books or only magazines;\n• “To read”: those not yet marked as read, yours or borrowed;\n• “Read”: all those you have read, yours, borrowed or gone;\n• “On loan”: those lent to someone; if the return date of any has passed, “Overdue” appears next to it;\n• “Wishlist”: the wishlist;\n• “Borrowed & read” and “Gone”: see “Books borrowed, gone and wished for”.\n\nIf you use tags, the “Tags” button shows only the items with the tag you choose; tap the X on the tag to remove the filter. Search, filters and tags can be used together.';
 
   @override
   String get guideBulkTitle => 'Editing several items at once';
 
   @override
   String get guideBulk =>
-      'In “Books” tap “Select”, or press and hold an item, then tap the items you want. “Select all” picks all those you see in the list, so you can search or filter first. Then tap “Edit” at the bottom and choose what to do:\n• “Move to a shelf or place”: the items go at the right end, in the order you picked them;\n• “Spine colour” and “Height and thickness”;\n• “Look up sizes in the catalogues”, for books with an ISBN but no height;\n• “Purchase details”: the same shop, date or price for all of them (whatever you leave empty doesn\'t change), or “Clear the purchase details from all”;\n• “Add a tag” or “Remove a tag”;\n• “Change status”: “I have it”, “Borrowed & read”, “Gone” or “Wishlist”, for example to mark a box of books you gave away as gone;\n• “Mark as read” or “Mark as to read”;\n• “Delete”, which cannot be undone.\n\nTo stop selecting, tap the X at the top (or press Esc).';
+      'In “Books” tap “Select”, or press and hold an item, then tap the items you want. “Select all” picks all those you see in the list, so you can search or filter first. Then tap “Edit” at the bottom and choose what to do:\n• “Move to a shelf or place”: the items go at the right end, in the order you picked them;\n• “Share”: a picture or a PDF catalogue of those items, see “Sharing your library: pictures and PDF catalogue”;\n• “Spine colour” and “Height and thickness”;\n• “Look up sizes in the catalogues”, for books with an ISBN but no height;\n• “Purchase details”: the same shop, date or price for all of them (whatever you leave empty doesn\'t change), or “Clear the purchase details from all”;\n• “Add a tag” or “Remove a tag”;\n• “Change status”: “I have it”, “Borrowed & read”, “Gone” or “Wishlist”, for example to mark a box of books you gave away as gone;\n• “Mark as read” or “Mark as to read”;\n• “Delete”, which cannot be undone.\n\nTo stop selecting, tap the X at the top (or press Esc).';
+
+  @override
+  String get guideStatsTitle => 'Statistics: how many books you have and read';
+
+  @override
+  String get guideStats =>
+      'In ⋮ › Statistics you see how many items you have at home, how many you have read and how many are to be read, on loan or on your wishlist. Below are the books read each year, your ratings and, for the items at home, the most common genres, authors and publishers, the languages, the years of publication, the rooms they are in and what you spent on purchases.\n\nA book counts in a year if it has a reading date: you choose it on the book\'s page with “Add the date”, or it comes with an import. If the library belongs to more than one person, tap a name to see only what that person has read.\n\nThe sums are done on your device and go nowhere.';
 
   @override
   String get guidePlacesTitle =>
@@ -2416,7 +3392,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get guidePlaces =>
-      'In the “Bookcases” section you go down level by level: room › furniture › shelf. The “Add” button adds what fits where you are: rooms first (“Add room”), then the furniture in each room. On a small screen it is at the bottom right; on a large screen it is at the top, next to the title, and there is also the dashed box at the end of the list.\n\nAt the top of “Bookcases”, and inside each room, choose how to see your places: “List”, or “Whole house” (“Whole room” inside a room), with the furniture of each room drawn side by side, all to the same scale. Tap a shelf to see it up close, or the name of a piece of furniture to open it. Your choice is saved on this device.\n\nWhen you add a piece of furniture, choose what it is by tapping its drawing:\n• “Bookcase”: a piece of furniture with columns and shelves; set how many columns and shelves it has, and its rough measurements;\n• “Wall shelves”: shelves hung on a wall, with no furniture around them;\n• “Shelving unit”, “Desk”, “Bedside table”, “Wardrobe”, “Sideboard”, “Display cabinet”, “Chest of drawers”, “Trunk” and “Magazine rack”: each has its own shape; set its rough measurements and how many shelves, compartments, drawers or pockets it has;\n• “Other”: a box or another place, with no drawing.\n\nIn this furniture your items are where you really keep them: on top of the desk or the bedside table, in a compartment, inside the trunk or in a drawer, which opens in the drawing when there is something in it. In a magazine rack you see the magazines from the front, with their covers.\n\nA piece of furniture you already have can change shape: open it and tap “Type of furniture”, under the drawing or in the ⋮ menu next to the name, choose what it is and tap “Draw it like this”. Your items stay: from top to bottom, the previous shelves become the parts of the new drawing. That is also where you change how many drawers, shelves or pockets it has.\n\nYou can type the name or tap a ready-made one (Living room, Study, Bedroom…); if there is already a place with that name, Katáloga adds a number. For furniture with a drawing the name is already filled in (“Bookcase”, “Desk”, “Desk 2”…): you can keep it and go on, or type over it.\n\nFor bookcases and wall shelves the measurements screen opens straight away: for each shelf its width, the clear height above it and its position (from the left or from the right, and from the floor), in centimetres. The shelf you are typing in is highlighted in the drawing. You can add or remove shelves and, for a corner bookcase, “Add a corner side”. You can change the measurements whenever you like with “Shelf measurements and positions”; for other furniture the button is called “Furniture measurements” and, when you change the width and height, the parts adapt.\n\nShelves get a name automatically: “Shelf 1”, “Shelf 2”… from top to bottom, or “On top”, “Drawer 1”, “Compartment 1” or “Pocket 1” in other furniture. In the same measurements screen you can give each shelf a name of your own, all at once, in the “Name (optional)” field; if you leave it empty the automatic name stays.\n\nTo change a place\'s name tap the name at the top of the page, or the pencil next to it. The ⋮ menu next to the name also lets you change its measurements (or draw it, if it\'s an “Other”), choose its colours and delete it. Deleting a place also deletes the places inside it; the items that were there move to the place above, or are left without a place if you delete a room. The path under the title takes you back to the levels above.';
+      'In the “Bookcases” section you go down level by level: room › furniture › shelf. The “Add” button adds what fits where you are: rooms first (“Add room”), then the furniture in each room. On a small screen it is at the bottom right; on a large screen it is at the top, next to the title, and there is also the dashed box at the end of the list.\n\nAt the top of “Bookcases”, and inside each room, choose how to see your places: “List”, or “Whole house” (“Whole room” inside a room), with the furniture of each room drawn side by side, all to the same scale. Tap a shelf to see it up close, or the name of a piece of furniture to open it. Your choice is saved on this device.\n\nWhen you add a piece of furniture, choose what it is by tapping its drawing:\n• “Bookcase”: a piece of furniture with columns and shelves; set how many columns and shelves it has, and its rough measurements;\n• “Wall shelves”: shelves hung on a wall, with no furniture around them;\n• “Shelving unit”, “Desk”, “Bedside table”, “Wardrobe”, “Sideboard”, “Display cabinet”, “Chest of drawers”, “Trunk” and “Magazine rack”: each has its own shape; set its rough measurements and how many shelves, compartments, drawers or pockets it has;\n• “Other”: a box or another place, with no drawing.\n\nIn this furniture your items are where you really keep them: on top of the desk or the bedside table, in a compartment, inside the trunk or in a drawer, which opens in the drawing when there is something in it. In a magazine rack you see the magazines from the front, with their covers.\n\nA piece of furniture you already have can change shape: open it and tap “Type of furniture”, under the drawing or in the ⋮ menu next to the name, choose what it is and tap “Draw it like this”. Your items stay: from top to bottom, the previous shelves become the parts of the new drawing. That is also where you change how many drawers, shelves or pockets it has.\n\nTo switch from wall shelves to a bookcase, or from a bookcase to wall shelves, choose the other one in “Type of furniture”, or at the top of “Shelf measurements and positions”: the shelves, their measurements and the books stay as they are, only the furniture drawn around them changes.\n\nIf some items are in the furniture but in none of its parts, they don\'t show in the drawing: the furniture\'s page tells you, and with one tap you put them in the first part.\n\nYou can type the name or tap a ready-made one (Living room, Study, Bedroom…); if there is already a place with that name, Katáloga adds a number. For furniture with a drawing the name is already filled in (“Bookcase”, “Desk”, “Desk 2”…): you can keep it and go on, or type over it.\n\nFor bookcases and wall shelves the measurements screen opens straight away: for each shelf its width, the clear height above it and its position (from the left or from the right, and from the floor), in centimetres. The shelf you are typing in is highlighted in the drawing. You can add or remove shelves and, for a corner bookcase, “Add a corner side”. You can change the measurements whenever you like with “Shelf measurements and positions”; for other furniture the button is called “Furniture measurements” and, when you change the width and height, the parts adapt.\n\nShelves get a name automatically: “Shelf 1”, “Shelf 2”… from top to bottom, or “On top”, “Drawer 1”, “Compartment 1” or “Pocket 1” in other furniture. In the same measurements screen you can give each shelf a name of your own, all at once, in the “Name (optional)” field; if you leave it empty the automatic name stays.\n\nTo change a place\'s name tap the name at the top of the page, or the pencil next to it. The ⋮ menu next to the name also lets you change its measurements (or draw it, if it\'s an “Other”), choose its colours and delete it. Deleting a place also deletes the places inside it; the items that were there move to the place above, or are left without a place if you delete a room. The path under the title takes you back to the levels above.';
 
   @override
   String get guideBookcaseTitle =>
@@ -2431,7 +3407,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get guideMove =>
-      'You can change the order of the books, and move them from one shelf to another, by dragging them: with a finger, press and hold the book for a moment and then move it; with a mouse, just grab it and move it.\n• On the same shelf: in the shelf close-up, drag a spine, or a row of the “From left to right” list, to where it should go. From the dots on the right of a row you can drag straight away, with a finger too.\n• To another shelf: in the bookcase drawing, drag the spine onto the new shelf; from the shelf close-up, drag it onto the drawing at the top.\n\nWhen a book changes shelf, “Undo” appears, to put it back where it was. To move many books together, see “Editing several items at once”; to take one to another piece of furniture or another room, use “Move” on its page.';
+      'You can change the order of the books, and move them from one shelf to another, by dragging them: with a finger, press and hold the book for a moment and then move it; with a mouse, just grab it and move it.\n• On the same shelf: in the shelf close-up, drag a spine, or a row of the “From left to right” list, to where it should go. From the dots on the right of a row you can drag straight away, with a finger too.\n• To another shelf: in the bookcase drawing, drag the spine onto the new shelf; from the shelf close-up, drag it onto the drawing at the top.\n\nWhen a book changes shelf, “Undo” appears, to put it back where it was. To move many books together, see “Editing several items at once”, and to put them in the order of a photo see “Arranging books from a photo of the shelf”; to take one to another piece of furniture or another room, use “Move” on its page.';
 
   @override
   String get guideSpinesTitle => 'Spines, sizes and colours';
@@ -2448,6 +3424,21 @@ class AppLocalizationsEn extends AppLocalizations {
       'Your data is stored on this device. To avoid losing it, save a backup often with ⋮ › Save a backup: it\'s a .zip file with all the books, magazines, places and covers. Choose where to save it (on the website, the browser puts it among your downloads) and keep a copy off the device too, for example on a USB stick or in the cloud. When there are changes not yet saved in a backup, a reminder with a “Save backup” button appears at the top of “Books”: it goes away as soon as the backup is saved.\n\nTo go back to a backup use ⋮ › Restore from a backup and choose the .zip file. Katáloga shows you what it contains and asks you to confirm, because restoring replaces everything currently in the app.\n\nWith a backup you can also move your library to another device, or from the website to the Android app and back. Android\'s automatic backup does not copy Katáloga: to move to a new device, use a Katáloga backup or sync with Google Drive.';
 
   @override
+  String get guideExportTitle => 'Exporting a list as CSV, for Excel';
+
+  @override
+  String get guideExport =>
+      'With ⋮ › Export a list you save a CSV file with the written details of all your items, one row each: title, authors, publisher, ISBN, place, status, reads, ratings, loans, purchases, notes and the other fields. You can open it with Excel, LibreOffice or Google Sheets, to print it, count or search in your own way.\n\nYou can import the same file again with ⋮ › Import books. Importing adds the books that are missing, but doesn\'t change the ones that are already there.\n\nA list is not a backup: covers, colours and drawn furniture are not in it. To be sure not to lose anything use ⋮ › Save a backup. The file also contains your notes, the prices, the places in your home and people\'s names (readers, owners, loans): keep that in mind before giving it to others. To show your books to someone there is ⋮ › Share your library.';
+
+  @override
+  String get guideShareTitle =>
+      'Sharing your library: pictures and PDF catalogue';
+
+  @override
+  String get guideShare =>
+      'With ⋮ › Share your library you make something nice to send to your friends. At the top choose what:\n• “Bookshelf”: a picture with the spines of your books in a drawn bookcase;\n• “Covers”: a picture with all the covers side by side;\n• “Catalogue”: a PDF file to browse or print, with the cover, title, author, publisher and year of each item.\n\nBelow, choose which books to show: the ones at home, the ones you have read, your favourites, your wishlist, or “I\'ll choose them…”. You can change the title, the order (also by colour, in the pictures) and the format. The preview is exactly the picture you will send. If you have many books, they won\'t all fit in one picture: Katáloga tells you how many are left out.\n\n“Share” opens the apps on your device, for example messages or email; “Save” keeps the file for you. Where the browser cannot share files, there is only “Save”.\n\nThe pictures only show the books. In the catalogue, rating, place at home, notes, loans and prices stay out until you choose them, and readers and owners are never there. Everything is made on your device and Katáloga does not receive it. Covers belong to publishers and authors: use them to talk about your books, not to sell.';
+
+  @override
   String get guideSyncTitle => 'Sync with Google Drive';
 
   @override
@@ -2455,18 +3446,25 @@ class AppLocalizationsEn extends AppLocalizations {
       'To have the same library on all your devices, open ⋮ › Cloud sync and tap “Connect Google Drive”: choose your Google account and allow access to the files created by Katáloga. The library is copied to your Drive, in a “Katáloga” folder; Katáloga can\'t see your other files.\n\nFrom then on it syncs by itself: when it opens, a few seconds after each change and when you come back to the app. The cloud at the top of “Books” shows whether everything is synced; tapping it opens the sync page. In the browser Google asks for confirmation once an hour: when needed, the cloud changes colour and you just tap it.\n\nOn your other devices connect the same Google account. If there is already a different library there, Katáloga asks whether to merge the two (recommended), use the one in your Drive or the one on the device. If you change the same book on two devices, the changes are merged. If many items that are on the device are missing from the Drive, Katáloga asks you what to do before removing them.\n\nYou can disconnect Drive whenever you like, from the same page: the books stay both on the device and in your Drive.';
 
   @override
-  String get guideImportTitle => 'Importing from another app';
+  String get guideImportTitle => 'Importing books from another app or a list';
 
   @override
   String get guideImport =>
-      'If you used another app to catalogue your books, export your data from it, then in Katáloga choose ⋮ › Import from another app (or the button shown when the library is empty) and pick the file. If Katáloga knows the format, it adds the books and, where available, their covers and the places where they are; if not, it tells you, and with “Report it” you can ask for that format to be added. Books you already have are not added a second time.\n\nToday Katáloga can read:\n• the Bibliophilia backup (.zip or .sqlite file) and its recovered data (.json);\n• the CSV export of HandyLib (.csv file): see “Importing from HandyLib”.\n\nSome backups can only be imported from the Android app and not from the website: in that case Katáloga tells you.\n\nFor a Katáloga backup use ⋮ › Restore from a backup instead.';
+      'If you already have a list of your books, in another app or in an Excel sheet, choose ⋮ › Import books (or the button shown when the library is empty). You can choose a file, paste a list or start from a photo (see “Arranging books from a photo of the shelf”).\n\nKatáloga can read:\n• the Goodreads export (.csv file): reads, ratings, reviews and shelves, which become tags, come along too. For “to-read” books you choose whether they go to your wishlist;\n• the LibraryThing export (tab-delimited text or .csv): collections, ratings, tags, purchases and loans come along too;\n• the CSV export of HandyLib: see “Importing from HandyLib”;\n• an Excel sheet (.xlsx) or a CSV file made by you or by another app: all it needs is a row with the column names and a “Title” column. The other columns, such as author, publisher, ISBN, year, series, genre, notes or rating, are recognised by their names;\n• Katáloga\'s own CSV list: see “Exporting a list as CSV, for Excel”;\n• the Bibliophilia backup (.zip or .sqlite file) and its recovered data (.json).\n\nBefore the books in a list are added you see them all and choose which ones to keep: the ones you already have are marked and left out, unless you select them. With “Where to put them” they go straight to the right place. If you picked the wrong file, tap “Undo” right afterwards.\n\nAn ISBN with wrong digits is not imported. If the list itself says that some need checking, you choose whether to use them; if not, you\'ll find them in the notes.\n\nIf Katáloga cannot read a file it tells you, and with “Report it” you can ask for that format to be added. Some backups can only be imported from the Android app and not from the website. For a Katáloga backup use ⋮ › Restore from a backup instead.';
+
+  @override
+  String get guidePhotoTitle => 'Arranging books from a photo of the shelf';
+
+  @override
+  String get guidePhoto =>
+      'If your books are already in Katáloga but have no place, or are in a different order, you can arrange them all at once starting from a photo. Katáloga doesn\'t read photos itself: an AI assistant of your choice does, and writes the list of the books; you bring the list back to Katáloga.\n• Choose ⋮ › Arrange books from a photo, or the same item in the ⋮ menu next to the name of a piece of furniture or a shelf: that way the place is already chosen.\n• Take a photo of the shelf, with readable spines. If the furniture has several columns, take one photo per column.\n• Tap “Copy the request”, paste it into the AI assistant together with the photo and wait for the list.\n• Bring the list back with “Choose a file” or “Paste a list”.\n\nThen you tell Katáloga where those books are. Shelf 1 in the photo is the highest one: choose which of yours it is, and the ones below are matched by themselves, going down. If a match isn\'t right, tap it and change it.\n\nBefore anything moves you see the books that were recognised, the ones to check and the ones that aren\'t in your library, which you can add. Tap a row to say which book it is. With “Arrange” the books go onto the shelves in the order of the photo: for the ones you already have, only the place changes. Books on the shelf that aren\'t in the photo stay there, to the right of the others. “Undo” puts everything back as it was.\n\nYou send the photo to the AI assistant yourself, under that service\'s terms: Katáloga neither receives it nor sends it. Before sending it, check that no people, documents or other personal things can be seen. An assistant can make mistakes: check the books before confirming.';
 
   @override
   String get guideHandyLibTitle => 'Importing from HandyLib';
 
   @override
   String get guideHandyLib =>
-      'You can bring all your books from HandyLib into Katáloga. In HandyLib, export your library as a CSV file (Katáloga cannot read HandyLib\'s own backup); then in Katáloga choose ⋮ › Import from another app and pick the .csv file. Before importing, Katáloga tells you how many books it found and reminds you how it handles them:';
+      'You can bring all your books from HandyLib into Katáloga. In HandyLib, export your library as a CSV file (Katáloga cannot read HandyLib\'s own backup); then in Katáloga choose ⋮ › Import books and pick the .csv file. Before importing, Katáloga tells you how many books it found and reminds you how it handles them:';
 
   @override
   String get guideLanguageTitle => 'Language';
@@ -2914,6 +3912,27 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get furnitureAlready =>
       'It is already drawn like this. To add or change shelves use “Shelf measurements and positions”.';
+
+  @override
+  String get furnitureKeepsShelves =>
+      'Shelves, measurements and books stay as they are: only the drawing changes, with or without the frame around them.';
+
+  @override
+  String looseItems(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other:
+          'These $count items are in this piece of furniture, but not on a shelf or in another part of it, so they are not in the drawing.',
+      one: 'This item is in this piece of furniture, but not on a shelf or in another part of it, so it is not in the drawing.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String looseItemsPlace(String part) {
+    return 'Put in “$part”';
+  }
 
   @override
   String get drawLikeThis => 'Draw it like this';

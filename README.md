@@ -9,7 +9,8 @@ stanza, mobile, ripiano e posizione sul ripiano.
 
 Funziona su Android (smartphone, tablet, Chromebook e altri dispositivi) e sul web, in italiano e in inglese.
 I dati restano sul dispositivo, con sincronizzazione facoltativa nel cloud personale dell'utente.
-Importa i dati da altre app di catalogazione.
+Importa i dati da altre app di catalogazione e da elenchi Excel o CSV, ed esporta il tuo in CSV.
+Per mostrare i propri libri agli amici crea un'immagine della libreria, un mosaico di copertine o un catalogo in PDF.
 Si può usare anche in famiglia: per ogni libro, di chi è e chi l'ha letto.
 
 ### Guida
@@ -51,7 +52,8 @@ room, piece of furniture, shelf and position on the shelf.
 
 It runs on Android (smartphones, tablets, Chromebooks and other devices) and on the web, in English and Italian.
 Your data stays on your device, with optional sync to your own personal cloud.
-It imports data from other cataloguing apps.
+It imports data from other cataloguing apps and from Excel or CSV lists, and exports yours as CSV.
+To show your books to friends, it makes a picture of the bookcase, a mosaic of covers or a PDF catalogue.
 It also works for a household: for each book, whose it is and who has read it.
 
 ### Guide

@@ -31,6 +31,13 @@ dependencies:
   flutter_zxing: ^4.0.0
   image: ^4.13.1
   url_launcher: ^6.3.3
+  # I fogli Excel (.xlsx) sono file XML dentro uno zip.
+  xml: ^7.1.0
+  # ⋮ › Condividi la biblioteca: il catalogo, la finestra «Condividi» del
+  # dispositivo, e sul sito la domanda al browser se ce l'ha.
+  pdf: ^3.14.0
+  share_plus: ^13.3.1
+  web: ^1.1.2
 
 dev_dependencies:
   flutter_test:

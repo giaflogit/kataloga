@@ -184,8 +184,8 @@ void main() {
       await tester.enterText(find.widgetWithText(TextFormField, 'Prezzo di acquisto'), '9,90');
 
       // La data dal calendario.
-      await tester.ensureVisible(find.byType(PurchaseDateField));
-      await tester.tap(find.byType(PurchaseDateField));
+      await tester.ensureVisible(find.widgetWithText(PurchaseDateField, 'Data di acquisto'));
+      await tester.tap(find.widgetWithText(PurchaseDateField, 'Data di acquisto'));
       await tester.pumpAndSettle();
       await tester.tap(find.text('OK'));
       await tester.pumpAndSettle();

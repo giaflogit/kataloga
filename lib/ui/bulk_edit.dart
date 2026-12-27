@@ -29,9 +29,10 @@ import 'people_page.dart';
 import 'place_picker.dart';
 import 'item_status.dart';
 import 'purchase_fields.dart';
+import 'share_page.dart';
 import 'spine_style.dart';
 
-enum _Action { move, color, size, lookup, purchase, owners, readBy, addTag, removeTag, status, read, unread, delete }
+enum _Action { move, share, color, size, lookup, purchase, owners, readBy, addTag, removeTag, status, read, unread, delete }
 
 /// Le modifiche che si possono fare in un colpo solo su più volumi scelti
 /// nella Biblioteca. Restituisce il messaggio da mostrare quando qualcosa è
@@ -62,6 +63,7 @@ Future<String?> bulkEdit(BuildContext context, Library library, List<Item> items
                 child: Text(t.bulkTitle(items.length), style: Theme.of(context).textTheme.titleMedium),
               ),
               tile(_Action.move, Icons.shelves, t.bulkMove, subtitle: t.bulkMoveHint),
+              tile(_Action.share, Icons.share, t.bulkShare, subtitle: t.bulkShareHint),
               tile(_Action.color, Icons.palette_outlined, t.spineColorLabel),
               tile(_Action.size, Icons.straighten, t.bulkSize),
               tile(_Action.lookup, Icons.travel_explore, t.bulkLookupSizes, subtitle: t.bulkLookupSizesHint),
@@ -101,6 +103,10 @@ Future<String?> bulkEdit(BuildContext context, Library library, List<Item> items
       if (picked == null) return null;
       await library.moveAll(items, picked.id);
       return t.bulkMoved(items.length, picked.id == null ? t.noLocation : library.pathLabel(picked.id));
+    case _Action.share:
+      // I volumi restano scelti: tornando indietro si può continuare.
+      await openShare(context, library, chosen: items);
+      return null;
     case _Action.color:
       final color = await showDialog<({int? argb})>(context: context, builder: (_) => const _ColorDialog());
       if (color == null) return null;

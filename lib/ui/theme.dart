@@ -59,6 +59,8 @@ ThemeData buildTheme(Brightness brightness) {
     onTertiary: Palette.ink,
     error: const Color(0xFFB3261E),
     onError: Colors.white,
+    errorContainer: dark ? const Color(0xFF5B221D) : const Color(0xFFF6DCD6),
+    onErrorContainer: dark ? const Color(0xFFF6DCD6) : const Color(0xFF7A1B14),
     surface: dark ? Palette.night : Palette.paper,
     onSurface: dark ? Palette.nightInk : Palette.ink,
     onSurfaceVariant: dark ? const Color(0xFFC9B8A3) : Palette.inkSoft,

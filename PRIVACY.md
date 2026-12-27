@@ -16,12 +16,12 @@ conservare il contenuto delle ricerche e per non far vedere il tuo indirizzo
 IP ai cataloghi; Google Drive si usa solo se lo colleghi tu; e il codice di
 Katáloga e del proxy è pubblico, così chiunque può controllare come funziona.
 
-Ultimo aggiornamento: 21 dicembre 2026.
+Ultimo aggiornamento: 27 dicembre 2026.
 
 Katáloga è un'app libera (GPLv3) per catalogare i libri e le riviste di casa.
-Non richiede registrazione né account e non propone pubblicità né utilizza
-statistiche. Il titolare non conserva i dati di chi la usa, a parte un
-registro tecnico che Cloudflare tiene per 31 giorni (vedi «Il proxy di
+Non richiede registrazione né account, non propone pubblicità e non raccoglie
+statistiche su chi la usa. Il titolare non conserva i dati di chi la usa, a
+parte un registro tecnico che Cloudflare tiene per 31 giorni (vedi «Il proxy di
 Katáloga»), e non li usa per profilare nessuno. Da parte sua ci sono solo due
 eventuali trattamenti: il transito tecnico delle ricerche per ISBN attraverso
 il «proxy» (un intermediario tra l'app e i cataloghi), **soltanto nel caso
@@ -39,10 +39,13 @@ memoria dell'app, se usi l'app Android (su smartphone, tablet o altro
 dispositivo), o nella memoria del browser, se usi il sito. Esce dal
 dispositivo solo:
 
-- nei file di backup che salvi tu, dove scegli tu;
+- nei file di backup, negli elenchi CSV, nelle immagini e nei cataloghi PDF
+  che salvi o condividi tu, dove e con chi scegli tu;
 - nel tuo Google Drive, se colleghi la sincronizzazione.
 
-Il titolare non riceve mai la tua biblioteca.
+Il titolare non riceve mai la tua biblioteca. Anche i conti della pagina
+⋮ › Statistiche si fanno sul dispositivo, e restano lì; sul dispositivo si
+creano anche le immagini e i cataloghi di ⋮ › Condividi la biblioteca.
 
 L'app Android è esclusa dal backup automatico di Android sul tuo account
 Google, così la biblioteca non esce dal dispositivo per altre vie: per passare
@@ -301,6 +304,15 @@ L'app chiede di usare la fotocamera solo per leggere i codici a barre. La
 lettura avviene sul dispositivo (con la libreria libera zxing-cpp, anche nel
 browser); le immagini non vengono salvate né inviate a nessuno.
 
+### Assistenti AI esterni (facoltativi)
+
+Per sistemare i libri da una foto degli scaffali, Katáloga ti dà una richiesta
+da copiare in un assistente AI a tua scelta. Katáloga non riceve la foto, non
+la invia e non comunica con l'assistente: gliela mandi tu, e quel servizio la
+tratta come titolare autonomo, secondo le sue condizioni e la sua informativa.
+Prima di mandarla, controlla che non si vedano persone, documenti o altre cose
+personali. L'elenco che riporti in Katáloga si legge sul dispositivo.
+
 ### Sicurezza
 
 - Tutti i collegamenti (sito, proxy, cataloghi, Google Drive) usano HTTPS.
@@ -426,12 +438,12 @@ and not to show your IP address to the catalogues; Google Drive is used only
 if you connect it; and the code of Katáloga and of its proxy is public, so
 anyone can check how it works.
 
-Last updated: 21 December 2026.
+Last updated: 27 December 2026.
 
 Katáloga is a free (GPLv3) app for cataloguing the books and magazines you
-have at home. It requires no registration or account, shows no ads and uses no
-statistics. The controller does not keep any data about the people who use it,
-apart from a technical log that Cloudflare keeps for 31 days (see "The
+have at home. It requires no registration or account, shows no ads and collects no
+statistics about the people who use it. The controller does not keep any data
+about them, apart from a technical log that Cloudflare keeps for 31 days (see "The
 Katáloga proxy"), and does not use it to profile anyone. On the controller's
 side there are only two possible kinds of processing: the technical transit of
 ISBN searches through the "proxy" (an intermediary between the app and the
@@ -450,10 +462,13 @@ storage, if you use the Android app (on a smartphone, tablet or other device),
 or in the browser's storage, if you use the website. It only leaves the
 device:
 
-- in the backup files you save, wherever you choose;
+- in the backup files, CSV lists, pictures and PDF catalogues you save or
+  share, wherever and with whomever you choose;
 - in your Google Drive, if you turn on sync.
 
-The controller never receives your library.
+The controller never receives your library. The sums on the ⋮ › Statistics
+page are done on your device too, and stay there; the pictures and catalogues
+of ⋮ › Share your library are also made on your device.
 
 The Android app is excluded from Android's automatic backup to your Google
 account, so your library does not leave the device in any other way: to move
@@ -707,6 +722,16 @@ first if you want to keep your library.
 The app asks to use the camera only to read barcodes. Reading happens on the
 device (with the free zxing-cpp library, in the browser too); the images are
 not saved or sent to anyone.
+
+### External AI assistants (optional)
+
+To arrange your books from a photo of the shelves, Katáloga gives you a
+request to copy into an AI assistant of your choice. Katáloga does not receive
+the photo, does not send it and does not communicate with the assistant: you
+send it yourself, and that service processes it as an independent controller,
+under its own terms and privacy policy. Before sending it, check that no
+people, documents or other personal things can be seen in it. The list you
+bring back to Katáloga is read on your device.
 
 ### Security
 

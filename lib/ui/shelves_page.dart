@@ -32,6 +32,7 @@ import 'house_view.dart';
 import 'item_cover.dart';
 import 'item_detail.dart';
 import 'place_dialog.dart';
+import 'shelf_photo.dart';
 import 'shelf_strip.dart';
 
 /// Gli scaffali: si scende di livello in livello (stanza › mobile › ripiano)
@@ -252,6 +253,7 @@ class _ShelvesPageState extends State<ShelvesPage> {
                                   'type' => _type(current),
                                   'measures' => _measures(bookcase ?? current),
                                   'colors' => _colors(bookcase ?? current),
+                                  'photo' => openShelfPhoto(context, library, place: current.id),
                                   _ => _delete(current),
                                 },
                                 itemBuilder: (_) => [
@@ -270,6 +272,7 @@ class _ShelvesPageState extends State<ShelvesPage> {
                                     ),
                                   if (current.isBookcase || bookcase != null)
                                     PopupMenuItem(value: 'colors', child: Text(t.colorsButton)),
+                                  if (path.length >= 2) PopupMenuItem(value: 'photo', child: Text(t.photoTitle)),
                                   PopupMenuItem(value: 'delete', child: Text(t.delete)),
                                 ],
                               ),
@@ -387,6 +390,7 @@ class _ShelvesPageState extends State<ShelvesPage> {
                             height: 150,
                             thicknessFactor: library.thicknessFactor,
                             align: current.align,
+                            furniture: bookcase ?? (current.isBookcase ? current : null),
                             onTap: (item) => openItem(context, library, item),
                             onReorder: _move,
                             onAccept: (item, slot) => _drop(item, current, slot),
@@ -395,6 +399,24 @@ class _ShelvesPageState extends State<ShelvesPage> {
                             const SizedBox(height: 6),
                             Text(t.reorderHelp, textAlign: TextAlign.center, style: text.bodySmall),
                           ],
+                          // Volumi nel mobile ma in nessuna delle sue parti: nel
+                          // disegno non ci sono, e con un tocco ci vanno.
+                          if (current.isBookcase)
+                            if (library.firstPart(current) case final part?) ...[
+                              const SizedBox(height: 6),
+                              Text(
+                                t.looseItems(items.length),
+                                textAlign: TextAlign.center,
+                                style: text.bodySmall,
+                              ),
+                              Center(
+                                child: TextButton.icon(
+                                  onPressed: () => library.placeLoose(current),
+                                  icon: const Icon(Icons.move_up),
+                                  label: Text(t.looseItemsPlace(part.label)),
+                                ),
+                              ),
+                            ],
                           if (bookcase != null && items.isNotEmpty)
                             Text(t.dragToOtherShelfHelp, textAlign: TextAlign.center, style: text.bodySmall),
                           const SizedBox(height: 16),
